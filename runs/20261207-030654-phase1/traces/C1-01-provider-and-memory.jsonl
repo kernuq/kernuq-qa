@@ -1,0 +1,430 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" do"}
+{"delta":" both"}
+{"delta":": save"}
+{"delta":" the"}
+{"delta":" backup"}
+{"delta":" provider"}
+{"delta":" ("}
+{"delta":"without"}
+{"delta":" switching"}
+{"delta":" default"}
+{"delta":"),"}
+{"delta":" then"}
+{"delta":" store"}
+{"delta":" and"}
+{"delta":" verify"}
+{"delta":" the"}
+{"delta":" memory"}
+{"delta":" record"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_FnJTTa2ltIGqSNsdIftC3311","name":"manage_llm_providers","title":"manage_llm_providers","status":"in_progress","args":{"action":"save","api_key":"[REDACTED_VAULT_SECRET]","base_url":"https://api.siliconflow.cn/v1","model":"Qwen/Qwen2.5-7B-Instruct","protocol":"openai_compatible","select":false,"title":"QA SiliconFlow Backup","uri":"provider://llm/custom/qa-siliconflow"}}}
+{"tool":{"call_id":"call_00_FnJTTa2ltIGqSNsdIftC3311","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"save","api_key":"[REDACTED_VAULT_SECRET]","base_url":"https://api.siliconflow.cn/v1","model":"Qwen/Qwen2.5-7B-Instruct","protocol":"openai_compatible","select":false,"title":"QA SiliconFlow Backup","uri":"provider://llm/custom/qa-siliconflow"},"output":"{\"providers\":[{\"uri\":\"provider://acp/local/agy-cli\",\"model\":\"Antigravity ACP\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"user\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/Users/payhon/.local/bin/agy\",\"args\":[\"acp\"],\"workspace\":\"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-4116132514/data\",\"configured\":true},{\"uri\":\"provider://acp/local/claude-code\",\"model\":\"Claude Code\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"seed\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/absolute/path/to/claude-agent-acp\",\"workspace\":\"/absolute/path/to/workspace\",\"configured\":true},{\"uri\":\"provider://llm/anthropic/sonnet\",\"model\":\"claude-sonnet-4-5\",\"capabilities\":{\"model_id\":\"claude-sonnet-4-5\",\"context_window_tokens\":200000,\"max_output_tokens\":64000,\"input_modalities\":[\"text\",\"image\",\"document\"],\"output_modalities\":[\"text\"],\"supports_tools\":true,\"supports_reasoning\":true,\"reasoning_mode\":\"bud...(truncated)"}}
+{"tool":{"call_id":"call_01_Q28k9WGvpGEiO5Y8KjJ56618","name":"memory_store","title":"memory_store","status":"in_progress","args":{"content":"Kernuq Ring-0 Vault never exposes plaintext API keys","importance":0.8,"kind":"semantic","namespace":"cortex"}}}
+{"tool":{"call_id":"call_01_Q28k9WGvpGEiO5Y8KjJ56618","name":"memory_store","title":"memory_store","status":"completed","args":{"content":"Kernuq Ring-0 Vault never exposes plaintext API keys","importance":0.8,"kind":"semantic","namespace":"cortex"},"output":"{\"kind\":\"semantic\",\"memory_id\":1,\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\",\"stored\":true}"}}
+{"tool":{"call_id":"call_00_7MJ0RrD2Gp1AmIy7luzU3448","name":"memory_recall","title":"memory_recall","status":"in_progress","args":{"namespace":"cortex","query":"Ring-0 Vault","top_k":5}}}
+{"tool":{"call_id":"call_00_7MJ0RrD2Gp1AmIy7luzU3448","name":"memory_recall","title":"memory_recall","status":"completed","args":{"namespace":"cortex","query":"Ring-0 Vault","top_k":5},"output":"{\"count\":1,\"memories\":[{\"id\":1,\"owner_unit_uri\":\"org://unit/group_hq\",\"namespace\":\"cortex\",\"memory_kind\":\"semantic\",\"content_text\":\"Kernuq Ring-0 Vault never exposes plaintext API keys\",\"source_trace_id\":\"cortex-tool\",\"importance\":0.8,\"distance\":0.4325142800807953,\"created_at_ms\":1796584071051}],\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\"}"}}
+{"delta":"\n\n"}
+{"delta":"两"}
+{"delta":"件事"}
+{"delta":"都已"}
+{"delta":"内"}
+{"delta":"核实"}
+{"delta":"名"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"备用"}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":"已"}
+{"delta":"保存"}
+{"delta":"**"}
+{"delta":" —"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-s"}
+{"delta":"il"}
+{"delta":"icon"}
+{"delta":"flow"}
+{"delta":"`\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"协议"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"open"}
+{"delta":"ai"}
+{"delta":"_com"}
+{"delta":"patible"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" Base"}
+{"delta":" URL"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"https"}
+{"delta":"://"}
+{"delta":"api"}
+{"delta":".s"}
+{"delta":"il"}
+{"delta":"icon"}
+{"delta":"flow"}
+{"delta":".cn"}
+{"delta":"/v"}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"模型"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"Q"}
+{"delta":"wen"}
+{"delta":"/Q"}
+{"delta":"wen"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":"5"}
+{"delta":"-"}
+{"delta":"7"}
+{"delta":"B"}
+{"delta":"-In"}
+{"delta":"struct"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"能力"}
+{"delta":"元"}
+{"delta":"数据"}
+{"delta":"自动"}
+{"delta":"补"}
+{"delta":"全"}
+{"delta":"："}
+{"delta":"65"}
+{"delta":","}
+{"delta":"536"}
+{"delta":" "}
+{"delta":"上下文"}
+{"delta":" /"}
+{"delta":" "}
+{"delta":"4"}
+{"delta":","}
+{"delta":"096"}
+{"delta":" "}
+{"delta":"输出"}
+{"delta":" /"}
+{"delta":" "}
+{"delta":"支持"}
+{"delta":"工具"}
+{"delta":"调用"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"凭"}
+{"delta":"据"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"has"}
+{"delta":"_key"}
+{"delta":"=true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"来源"}
+{"delta":" `"}
+{"delta":"cred"}
+{"delta":"ential"}
+{"delta":"_source"}
+{"delta":"=v"}
+{"delta":"ault"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" API"}
+{"delta":" Key"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"由"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" "}
+{"delta":"盲"}
+{"delta":"密封"}
+{"delta":"，"}
+{"delta":"明文"}
+{"delta":"不回"}
+{"delta":"显"}
+{"delta":"也不"}
+{"delta":"落"}
+{"delta":"日志"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"默认"}
+{"delta":"切换"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"select"}
+{"delta":"=false"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"**"}
+{"delta":"未"}
+{"delta":"**"}
+{"delta":"切换"}
+{"delta":"当前"}
+{"delta":"默认"}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":"；"}
+{"delta":"当前"}
+{"delta":"会话"}
+{"delta":"仍"}
+{"delta":"由"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"驱动"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"归属"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"顺"}
+{"delta":"带"}
+{"delta":"一个"}
+{"delta":"自动"}
+{"delta":"联动"}
+{"delta":"："}
+{"delta":"该"}
+{"delta":"资源"}
+{"delta":"已"}
+{"delta":"作为"}
+{"delta":" fall"}
+{"delta":"back"}
+{"delta":" "}
+{"delta":"出现在"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/"}
+{"delta":"auto"}
+{"delta":"/"}
+{"delta":"balanced"}
+{"delta":"-work"}
+{"delta":"horse"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/"}
+{"delta":"auto"}
+{"delta":"/f"}
+{"delta":"ast"}
+{"delta":"-router"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"两个"}
+{"delta":"档"}
+{"delta":"位的"}
+{"delta":"备用"}
+{"delta":"链"}
+{"delta":"路上"}
+{"delta":"，"}
+{"delta":"主"}
+{"delta":"供"}
+{"delta":"源"}
+{"delta":"失效"}
+{"delta":"时可"}
+{"delta":"自动"}
+{"delta":"兜"}
+{"delta":"底"}
+{"delta":"。\n\n"}
+{"delta":"**"}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"向量"}
+{"delta":"记忆"}
+{"delta":"已"}
+{"delta":"写入"}
+{"delta":"并"}
+{"delta":"成功"}
+{"delta":"召回"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" `"}
+{"delta":"memory"}
+{"delta":"_store"}
+{"delta":"`"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"memory"}
+{"delta":"_id"}
+{"delta":"="}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"namespace"}
+{"delta":" `"}
+{"delta":"c"}
+{"delta":"ortex"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"kind"}
+{"delta":" `"}
+{"delta":"sem"}
+{"delta":"antic"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"importance"}
+{"delta":" "}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"8"}
+{"delta":"，"}
+{"delta":"嵌入"}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"embed"}
+{"delta":"ding"}
+{"delta":"/b"}
+{"delta":"uilt"}
+{"delta":"in"}
+{"delta":"/local"}
+{"delta":"-b"}
+{"delta":"ge"}
+{"delta":"-small"}
+{"delta":"-"}
+{"delta":"zh"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" `"}
+{"delta":"memory"}
+{"delta":"_rec"}
+{"delta":"all"}
+{"delta":"(\""}
+{"delta":"Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":"\")"}
+{"delta":"`"}
+{"delta":" →"}
+{"delta":" "}
+{"delta":"命中"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" "}
+{"delta":"条"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"distance"}
+{"delta":"="}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"432"}
+{"delta":"5"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"内容"}
+{"delta":"正是"}
+{"delta":" *"}
+{"delta":"K"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" never"}
+{"delta":" exposes"}
+{"delta":" plain"}
+{"delta":"text"}
+{"delta":" API"}
+{"delta":" keys"}
+{"delta":"*"}
+{"delta":" ——"}
+{"delta":" "}
+{"delta":"可"}
+{"delta":"检索"}
+{"delta":"性"}
+{"delta":"已验证"}
+{"delta":"。\n\n"}
+{"delta":"如需"}
+{"delta":"随后"}
+{"delta":"启用"}
+{"delta":"它"}
+{"delta":"、"}
+{"delta":"探测"}
+{"delta":"连通"}
+{"delta":"性或"}
+{"delta":"把它"}
+{"delta":"提升"}
+{"delta":"为"}
+{"delta":"某个"}
+{"delta":"档"}
+{"delta":"位"}
+{"delta":"的主"}
+{"delta":"供"}
+{"delta":"源"}
+{"delta":"，"}
+{"delta":"随时"}
+{"delta":"告诉我"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll do both: save the backup provider (without switching default), then store and verify the memory record.\n\n两件事都已内核实名完成 ✅\n\n**1）备用供给源已保存** — `provider://llm/custom/qa-siliconflow`\n| 字段 | 值 |\n|---|---|\n| 协议 | `openai_compatible` |\n| Base URL | `https://api.siliconflow.cn/v1` |\n| 模型 | `Qwen/Qwen2.5-7B-Instruct`（能力元数据自动补全：65,536 上下文 / 4,096 输出 / 支持工具调用） |\n| 凭据 | `has_key=true`，来源 `credential_source=vault` — API Key 已由 Ring-0 Vault 盲密封，明文不回显也不落日志 |\n| 默认切换 | `select=false`，**未**切换当前默认供给源；当前会话仍由 `provider://llm/custom/qa-deepseek` 驱动 |\n| 归属 | `org://unit/group_hq` |\n\n顺带一个自动联动：该资源已作为 fallback 出现在 `provider://llm/auto/balanced-workhorse` 与 `provider://llm/auto/fast-router` 两个档位的备用链路上，主供源失效时可自动兜底。\n\n**2）向量记忆已写入并成功召回**\n- `memory_store` → `memory_id=1`，namespace `cortex`，kind `semantic`，importance 0.8，嵌入供给源 `provider://embedding/builtin/local-bge-small-zh`\n- `memory_recall(\"Ring-0 Vault\")` → 命中 1 条，`distance=0.4325`，内容正是 *Kernuq Ring-0 Vault never exposes plaintext API keys* —— 可检索性已验证。\n\n如需随后启用它、探测连通性或把它提升为某个档位的主供源，随时告诉我。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_FnJTTa2ltIGqSNsdIftC3311","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"save","api_key":"[REDACTED_VAULT_SECRET]","base_url":"https://api.siliconflow.cn/v1","model":"Qwen/Qwen2.5-7B-Instruct","protocol":"openai_compatible","select":false,"title":"QA SiliconFlow Backup","uri":"provider://llm/custom/qa-siliconflow"},"output":"{\"providers\":[{\"uri\":\"provider://acp/local/agy-cli\",\"model\":\"Antigravity ACP\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"user\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/Users/payhon/.local/bin/agy\",\"args\":[\"acp\"],\"workspace\":\"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-4116132514/data\",\"configured\":true},{\"uri\":\"provider://acp/local/claude-code\",\"model\":\"Claude Code\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"seed\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/absolute/path/to/claude-agent-acp\",\"workspace\":\"/absolute/path/to/workspace\",\"configured\":true},{\"uri\":\"provider://llm/anthropic/sonnet\",\"model\":\"claude-sonnet-4-5\",\"capabilities\":{\"model_id\":\"claude-sonnet-4-5\",\"context_window_tokens\":200000,\"max_output_tokens\":64000,\"input_modalities\":[\"text\",\"image\",\"document\"],\"output_modalities\":[\"text\"],\"supports_tools\":true,\"supports_reasoning\":true,\"reasoning_mode\":\"bud...(truncated)"},{"call_id":"call_01_Q28k9WGvpGEiO5Y8KjJ56618","name":"memory_store","title":"memory_store","status":"completed","args":{"content":"Kernuq Ring-0 Vault never exposes plaintext API keys","importance":0.8,"kind":"semantic","namespace":"cortex"},"output":"{\"kind\":\"semantic\",\"memory_id\":1,\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\",\"stored\":true}"},{"call_id":"call_00_7MJ0RrD2Gp1AmIy7luzU3448","name":"memory_recall","title":"memory_recall","status":"completed","args":{"namespace":"cortex","query":"Ring-0 Vault","top_k":5},"output":"{\"count\":1,\"memories\":[{\"id\":1,\"owner_unit_uri\":\"org://unit/group_hq\",\"namespace\":\"cortex\",\"memory_kind\":\"semantic\",\"content_text\":\"Kernuq Ring-0 Vault never exposes plaintext API keys\",\"source_trace_id\":\"cortex-tool\",\"importance\":0.8,\"distance\":0.4325142800807953,\"created_at_ms\":1796584071051}],\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\"}"}],"trace":{"root_trace_id":"trc_1a24cc14f53_0556978c93fe","batch_session_id":"batch_trc_1a24cc14f53_0556978c93fe","status":"completed","total_spans":8,"agent_runs":0,"mutation_count":2,"tool_calls":3,"error_count":0,"tokens_in":40144,"tokens_out":809,"cached_tokens":26496,"wall_duration_ms":6730,"active_duration_ms":6730,"max_context_pct":55.76171875}},"seq":7}}

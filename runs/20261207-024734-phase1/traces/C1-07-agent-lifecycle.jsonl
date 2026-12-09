@@ -1,0 +1,198 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" spawn"}
+{"delta":" the"}
+{"delta":" agent"}
+{"delta":" from"}
+{"delta":" the"}
+{"delta":" harness"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" h"}
+{"delta":"ibernate"}
+{"delta":" and"}
+{"delta":" wake"}
+{"delta":" it"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_LXiYZ2W61KzX7nbgWpBC2686","name":"manage_agents_and_sessions","title":"manage_agents_and_sessions","status":"in_progress","args":{"action":"spawn_and_run","harness_uri":"harness://biz/qa-fin-auditor","name":"QA毛利核算员","prompt":"请计算：收入 2,000,000 元，成本 1,100,000 元时的毛利率（gross margin rate）。请给出计算过程与最终百分比结果。"}}}
+{"tool":{"call_id":"call_00_LXiYZ2W61KzX7nbgWpBC2686","name":"manage_agents_and_sessions","title":"manage_agents_and_sessions","status":"completed","args":{"action":"spawn_and_run","harness_uri":"harness://biz/qa-fin-auditor","name":"QA毛利核算员","prompt":"请计算：收入 2,000,000 元，成本 1,100,000 元时的毛利率（gross margin rate）。请给出计算过程与最终百分比结果。"},"output":"{\"aid\":\"ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf\",\"ok\":true,\"session_uri\":\"org://biz/live/session/ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf\"}"}}
+{"delta":"\n\n"}
+{"delta":"智能"}
+{"delta":"体"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"并"}
+{"delta":"运行"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"名称"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":"毛利"}
+{"delta":"核算"}
+{"delta":"员"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" aid"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"ag"}
+{"delta":"_"}
+{"delta":"226"}
+{"delta":"1"}
+{"delta":"d"}
+{"delta":"774"}
+{"delta":"-d"}
+{"delta":"fa"}
+{"delta":"2"}
+{"delta":"-"}
+{"delta":"4"}
+{"delta":"fe"}
+{"delta":"9"}
+{"delta":"-ab"}
+{"delta":"ed"}
+{"delta":"-f"}
+{"delta":"387"}
+{"delta":"ec"}
+{"delta":"55"}
+{"delta":"f"}
+{"delta":"6"}
+{"delta":"bf"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"会话"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/l"}
+{"delta":"ive"}
+{"delta":"/s"}
+{"delta":"ession"}
+{"delta":"/"}
+{"delta":"ag"}
+{"delta":"_"}
+{"delta":"226"}
+{"delta":"1"}
+{"delta":"d"}
+{"delta":"774"}
+{"delta":"-d"}
+{"delta":"fa"}
+{"delta":"2"}
+{"delta":"-"}
+{"delta":"4"}
+{"delta":"fe"}
+{"delta":"9"}
+{"delta":"-ab"}
+{"delta":"ed"}
+{"delta":"-f"}
+{"delta":"387"}
+{"delta":"ec"}
+{"delta":"55"}
+{"delta":"f"}
+{"delta":"6"}
+{"delta":"bf"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"转子"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-fin"}
+{"delta":"-a"}
+{"delta":"ud"}
+{"delta":"itor"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"现在"}
+{"delta":"对它"}
+{"delta":"执行"}
+{"delta":"休眠"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_tKERaSkrI0XsydsdN7hL9354","name":"manage_agents_and_sessions","title":"manage_agents_and_sessions","status":"in_progress","args":{"action":"control_agent","aid":"ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf","command":"HIBERNATE"}}}
+{"tool":{"call_id":"call_00_tKERaSkrI0XsydsdN7hL9354","name":"manage_agents_and_sessions","title":"manage_agents_and_sessions","status":"completed","args":{"action":"control_agent","aid":"ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf","command":"HIBERNATE"},"output":"{\"ok\":true}"}}
+{"delta":"\n\n"}
+{"delta":"休眠"}
+{"delta":"指令"}
+{"delta":"已被"}
+{"delta":"内核"}
+{"delta":"接受"}
+{"delta":" ✅"}
+{"delta":" "}
+{"delta":"现在"}
+{"delta":"执行"}
+{"delta":"唤醒"}
+{"delta":"。\n"}
+{"delta":"["}
+{"delta":"Tool"}
+{"delta":" calls"}
+{"delta":": manage"}
+{"delta":"_"}
+{"delta":"agents"}
+{"delta":"_and"}
+{"delta":"_s"}
+{"delta":"essions"}
+{"delta":"({\""}
+{"delta":"action"}
+{"delta":"\":\""}
+{"delta":"control"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":"\",\""}
+{"delta":"aid"}
+{"delta":"\":\""}
+{"delta":"ag"}
+{"delta":"_"}
+{"delta":"226"}
+{"delta":"1"}
+{"delta":"d"}
+{"delta":"774"}
+{"delta":"-d"}
+{"delta":"fa"}
+{"delta":"2"}
+{"delta":"-"}
+{"delta":"4"}
+{"delta":"fe"}
+{"delta":"9"}
+{"delta":"-ab"}
+{"delta":"ed"}
+{"delta":"-f"}
+{"delta":"387"}
+{"delta":"ec"}
+{"delta":"55"}
+{"delta":"f"}
+{"delta":"6"}
+{"delta":"bf"}
+{"delta":"\",\""}
+{"delta":"command"}
+{"delta":"\":\""}
+{"delta":"WA"}
+{"delta":"KE"}
+{"delta":"\""}
+{"delta":"})"}
+{"delta":"]"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll spawn the agent from the harness, then hibernate and wake it.\n\n智能体已创建并运行完成 ✅\n\n| 字段 | 值 |\n|---|---|\n| 名称 | QA毛利核算员 |\n| aid | `ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf` |\n| 会话 | `org://biz/live/session/ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf` |\n| 转子 | `harness://biz/qa-fin-auditor` |\n\n现在对它执行休眠。\n\n休眠指令已被内核接受 ✅ 现在执行唤醒。\n[Tool calls: manage_agents_and_sessions({\"action\":\"control_agent\",\"aid\":\"ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf\",\"command\":\"WAKE\"})]","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_LXiYZ2W61KzX7nbgWpBC2686","name":"manage_agents_and_sessions","title":"manage_agents_and_sessions","status":"completed","args":{"action":"spawn_and_run","harness_uri":"harness://biz/qa-fin-auditor","name":"QA毛利核算员","prompt":"请计算：收入 2,000,000 元，成本 1,100,000 元时的毛利率（gross margin rate）。请给出计算过程与最终百分比结果。"},"output":"{\"aid\":\"ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf\",\"ok\":true,\"session_uri\":\"org://biz/live/session/ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf\"}"},{"call_id":"call_00_tKERaSkrI0XsydsdN7hL9354","name":"manage_agents_and_sessions","title":"manage_agents_and_sessions","status":"completed","args":{"action":"control_agent","aid":"ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf","command":"HIBERNATE"},"output":"{\"ok\":true}"}],"trace":{"root_trace_id":"trc_1a24cb04b74_3953ec9fb512","batch_session_id":"batch_trc_1a24cb04b74_3953ec9fb512","status":"completed","total_spans":8,"agent_runs":1,"mutation_count":0,"tool_calls":2,"error_count":0,"tokens_in":33471,"tokens_out":1125,"cached_tokens":21504,"wall_duration_ms":6997,"active_duration_ms":6997,"max_context_pct":67.10069444444444}},"seq":14}}

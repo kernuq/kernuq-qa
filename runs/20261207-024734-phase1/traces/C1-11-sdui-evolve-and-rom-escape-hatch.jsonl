@@ -1,0 +1,155 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" start"}
+{"delta":" by"}
+{"delta":" reading"}
+{"delta":" the"}
+{"delta":" current"}
+{"delta":" dashboard"}
+{"delta":" structure"}
+{"delta":" and"}
+{"delta":" checking"}
+{"delta":" the"}
+{"delta":" existing"}
+{"delta":" widget"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_in8uCBLK3EUjXvkUQEjQ6386","name":"get_sdui_view","title":"get_sdui_view","status":"in_progress","args":{"uri":"ui://builtin/dashboard"}}}
+{"tool":{"call_id":"call_00_in8uCBLK3EUjXvkUQEjQ6386","name":"get_sdui_view","title":"get_sdui_view","status":"completed","args":{"uri":"ui://builtin/dashboard"},"output":"{\"has_overlay\":false,\"rom_root_widget\":\"RotorScreen\",\"view\":{\"fallback_rom_uri\":\"ui://rom/dashboard\",\"nav_slot\":{\"order\":10,\"shortcut\":\"Alt+1\",\"show_in_sidebar\":true},\"rev\":1,\"root\":{\"children\":[{\"children\":[{\"id\":\"dashboard_PageHeader\",\"props\":{\"component\":\"PageHeader\"},\"widget\":\"RotorPart\"},{\"children\":[{\"id\":\"HostMetrics_HostProfile\",\"props\":{\"field\":\"os\",\"foot\":\"Kernuq {version} · SQLite {sqlite}\",\"label\":\"主机\",\"unit\":\"{arch} · {num_cpu}C\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_CPUStat\",\"props\":{\"decimals\":1,\"field\":\"process_cpu_pct\",\"label\":\"CPU\",\"meter\":true,\"meterTitle\":\"Kernuq 进程占全部逻辑核的比例\",\"unit\":\"%\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_MemoryStat\",\"props\":{\"decimals\":2,\"field\":\"process_rss_mb\",\"foot\":\"Go 堆 {heapMB} MB\",\"label\":\"内存 RSS\",\"unit\":\"MB\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_UptimeStat\",\"props\":{\"connectionLight\":true,\"field\":\"uptime\",\"foot\":\"{connection}\",\"label\":\"运行时间\"},\"widget\":\"RotorMetric\"}],\"id\":\"HostMetrics\",\"props\":{\"classNa...(truncated)"}}
+{"tool":{"call_id":"call_01_jIkXA4zztpMCOXPjSFZX2221","name":"list_ui_widgets","title":"list_ui_widgets","status":"in_progress"}}
+{"tool":{"call_id":"call_01_jIkXA4zztpMCOXPjSFZX2221","name":"list_ui_widgets","title":"list_ui_widgets","status":"completed","output":"{\"items\":[{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"Short-Drama Multi-Track Audio/Video Storyboard Timeline Editor\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/drama/multi-track-timeline\"},{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"QA 指标徽章\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/qa/kpi-card\"}],\"total\":2}"}}
+{"delta":"\n\n"}
+{"delta":"Dashboard"}
+{"delta":" read"}
+{"delta":" successfully"}
+{"delta":" —"}
+{"delta":" ROM"}
+{"delta":" root"}
+{"delta":" is"}
+{"delta":" `"}
+{"delta":"R"}
+{"delta":"otor"}
+{"delta":"Screen"}
+{"delta":"`,"}
+{"delta":" title"}
+{"delta":" `"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"`,"}
+{"delta":" and"}
+{"delta":" the"}
+{"delta":" widget"}
+{"delta":" `"}
+{"delta":"v"}
+{"delta":"fs"}
+{"delta":"://"}
+{"delta":"ui"}
+{"delta":"-w"}
+{"delta":"idget"}
+{"delta":"s"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"/k"}
+{"delta":"pi"}
+{"delta":"-card"}
+{"delta":"`"}
+{"delta":" exists"}
+{"delta":"."}
+{"delta":" Now"}
+{"delta":" proceeding"}
+{"delta":" with"}
+{"delta":" steps"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"–"}
+{"delta":"3"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_yv5fcbU1CegM6lAsB43o7300","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"in_progress","args":{"reason":"新建 QA 质量驾驶舱业务视图，挂载已发布的 kpi-card 自定义组件","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"props":{"className":"view","title":"QA 质量驾驶舱"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}}}}
+{"tool":{"call_id":"call_00_yv5fcbU1CegM6lAsB43o7300","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"failed","args":{"reason":"新建 QA 质量驾驶舱业务视图，挂载已发布的 kpi-card 自定义组件","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"props":{"className":"view","title":"QA 质量驾驶舱"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}},"output":"ERROR: [ERR_SCHEMA_INVALID] sdui schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/sdui.schema.json#'\n- at '/root': missing property 'id'"}}
+{"tool":{"call_id":"call_01_bM7De4V45AvmXSK0LMPC5733","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"in_progress","args":{"reason":"临时将内置总览标题改为「总览 · QA热演进态」，保留 RotorScreen 根结构","view":{"fallback_rom_uri":"ui://rom/dashboard","nav_slot":{"order":10,"shortcut":"Alt+1","show_in_sidebar":true},"root":{"children":[{"children":[{"children":[{"id":"dashboard_PageHeader","props":{"component":"PageHeader"},"widget":"RotorPart"},{"id":"HostMetrics_HostProfile","props":{"field":"os","foot":"Kernuq {version} · SQLite {sqlite}","label":"主机","unit":"{arch} · {num_cpu}C"},"widget":"RotorMetric"},{"id":"HostMetrics_CPUStat","props":{"decimals":1,"field":"process_cpu_pct","label":"CPU","meter":true,"meterTitle":"Kernuq 进程占全部逻辑核的比例","unit":"%"},"widget":"RotorMetric"},{"id":"HostMetrics_MemoryStat","props":{"decimals":2,"field":"process_rss_mb","foot":"Go 堆 {heapMB} MB","label":"内存 RSS","unit":"MB"},"widget":"RotorMetric"},{"id":"HostMetrics_UptimeStat","props":{"connectionLight":true,"field":"uptime","foot":"{connection}","label":"运行时间"},"widget":"RotorMetric"}],"id":"dashboard_HeaderLayout","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"id":"dashboard_NetworkAccess","props":{"component":"NetworkAccess"},"widget":"RotorPart"},{"children":[{"id":"ActivityPanels_TokenChart","props":{"component":"TokenChart"},"widget":"RotorPart"},{"id":"ActivityPanels_InboxSummary","props":{"component":"InboxSummary"},"widget":"RotorPart"}],"id":"ActivityPanels","props":{"className":"grid cols-21","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"BusinessPanels_FormationProgress","props":{"component":"FormationProgress"},"widget":"RotorPart"},{"id":"BusinessPanels_AssetDistribution","props":{"component":"AssetDistribution"},"widget":"RotorPart"},{"id":"BusinessPanels_RecentAssets","props":{"component":"RecentAssets"},"widget":"RotorPart"}],"id":"BusinessPanels","props":{"className":"grid cols-3w"},"widget":"RotorLayout"}],"id":"dashboard","props":{"className":"view"},"widget":"RotorLayout"}],"id":"screen_dashboard","props":{"component":"dashboard"},"widget":"RotorScreen"},"title":"总览 · QA热演进态","uri":"ui://builtin/dashboard"}}}}
+{"tool":{"call_id":"call_01_bM7De4V45AvmXSK0LMPC5733","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"临时将内置总览标题改为「总览 · QA热演进态」，保留 RotorScreen 根结构","view":{"fallback_rom_uri":"ui://rom/dashboard","nav_slot":{"order":10,"shortcut":"Alt+1","show_in_sidebar":true},"root":{"children":[{"children":[{"children":[{"id":"dashboard_PageHeader","props":{"component":"PageHeader"},"widget":"RotorPart"},{"id":"HostMetrics_HostProfile","props":{"field":"os","foot":"Kernuq {version} · SQLite {sqlite}","label":"主机","unit":"{arch} · {num_cpu}C"},"widget":"RotorMetric"},{"id":"HostMetrics_CPUStat","props":{"decimals":1,"field":"process_cpu_pct","label":"CPU","meter":true,"meterTitle":"Kernuq 进程占全部逻辑核的比例","unit":"%"},"widget":"RotorMetric"},{"id":"HostMetrics_MemoryStat","props":{"decimals":2,"field":"process_rss_mb","foot":"Go 堆 {heapMB} MB","label":"内存 RSS","unit":"MB"},"widget":"RotorMetric"},{"id":"HostMetrics_UptimeStat","props":{"connectionLight":true,"field":"uptime","foot":"{connection}","label":"运行时间"},"widget":"RotorMetric"}],"id":"dashboard_HeaderLayout","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"id":"dashboard_NetworkAccess","props":{"component":"NetworkAccess"},"widget":"RotorPart"},{"children":[{"id":"ActivityPanels_TokenChart","props":{"component":"TokenChart"},"widget":"RotorPart"},{"id":"ActivityPanels_InboxSummary","props":{"component":"InboxSummary"},"widget":"RotorPart"}],"id":"ActivityPanels","props":{"className":"grid cols-21","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"BusinessPanels_FormationProgress","props":{"component":"FormationProgress"},"widget":"RotorPart"},{"id":"BusinessPanels_AssetDistribution","props":{"component":"AssetDistribution"},"widget":"RotorPart"},{"id":"BusinessPanels_RecentAssets","props":{"component":"RecentAssets"},"widget":"RotorPart"}],"id":"BusinessPanels","props":{"className":"grid cols-3w"},"widget":"RotorLayout"}],"id":"dashboard","props":{"className":"view"},"widget":"RotorLayout"}],"id":"screen_dashboard","props":{"component":"dashboard"},"widget":"RotorScreen"},"title":"总览 · QA热演进态","uri":"ui://builtin/dashboard"}},"output":"{\"committed\":true,\"new_revision\":1,\"reset_hint\":\"随时可调用 reset_sdui_view(uri=\\\"ui://builtin/dashboard\\\") 一键恢复出厂 ROM 视图\",\"uri\":\"ui://builtin/dashboard\"}"}}
+{"delta":"\n\n"}
+{"delta":"第二步"}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"Page"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"节点"}
+{"delta":"缺少"}
+{"delta":"必"}
+{"delta":"填"}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"id"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":"，"}
+{"delta":"第三步"}
+{"delta":"的"}
+{"delta":" dashboard"}
+{"delta":" "}
+{"delta":"标题"}
+{"delta":"改动"}
+{"delta":"已"}
+{"delta":"提交"}
+{"delta":"成功"}
+{"delta":"。"}
+{"delta":"先"}
+{"delta":"补"}
+{"delta":"全"}
+{"delta":" `"}
+{"delta":"id"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"再"}
+{"delta":"重"}
+{"delta":"试"}
+{"delta":"第二代"}
+{"delta":"业务"}
+{"delta":"视图"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_XrP6r9L3uQtobs41bCsP2615","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"in_progress","args":{"reason":"新建 QA 质量驾驶舱业务视图，挂载已发布的 kpi-card 自定义组件（补全 root.id）","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"id":"page_qa_cockpit","props":{"className":"view","title":"QA 质量驾驶舱"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}}}}
+{"tool":{"call_id":"call_00_XrP6r9L3uQtobs41bCsP2615","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"新建 QA 质量驾驶舱业务视图，挂载已发布的 kpi-card 自定义组件（补全 root.id）","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"id":"page_qa_cockpit","props":{"className":"view","title":"QA 质量驾驶舱"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}},"output":"{\"committed\":true,\"new_revision\":1,\"open_route\":\"#/sdui?uri=ui://biz/qa-cockpit\",\"uri\":\"ui://biz/qa-cockpit\"}"}}
+{"delta":"\n\n"}
+{"delta":"业务"}
+{"delta":"视图"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"成功"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"执行"}
+{"delta":"最后"}
+{"delta":"一步"}
+{"delta":"："}
+{"delta":"将"}
+{"delta":"内置"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"恢复"}
+{"delta":"为"}
+{"delta":"出厂"}
+{"delta":" ROM"}
+{"delta":"。\n"}
+{"delta":"["}
+{"delta":"Tool"}
+{"delta":" calls"}
+{"delta":": reset"}
+{"delta":"_s"}
+{"delta":"du"}
+{"delta":"i"}
+{"delta":"_view"}
+{"delta":"({\""}
+{"delta":"uri"}
+{"delta":"\":\""}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/d"}
+{"delta":"ashboard"}
+{"delta":"\""}
+{"delta":"})"}
+{"delta":"]"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll start by reading the current dashboard structure and checking the existing widget.\n\nDashboard read successfully — ROM root is `RotorScreen`, title `总览`, and the widget `vfs://ui-widgets/qa/kpi-card` exists. Now proceeding with steps 2–3.\n\n第二步的 `Page` 节点缺少必填的 `id` 字段，第三步的 dashboard 标题改动已提交成功。先补全 `id` 再重试第二代业务视图。\n\n业务视图已创建成功。现在执行最后一步：将内置总览恢复为出厂 ROM。\n[Tool calls: reset_sdui_view({\"uri\":\"ui://builtin/dashboard\"})]","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_in8uCBLK3EUjXvkUQEjQ6386","name":"get_sdui_view","title":"get_sdui_view","status":"completed","args":{"uri":"ui://builtin/dashboard"},"output":"{\"has_overlay\":false,\"rom_root_widget\":\"RotorScreen\",\"view\":{\"fallback_rom_uri\":\"ui://rom/dashboard\",\"nav_slot\":{\"order\":10,\"shortcut\":\"Alt+1\",\"show_in_sidebar\":true},\"rev\":1,\"root\":{\"children\":[{\"children\":[{\"id\":\"dashboard_PageHeader\",\"props\":{\"component\":\"PageHeader\"},\"widget\":\"RotorPart\"},{\"children\":[{\"id\":\"HostMetrics_HostProfile\",\"props\":{\"field\":\"os\",\"foot\":\"Kernuq {version} · SQLite {sqlite}\",\"label\":\"主机\",\"unit\":\"{arch} · {num_cpu}C\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_CPUStat\",\"props\":{\"decimals\":1,\"field\":\"process_cpu_pct\",\"label\":\"CPU\",\"meter\":true,\"meterTitle\":\"Kernuq 进程占全部逻辑核的比例\",\"unit\":\"%\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_MemoryStat\",\"props\":{\"decimals\":2,\"field\":\"process_rss_mb\",\"foot\":\"Go 堆 {heapMB} MB\",\"label\":\"内存 RSS\",\"unit\":\"MB\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_UptimeStat\",\"props\":{\"connectionLight\":true,\"field\":\"uptime\",\"foot\":\"{connection}\",\"label\":\"运行时间\"},\"widget\":\"RotorMetric\"}],\"id\":\"HostMetrics\",\"props\":{\"classNa...(truncated)"},{"call_id":"call_01_jIkXA4zztpMCOXPjSFZX2221","name":"list_ui_widgets","title":"list_ui_widgets","status":"completed","output":"{\"items\":[{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"Short-Drama Multi-Track Audio/Video Storyboard Timeline Editor\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/drama/multi-track-timeline\"},{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"QA 指标徽章\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/qa/kpi-card\"}],\"total\":2}"},{"call_id":"call_00_yv5fcbU1CegM6lAsB43o7300","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"failed","args":{"reason":"新建 QA 质量驾驶舱业务视图，挂载已发布的 kpi-card 自定义组件","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"props":{"className":"view","title":"QA 质量驾驶舱"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}},"output":"ERROR: [ERR_SCHEMA_INVALID] sdui schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/sdui.schema.json#'\n- at '/root': missing property 'id'"},{"call_id":"call_01_bM7De4V45AvmXSK0LMPC5733","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"临时将内置总览标题改为「总览 · QA热演进态」，保留 RotorScreen 根结构","view":{"fallback_rom_uri":"ui://rom/dashboard","nav_slot":{"order":10,"shortcut":"Alt+1","show_in_sidebar":true},"root":{"children":[{"children":[{"children":[{"id":"dashboard_PageHeader","props":{"component":"PageHeader"},"widget":"RotorPart"},{"id":"HostMetrics_HostProfile","props":{"field":"os","foot":"Kernuq {version} · SQLite {sqlite}","label":"主机","unit":"{arch} · {num_cpu}C"},"widget":"RotorMetric"},{"id":"HostMetrics_CPUStat","props":{"decimals":1,"field":"process_cpu_pct","label":"CPU","meter":true,"meterTitle":"Kernuq 进程占全部逻辑核的比例","unit":"%"},"widget":"RotorMetric"},{"id":"HostMetrics_MemoryStat","props":{"decimals":2,"field":"process_rss_mb","foot":"Go 堆 {heapMB} MB","label":"内存 RSS","unit":"MB"},"widget":"RotorMetric"},{"id":"HostMetrics_UptimeStat","props":{"connectionLight":true,"field":"uptime","foot":"{connection}","label":"运行时间"},"widget":"RotorMetric"}],"id":"dashboard_HeaderLayout","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"id":"dashboard_NetworkAccess","props":{"component":"NetworkAccess"},"widget":"RotorPart"},{"children":[{"id":"ActivityPanels_TokenChart","props":{"component":"TokenChart"},"widget":"RotorPart"},{"id":"ActivityPanels_InboxSummary","props":{"component":"InboxSummary"},"widget":"RotorPart"}],"id":"ActivityPanels","props":{"className":"grid cols-21","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"BusinessPanels_FormationProgress","props":{"component":"FormationProgress"},"widget":"RotorPart"},{"id":"BusinessPanels_AssetDistribution","props":{"component":"AssetDistribution"},"widget":"RotorPart"},{"id":"BusinessPanels_RecentAssets","props":{"component":"RecentAssets"},"widget":"RotorPart"}],"id":"BusinessPanels","props":{"className":"grid cols-3w"},"widget":"RotorLayout"}],"id":"dashboard","props":{"className":"view"},"widget":"RotorLayout"}],"id":"screen_dashboard","props":{"component":"dashboard"},"widget":"RotorScreen"},"title":"总览 · QA热演进态","uri":"ui://builtin/dashboard"}},"output":"{\"committed\":true,\"new_revision\":1,\"reset_hint\":\"随时可调用 reset_sdui_view(uri=\\\"ui://builtin/dashboard\\\") 一键恢复出厂 ROM 视图\",\"uri\":\"ui://builtin/dashboard\"}"},{"call_id":"call_00_XrP6r9L3uQtobs41bCsP2615","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"新建 QA 质量驾驶舱业务视图，挂载已发布的 kpi-card 自定义组件（补全 root.id）","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"id":"page_qa_cockpit","props":{"className":"view","title":"QA 质量驾驶舱"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}},"output":"{\"committed\":true,\"new_revision\":1,\"open_route\":\"#/sdui?uri=ui://biz/qa-cockpit\",\"uri\":\"ui://biz/qa-cockpit\"}"}],"trace":{"root_trace_id":"trc_1a24cb0b91a_3f726c0be892","batch_session_id":"batch_trc_1a24cb0b91a_3f726c0be892","status":"completed","total_spans":11,"agent_runs":0,"mutation_count":2,"tool_calls":5,"error_count":1,"tokens_in":38595,"tokens_out":1368,"cached_tokens":31104,"wall_duration_ms":8378,"active_duration_ms":8378,"max_context_pct":48.904079861111114}},"seq":19}}

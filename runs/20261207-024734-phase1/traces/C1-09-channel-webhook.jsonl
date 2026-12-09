@@ -1,0 +1,434 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" save"}
+{"delta":" the"}
+{"delta":" web"}
+{"delta":"hook"}
+{"delta":" channel"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" list"}
+{"delta":" all"}
+{"delta":" channels"}
+{"delta":" to"}
+{"delta":" confirm"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_sGnAHV8RMIaoZaNUcbZk7490","name":"manage_channels","title":"manage_channels","status":"in_progress","args":{"action":"save_webhook","spec":{"secret":"[REDACTED_VAULT_SECRET]","title":"QA 运维告警回调","url":"http://127.0.0.1:51303/hook"},"uri":"channel://webhook/qa-ops-hook"}}}
+{"tool":{"call_id":"call_00_sGnAHV8RMIaoZaNUcbZk7490","name":"manage_channels","title":"manage_channels","status":"completed","args":{"action":"save_webhook","spec":{"secret":"[REDACTED_VAULT_SECRET]","title":"QA 运维告警回调","url":"http://127.0.0.1:51303/hook"},"uri":"channel://webhook/qa-ops-hook"},"output":"{\"network\":{\"enabled\":false,\"url\":\"socks5h://127.0.0.1:1080\",\"username\":\"\",\"bypass\":[\"127.0.0.0/8\",\"10.0.0.0/8\",\"192.168.0.0/16\",\"*.deepseek.com\",\"*.qiniup.com\"],\"has_password\":false},\"channels\":[{\"uri\":\"channel://webhook/ingress/qa-ops-hook\",\"title\":\"QA 运维告警回调\",\"protocol\":\"webhook\",\"enabled\":true,\"has_secret\":true,\"auth_type\":\"hmac_sha256\"},{\"uri\":\"channel://webhook/ingress/github\",\"title\":\"github\",\"protocol\":\"webhook\",\"enabled\":false,\"has_secret\":false,\"auth_type\":\"hmac_sha256\"}],\"email_uri\":\"channel://email/workspace/group_hq\",\"can_rotate_vault\":true,\"can_manage\":true,\"mdns_enabled\":false,\"mdns_hostname\":\"kernuq-studio.local\",\"hitl_channels\":[\"ui://builtin/omnibar\",\"channel://email/ops_admin\"],\"max_fan_out\":32,\"approval_mode\":\"\",\"reconfirm_email\":true}"}}
+{"delta":"\n\n"}
+{"delta":"Web"}
+{"delta":"hook"}
+{"delta":" "}
+{"delta":"通道"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"保存"}
+{"delta":"结果"}
+{"delta":"\n\n"}
+{"delta":"内核"}
+{"delta":"将"}
+{"delta":"请求"}
+{"delta":"的"}
+{"delta":" URI"}
+{"delta":" "}
+{"delta":"规范化"}
+{"delta":"到了"}
+{"delta":" ingress"}
+{"delta":" "}
+{"delta":"命名"}
+{"delta":"空间"}
+{"delta":"：\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"最终"}
+{"delta":"通道"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"channel"}
+{"delta":"://"}
+{"delta":"web"}
+{"delta":"hook"}
+{"delta":"/"}
+{"delta":"ing"}
+{"delta":"ress"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"ops"}
+{"delta":"-h"}
+{"delta":"ook"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"标题"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":" "}
+{"delta":"运维"}
+{"delta":"告"}
+{"delta":"警"}
+{"delta":"回调"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"协议"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"web"}
+{"delta":"hook"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"目标"}
+{"delta":" URL"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"http"}
+{"delta":"://"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":513"}
+{"delta":"03"}
+{"delta":"/h"}
+{"delta":"ook"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" Secret"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"封"}
+{"delta":"存"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"has"}
+{"delta":"_se"}
+{"delta":"cret"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"不"}
+{"delta":"返回"}
+{"delta":"明文"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"鉴"}
+{"delta":"权"}
+{"delta":"方式"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"hm"}
+{"delta":"ac"}
+{"delta":"_"}
+{"delta":"sha"}
+{"delta":"256"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"启用"}
+{"delta":"状态"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"en"}
+{"delta":"abled"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"通道"}
+{"delta":"清单"}
+{"delta":"确认"}
+{"delta":"\n\n"}
+{"delta":"-"}
+{"delta":" `"}
+{"delta":"channel"}
+{"delta":"://"}
+{"delta":"web"}
+{"delta":"hook"}
+{"delta":"/"}
+{"delta":"ing"}
+{"delta":"ress"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"ops"}
+{"delta":"-h"}
+{"delta":"ook"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" QA"}
+{"delta":" "}
+{"delta":"运维"}
+{"delta":"告"}
+{"delta":"警"}
+{"delta":"回调"}
+{"delta":" —"}
+{"delta":" **"}
+{"delta":"已"}
+{"delta":"启用"}
+{"delta":"**"}
+{"delta":"，"}
+{"delta":"带"}
+{"delta":" HM"}
+{"delta":"AC"}
+{"delta":"-S"}
+{"delta":"HA"}
+{"delta":"256"}
+{"delta":" "}
+{"delta":"签名"}
+{"delta":"密钥"}
+{"delta":"\n"}
+{"delta":"-"}
+{"delta":" `"}
+{"delta":"channel"}
+{"delta":"://"}
+{"delta":"web"}
+{"delta":"hook"}
+{"delta":"/"}
+{"delta":"ing"}
+{"delta":"ress"}
+{"delta":"/g"}
+{"delta":"ithub"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" github"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"未"}
+{"delta":"启用"}
+{"delta":"，"}
+{"delta":"无"}
+{"delta":"密钥"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"两点"}
+{"delta":"提示"}
+{"delta":"\n\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"URI"}
+{"delta":" "}
+{"delta":"规范化"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"你"}
+{"delta":"请求"}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"channel"}
+{"delta":"://"}
+{"delta":"web"}
+{"delta":"hook"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"ops"}
+{"delta":"-h"}
+{"delta":"ook"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"被"}
+{"delta":"内核"}
+{"delta":"自动"}
+{"delta":"挂"}
+{"delta":"载"}
+{"delta":"到"}
+{"delta":" `"}
+{"delta":"channel"}
+{"delta":"://"}
+{"delta":"web"}
+{"delta":"hook"}
+{"delta":"/"}
+{"delta":"ing"}
+{"delta":"ress"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"ops"}
+{"delta":"-h"}
+{"delta":"ook"}
+{"delta":"`"}
+{"delta":"。"}
+{"delta":"后续"}
+{"delta":"投"}
+{"delta":"递"}
+{"delta":"、"}
+{"delta":"删除"}
+{"delta":"、"}
+{"delta":"查询"}
+{"delta":"都"}
+{"delta":"请"}
+{"delta":"使用"}
+{"delta":"这个"}
+{"delta":"完整"}
+{"delta":" URI"}
+{"delta":"。\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"Secret"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"盲"}
+{"delta":"存"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"wh"}
+{"delta":"sec"}
+{"delta":"_"}
+{"delta":"qa"}
+{"delta":"_test"}
+{"delta":"_"}
+{"delta":"123"}
+{"delta":"456"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"由"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" "}
+{"delta":"封"}
+{"delta":"存"}
+{"delta":"，"}
+{"delta":"任何"}
+{"delta":"接口"}
+{"delta":"都不会"}
+{"delta":"回"}
+{"delta":"读"}
+{"delta":"明文"}
+{"delta":"。"}
+{"delta":"对"}
+{"delta":"端"}
+{"delta":"验证"}
+{"delta":"签名"}
+{"delta":"时"}
+{"delta":"需"}
+{"delta":"自行"}
+{"delta":"保存"}
+{"delta":"原始"}
+{"delta":"值"}
+{"delta":"。\n"}
+{"delta":"3"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"回"}
+{"delta":"环"}
+{"delta":"地址"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"目标"}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":513"}
+{"delta":"03"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"当前"}
+{"delta":"实例"}
+{"delta":"监听"}
+{"delta":"在"}
+{"delta":" `"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":510"}
+{"delta":"02"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"`"}
+{"delta":"loop"}
+{"delta":"back"}
+{"delta":"_only"}
+{"delta":"=true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"本"}
+{"delta":"机"}
+{"delta":"内"}
+{"delta":"投"}
+{"delta":"递"}
+{"delta":"没问题"}
+{"delta":"；"}
+{"delta":"若要"}
+{"delta":"接收"}
+{"delta":"来自"}
+{"delta":"外部"}
+{"delta":"网络的"}
+{"delta":"回调"}
+{"delta":"，"}
+{"delta":"需"}
+{"delta":"先"}
+{"delta":"调整"}
+{"delta":"监听"}
+{"delta":"地址"}
+{"delta":"与"}
+{"delta":"端口"}
+{"delta":"暴露"}
+{"delta":"策略"}
+{"delta":"。\n\n"}
+{"delta":"需要"}
+{"delta":"我"}
+{"delta":"发"}
+{"delta":"一条"}
+{"delta":"测试"}
+{"delta":"事件"}
+{"delta":"到这个"}
+{"delta":"通道"}
+{"delta":"，"}
+{"delta":"或者"}
+{"delta":"给"}
+{"delta":" github"}
+{"delta":" "}
+{"delta":"通道"}
+{"delta":"补齐"}
+{"delta":"密钥"}
+{"delta":"并"}
+{"delta":"启用"}
+{"delta":"吗"}
+{"delta":"？"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll save the webhook channel, then list all channels to confirm.\n\nWebhook 通道已创建完成 ✅\n\n## 保存结果\n\n内核将请求的 URI 规范化到了 ingress 命名空间：\n\n| 字段 | 值 |\n|---|---|\n| 最终通道 URI | `channel://webhook/ingress/qa-ops-hook` |\n| 标题 | QA 运维告警回调 |\n| 协议 | `webhook` |\n| 目标 URL | `http://127.0.0.1:51303/hook` |\n| Secret | 已封存（`has_secret: true`，不返回明文） |\n| 鉴权方式 | `hmac_sha256` |\n| 启用状态 | `enabled: true` |\n\n## 通道清单确认\n\n- `channel://webhook/ingress/qa-ops-hook` — QA 运维告警回调 — **已启用**，带 HMAC-SHA256 签名密钥\n- `channel://webhook/ingress/github` — github — 未启用，无密钥\n\n## 两点提示\n\n1. **URI 规范化**：你请求的 `channel://webhook/qa-ops-hook` 被内核自动挂载到 `channel://webhook/ingress/qa-ops-hook`。后续投递、删除、查询都请使用这个完整 URI。\n2. **Secret 已盲存**：`[REDACTED_VAULT_SECRET]` 已由 Ring-0 Vault 封存，任何接口都不会回读明文。对端验证签名时需自行保存原始值。\n3. **回环地址**：目标为 `127.0.0.1:51303`，当前实例监听在 `127.0.0.1:51002`、`loopback_only=true`，本机内投递没问题；若要接收来自外部网络的回调，需先调整监听地址与端口暴露策略。\n\n需要我发一条测试事件到这个通道，或者给 github 通道补齐密钥并启用吗？","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_sGnAHV8RMIaoZaNUcbZk7490","name":"manage_channels","title":"manage_channels","status":"completed","args":{"action":"save_webhook","spec":{"secret":"[REDACTED_VAULT_SECRET]","title":"QA 运维告警回调","url":"http://127.0.0.1:51303/hook"},"uri":"channel://webhook/qa-ops-hook"},"output":"{\"network\":{\"enabled\":false,\"url\":\"socks5h://127.0.0.1:1080\",\"username\":\"\",\"bypass\":[\"127.0.0.0/8\",\"10.0.0.0/8\",\"192.168.0.0/16\",\"*.deepseek.com\",\"*.qiniup.com\"],\"has_password\":false},\"channels\":[{\"uri\":\"channel://webhook/ingress/qa-ops-hook\",\"title\":\"QA 运维告警回调\",\"protocol\":\"webhook\",\"enabled\":true,\"has_secret\":true,\"auth_type\":\"hmac_sha256\"},{\"uri\":\"channel://webhook/ingress/github\",\"title\":\"github\",\"protocol\":\"webhook\",\"enabled\":false,\"has_secret\":false,\"auth_type\":\"hmac_sha256\"}],\"email_uri\":\"channel://email/workspace/group_hq\",\"can_rotate_vault\":true,\"can_manage\":true,\"mdns_enabled\":false,\"mdns_hostname\":\"kernuq-studio.local\",\"hitl_channels\":[\"ui://builtin/omnibar\",\"channel://email/ops_admin\"],\"max_fan_out\":32,\"approval_mode\":\"\",\"reconfirm_email\":true}"}],"trace":{"root_trace_id":"trc_1a24cb09218_f02d8e6c9f5b","batch_session_id":"batch_trc_1a24cb09218_f02d8e6c9f5b","status":"completed","total_spans":5,"agent_runs":0,"mutation_count":1,"tool_calls":1,"error_count":0,"tokens_in":16619,"tokens_out":557,"cached_tokens":10624,"wall_duration_ms":4270,"active_duration_ms":4270,"max_context_pct":43.98148148148148}},"seq":17}}

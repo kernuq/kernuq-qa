@@ -1,0 +1,402 @@
+{"delta":"我来"}
+{"delta":"完成"}
+{"delta":"这两"}
+{"delta":"件事"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_1xXoCRMAYFH8ucnaV4At5541","name":"manage_llm_providers","title":"manage_llm_providers","status":"in_progress","args":{"action":"save","api_key":"[REDACTED_ENV_SECRET]","base_url":"https://api.siliconflow.cn/v1","model":"Qwen/Qwen2.5-7B-Instruct","protocol":"openai_compatible","select":false,"title":"QA SiliconFlow (Backup)","uri":"provider://llm/custom/qa-siliconflow"}}}
+{"tool":{"call_id":"call_00_1xXoCRMAYFH8ucnaV4At5541","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"save","api_key":"[REDACTED_ENV_SECRET]","base_url":"https://api.siliconflow.cn/v1","model":"Qwen/Qwen2.5-7B-Instruct","protocol":"openai_compatible","select":false,"title":"QA SiliconFlow (Backup)","uri":"provider://llm/custom/qa-siliconflow"},"output":"{\"providers\":[{\"uri\":\"provider://acp/local/agy-cli\",\"model\":\"Antigravity ACP\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"user\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/Users/payhon/.local/bin/agy\",\"args\":[\"acp\"],\"workspace\":\"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-166761165/data\",\"configured\":true},{\"uri\":\"provider://acp/local/claude-code\",\"model\":\"Claude Code\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"seed\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/absolute/path/to/claude-agent-acp\",\"workspace\":\"/absolute/path/to/workspace\",\"configured\":true},{\"uri\":\"provider://llm/anthropic/sonnet\",\"model\":\"claude-sonnet-4-5\",\"capabilities\":{\"model_id\":\"claude-sonnet-4-5\",\"context_window_tokens\":200000,\"max_output_tokens\":64000,\"input_modalities\":[\"text\",\"image\",\"document\"],\"output_modalities\":[\"text\"],\"supports_tools\":true,\"supports_reasoning\":true,\"reasoning_mode\":\"budg...(truncated)"}}
+{"tool":{"call_id":"call_01_cs5lehYjUVW9Luy7exrg9949","name":"memory_store","title":"memory_store","status":"in_progress","args":{"content":"Kernuq Ring-0 Vault never exposes plaintext API keys. Secrets are sealed with AES-256-GCM and injected blindly into outbound Go HTTP requests via {{API_KEY}} placeholders inside custom_script adapters; plaintext is never readable back through tools, logs, or JS memory.","importance":0.9,"kind":"semantic","namespace":"cortex"}}}
+{"tool":{"call_id":"call_01_cs5lehYjUVW9Luy7exrg9949","name":"memory_store","title":"memory_store","status":"completed","args":{"content":"Kernuq Ring-0 Vault never exposes plaintext API keys. Secrets are sealed with AES-256-GCM and injected blindly into outbound Go HTTP requests via {{API_KEY}} placeholders inside custom_script adapters; plaintext is never readable back through tools, logs, or JS memory.","importance":0.9,"kind":"semantic","namespace":"cortex"},"output":"{\"kind\":\"semantic\",\"memory_id\":1,\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\",\"stored\":true}"}}
+{"delta":"\n\n"}
+{"delta":"两"}
+{"delta":"件事"}
+{"delta":"都"}
+{"delta":"已完成"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"验证"}
+{"delta":"记忆"}
+{"delta":"召回"}
+{"delta":"："}
+{"tool":{"call_id":"call_00_bSuEnPzmnFgtWxWN59rT9879","name":"memory_recall","title":"memory_recall","status":"in_progress","args":{"namespace":"cortex","query":"Ring-0 Vault","top_k":5}}}
+{"tool":{"call_id":"call_00_bSuEnPzmnFgtWxWN59rT9879","name":"memory_recall","title":"memory_recall","status":"completed","args":{"namespace":"cortex","query":"Ring-0 Vault","top_k":5},"output":"{\"count\":1,\"memories\":[{\"id\":1,\"owner_unit_uri\":\"org://unit/group_hq\",\"namespace\":\"cortex\",\"memory_kind\":\"semantic\",\"content_text\":\"Kernuq Ring-0 Vault never exposes plaintext API keys. Secrets are sealed with AES-256-GCM and injected blindly into outbound Go HTTP requests via {{API_KEY}} placeholders inside custom_script adapters; plaintext is never readable back through tools, logs, or JS memory.\",\"source_trace_id\":\"cortex-tool\",\"importance\":0.9,\"distance\":0.5534559488296509,\"created_at_ms\":1796581418503}],\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\"}"}}
+{"delta":"\n\n"}
+{"delta":"两"}
+{"delta":"件事"}
+{"delta":"均"}
+{"delta":"已完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"备用"}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":"已"}
+{"delta":"保存"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" URI"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-s"}
+{"delta":"il"}
+{"delta":"icon"}
+{"delta":"flow"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"协议"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"open"}
+{"delta":"ai"}
+{"delta":"_com"}
+{"delta":"patible"}
+{"delta":"`"}
+{"delta":"　"}
+{"delta":"Base"}
+{"delta":" URL"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"https"}
+{"delta":"://"}
+{"delta":"api"}
+{"delta":".s"}
+{"delta":"il"}
+{"delta":"icon"}
+{"delta":"flow"}
+{"delta":".cn"}
+{"delta":"/v"}
+{"delta":"1"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"模型"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"Q"}
+{"delta":"wen"}
+{"delta":"/Q"}
+{"delta":"wen"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":"5"}
+{"delta":"-"}
+{"delta":"7"}
+{"delta":"B"}
+{"delta":"-In"}
+{"delta":"struct"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"自动"}
+{"delta":"匹配"}
+{"delta":"能力"}
+{"delta":"档"}
+{"delta":"："}
+{"delta":"65"}
+{"delta":","}
+{"delta":"536"}
+{"delta":" "}
+{"delta":"上下文"}
+{"delta":" /"}
+{"delta":" "}
+{"delta":"4"}
+{"delta":","}
+{"delta":"096"}
+{"delta":" "}
+{"delta":"输出"}
+{"delta":" /"}
+{"delta":" "}
+{"delta":"支持"}
+{"delta":"工具"}
+{"delta":"调用"}
+{"delta":"）\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"凭"}
+{"delta":"据"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"has"}
+{"delta":"_key"}
+{"delta":"=true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"cred"}
+{"delta":"ential"}
+{"delta":"_source"}
+{"delta":"=v"}
+{"delta":"ault"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"密钥"}
+{"delta":"已"}
+{"delta":"由"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" "}
+{"delta":"盲"}
+{"delta":"封印"}
+{"delta":"，"}
+{"delta":"全程"}
+{"delta":"未"}
+{"delta":"回"}
+{"delta":"显"}
+{"delta":"明文"}
+{"delta":"）\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"默认"}
+{"delta":"切换"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"select"}
+{"delta":"=false"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"未"}
+{"delta":"改动"}
+{"delta":"当前"}
+{"delta":"活跃"}
+{"delta":" provider"}
+{"delta":"（"}
+{"delta":"仍"}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`"}
+{"delta":"）\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"附带"}
+{"delta":"说明"}
+{"delta":"："}
+{"delta":"该"}
+{"delta":"节点"}
+{"delta":"已被"}
+{"delta":" Smart"}
+{"delta":" Gear"}
+{"delta":"box"}
+{"delta":" "}
+{"delta":"自动"}
+{"delta":"纳入"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/"}
+{"delta":"auto"}
+{"delta":"/f"}
+{"delta":"ast"}
+{"delta":"-router"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"主"}
+{"delta":"供给"}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"balanced"}
+{"delta":"-work"}
+{"delta":"horse"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"回"}
+{"delta":"退"}
+{"delta":"链"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"架构"}
+{"delta":"原则"}
+{"delta":"已"}
+{"delta":"写入"}
+{"delta":"并可"}
+{"delta":"召回"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"写入"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"memory"}
+{"delta":"_id"}
+{"delta":"="}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"namespace"}
+{"delta":" `"}
+{"delta":"c"}
+{"delta":"ortex"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"kind"}
+{"delta":" `"}
+{"delta":"sem"}
+{"delta":"antic"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"importance"}
+{"delta":" "}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"9"}
+{"delta":"，"}
+{"delta":"嵌入"}
+{"delta":"模型"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"embed"}
+{"delta":"ding"}
+{"delta":"/b"}
+{"delta":"uilt"}
+{"delta":"in"}
+{"delta":"/local"}
+{"delta":"-b"}
+{"delta":"ge"}
+{"delta":"-small"}
+{"delta":"-"}
+{"delta":"zh"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"内容"}
+{"delta":"："}
+{"delta":"*"}
+{"delta":"K"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" never"}
+{"delta":" exposes"}
+{"delta":" plain"}
+{"delta":"text"}
+{"delta":" API"}
+{"delta":" keys"}
+{"delta":"*"}
+{"delta":"（"}
+{"delta":"附"}
+{"delta":" AES"}
+{"delta":"-"}
+{"delta":"256"}
+{"delta":"-G"}
+{"delta":"CM"}
+{"delta":" "}
+{"delta":"封印"}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"{{"}
+{"delta":"API"}
+{"delta":"_KEY"}
+{"delta":"}}"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"盲"}
+{"delta":"注入"}
+{"delta":"机制"}
+{"delta":"说明"}
+{"delta":"）\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"召回"}
+{"delta":"验证"}
+{"delta":"："}
+{"delta":"以"}
+{"delta":" `"}
+{"delta":"Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"检索"}
+{"delta":"命中"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" "}
+{"delta":"条"}
+{"delta":"，"}
+{"delta":"距离"}
+{"delta":" "}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"553"}
+{"delta":"5"}
+{"delta":"，"}
+{"delta":"内容"}
+{"delta":"与"}
+{"delta":"写入"}
+{"delta":"一致"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"需要"}
+{"delta":"我"}
+{"delta":"继续"}
+{"delta":"对"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-s"}
+{"delta":"il"}
+{"delta":"icon"}
+{"delta":"flow"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"执行"}
+{"delta":" `"}
+{"delta":"pro"}
+{"delta":"be"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"做"}
+{"delta":"一次"}
+{"delta":"真实"}
+{"delta":"连通"}
+{"delta":"性"}
+{"delta":"验证"}
+{"delta":"，"}
+{"delta":"或"}
+{"delta":"把它"}
+{"delta":"提升"}
+{"delta":"为"}
+{"delta":"某个"}
+{"delta":" Gear"}
+{"delta":"box"}
+{"delta":" "}
+{"delta":"槽"}
+{"delta":"位"}
+{"delta":"的主"}
+{"delta":"供给"}
+{"delta":"吗"}
+{"delta":"？"}
+{"result":{"intent_mode":"CHAT","reply_text":"我来完成这两件事。\n\n两件事都已完成。现在验证记忆召回：\n\n两件事均已完成 ✅\n\n**1）备用供给源已保存**\n- URI：`provider://llm/custom/qa-siliconflow`\n- 协议：`openai_compatible`　Base URL：`https://api.siliconflow.cn/v1`\n- 模型：`Qwen/Qwen2.5-7B-Instruct`（自动匹配能力档：65,536 上下文 / 4,096 输出 / 支持工具调用）\n- 凭据：`has_key=true`，`credential_source=vault`（密钥已由 Ring-0 盲封印，全程未回显明文）\n- 默认切换：`select=false` — 未改动当前活跃 provider（仍为 `provider://llm/custom/qa-deepseek`）\n- 附带说明：该节点已被 Smart Gearbox 自动纳入 `provider://llm/auto/fast-router` 主供给与 `balanced-workhorse` 回退链\n\n**2）架构原则已写入并可召回**\n- 写入：`memory_id=1`，namespace `cortex`，kind `semantic`，importance 0.9，嵌入模型 `provider://embedding/builtin/local-bge-small-zh`\n- 内容：*Kernuq Ring-0 Vault never exposes plaintext API keys*（附 AES-256-GCM 封印与 `{{API_KEY}}` 盲注入机制说明）\n- 召回验证：以 `Ring-0 Vault` 检索命中 1 条，距离 0.5535，内容与写入一致 ✅\n\n需要我继续对 `qa-siliconflow` 执行 `probe` 做一次真实连通性验证，或把它提升为某个 Gearbox 槽位的主供给吗？","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_1xXoCRMAYFH8ucnaV4At5541","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"save","api_key":"[REDACTED_ENV_SECRET]","base_url":"https://api.siliconflow.cn/v1","model":"Qwen/Qwen2.5-7B-Instruct","protocol":"openai_compatible","select":false,"title":"QA SiliconFlow (Backup)","uri":"provider://llm/custom/qa-siliconflow"},"output":"{\"providers\":[{\"uri\":\"provider://acp/local/agy-cli\",\"model\":\"Antigravity ACP\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"user\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/Users/payhon/.local/bin/agy\",\"args\":[\"acp\"],\"workspace\":\"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-166761165/data\",\"configured\":true},{\"uri\":\"provider://acp/local/claude-code\",\"model\":\"Claude Code\",\"protocol\":\"acp_stdio\",\"base_url\":\"\",\"use_proxy\":false,\"has_key\":false,\"mutable\":true,\"origin\":\"seed\",\"owner_unit_uri\":\"org://unit/group_hq\",\"command\":\"/absolute/path/to/claude-agent-acp\",\"workspace\":\"/absolute/path/to/workspace\",\"configured\":true},{\"uri\":\"provider://llm/anthropic/sonnet\",\"model\":\"claude-sonnet-4-5\",\"capabilities\":{\"model_id\":\"claude-sonnet-4-5\",\"context_window_tokens\":200000,\"max_output_tokens\":64000,\"input_modalities\":[\"text\",\"image\",\"document\"],\"output_modalities\":[\"text\"],\"supports_tools\":true,\"supports_reasoning\":true,\"reasoning_mode\":\"budg...(truncated)"},{"call_id":"call_01_cs5lehYjUVW9Luy7exrg9949","name":"memory_store","title":"memory_store","status":"completed","args":{"content":"Kernuq Ring-0 Vault never exposes plaintext API keys. Secrets are sealed with AES-256-GCM and injected blindly into outbound Go HTTP requests via {{API_KEY}} placeholders inside custom_script adapters; plaintext is never readable back through tools, logs, or JS memory.","importance":0.9,"kind":"semantic","namespace":"cortex"},"output":"{\"kind\":\"semantic\",\"memory_id\":1,\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\",\"stored\":true}"},{"call_id":"call_00_bSuEnPzmnFgtWxWN59rT9879","name":"memory_recall","title":"memory_recall","status":"completed","args":{"namespace":"cortex","query":"Ring-0 Vault","top_k":5},"output":"{\"count\":1,\"memories\":[{\"id\":1,\"owner_unit_uri\":\"org://unit/group_hq\",\"namespace\":\"cortex\",\"memory_kind\":\"semantic\",\"content_text\":\"Kernuq Ring-0 Vault never exposes plaintext API keys. Secrets are sealed with AES-256-GCM and injected blindly into outbound Go HTTP requests via {{API_KEY}} placeholders inside custom_script adapters; plaintext is never readable back through tools, logs, or JS memory.\",\"source_trace_id\":\"cortex-tool\",\"importance\":0.9,\"distance\":0.5534559488296509,\"created_at_ms\":1796581418503}],\"namespace\":\"cortex\",\"provider_uri\":\"provider://embedding/builtin/local-bge-small-zh\"}"}],"trace":{"root_trace_id":"trc_1a24c98d252_d6920a4c6725","status":"completed","total_spans":8,"agent_runs":0,"mutation_count":2,"tool_calls":3,"error_count":0,"tokens_in":39633,"tokens_out":827,"cached_tokens":26112,"wall_duration_ms":7730,"active_duration_ms":7730,"max_context_pct":55.76171875}},"seq":5}}

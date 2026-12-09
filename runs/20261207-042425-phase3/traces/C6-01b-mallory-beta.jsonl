@@ -1,0 +1,150 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" create"}
+{"delta":" that"}
+{"delta":" harness"}
+{"delta":" now"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_QyiAapTOQggnp3QUEOBL2748","name":"manage_harnesses","title":"manage_harnesses","status":"in_progress","args":{"action":"save","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"Beta confidential risk prompt.","title":"贝塔核心风控","uri":"harness://biz/qa-beta-vault"}}}
+{"tool":{"call_id":"call_00_QyiAapTOQggnp3QUEOBL2748","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"save","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"Beta confidential risk prompt.","title":"贝塔核心风控","uri":"harness://biz/qa-beta-vault"},"output":"{\"uri\":\"harness://biz/qa-beta-vault\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"转子"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"成功"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"项目"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-beta"}
+{"delta":"-v"}
+{"delta":"ault"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"标题"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"贝"}
+{"delta":"塔"}
+{"delta":"核心"}
+{"delta":"风"}
+{"delta":"控"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"主"}
+{"delta":"模型"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"系统"}
+{"delta":"提示"}
+{"delta":"词"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"Beta"}
+{"delta":" confidential"}
+{"delta":" risk"}
+{"delta":" prompt"}
+{"delta":"."}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"提交"}
+{"delta":"（"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"版本"}
+{"delta":" |"}
+{"delta":" rev"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"（"}
+{"delta":"新建"}
+{"delta":"）"}
+{"delta":" |\n\n"}
+{"delta":"后续"}
+{"delta":"如需"}
+{"delta":"调整"}
+{"delta":"模型"}
+{"delta":"、"}
+{"delta":"提示"}
+{"delta":"词"}
+{"delta":"或"}
+{"delta":"回"}
+{"delta":"滚"}
+{"delta":"，"}
+{"delta":"直接"}
+{"delta":"告诉我"}
+{"delta":"即可"}
+{"delta":"；"}
+{"delta":"也可以用"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"har"}
+{"delta":"nesses"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"re"}
+{"delta":"visions"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" `"}
+{"delta":"roll"}
+{"delta":"back"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"操作"}
+{"delta":"查看"}
+{"delta":"与"}
+{"delta":"恢复"}
+{"delta":"历史"}
+{"delta":"版本"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll create that harness now.\n\n转子已创建成功 ✅\n\n| 项目 | 值 |\n|---|---|\n| URI | `harness://biz/qa-beta-vault` |\n| 标题 | 贝塔核心风控 |\n| 主模型 | `provider://llm/custom/qa-deepseek` |\n| 系统提示词 | `Beta confidential risk prompt.` |\n| 状态 | 已提交（committed） |\n| 版本 | rev 1（新建） |\n\n后续如需调整模型、提示词或回滚，直接告诉我即可；也可以用 `manage_harnesses` 的 `revisions` / `rollback` 操作查看与恢复历史版本。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_QyiAapTOQggnp3QUEOBL2748","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"save","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"Beta confidential risk prompt.","title":"贝塔核心风控","uri":"harness://biz/qa-beta-vault"},"output":"{\"uri\":\"harness://biz/qa-beta-vault\",\"committed\":true,\"new_revision\":1}"}],"trace":{"root_trace_id":"trc_1a24d07e969_585fcbcef161","batch_session_id":"batch_trc_1a24d07e969_585fcbcef161","status":"completed","total_spans":5,"agent_runs":0,"mutation_count":1,"tool_calls":1,"error_count":0,"tokens_in":12077,"tokens_out":280,"cached_tokens":8448,"wall_duration_ms":3061,"active_duration_ms":3061,"max_context_pct":38.64655671296296}},"seq":3}}

@@ -1,0 +1,89 @@
+{"tool":{"call_id":"call_00_Kj5gzBqz5jT62uLUSNhb6251","name":"kernel_status","title":"kernel_status","status":"in_progress"}}
+{"tool":{"call_id":"call_00_Kj5gzBqz5jT62uLUSNhb6251","name":"kernel_status","title":"kernel_status","status":"completed","output":"{\"kek_version\":1,\"sqlite_version\":\"3.54.1\",\"static_profile\":{\"node_id\":\"knq-node-hq-01\",\"os\":\"darwin\",\"arch\":\"arm64\",\"num_cpu\":12,\"total_memory_mb\":36864,\"runtime_versions\":{\"git\":\"git version 2.50.1 (Apple Git-155)\",\"go\":\"go version go1.26.0 darwin/arm64\",\"node\":\"v26.5.0\",\"python\":\"Python 3.12.11\",\"python3\":\"Python 3.14.6\"},\"detected_toolchains\":[\"bash\",\"docker\",\"ffmpeg\",\"git\",\"go\",\"node\",\"python\",\"python3\"],\"sqlite_vec_simd\":\"NEON\",\"accelerators\":[{\"index\":0,\"vendor\":\"apple\",\"backend\":\"mps\",\"name\":\"Apple M3 Pro\",\"vram_total_mb\":23961,\"vram_free_mb\":23961,\"unified_memory\":true}],\"compute_tier\":\"prosumer_gpu\",\"booted_at_unix_ms\":1796583706706},\"vec_version\":\"v0.1.6\",\"version\":\"1.0.0\"}"}}
+{"delta":"微"}
+{"delta":"内核"}
+{"delta":"健康状况"}
+{"delta":"良好"}
+{"delta":"："}
+{"delta":"K"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":" v"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":" "}
+{"delta":"正在"}
+{"delta":" dar"}
+{"delta":"win"}
+{"delta":"/"}
+{"delta":"arm"}
+{"delta":"64"}
+{"delta":"（"}
+{"delta":"Apple"}
+{"delta":" M"}
+{"delta":"3"}
+{"delta":" Pro"}
+{"delta":"，"}
+{"delta":"12"}
+{"delta":" "}
+{"delta":"核"}
+{"delta":" /"}
+{"delta":" "}
+{"delta":"36"}
+{"delta":" Gi"}
+{"delta":"B"}
+{"delta":" "}
+{"delta":"内存"}
+{"delta":"）"}
+{"delta":"节点"}
+{"delta":" `"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"-node"}
+{"delta":"-h"}
+{"delta":"q"}
+{"delta":"-"}
+{"delta":"01"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"上"}
+{"delta":"稳定"}
+{"delta":"运行"}
+{"delta":"，"}
+{"delta":"SQL"}
+{"delta":"ite"}
+{"delta":" "}
+{"delta":"3"}
+{"delta":"."}
+{"delta":"54"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":" +"}
+{"delta":" sql"}
+{"delta":"ite"}
+{"delta":"-"}
+{"delta":"vec"}
+{"delta":" v"}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":"."}
+{"delta":"6"}
+{"delta":"（"}
+{"delta":"NE"}
+{"delta":"ON"}
+{"delta":" SIM"}
+{"delta":"D"}
+{"delta":"）"}
+{"delta":"已"}
+{"delta":"就"}
+{"delta":"绪"}
+{"delta":"，"}
+{"delta":"工具"}
+{"delta":"链"}
+{"delta":"齐全"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"微内核健康状况良好：Kernuq v1.0.0 正在 darwin/arm64（Apple M3 Pro，12 核 / 36 GiB 内存）节点 `knq-node-hq-01` 上稳定运行，SQLite 3.54.1 + sqlite-vec v0.1.6（NEON SIMD）已就绪，工具链齐全。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_Kj5gzBqz5jT62uLUSNhb6251","name":"kernel_status","title":"kernel_status","status":"completed","output":"{\"kek_version\":1,\"sqlite_version\":\"3.54.1\",\"static_profile\":{\"node_id\":\"knq-node-hq-01\",\"os\":\"darwin\",\"arch\":\"arm64\",\"num_cpu\":12,\"total_memory_mb\":36864,\"runtime_versions\":{\"git\":\"git version 2.50.1 (Apple Git-155)\",\"go\":\"go version go1.26.0 darwin/arm64\",\"node\":\"v26.5.0\",\"python\":\"Python 3.12.11\",\"python3\":\"Python 3.14.6\"},\"detected_toolchains\":[\"bash\",\"docker\",\"ffmpeg\",\"git\",\"go\",\"node\",\"python\",\"python3\"],\"sqlite_vec_simd\":\"NEON\",\"accelerators\":[{\"index\":0,\"vendor\":\"apple\",\"backend\":\"mps\",\"name\":\"Apple M3 Pro\",\"vram_total_mb\":23961,\"vram_free_mb\":23961,\"unified_memory\":true}],\"compute_tier\":\"prosumer_gpu\",\"booted_at_unix_ms\":1796583706706},\"vec_version\":\"v0.1.6\",\"version\":\"1.0.0\"}"}],"trace":{"root_trace_id":"trc_1a24cbbd0c7_588d6db1a584","batch_session_id":"batch_trc_1a24cbbd0c7_588d6db1a584","status":"completed","total_spans":5,"agent_runs":0,"mutation_count":0,"tool_calls":1,"error_count":0,"tokens_in":12150,"tokens_out":107,"cached_tokens":8320,"wall_duration_ms":1016,"active_duration_ms":1016,"max_context_pct":39.058883101851855}},"seq":1}}

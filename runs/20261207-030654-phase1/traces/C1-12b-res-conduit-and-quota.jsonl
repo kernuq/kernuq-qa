@@ -1,0 +1,439 @@
+{"delta":"我会"}
+{"delta":"依次"}
+{"delta":"创建"}
+{"delta":"配额"}
+{"delta":"策略"}
+{"delta":"、"}
+{"delta":"创建"}
+{"delta":"导管"}
+{"delta":"、"}
+{"delta":"绑定"}
+{"delta":"作用"}
+{"delta":"域"}
+{"delta":"。"}
+{"delta":"先"}
+{"delta":"创建"}
+{"delta":"配额"}
+{"delta":"护栏"}
+{"delta":"策略"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_Y6ekPIlbpDjFTqQExUnZ4115","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"quota_save","id":"qa-hourly-guard","spec":{"enabled":true,"max_requests":50,"title":"QA 每小时请求护栏","window":"hourly","window_seconds":3600}}}}
+{"tool":{"call_id":"call_00_Y6ekPIlbpDjFTqQExUnZ4115","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"quota_save","id":"qa-hourly-guard","spec":{"enabled":true,"max_requests":50,"title":"QA 每小时请求护栏","window":"hourly","window_seconds":3600}},"output":"{\"ok\":true,\"rev\":1,\"spec\":{\"uri\":\"res://quota/qa-hourly-guard\",\"id\":\"qa-hourly-guard\",\"title\":\"QA 每小时请求护栏\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"rules\":[]},\"uri\":\"res://quota/qa-hourly-guard\"}"}}
+{"delta":"\n\n"}
+{"delta":"配额"}
+{"delta":"策略"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"，"}
+{"delta":"现在"}
+{"delta":"创建"}
+{"delta":"智能"}
+{"delta":"导管"}
+{"delta":"并"}
+{"delta":"绑定"}
+{"delta":"该"}
+{"delta":"配额"}
+{"delta":"策略"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_aTD8HtPr9hZenXNVklf23911","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_save","id":"qa-ops-desk","spec":{"quota_uri":"res://quota/qa-hourly-guard","theme":{"floating_ball":{"enabled":true,"position":"bottom_right"},"preset":"cyber_terminal"},"title":"研发效能智能导管","welcome_guides":["你好，我是研发效能助手，可以帮你查询流水线状态与配额余量。","试试问我：本周研发效能指标有什么变化？"]}}}}
+{"tool":{"call_id":"call_00_aTD8HtPr9hZenXNVklf23911","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_save","id":"qa-ops-desk","spec":{"quota_uri":"res://quota/qa-hourly-guard","theme":{"floating_ball":{"enabled":true,"position":"bottom_right"},"preset":"cyber_terminal"},"title":"研发效能智能导管","welcome_guides":["你好，我是研发效能助手，可以帮你查询流水线状态与配额余量。","试试问我：本周研发效能指标有什么变化？"]}},"output":"{\"has_publishable_key\":false,\"ok\":true,\"rev\":1,\"spec\":{\"uri\":\"res://conduit/qa-ops-desk\",\"id\":\"qa-ops-desk\",\"title\":\"研发效能智能导管\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1},\"uri\":\"res://conduit/qa-ops-desk\"}"}}
+{"delta":"\n\n"}
+{"delta":"导管"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"，"}
+{"delta":"现在"}
+{"delta":"绑定"}
+{"delta":"到"}
+{"delta":" `"}
+{"delta":"enter"}
+{"delta":"prise"}
+{"delta":"_default"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"企业"}
+{"delta":"默认"}
+{"delta":"作用"}
+{"delta":"域"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_mf3jLxoKhkPjZKJDHIhS5752","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_bind","conduit_uri":"res://conduit/qa-ops-desk","scope_kind":"enterprise_default","scope_uri":"res://conduit/qa-ops-desk"}}}
+{"tool":{"call_id":"call_00_mf3jLxoKhkPjZKJDHIhS5752","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_bind","conduit_uri":"res://conduit/qa-ops-desk","scope_kind":"enterprise_default","scope_uri":"res://conduit/qa-ops-desk"},"output":"{\"conduit_uri\":\"res://conduit/qa-ops-desk\",\"ok\":true,\"scope_kind\":\"enterprise_default\",\"scope_uri\":\"*\"}"}}
+{"delta":"\n\n"}
+{"delta":"已"}
+{"delta":"由"}
+{"delta":"内核"}
+{"delta":"实际"}
+{"delta":"执行"}
+{"delta":"完成"}
+{"delta":"，"}
+{"delta":"三步"}
+{"delta":"全部"}
+{"delta":"成功"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"配额"}
+{"delta":"护栏"}
+{"delta":"策略"}
+{"delta":"\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"qu"}
+{"delta":"ota"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-hour"}
+{"delta":"ly"}
+{"delta":"-gu"}
+{"delta":"ard"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":" "}
+{"delta":"每小时"}
+{"delta":"请求"}
+{"delta":"护栏"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"上限"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"每小时"}
+{"delta":" "}
+{"delta":"50"}
+{"delta":" "}
+{"delta":"次"}
+{"delta":"请求"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" rev"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"智能"}
+{"delta":"导管"}
+{"delta":"\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"ops"}
+{"delta":"-d"}
+{"delta":"esk"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"研发"}
+{"delta":"效能"}
+{"delta":"智能"}
+{"delta":"导管"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"视觉"}
+{"delta":"风格"}
+{"delta":"预设"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"cy"}
+{"delta":"ber"}
+{"delta":"_term"}
+{"delta":"inal"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"悬浮"}
+{"delta":"球"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"启用"}
+{"delta":"，"}
+{"delta":"右下"}
+{"delta":"角"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"bottom"}
+{"delta":"_right"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"欢迎"}
+{"delta":"引导"}
+{"delta":"语"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":" "}
+{"delta":"条"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"挂"}
+{"delta":"载"}
+{"delta":"配额"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"qu"}
+{"delta":"ota"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-hour"}
+{"delta":"ly"}
+{"delta":"-gu"}
+{"delta":"ard"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" rev"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |\n\n"}
+{"delta":"两条"}
+{"delta":"欢迎"}
+{"delta":"引导"}
+{"delta":"语"}
+{"delta":"：\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" "}
+{"delta":"你好"}
+{"delta":"，"}
+{"delta":"我是"}
+{"delta":"研发"}
+{"delta":"效能"}
+{"delta":"助手"}
+{"delta":"，"}
+{"delta":"可以"}
+{"delta":"帮你"}
+{"delta":"查询"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"状态"}
+{"delta":"与"}
+{"delta":"配额"}
+{"delta":"余"}
+{"delta":"量"}
+{"delta":"。\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" "}
+{"delta":"试试"}
+{"delta":"问我"}
+{"delta":"："}
+{"delta":"本周"}
+{"delta":"研发"}
+{"delta":"效能"}
+{"delta":"指标"}
+{"delta":"有什么"}
+{"delta":"变化"}
+{"delta":"？\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"3"}
+{"delta":"）"}
+{"delta":"作用"}
+{"delta":"域"}
+{"delta":"绑定"}
+{"delta":"\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" scope"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"enter"}
+{"delta":"prise"}
+{"delta":"_default"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" scope"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"*"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"内核"}
+{"delta":"将其"}
+{"delta":"规范"}
+{"delta":"化为"}
+{"delta":"通"}
+{"delta":"配"}
+{"delta":"企业"}
+{"delta":"默认"}
+{"delta":"作用"}
+{"delta":"域"}
+{"delta":"）"}
+{"delta":" |\n\n"}
+{"delta":"该"}
+{"delta":"导管"}
+{"delta":"现已"}
+{"delta":"对企业"}
+{"delta":"默认"}
+{"delta":"作用"}
+{"delta":"域"}
+{"delta":"生效"}
+{"delta":"，"}
+{"delta":"任何"}
+{"delta":"经"}
+{"delta":"由此"}
+{"delta":"导"}
+{"delta":"管的"}
+{"delta":"对话"}
+{"delta":"请求"}
+{"delta":"都会"}
+{"delta":"受"}
+{"delta":"每小时"}
+{"delta":" "}
+{"delta":"50"}
+{"delta":" "}
+{"delta":"次的"}
+{"delta":"配额"}
+{"delta":"护栏"}
+{"delta":"约束"}
+{"delta":"。\n\n"}
+{"delta":"补充"}
+{"delta":"两点"}
+{"delta":"提示"}
+{"delta":"：\n"}
+{"delta":"-"}
+{"delta":" **"}
+{"delta":"当前"}
+{"delta":"导管"}
+{"delta":"尚无"}
+{"delta":"可用"}
+{"delta":"发布"}
+{"delta":"密钥"}
+{"delta":"**"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"has"}
+{"delta":"_p"}
+{"delta":"ublish"}
+{"delta":"able"}
+{"delta":"_key"}
+{"delta":": false"}
+{"delta":"`"}
+{"delta":"）。"}
+{"delta":"若"}
+{"delta":"需"}
+{"delta":"对外"}
+{"delta":"嵌入"}
+{"delta":"页面"}
+{"delta":"或"}
+{"delta":"第三方"}
+{"delta":"调用"}
+{"delta":"，"}
+{"delta":"我可以"}
+{"delta":"调用"}
+{"delta":" `"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"_"}
+{"delta":"rotate"}
+{"delta":"_key"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"生成"}
+{"delta":"发布"}
+{"delta":"密钥"}
+{"delta":"。\n"}
+{"delta":"-"}
+{"delta":" **"}
+{"delta":"组织"}
+{"delta":"归属"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"导管"}
+{"delta":"与"}
+{"delta":"配额"}
+{"delta":"策略"}
+{"delta":"的"}
+{"delta":" owner"}
+{"delta":" "}
+{"delta":"均"}
+{"delta":"落在"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"如需"}
+{"delta":"下"}
+{"delta":"放到"}
+{"delta":"子"}
+{"delta":"部门"}
+{"delta":"可"}
+{"delta":"后续"}
+{"delta":"迁移"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"我会依次创建配额策略、创建导管、绑定作用域。先创建配额护栏策略。\n\n配额策略已创建，现在创建智能导管并绑定该配额策略。\n\n导管已创建，现在绑定到 `enterprise_default` 企业默认作用域。\n\n已由内核实际执行完成，三步全部成功 ✅\n\n## 1）配额护栏策略\n\n| 字段 | 值 |\n|---|---|\n| URI | `res://quota/qa-hourly-guard` |\n| title | QA 每小时请求护栏 |\n| 上限 | 每小时 50 次请求 |\n| rev | 1 |\n\n## 2）智能导管\n\n| 字段 | 值 |\n|---|---|\n| URI | `res://conduit/qa-ops-desk` |\n| title | 研发效能智能导管 |\n| 视觉风格预设 | `cyber_terminal` |\n| 悬浮球 | 已启用，右下角（`bottom_right`） |\n| 欢迎引导语 | 2 条 |\n| 挂载配额 | `res://quota/qa-hourly-guard` |\n| rev | 1 |\n\n两条欢迎引导语：\n1. 你好，我是研发效能助手，可以帮你查询流水线状态与配额余量。\n2. 试试问我：本周研发效能指标有什么变化？\n\n## 3）作用域绑定\n\n| 字段 | 值 |\n|---|---|\n| scope_kind | `enterprise_default` |\n| scope_uri | `*`（内核将其规范化为通配企业默认作用域） |\n\n该导管现已对企业默认作用域生效，任何经由此导管的对话请求都会受每小时 50 次的配额护栏约束。\n\n补充两点提示：\n- **当前导管尚无可用发布密钥**（`has_publishable_key: false`）。若需对外嵌入页面或第三方调用，我可以调用 `conduit_rotate_key` 生成发布密钥。\n- **组织归属**：导管与配额策略的 owner 均落在 `org://unit/group_hq`，如需下放到子部门可后续迁移。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_Y6ekPIlbpDjFTqQExUnZ4115","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"quota_save","id":"qa-hourly-guard","spec":{"enabled":true,"max_requests":50,"title":"QA 每小时请求护栏","window":"hourly","window_seconds":3600}},"output":"{\"ok\":true,\"rev\":1,\"spec\":{\"uri\":\"res://quota/qa-hourly-guard\",\"id\":\"qa-hourly-guard\",\"title\":\"QA 每小时请求护栏\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"rules\":[]},\"uri\":\"res://quota/qa-hourly-guard\"}"},{"call_id":"call_00_aTD8HtPr9hZenXNVklf23911","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_save","id":"qa-ops-desk","spec":{"quota_uri":"res://quota/qa-hourly-guard","theme":{"floating_ball":{"enabled":true,"position":"bottom_right"},"preset":"cyber_terminal"},"title":"研发效能智能导管","welcome_guides":["你好，我是研发效能助手，可以帮你查询流水线状态与配额余量。","试试问我：本周研发效能指标有什么变化？"]}},"output":"{\"has_publishable_key\":false,\"ok\":true,\"rev\":1,\"spec\":{\"uri\":\"res://conduit/qa-ops-desk\",\"id\":\"qa-ops-desk\",\"title\":\"研发效能智能导管\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1},\"uri\":\"res://conduit/qa-ops-desk\"}"},{"call_id":"call_00_mf3jLxoKhkPjZKJDHIhS5752","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_bind","conduit_uri":"res://conduit/qa-ops-desk","scope_kind":"enterprise_default","scope_uri":"res://conduit/qa-ops-desk"},"output":"{\"conduit_uri\":\"res://conduit/qa-ops-desk\",\"ok\":true,\"scope_kind\":\"enterprise_default\",\"scope_uri\":\"*\"}"}],"trace":{"root_trace_id":"trc_1a24cc2c56d_089d1b5fad37","batch_session_id":"batch_trc_1a24cc2c56d_089d1b5fad37","status":"completed","total_spans":9,"agent_runs":0,"mutation_count":2,"tool_calls":3,"error_count":0,"tokens_in":35856,"tokens_out":851,"cached_tokens":29184,"wall_duration_ms":6133,"active_duration_ms":6133,"max_context_pct":49.667245370370374}},"seq":21}}

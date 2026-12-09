@@ -1,0 +1,493 @@
+{"delta":"我会"}
+{"delta":"先"}
+{"delta":"查看"}
+{"delta":"现有"}
+{"delta":"导管"}
+{"delta":"列表"}
+{"delta":"，"}
+{"delta":"确认"}
+{"delta":" schema"}
+{"delta":" "}
+{"delta":"结构"}
+{"delta":"，"}
+{"delta":"然后"}
+{"delta":"创建"}
+{"delta":"并"}
+{"delta":"签发"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_UqrSbUjmBWHLA6XFErz25923","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_list"}}}
+{"tool":{"call_id":"call_00_UqrSbUjmBWHLA6XFErz25923","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_list"},"output":"{\"bindings\":[{\"scope_kind\":\"human\",\"scope_uri\":\"human://group_hq/qa_emp_alice\",\"scope_label\":\"研发工程师Alice\",\"conduit_uri\":\"res://conduit/qa-conduit-alice\",\"updated_by\":\"human://group_hq/usr_founder\",\"updated_at_ms\":1796587564028},{\"scope_kind\":\"org_unit\",\"scope_uri\":\"org://unit/group_hq/east_branch\",\"scope_label\":\"华东交付中心\",\"conduit_uri\":\"res://conduit/qa-conduit-dept\",\"updated_by\":\"human://group_hq/usr_founder\",\"updated_at_ms\":1796587564027},{\"scope_kind\":\"enterprise_default\",\"scope_uri\":\"*\",\"scope_label\":\"企业全局默认\",\"conduit_uri\":\"res://conduit/qa-conduit-ent\",\"updated_by\":\"human://group_hq/usr_founder\",\"updated_at_ms\":1796587564025}],\"items\":[{\"bindings\":[],\"builtin\":true,\"description\":\"微内核出厂内置的通用 AI 输入框导管，支持 Auto 智能分流、审批阀门与三态浮动悬停。\",\"has_publishable_key\":false,\"id\":\"builtin-default\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"spec\":{\"uri\":\"res://conduit/builtin-default\",\"id\":\"builtin-default\",\"title\":\"标...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"现在"}
+{"delta":"创建"}
+{"delta":"支持"}
+{"delta":"外部"}
+{"delta":"嵌入"}
+{"delta":"的"}
+{"delta":"导管"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_v9dhUD0q7XsHXDANyuTb8916","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_save","spec":{"description":"供第三方合作站点通过 \u003cscript\u003e 标签嵌入的官网智能客服悬浮球导管。","external_embed":{"allowed_origins":["https://partner.kernuq.test"],"auth_mode":"publishable_key","enabled":true},"id":"qa-web-sdk","power_policy":{"default_power_uri":"provider://llm/custom/qa-deepseek"},"title":"官网智能客服悬浮球"},"uri":"res://conduit/qa-web-sdk"}}}
+{"tool":{"call_id":"call_00_v9dhUD0q7XsHXDANyuTb8916","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_save","spec":{"description":"供第三方合作站点通过 \u003cscript\u003e 标签嵌入的官网智能客服悬浮球导管。","external_embed":{"allowed_origins":["https://partner.kernuq.test"],"auth_mode":"publishable_key","enabled":true},"id":"qa-web-sdk","power_policy":{"default_power_uri":"provider://llm/custom/qa-deepseek"},"title":"官网智能客服悬浮球"},"uri":"res://conduit/qa-web-sdk"},"output":"{\"has_publishable_key\":true,\"ok\":true,\"publishable_key\":\"knq_pub_2f2546c57249a1f5dbf15956a5cd20cbf65e\",\"rev\":1,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"description\":\"供第三方合作站点通过 \\u003cscript\\u003e 标签嵌入的官网智能客服悬浮球导管。\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_2f2546…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"}}
+{"delta":"\n\n"}
+{"delta":"现在"}
+{"delta":"签发"}
+{"delta":"外部"}
+{"delta":"嵌入"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_Knm42338zvH817OSK9Ry8503","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_rotate_key","conduit_uri":"res://conduit/qa-web-sdk"}}}
+{"tool":{"call_id":"call_00_Knm42338zvH817OSK9Ry8503","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"failed","args":{"action":"conduit_rotate_key","conduit_uri":"res://conduit/qa-web-sdk"},"output":"ERROR: [ERR_INVALID_ARGUMENT] 缺少智能导管 ID 或 URI"}}
+{"delta":"\n\n"}
+{"delta":"需要"}
+{"delta":"改用"}
+{"delta":" `"}
+{"delta":"uri"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"参数"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_2vI1Hf7aGu4CoSkDKf8X7783","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_rotate_key","uri":"res://conduit/qa-web-sdk"}}}
+{"tool":{"call_id":"call_00_2vI1Hf7aGu4CoSkDKf8X7783","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_rotate_key","uri":"res://conduit/qa-web-sdk"},"output":"{\"ok\":true,\"publishable_key\":\"knq_pub_12da1e02d202281a3ccf75bb3a04fdbd68e9\",\"publishable_key_prefix\":\"knq_pub_12da1e…\",\"rev\":2,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"description\":\"供第三方合作站点通过 \\u003cscript\\u003e 标签嵌入的官网智能客服悬浮球导管。\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":2,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_12da1e…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"}}
+{"delta":"\n\n"}
+{"delta":"已完成"}
+{"delta":"——"}
+{"delta":"导管"}
+{"delta":"创建"}
+{"delta":"与"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"签发"}
+{"delta":"均"}
+{"delta":"真实"}
+{"delta":"写入"}
+{"delta":"生产"}
+{"delta":"状态"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"rev"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"从"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" "}
+{"delta":"升"}
+{"delta":"到"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"部署"}
+{"delta":"结果"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"导管"}
+{"delta":"资源"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-web"}
+{"delta":"-s"}
+{"delta":"dk"}
+{"delta":"`\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"配置"}
+{"delta":"项"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"标题"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"官网"}
+{"delta":"智能"}
+{"delta":"客服"}
+{"delta":"悬浮"}
+{"delta":"球"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" owner"}
+{"delta":"_unit"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" power"}
+{"delta":"_p"}
+{"delta":"olicy"}
+{"delta":".default"}
+{"delta":"_p"}
+{"delta":"ower"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" external"}
+{"delta":"_"}
+{"delta":"embed"}
+{"delta":".en"}
+{"delta":"abled"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"true"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" external"}
+{"delta":"_"}
+{"delta":"embed"}
+{"delta":".auth"}
+{"delta":"_mode"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"p"}
+{"delta":"ublish"}
+{"delta":"able"}
+{"delta":"_key"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" external"}
+{"delta":"_"}
+{"delta":"embed"}
+{"delta":".all"}
+{"delta":"owed"}
+{"delta":"_"}
+{"delta":"orig"}
+{"delta":"ins"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"[\""}
+{"delta":"https"}
+{"delta":"://"}
+{"delta":"partner"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".test"}
+{"delta":"\"]"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"当前"}
+{"delta":"修订"}
+{"delta":"版本"}
+{"delta":" |"}
+{"delta":" rev"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":" |\n\n"}
+{"delta":"**"}
+{"delta":"外部"}
+{"delta":"嵌入"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"**\n\n"}
+{"delta":"```\n"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"_p"}
+{"delta":"ub"}
+{"delta":"_"}
+{"delta":"12"}
+{"delta":"da"}
+{"delta":"1"}
+{"delta":"e"}
+{"delta":"02"}
+{"delta":"d"}
+{"delta":"202"}
+{"delta":"281"}
+{"delta":"a"}
+{"delta":"3"}
+{"delta":"cc"}
+{"delta":"f"}
+{"delta":"75"}
+{"delta":"bb"}
+{"delta":"3"}
+{"delta":"a"}
+{"delta":"04"}
+{"delta":"f"}
+{"delta":"db"}
+{"delta":"d"}
+{"delta":"68"}
+{"delta":"e"}
+{"delta":"9"}
+{"delta":"\n"}
+{"delta":"```\n\n"}
+{"delta":"⚠"}
+{"delta":"️"}
+{"delta":" "}
+{"delta":"请注意"}
+{"delta":"两点"}
+{"delta":"：\n\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"这把"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"会"}
+{"delta":"覆盖"}
+{"delta":"创建"}
+{"delta":"时"}
+{"delta":"自动"}
+{"delta":"生成"}
+{"delta":"的第一"}
+{"delta":"把"}
+{"delta":"**"}
+{"delta":"。"}
+{"delta":"`"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"_s"}
+{"delta":"ave"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"初次"}
+{"delta":"创建"}
+{"delta":"时"}
+{"delta":"内核"}
+{"delta":"已"}
+{"delta":"自动"}
+{"delta":"下发"}
+{"delta":"过"}
+{"delta":"一把"}
+{"delta":" `"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"_p"}
+{"delta":"ub"}
+{"delta":"_"}
+{"delta":"2"}
+{"delta":"f"}
+{"delta":"254"}
+{"delta":"6"}
+{"delta":"…"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"_"}
+{"delta":"rotate"}
+{"delta":"_key"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"是一次"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"操作"}
+{"delta":"——"}
+{"delta":"旧"}
+{"delta":"密钥"}
+{"delta":"已"}
+{"delta":"失效"}
+{"delta":"，"}
+{"delta":"合作"}
+{"delta":"方"}
+{"delta":"站点"}
+{"delta":"若"}
+{"delta":"已"}
+{"delta":"接入"}
+{"delta":"需"}
+{"delta":"同步"}
+{"delta":"替换"}
+{"delta":"为新"}
+{"delta":"密钥"}
+{"delta":"。\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" "}
+{"delta":"该"}
+{"delta":"密钥"}
+{"delta":"仅在"}
+{"delta":" `"}
+{"delta":"https"}
+{"delta":"://"}
+{"delta":"partner"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".test"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"这个"}
+{"delta":" Origin"}
+{"delta":" "}
+{"delta":"下"}
+{"delta":"有效"}
+{"delta":"，"}
+{"delta":"其他"}
+{"delta":"来源"}
+{"delta":"的"}
+{"delta":"嵌入"}
+{"delta":"请求"}
+{"delta":"会被"}
+{"delta":" C"}
+{"delta":"ORS"}
+{"delta":" "}
+{"delta":"白"}
+{"delta":"名单"}
+{"delta":"拒绝"}
+{"delta":"。"}
+{"delta":"若"}
+{"delta":"后续"}
+{"delta":"需要"}
+{"delta":"接入"}
+{"delta":"更多"}
+{"delta":"合作"}
+{"delta":"站点"}
+{"delta":"，"}
+{"delta":"需"}
+{"delta":"扩"}
+{"delta":"写"}
+{"delta":" `"}
+{"delta":"allowed"}
+{"delta":"_"}
+{"delta":"orig"}
+{"delta":"ins"}
+{"delta":"`"}
+{"delta":"。\n\n"}
+{"delta":"另外"}
+{"delta":"可"}
+{"delta":"留意"}
+{"delta":"："}
+{"delta":"该"}
+{"delta":"导"}
+{"delta":"管的"}
+{"delta":" `"}
+{"delta":"power"}
+{"delta":"_p"}
+{"delta":"olicy"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"中"}
+{"delta":"未"}
+{"delta":"设置"}
+{"delta":" `"}
+{"delta":"lock"}
+{"delta":"_p"}
+{"delta":"ower"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"与"}
+{"delta":" Alice"}
+{"delta":" "}
+{"delta":"导管"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"lock"}
+{"delta":"_p"}
+{"delta":"ower"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":"不同"}
+{"delta":"，"}
+{"delta":"意味着"}
+{"delta":"终端"}
+{"delta":"用户"}
+{"delta":"有可能"}
+{"delta":"在"}
+{"delta":"嵌入"}
+{"delta":"控件"}
+{"delta":"内"}
+{"delta":"切换"}
+{"delta":"模型"}
+{"delta":"档"}
+{"delta":"位"}
+{"delta":"。"}
+{"delta":"若"}
+{"delta":"希望"}
+{"delta":"官网"}
+{"delta":"客服"}
+{"delta":"严格"}
+{"delta":"锁定"}
+{"delta":"到"}
+{"delta":" Deep"}
+{"delta":"Se"}
+{"delta":"ek"}
+{"delta":"，"}
+{"delta":"我可以"}
+{"delta":"再"}
+{"delta":"补"}
+{"delta":"一次"}
+{"delta":" `"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"_s"}
+{"delta":"ave"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"把"}
+{"delta":" `"}
+{"delta":"allowed"}
+{"delta":"_p"}
+{"delta":"ower"}
+{"delta":"_"}
+{"delta":"ur"}
+{"delta":"is"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"lock"}
+{"delta":"_p"}
+{"delta":"ower"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"一起"}
+{"delta":"收紧"}
+{"delta":"。"}
+{"delta":"需要"}
+{"delta":"我"}
+{"delta":"加"}
+{"delta":"吗"}
+{"delta":"？"}
+{"result":{"intent_mode":"CHAT","reply_text":"我会先查看现有导管列表，确认 schema 结构，然后创建并签发公钥。\n\n现在创建支持外部嵌入的导管。\n\n现在签发外部嵌入公钥。\n\n需要改用 `uri` 参数。\n\n已完成——导管创建与公钥签发均真实写入生产状态（`rev` 已从 1 升到 2）。\n\n## 部署结果\n\n**导管资源**：`res://conduit/qa-web-sdk`\n\n| 配置项 | 值 |\n|---|---|\n| 标题 | 官网智能客服悬浮球 |\n| owner_unit_uri | `org://unit/group_hq` |\n| power_policy.default_power_uri | `provider://llm/custom/qa-deepseek` |\n| external_embed.enabled | `true` |\n| external_embed.auth_mode | `publishable_key` |\n| external_embed.allowed_origins | `[\"https://partner.kernuq.test\"]` |\n| 当前修订版本 | rev 2 |\n\n**外部嵌入公钥**\n\n```\nknq_pub_12da1e02d202281a3ccf75bb3a04fdbd68e9\n```\n\n⚠️ 请注意两点：\n\n1. **这把公钥会覆盖创建时自动生成的第一把**。`conduit_save` 初次创建时内核已自动下发过一把 `knq_pub_2f2546…`，`conduit_rotate_key` 是一次轮换操作——旧密钥已失效，合作方站点若已接入需同步替换为新密钥。\n2. 该密钥仅在 `https://partner.kernuq.test` 这个 Origin 下有效，其他来源的嵌入请求会被 CORS 白名单拒绝。若后续需要接入更多合作站点，需扩写 `allowed_origins`。\n\n另外可留意：该导管的 `power_policy` 中未设置 `lock_power`，与 Alice 导管（`lock_power: true`）不同，意味着终端用户有可能在嵌入控件内切换模型档位。若希望官网客服严格锁定到 DeepSeek，我可以再补一次 `conduit_save` 把 `allowed_power_uris` 与 `lock_power` 一起收紧。需要我加吗？","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_UqrSbUjmBWHLA6XFErz25923","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_list"},"output":"{\"bindings\":[{\"scope_kind\":\"human\",\"scope_uri\":\"human://group_hq/qa_emp_alice\",\"scope_label\":\"研发工程师Alice\",\"conduit_uri\":\"res://conduit/qa-conduit-alice\",\"updated_by\":\"human://group_hq/usr_founder\",\"updated_at_ms\":1796587564028},{\"scope_kind\":\"org_unit\",\"scope_uri\":\"org://unit/group_hq/east_branch\",\"scope_label\":\"华东交付中心\",\"conduit_uri\":\"res://conduit/qa-conduit-dept\",\"updated_by\":\"human://group_hq/usr_founder\",\"updated_at_ms\":1796587564027},{\"scope_kind\":\"enterprise_default\",\"scope_uri\":\"*\",\"scope_label\":\"企业全局默认\",\"conduit_uri\":\"res://conduit/qa-conduit-ent\",\"updated_by\":\"human://group_hq/usr_founder\",\"updated_at_ms\":1796587564025}],\"items\":[{\"bindings\":[],\"builtin\":true,\"description\":\"微内核出厂内置的通用 AI 输入框导管，支持 Auto 智能分流、审批阀门与三态浮动悬停。\",\"has_publishable_key\":false,\"id\":\"builtin-default\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"spec\":{\"uri\":\"res://conduit/builtin-default\",\"id\":\"builtin-default\",\"title\":\"标...(truncated)"},{"call_id":"call_00_v9dhUD0q7XsHXDANyuTb8916","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_save","spec":{"description":"供第三方合作站点通过 \u003cscript\u003e 标签嵌入的官网智能客服悬浮球导管。","external_embed":{"allowed_origins":["https://partner.kernuq.test"],"auth_mode":"publishable_key","enabled":true},"id":"qa-web-sdk","power_policy":{"default_power_uri":"provider://llm/custom/qa-deepseek"},"title":"官网智能客服悬浮球"},"uri":"res://conduit/qa-web-sdk"},"output":"{\"has_publishable_key\":true,\"ok\":true,\"publishable_key\":\"knq_pub_2f2546c57249a1f5dbf15956a5cd20cbf65e\",\"rev\":1,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"description\":\"供第三方合作站点通过 \\u003cscript\\u003e 标签嵌入的官网智能客服悬浮球导管。\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_2f2546…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"},{"call_id":"call_00_Knm42338zvH817OSK9Ry8503","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"failed","args":{"action":"conduit_rotate_key","conduit_uri":"res://conduit/qa-web-sdk"},"output":"ERROR: [ERR_INVALID_ARGUMENT] 缺少智能导管 ID 或 URI"},{"call_id":"call_00_2vI1Hf7aGu4CoSkDKf8X7783","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_rotate_key","uri":"res://conduit/qa-web-sdk"},"output":"{\"ok\":true,\"publishable_key\":\"knq_pub_12da1e02d202281a3ccf75bb3a04fdbd68e9\",\"publishable_key_prefix\":\"knq_pub_12da1e…\",\"rev\":2,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"description\":\"供第三方合作站点通过 \\u003cscript\\u003e 标签嵌入的官网智能客服悬浮球导管。\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":2,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_12da1e…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"}],"trace":{"root_trace_id":"trc_1a24cf6c00e_5d8cdf096b9f","batch_session_id":"batch_trc_1a24cf6c00e_5d8cdf096b9f","status":"completed","total_spans":11,"agent_runs":0,"mutation_count":2,"tool_calls":4,"error_count":1,"tokens_in":68254,"tokens_out":864,"cached_tokens":55936,"wall_duration_ms":7038,"active_duration_ms":7038,"max_context_pct":99.76490162037037}},"seq":5}}

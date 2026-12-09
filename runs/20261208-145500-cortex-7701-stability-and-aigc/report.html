@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kernuq QA · 7701 聚合智能源诊断、多轮工具稳定性与 AIGC 图片生产闭环战报</title>
+  <style>
+    :root {
+      --ink-0: #0b0d10;
+      --ink-1: #12161b;
+      --ink-2: #181d24;
+      --ink-3: #222933;
+      --fg-1: #f3f5f8;
+      --fg-2: #c5ccd6;
+      --fg-3: #8b95a5;
+      --accent: #d67a40;
+      --ok: #2fb36d;
+      --bad: #e05252;
+      --line: rgba(255, 255, 255, 0.09);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--ink-0);
+      color: var(--fg-1);
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header {
+      padding: 24px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--ink-2), var(--ink-1));
+      border: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font: 600 12px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 10px 0 8px; font-size: 24px; }
+    h2 { margin: 28px 0 12px; font-size: 18px; border-left: 3px solid var(--accent); padding-left: 10px; }
+    .sub { color: var(--fg-2); margin: 0; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--ink-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi dt { color: var(--fg-3); font-size: 12px; }
+    .kpi dd {
+      margin: 6px 0 2px;
+      font: 700 24px/1.2 var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi small { color: var(--fg-3); font-size: 12px; }
+    .ok { color: var(--ok); }
+    .bad { color: var(--bad); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--ink-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: var(--ink-2); color: var(--fg-2); font-size: 12px; text-transform: uppercase; }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--ink-3);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font: 600 11px/1.4 var(--mono);
+    }
+    .pill.pass { background: rgba(47, 179, 109, 0.16); color: var(--ok); }
+    .pill.fail { background: rgba(224, 82, 82, 0.16); color: var(--bad); }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--ink-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #050608;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-body { padding: 14px 16px; }
+    .card-body h3 { margin: 0 0 6px; font-size: 15px; }
+    .card-body p { margin: 0; color: var(--fg-2); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Kernuq QA · Run 20261208-145500-cortex-7701-stability-and-aigc</div>
+      <h1>7701 聚合智能源取证诊断、多轮工具调用加固与 AIGC 图片生产闭环战报</h1>
+      <p class="sub">基于本机 7701 实例真实对话轨迹（5 轮 / 67 个 Span）定位并闭环修复 <code>BUG-031</code> ~ <code>BUG-035</code>，在独立沙箱实例（127.0.0.1:17701）直连真实聚合源 APIYI 完成全绿实测。</p>
+    </header>
+
+    <dl class="kpis">
+      <div class="kpi">
+        <dt>工具调用错误率（优化前 → 优化后）</dt>
+        <dd><span class="bad">28.6%~50%</span> → <span class="ok">0.0%</span></dd>
+        <small>四层统一 get + 同源盲继承 + 紧凑投影</small>
+      </div>
+      <div class="kpi">
+        <dt>多步任务完成率（claude-sonnet-5-5）</dt>
+        <dd><span class="bad">Step 6 崩溃</span> → <span class="ok">100% 闭环</span></dd>
+        <small>原子工具裁剪 + null 正文 + 24 步上限 + 跨模型容错</small>
+      </div>
+      <div class="kpi">
+        <dt>单次目录载荷峰值（252 模型聚合站）</dt>
+        <dd>217.6 KB → <span class="ok">&lt; 4.5 KB</span></dd>
+        <small>上下文窗口压缩率 &gt; 97.9%</small>
+      </div>
+      <div class="kpi">
+        <dt>AIGC 真实生图与内联回传（Seedream 5.5 2K）</dt>
+        <dd class="ok">3 / 3 PASS</dd>
+        <small>Cortex 直出 + 多步串联 + L0 MicroAgent 委派</small>
+      </div>
+    </dl>
+
+    <h2>1. 优化前后真机回放对比（隔离沙箱 17701 直连同一聚合源）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>场景</th>
+          <th>7701 原始表现</th>
+          <th>改进后 17701 真机实测表现</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LIVE-01</strong><br/>四层供给源 <code>get</code> 与模态隔离</td>
+          <td>查询 <code>provider://aigc/auto/image-gen</code>、<code>provider://hub/*</code>、<code>provider://aigc/*</code> 连续 6 次报 <code>ERR_NOT_FOUND</code>；<code>MAI-Image-*</code> 混入认知 LLM 槽位</td>
+          <td>四层 URI 全部一次命中；<code>claude-sonnet-5-5</code> 识别 <code>200,000</code> 窗口；图像模型 100% 隔离至 <code>aigc</code> 域</td>
+          <td><span class="pill pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>LIVE-02</strong><br/>复现原 Turn 2：<code>用你的图片生成能力为自己画一张自画像</code></td>
+          <td>调用 1 次 <code>kernel_introspect</code> 后声称缺少生图工具，第 2 步提前放弃</td>
+          <td><code>trc_1a2546e81c1_933b60cf0978</code>：1 步直调 <code>generate_image</code>，生成 <code>6.14 MB</code> 2K 高清自画像《Kernuq · 数字生命之核》，落盘 VFS/Assets 并附着内联预览卡（0 报错）</td>
+          <td><span class="pill pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>LIVE-03</strong><br/>复现原 Turn 5（<code>claude-sonnet-5-5</code>）：多步探测 + 生图全链路</td>
+          <td><code>trc_1a25434978a_872f2ae5bdc7</code>：217 KB 目录触发切片驱逐用户指令 + 空文本工具块，第 6 步报 <code>HTTP 400</code> 整轮崩溃</td>
+          <td><code>trc_1a2546f22e2_5287832cc1a1</code>：连续执行 5 次工具调用（<code>hub_list</code> / 跨层 <code>get</code> × 2 / <code>hub_discover(image)</code> / <code>generate_image</code>），<strong>0 工具错误、0 HTTP 400</strong>，产出 <code>5.87 MB</code> 2K 插画《Kernuq · 赛博铜色微内核引擎》</td>
+          <td><span class="pill pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>LIVE-04</strong><br/>复现原 Turn 3：<code>L0_ONESHOT</code> MicroAgent <code>spawn_and_run</code></td>
+          <td><code>harness://temporary/kernuq-portrait</code> 误走 <code>/v1/chat/completions</code> 立即报 <code>HTTP 400</code></td>
+          <td>通过 <code>aigcImageModelProvider</code> + Seedream <code>2048x2048</code> 自适应分辨率一次生图成功（<code>5.22 MB</code> PNG），同步回传 <code>final_text</code> 与 <code>artifacts</code></td>
+          <td><span class="pill pass">PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. 真机 AIGC 实测生成图像证据归档</h2>
+    <div class="gallery">
+      <div class="card">
+        <img src="./screenshots/01-live02-cortex-self-portrait-seedream-2k.png" alt="Kernuq 数字生命之核 自画像" />
+        <div class="card-body">
+          <h3>LIVE-02 · 《Kernuq · 数字生命之核》</h3>
+          <p>复现原 Turn 2 指令，由 Cortex 直接调用 <code>tool://cortex/generate_image</code> 经 <code>doubao-seedream-5-5-261028</code> 生成（<code>1728×2304</code> PNG · <code>6,142,251 B</code>）。</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./screenshots/02-live03-claude-sonnet-5-5-multistep-copper-rotor.png" alt="赛博铜色微内核引擎" />
+        <div class="card-body">
+          <h3>LIVE-03 · 《Kernuq · 赛博铜色微内核引擎》</h3>
+          <p><code>claude-sonnet-5-5</code> 完成 5 步跨层工具查询与目录筛选后零报错生成并内联回传（<code>2560×1440</code> PNG · <code>5,872,823 B</code>）。</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./screenshots/03-live04-l0-microagent-aigc-emblem.png" alt="L0 MicroAgent 铜光转子徽章" />
+        <div class="card-body">
+          <h3>LIVE-04 · L0 MicroAgent 委派生图徽章</h3>
+          <p>复现原 Turn 3 <code>harness://temporary/kernuq-portrait</code> <code>spawn_and_run</code> 生成并自动登记 VFS 资产（<code>2048×2048</code> PNG · <code>5,216,052 B</code>）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

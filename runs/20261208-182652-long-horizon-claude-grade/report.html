@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>Kernuq Long-Horizon Agent Benchmark — 20261208-182652-long-horizon-claude-grade</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0f1115;color:#e5e7eb;padding:28px;max-width:1280px;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #2a2e39;padding:10px;vertical-align:top;text-align:left}
+th{background:#181b22}code,pre{font-family:ui-monospace,Menlo,monospace;color:#f59e0b}</style></head>
+<body>
+<h1>Kernuq Long-Horizon Agent Harness — Live Multi-Vendor Benchmark Report</h1>
+<p>Run ID: <code>20261208-182652-long-horizon-claude-grade</code> · Total Duration: <code>680.61s</code> · Passed: <code>6/6</code></p>
+<table><thead><tr><th>ID</th><th>Scenario</th><th>Status</th><th>Duration</th><th>Verified Telemetry</th></tr></thead><tbody><tr><td><code>LH-01</code></td><td>Multi-Vendor &amp; Multi-Protocol Intelligence Onboarding Matrix</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>23740 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;verified_protocols&quot;: 6,
+  &quot;vendors&quot;: {
+    &quot;gemini_generate_content&quot;: {
+      &quot;ok&quot;: true,
+      &quot;model&quot;: &quot;gemini-3.5-flash-lite&quot;,
+      &quot;tool_calls&quot;: 2,
+      &quot;duration_ms&quot;: 5047,
+      &quot;reply_preview&quot;: &quot;The active SQLite version is 3.54.1 and the OS/arch is darwin/arm64.&quot;
+    },
+    &quot;deepseek_reasoner&quot;: {
+      &quot;ok&quot;: true,
+      &quot;model&quot;: &quot;deepseek-reasoner&quot;,
+      &quot;tool_calls&quot;: 2,
+      &quot;reasoning_chars&quot;: 305,
+      &quot;duration_ms&quot;: 3015,
+      &quot;reply_preview&quot;: &quot;- **compute_tier:** `prosumer_gpu` — Apple M3 Pro with MPS acceleration (23,961 MiB unified VRAM), darwin/arm64, 12 cores.\n- **Resource count:** 22 total workspace resources (channels, compute substrates, harnesses, prov&quot;
+    },
+    &quot;apiyi_supply_hub&quot;: {
+      &quot;ok&quot;: true,
+      &quot;discovered_total&quot;: 251,
+      &quot;enabled_llms&quot;: [
+        &quot;gpt-4.1&quot;,
+        &quot;gpt-4o&quot;,
+        &quot;deepseek-v3&quot;
+      ],
+      &quot;enabled_images&quot;: [
+        &quot;doubao-seedream-5-5-261028&quot;,
+        &quot;flux-kontext-max&quot;,
+        &quot;flux-2-flex&quot;
+      ],
+      &quot;primary_flagship_uri&quot;: &quot;provider://llm/auto/flagship-reasoning&quot;
+    },
+    &quot;openrouter&quot;: {
+      &quot;ok&quot;: true,
+      &quot;model&quot;: &quot;openai/gpt-4o-mini&quot;,
+      &quot;tool_calls&quot;: 1,
+      &quot;duration_ms&quot;: 3762,
+      &quot;reply_preview&quot;: &quot;The kernel confirms that it supports the SQLite `vec_simd` capability using NEON.&quot;
+    },
+    &quot;siliconflow&quot;: {
+      &quot;ok&quot;: true,
+      &quot;model&quot;: &quot;Qwen/Qwen2.5-72B-Instruct&quot;,
+      &quot;tool_calls&quot;: 1,
+      &quot;duration_ms&quot;: 3469,
+      &quot;reply_preview&quot;: &quot;sqlite_version = 3.54.1&quot;
+    },
+    &quot;custom_script_codec&quot;: {
+      &quot;ok&quot;: true,
+      &quot;script_uri&quot;: &quot;res://script/qa_deepseek_codec&quot;,
+      &quot;tool_calls&quot;: 1,
+      &quot;duration_ms&quot;: 1868,
+      &quot;reply_preview&quot;: &quot;`kernel_status` 调用成功：内核版本 1.0.0（SQLite 3.54.1）运行正常，因此本次通过 `custom_script` 编解码器（`provider://llm/custom/qa-script-codec`）的模型调用已成功执行。&quot;
+    }
+  }
+}</pre></td></tr><tr><td><code>LH-02</code></td><td>Single-Turn Full-Stack Enterprise Subsystem Build (Surpassing Legacy Step Caps)</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>413736 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;completed_tool_calls&quot;: 66,
+  &quot;failed_tool_calls&quot;: 10,
+  &quot;todo_snapshots_emitted&quot;: 11,
+  &quot;final_todos&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;content&quot;: &quot;建立组织架构：Aurora FinOps Division + Treasury Desk + Risk Audit 三节点与 aurora_analyst 活跃员工账号&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;content&quot;: &quot;RBAC 治理：创建 aurora_finops_operator 角色（dashboard/resources/assets/sessions = read）并绑定员工&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;content&quot;: &quot;编写并 test_script 自测 3 个动态脚本（burn_calc / fx_reconcile / kpi_api）&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;content&quot;: &quot;save_script 落盘 3 个脚本并 run_script 实测两个 oneshot、daemon 已 running&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;content&quot;: &quot;发布沙箱 SVG 组件 vfs://ui-widgets/aurora/risk_gauge&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;6&quot;,
+      &quot;content&quot;: &quot;检查内置 dashboard/webos 结构并演进 ui://biz/aurora_finops 与 ui://biz/aurora_audit 双大屏&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7&quot;,
+      &quot;content&quot;: &quot;在 webos 桌面新增 DesktopApp 快捷入口并回读核验 biz 视图生效&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;8&quot;,
+      &quot;content&quot;: &quot;创建两个 L2_STEERED 岗位 Harness（cost-auditor / risk-controller）并升级至 rev 2&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;9&quot;,
+      &quot;content&quot;: &quot;生成 Command Emblem 封面图（AIGC 额度不足，降级为手绘 SVG 并绑定 /aurora/emblem.svg）&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    },
+    {
+      &quot;id&quot;: &quot;10&quot;,
+      &quot;content&quot;: &quot;写入 aurora_manifest.json（rev 2，6341 bytes）、独立抽检 6/6 PASS 并输出交付报告&quot;,
+      &quot;status&quot;: &quot;done&quot;
+    }
+  ],
+  &quot;generated_image_artifact&quot;: &quot;&quot;,
+  &quot;daemon_endpoint_200&quot;: true
+}</pre></td></tr><tr><td><code>LH-03</code></td><td>&gt;32 KiB VFS Spill, Fault-Injection Self-Healing &amp; Structured Compaction</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>135847 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;provider_uri&quot;: &quot;provider://llm/custom/qa-gemini-native&quot;,
+  &quot;completed_tool_calls&quot;: 12,
+  &quot;recalled_head_canary&quot;: true,
+  &quot;recalled_tail_canary&quot;: true,
+  &quot;repaired_vat_grand_total_325&quot;: true
+}</pre></td></tr><tr><td><code>LH-04</code></td><td>Ephemeral delegate_subtask Multi-Domain Fan-Out &amp; Context GC</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>56685 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;provider_uri&quot;: &quot;provider://llm/custom/qa-deepseek-chat&quot;,
+  &quot;delegate_subtask_count&quot;: 3,
+  &quot;parent_tool_calls&quot;: 5
+}</pre></td></tr><tr><td><code>LH-05</code></td><td>Portal Built-In Coding Harness Multi-File Bugfix &amp; Unit Test Verification</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>21449 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;turn_state&quot;: &quot;completed&quot;,
+  &quot;tokens&quot;: 212027,
+  &quot;tool_calls&quot;: 13,
+  &quot;unit_tests_passed&quot;: &quot;5/5&quot;
+}</pre></td></tr><tr><td><code>LH-06</code></td><td>Dual-Shell Playwright Visual Verification &amp; Flight Recorder SQLite Audit</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>10955 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;page_errors&quot;: 0,
+  &quot;screenshots&quot;: [
+    &quot;01-classic-shell-cortex-long-horizon.png&quot;,
+    &quot;02-evolved-aurora-finops-sdui.png&quot;,
+    &quot;03-cortex-flight-recorder-long-horizon.png&quot;,
+    &quot;04-webos-desktop-shell-parity.png&quot;
+  ],
+  &quot;zero_temporary_harness_rows&quot;: true,
+  &quot;flight_recorder_span_counts&quot;: {
+    &quot;context_compaction&quot;: 11,
+    &quot;cortex_tool&quot;: 90,
+    &quot;cortex_turn&quot;: 8,
+    &quot;kcf_assembly&quot;: 8,
+    &quot;llm_step&quot;: 84,
+    &quot;subagent_run&quot;: 4
+  },
+  &quot;recorded_cortex_turns&quot;: 8
+}</pre></td></tr></tbody></table>
+
+<h2>Dual-Shell Visual Snapshots</h2>
+<figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Classic Shell — Long-Horizon Cortex Omnibar, Rotor Task Checklist &amp; Inline AIGC Card</figcaption><img src='screenshots/01-classic-shell-cortex-long-horizon.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Evolved Custom SDUI Dashboard (ui://biz/aurora_finops + Sandboxed SVG Risk Gauge)</figcaption><img src='screenshots/02-evolved-aurora-finops-sdui.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Cortex Flight Recorder — Multi-Step Long-Horizon Traces, Compaction &amp; Subagent Spans</figcaption><img src='screenshots/03-cortex-flight-recorder-long-horizon.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>WebOS Desktop Shell — Dual-Shell Parity &amp; Windowed ui://biz/aurora_finops</figcaption><img src='screenshots/04-webos-desktop-shell-parity.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure>
+</body></html>

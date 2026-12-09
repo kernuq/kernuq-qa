@@ -1,0 +1,362 @@
+{
+  "run_id": "20261208-182652-long-horizon-claude-grade",
+  "suite": "long_horizon_claude_grade_e2e",
+  "status": "PASS",
+  "total_duration_sec": 680.61,
+  "scenarios_passed": 6,
+  "scenarios_total": 6,
+  "scenarios": [
+    {
+      "id": "LH-01",
+      "title": "Multi-Vendor & Multi-Protocol Intelligence Onboarding Matrix",
+      "status": "PASS",
+      "duration_ms": 23740,
+      "metrics": {
+        "verified_protocols": 6,
+        "vendors": {
+          "gemini_generate_content": {
+            "ok": true,
+            "model": "gemini-3.5-flash-lite",
+            "tool_calls": 2,
+            "duration_ms": 5047,
+            "reply_preview": "The active SQLite version is 3.54.1 and the OS/arch is darwin/arm64."
+          },
+          "deepseek_reasoner": {
+            "ok": true,
+            "model": "deepseek-reasoner",
+            "tool_calls": 2,
+            "reasoning_chars": 305,
+            "duration_ms": 3015,
+            "reply_preview": "- **compute_tier:** `prosumer_gpu` — Apple M3 Pro with MPS acceleration (23,961 MiB unified VRAM), darwin/arm64, 12 cores.\n- **Resource count:** 22 total workspace resources (channels, compute substrates, harnesses, prov"
+          },
+          "apiyi_supply_hub": {
+            "ok": true,
+            "discovered_total": 251,
+            "enabled_llms": [
+              "gpt-4.1",
+              "gpt-4o",
+              "deepseek-v3"
+            ],
+            "enabled_images": [
+              "doubao-seedream-5-5-261028",
+              "flux-kontext-max",
+              "flux-2-flex"
+            ],
+            "primary_flagship_uri": "provider://llm/auto/flagship-reasoning"
+          },
+          "openrouter": {
+            "ok": true,
+            "model": "openai/gpt-4o-mini",
+            "tool_calls": 1,
+            "duration_ms": 3762,
+            "reply_preview": "The kernel confirms that it supports the SQLite `vec_simd` capability using NEON."
+          },
+          "siliconflow": {
+            "ok": true,
+            "model": "Qwen/Qwen2.5-72B-Instruct",
+            "tool_calls": 1,
+            "duration_ms": 3469,
+            "reply_preview": "sqlite_version = 3.54.1"
+          },
+          "custom_script_codec": {
+            "ok": true,
+            "script_uri": "res://script/qa_deepseek_codec",
+            "tool_calls": 1,
+            "duration_ms": 1868,
+            "reply_preview": "`kernel_status` 调用成功：内核版本 1.0.0（SQLite 3.54.1）运行正常，因此本次通过 `custom_script` 编解码器（`provider://llm/custom/qa-script-codec`）的模型调用已成功执行。"
+          }
+        }
+      }
+    },
+    {
+      "id": "LH-02",
+      "title": "Single-Turn Full-Stack Enterprise Subsystem Build (Surpassing Legacy Step Caps)",
+      "status": "PASS",
+      "duration_ms": 413736,
+      "metrics": {
+        "completed_tool_calls": 66,
+        "failed_tool_calls": 10,
+        "todo_snapshots_emitted": 11,
+        "final_todos": [
+          {
+            "id": "1",
+            "content": "建立组织架构：Aurora FinOps Division + Treasury Desk + Risk Audit 三节点与 aurora_analyst 活跃员工账号",
+            "status": "done"
+          },
+          {
+            "id": "2",
+            "content": "RBAC 治理：创建 aurora_finops_operator 角色（dashboard/resources/assets/sessions = read）并绑定员工",
+            "status": "done"
+          },
+          {
+            "id": "3",
+            "content": "编写并 test_script 自测 3 个动态脚本（burn_calc / fx_reconcile / kpi_api）",
+            "status": "done"
+          },
+          {
+            "id": "4",
+            "content": "save_script 落盘 3 个脚本并 run_script 实测两个 oneshot、daemon 已 running",
+            "status": "done"
+          },
+          {
+            "id": "5",
+            "content": "发布沙箱 SVG 组件 vfs://ui-widgets/aurora/risk_gauge",
+            "status": "done"
+          },
+          {
+            "id": "6",
+            "content": "检查内置 dashboard/webos 结构并演进 ui://biz/aurora_finops 与 ui://biz/aurora_audit 双大屏",
+            "status": "done"
+          },
+          {
+            "id": "7",
+            "content": "在 webos 桌面新增 DesktopApp 快捷入口并回读核验 biz 视图生效",
+            "status": "done"
+          },
+          {
+            "id": "8",
+            "content": "创建两个 L2_STEERED 岗位 Harness（cost-auditor / risk-controller）并升级至 rev 2",
+            "status": "done"
+          },
+          {
+            "id": "9",
+            "content": "生成 Command Emblem 封面图（AIGC 额度不足，降级为手绘 SVG 并绑定 /aurora/emblem.svg）",
+            "status": "done"
+          },
+          {
+            "id": "10",
+            "content": "写入 aurora_manifest.json（rev 2，6341 bytes）、独立抽检 6/6 PASS 并输出交付报告",
+            "status": "done"
+          }
+        ],
+        "generated_image_artifact": "",
+        "daemon_endpoint_200": true
+      }
+    },
+    {
+      "id": "LH-03",
+      "title": ">32 KiB VFS Spill, Fault-Injection Self-Healing & Structured Compaction",
+      "status": "PASS",
+      "duration_ms": 135847,
+      "metrics": {
+        "provider_uri": "provider://llm/custom/qa-gemini-native",
+        "completed_tool_calls": 12,
+        "recalled_head_canary": true,
+        "recalled_tail_canary": true,
+        "repaired_vat_grand_total_325": true
+      }
+    },
+    {
+      "id": "LH-04",
+      "title": "Ephemeral delegate_subtask Multi-Domain Fan-Out & Context GC",
+      "status": "PASS",
+      "duration_ms": 56685,
+      "metrics": {
+        "provider_uri": "provider://llm/custom/qa-deepseek-chat",
+        "delegate_subtask_count": 3,
+        "parent_tool_calls": 5
+      }
+    },
+    {
+      "id": "LH-05",
+      "title": "Portal Built-In Coding Harness Multi-File Bugfix & Unit Test Verification",
+      "status": "PASS",
+      "duration_ms": 21449,
+      "metrics": {
+        "turn_state": "completed",
+        "tokens": 212027,
+        "tool_calls": 13,
+        "unit_tests_passed": "5/5"
+      }
+    },
+    {
+      "id": "LH-06",
+      "title": "Dual-Shell Playwright Visual Verification & Flight Recorder SQLite Audit",
+      "status": "PASS",
+      "duration_ms": 10955,
+      "metrics": {
+        "page_errors": 0,
+        "screenshots": [
+          "01-classic-shell-cortex-long-horizon.png",
+          "02-evolved-aurora-finops-sdui.png",
+          "03-cortex-flight-recorder-long-horizon.png",
+          "04-webos-desktop-shell-parity.png"
+        ],
+        "zero_temporary_harness_rows": true,
+        "flight_recorder_span_counts": {
+          "context_compaction": 11,
+          "cortex_tool": 90,
+          "cortex_turn": 8,
+          "kcf_assembly": 8,
+          "llm_step": 84,
+          "subagent_run": 4
+        },
+        "recorded_cortex_turns": 8
+      }
+    }
+  ],
+  "flight_recorder_span_counts": {
+    "context_compaction": 11,
+    "cortex_tool": 90,
+    "cortex_turn": 8,
+    "kcf_assembly": 8,
+    "llm_step": 84,
+    "subagent_run": 4
+  },
+  "cortex_turn_traces": [
+    {
+      "root_trace_id": "trc_1a255316b34_dd27ef635d2a",
+      "provider_uri": "provider://llm/custom/qa-gemini-native",
+      "model_id": "gemini-3.5-flash-lite",
+      "status": "completed",
+      "total_spans": 6,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 2,
+      "error_count": 0,
+      "tokens_in": 15877,
+      "tokens_out": 44,
+      "cached_tokens": 6038,
+      "reasoning_tokens": 0,
+      "max_context_pct": 54.07624421296296,
+      "wall_duration_ms": 5042
+    },
+    {
+      "root_trace_id": "trc_1a255317efa_dc30997eefb5",
+      "provider_uri": "provider://llm/custom/qa-deepseek-reasoner",
+      "model_id": "deepseek-reasoner",
+      "status": "completed",
+      "total_spans": 7,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 2,
+      "error_count": 0,
+      "tokens_in": 27262,
+      "tokens_out": 184,
+      "cached_tokens": 20608,
+      "reasoning_tokens": 64,
+      "max_context_pct": 65.38628472222223,
+      "wall_duration_ms": 3009
+    },
+    {
+      "root_trace_id": "trc_1a25531a0c3_2b3b9fcdfb0e",
+      "provider_uri": "provider://llm/custom/qa-openrouter",
+      "model_id": "openai/gpt-4o-mini",
+      "status": "completed",
+      "total_spans": 5,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 1,
+      "error_count": 0,
+      "tokens_in": 11953,
+      "tokens_out": 29,
+      "cached_tokens": 5760,
+      "reasoning_tokens": 0,
+      "max_context_pct": 47.800925925925924,
+      "wall_duration_ms": 3759
+    },
+    {
+      "root_trace_id": "trc_1a25531af86_58da543d23df",
+      "provider_uri": "provider://llm/custom/qa-deepseek-chat",
+      "model_id": "deepseek-chat",
+      "status": "completed",
+      "total_spans": 7,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 1,
+      "error_count": 2,
+      "tokens_in": 15813,
+      "tokens_out": 31,
+      "cached_tokens": 10624,
+      "reasoning_tokens": 0,
+      "max_context_pct": 47.800925925925924,
+      "wall_duration_ms": 3465
+    },
+    {
+      "root_trace_id": "trc_1a25531bd2b_c0405e67957c",
+      "provider_uri": "provider://llm/custom/qa-script-codec",
+      "model_id": "deepseek-chat",
+      "status": "completed",
+      "total_spans": 5,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 1,
+      "error_count": 0,
+      "tokens_in": 17199,
+      "tokens_out": 85,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "max_context_pct": 58.138020833333336,
+      "wall_duration_ms": 1864
+    },
+    {
+      "root_trace_id": "trc_1a25531c497_af767c3a78ae",
+      "provider_uri": "provider://llm/apiyi-qa/gpt-4.1",
+      "model_id": "gpt-4.1",
+      "status": "completed",
+      "total_spans": 137,
+      "agent_runs": 0,
+      "mutation_count": 24,
+      "tool_calls": 66,
+      "error_count": 10,
+      "tokens_in": 1403626,
+      "tokens_out": 39760,
+      "cached_tokens": 1181824,
+      "reasoning_tokens": 0,
+      "max_context_pct": 100.0,
+      "wall_duration_ms": 413727
+    },
+    {
+      "root_trace_id": "trc_1a2553814cb_938585fbce76",
+      "provider_uri": "provider://llm/custom/qa-gemini-native",
+      "model_id": "gemini-3.5-flash-lite",
+      "status": "completed",
+      "total_spans": 24,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 12,
+      "error_count": 1,
+      "tokens_in": 116093,
+      "tokens_out": 2186,
+      "cached_tokens": 68331,
+      "reasoning_tokens": 0,
+      "max_context_pct": 82.83420138888889,
+      "wall_duration_ms": 135843
+    },
+    {
+      "root_trace_id": "trc_1a2553a2774_4bc942ccc0d2",
+      "provider_uri": "provider://llm/custom/qa-deepseek-chat",
+      "model_id": "deepseek-chat",
+      "status": "completed",
+      "total_spans": 14,
+      "agent_runs": 0,
+      "mutation_count": 0,
+      "tool_calls": 5,
+      "error_count": 0,
+      "tokens_in": 61144,
+      "tokens_out": 2772,
+      "cached_tokens": 45952,
+      "reasoning_tokens": 0,
+      "max_context_pct": 100.0,
+      "wall_duration_ms": 84839
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-classic-shell-cortex-long-horizon.png",
+      "caption": "Classic Shell — Long-Horizon Cortex Omnibar, Rotor Task Checklist & Inline AIGC Card"
+    },
+    {
+      "file": "02-evolved-aurora-finops-sdui.png",
+      "caption": "Evolved Custom SDUI Dashboard (ui://biz/aurora_finops + Sandboxed SVG Risk Gauge)"
+    },
+    {
+      "file": "03-cortex-flight-recorder-long-horizon.png",
+      "caption": "Cortex Flight Recorder — Multi-Step Long-Horizon Traces, Compaction & Subagent Spans"
+    },
+    {
+      "file": "04-webos-desktop-shell-parity.png",
+      "caption": "WebOS Desktop Shell — Dual-Shell Parity & Windowed ui://biz/aurora_finops"
+    }
+  ]
+}

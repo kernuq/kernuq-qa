@@ -1,0 +1,117 @@
+{
+  "run_id": "20261208-145500-cortex-7701-stability-and-aigc",
+  "campaign": "7701 Aggregated Supply Hub Forensic Diagnosis, Multi-Step Tool Stability & End-to-End AIGC Image Synthesis",
+  "timestamp_utc": "2026-12-08T06:58:00Z",
+  "overall_status": "PASS",
+  "baseline_forensics_7701": {
+    "hub_uri": "provider://hub/custom-gateway-apiyi",
+    "discovered_models": 252,
+    "turns_audited": 5,
+    "total_spans_audited": 67,
+    "baseline_defects": [
+      {
+        "trace_id": "trc_1a254318df5_8be92c253bba",
+        "turn": 2,
+        "model": "chat-latest",
+        "issue": "Premature give-up after 1 tool call (kernel_introspect): Cortex lacked native generate_image tool"
+      },
+      {
+        "trace_id": "trc_1a254328643_e5da8030c2ab",
+        "turn": 3,
+        "model": "chat-latest",
+        "tool_calls": 4,
+        "tool_errors": 2,
+        "error_rate_pct": 50.0,
+        "issue": "manage_llm_providers(get, provider://aigc/auto/image-gen) -> ERR_NOT_FOUND; L0_ONESHOT spawn_and_run bound to provider://aigc/* hit /chat/completions -> HTTP 400"
+      },
+      {
+        "trace_id": "trc_1a254334713_951257d37187",
+        "turn": 4,
+        "model": "chat-latest",
+        "tool_calls": 14,
+        "tool_errors": 4,
+        "error_rate_pct": 28.6,
+        "tokens_in": 196940,
+        "issue": "3x ERR_NOT_FOUND on get; 217 KiB hub_list/save payloads; custom_script save lacked Hub Vault inheritance (has_key=false); prematurely truncated at maxCortexToolSteps=10"
+      },
+      {
+        "trace_id": "trc_1a25434978a_872f2ae5bdc7",
+        "turn": 5,
+        "model": "claude-sonnet-5-5",
+        "status": "failed",
+        "issue": "Crashed on LLM Step #6 with HTTP 400: FitContext evicted HistoryWindow[0] user anchor + split tool_calls/tool pair; empty assistant text serialized as \"\" instead of null; zero mid-turn LLM failover"
+      }
+    ]
+  },
+  "bugfixes_closed": [
+    "BUG-031",
+    "BUG-032",
+    "BUG-033",
+    "BUG-034",
+    "BUG-035"
+  ],
+  "automated_gates": {
+    "verify_notes": "PASS (82 notes verified)",
+    "verify_oss_boundary": "PASS",
+    "verify_bilingual_docs": "PASS",
+    "frontend_i18n_check": "PASS (0 hardcoded display strings)",
+    "frontend_unit_tests": "PASS (50 pass, 0 fail)",
+    "frontend_bundle_build": "PASS (web/console_bundle.bin 1278.5 KB)",
+    "go_race_packages": "PASS (11 packages: provider, catalogs, prompts, protocols, i18n, loop, admin, drivers/builtin, mcpserver, transport, kernuqcli)"
+  },
+  "live_sandbox_regression_17701": [
+    {
+      "id": "LIVE-01",
+      "title": "Unified 4-Layer manage_llm_providers(get) & Modality Re-Fusion (252 Models)",
+      "status": "PASS",
+      "tool_error_rate_pct": 0.0,
+      "highlights": "Resolved slot (provider://aigc/auto/image-gen), hub (provider://hub/custom-gateway-apiyi), concrete AIGC model (doubao-seedream-5-5-261028), and claude-sonnet-5-5 (200,000 context window) with 0 ERR_NOT_FOUND"
+    },
+    {
+      "id": "LIVE-02",
+      "trace_id": "trc_1a2546e81c1_933b60cf0978",
+      "title": "Replay Turn 2 (chat-latest): Direct Cortex Self-Portrait via generate_image",
+      "status": "PASS",
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "duration_ms": 41194,
+      "artifact": {
+        "name": "kernuq-2fcfbceb.png",
+        "mime": "image/png",
+        "bytes": 6142251,
+        "vfs_uri": "vfs://local/generated/20261208/kernuq-2fcfbceb.png",
+        "screenshot": "screenshots/01-live02-cortex-self-portrait-seedream-2k.png"
+      }
+    },
+    {
+      "id": "LIVE-03",
+      "trace_id": "trc_1a2546f22e2_5287832cc1a1",
+      "title": "Replay Turn 5 (claude-sonnet-5-5): 5-Tool Multi-Step Inspection + 2K Image Synthesis",
+      "status": "PASS",
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "duration_ms": 127678,
+      "artifact": {
+        "name": "kernuq-f0fcf0f5.png",
+        "mime": "image/png",
+        "bytes": 5872823,
+        "vfs_uri": "vfs://local/generated/20261208/kernuq-f0fcf0f5.png",
+        "screenshot": "screenshots/02-live03-claude-sonnet-5-5-multistep-copper-rotor.png"
+      }
+    },
+    {
+      "id": "LIVE-04",
+      "session_uri": "org://biz/live/session/ag_f5b7daf3-69ac-41af-bd58-9b8265d5e3ea",
+      "title": "Replay Turn 3: L0_ONESHOT MicroAgent Bound to provider://aigc/* (agent.spawn_and_run)",
+      "status": "PASS",
+      "duration_ms": 20665,
+      "artifact": {
+        "name": "generated_image.png",
+        "mime": "image/png",
+        "bytes": 5216052,
+        "vfs_uri": "vfs://local/generated/20261208/generated-imagepng-8a900176.png",
+        "screenshot": "screenshots/03-live04-l0-microagent-aigc-emblem.png"
+      }
+    }
+  ]
+}

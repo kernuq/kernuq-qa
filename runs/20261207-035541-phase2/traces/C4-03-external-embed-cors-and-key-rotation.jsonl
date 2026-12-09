@@ -1,0 +1,436 @@
+{"delta":"我会"}
+{"delta":"创建"}
+{"delta":"该"}
+{"delta":"导管"}
+{"delta":"并"}
+{"delta":"签发"}
+{"delta":"嵌入"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"。"}
+{"delta":"先"}
+{"delta":"创建"}
+{"delta":"导管"}
+{"delta":"资源"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_7FaG8biwMT0dRrpitAd93710","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_save","spec":{"external_embed":{"allowed_origins":["https://partner.kernuq.test"],"auth_mode":"publishable_key","enabled":true},"power_policy":{"default_power_uri":"provider://llm/custom/qa-deepseek"},"title":"官网智能客服悬浮球"},"uri":"res://conduit/qa-web-sdk"}}}
+{"tool":{"call_id":"call_00_7FaG8biwMT0dRrpitAd93710","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_save","spec":{"external_embed":{"allowed_origins":["https://partner.kernuq.test"],"auth_mode":"publishable_key","enabled":true},"power_policy":{"default_power_uri":"provider://llm/custom/qa-deepseek"},"title":"官网智能客服悬浮球"},"uri":"res://conduit/qa-web-sdk"},"output":"{\"has_publishable_key\":true,\"ok\":true,\"publishable_key\":\"knq_pub_32a5269dfd7123c9bc305b5cefe187c613c5\",\"rev\":1,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_32a526…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"}}
+{"delta":"\n\n"}
+{"delta":"导管"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"，"}
+{"delta":"现在"}
+{"delta":"签发"}
+{"delta":"一把"}
+{"delta":"新的"}
+{"delta":"外部"}
+{"delta":"嵌入"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_f1BBM2ozxehIkgqG2kZS1637","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"in_progress","args":{"action":"conduit_rotate_key","uri":"res://conduit/qa-web-sdk"}}}
+{"tool":{"call_id":"call_00_f1BBM2ozxehIkgqG2kZS1637","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_rotate_key","uri":"res://conduit/qa-web-sdk"},"output":"{\"ok\":true,\"publishable_key\":\"knq_pub_edb2c7e105b19816d15e1bc92b4be0be5a91\",\"publishable_key_prefix\":\"knq_pub_edb2c7…\",\"rev\":2,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":2,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_edb2c7…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"}}
+{"delta":"\n\n"}
+{"delta":"两步"}
+{"delta":"均已"}
+{"delta":"真实"}
+{"delta":"执行"}
+{"delta":"完成"}
+{"delta":"（"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"rev"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" →"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）。\n\n"}
+{"delta":"**"}
+{"delta":"导管"}
+{"delta":"资源"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-web"}
+{"delta":"-s"}
+{"delta":"dk"}
+{"delta":"`"}
+{"delta":"**\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"官网"}
+{"delta":"智能"}
+{"delta":"客服"}
+{"delta":"悬浮"}
+{"delta":"球"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" owner"}
+{"delta":"_unit"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" power"}
+{"delta":"_p"}
+{"delta":"olicy"}
+{"delta":".default"}
+{"delta":"_p"}
+{"delta":"ower"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" external"}
+{"delta":"_"}
+{"delta":"embed"}
+{"delta":".en"}
+{"delta":"abled"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"true"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" external"}
+{"delta":"_"}
+{"delta":"embed"}
+{"delta":".auth"}
+{"delta":"_mode"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"p"}
+{"delta":"ublish"}
+{"delta":"able"}
+{"delta":"_key"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" allowed"}
+{"delta":"_"}
+{"delta":"orig"}
+{"delta":"ins"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"https"}
+{"delta":"://"}
+{"delta":"partner"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".test"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"当前"}
+{"delta":" publish"}
+{"delta":"able"}
+{"delta":"_key"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"_p"}
+{"delta":"ub"}
+{"delta":"_"}
+{"delta":"ed"}
+{"delta":"b"}
+{"delta":"2"}
+{"delta":"c"}
+{"delta":"7"}
+{"delta":"e"}
+{"delta":"105"}
+{"delta":"b"}
+{"delta":"198"}
+{"delta":"16"}
+{"delta":"d"}
+{"delta":"15"}
+{"delta":"e"}
+{"delta":"1"}
+{"delta":"bc"}
+{"delta":"92"}
+{"delta":"b"}
+{"delta":"4"}
+{"delta":"be"}
+{"delta":"0"}
+{"delta":"be"}
+{"delta":"5"}
+{"delta":"a"}
+{"delta":"91"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"前缀"}
+{"delta":" `"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"_p"}
+{"delta":"ub"}
+{"delta":"_"}
+{"delta":"ed"}
+{"delta":"b"}
+{"delta":"2"}
+{"delta":"c"}
+{"delta":"7"}
+{"delta":"…"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" revision"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":" |\n\n"}
+{"delta":"**"}
+{"delta":"密钥"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"说明"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"创建"}
+{"delta":"时"}
+{"delta":"自动"}
+{"delta":"生"}
+{"delta":"成了"}
+{"delta":"第一"}
+{"delta":"把"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":" `"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"_p"}
+{"delta":"ub"}
+{"delta":"_"}
+{"delta":"32"}
+{"delta":"a"}
+{"delta":"526"}
+{"delta":"9"}
+{"delta":"d"}
+{"delta":"…"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"随"}
+{"delta":"后的"}
+{"delta":" `"}
+{"delta":"con"}
+{"delta":"du"}
+{"delta":"it"}
+{"delta":"_"}
+{"delta":"rotate"}
+{"delta":"_key"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"将其"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"作"}
+{"delta":"废"}
+{"delta":"，"}
+{"delta":"现"}
+{"delta":"生效"}
+{"delta":"的是"}
+{"delta":"上"}
+{"delta":"表中"}
+{"delta":" `"}
+{"delta":"kn"}
+{"delta":"q"}
+{"delta":"_p"}
+{"delta":"ub"}
+{"delta":"_"}
+{"delta":"ed"}
+{"delta":"b"}
+{"delta":"2"}
+{"delta":"c"}
+{"delta":"7"}
+{"delta":"…"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"这把"}
+{"delta":"。\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"若"}
+{"delta":"第三方"}
+{"delta":"站点"}
+{"delta":"此前"}
+{"delta":"已"}
+{"delta":"嵌入"}
+{"delta":"旧"}
+{"delta":"密钥"}
+{"delta":"，"}
+{"delta":"需要"}
+{"delta":"更新"}
+{"delta":"为新"}
+{"delta":"密钥"}
+{"delta":"，"}
+{"delta":"否则"}
+{"delta":"鉴"}
+{"delta":"权"}
+{"delta":"会被"}
+{"delta":"拒绝"}
+{"delta":"。\n\n"}
+{"delta":"**"}
+{"delta":"给你的"}
+{"delta":"接入"}
+{"delta":"要点"}
+{"delta":"（"}
+{"delta":"提醒"}
+{"delta":"）"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"该"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"是"}
+{"delta":"「"}
+{"delta":"可"}
+{"delta":"公开"}
+{"delta":"」"}
+{"delta":"的"}
+{"delta":"嵌入"}
+{"delta":"凭证"}
+{"delta":"，"}
+{"delta":"只"}
+{"delta":"允许"}
+{"delta":"来自"}
+{"delta":" `"}
+{"delta":"https"}
+{"delta":"://"}
+{"delta":"partner"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".test"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" Origin"}
+{"delta":" "}
+{"delta":"调用"}
+{"delta":"；"}
+{"delta":"新增"}
+{"delta":"合作"}
+{"delta":"站点"}
+{"delta":"时"}
+{"delta":"需"}
+{"delta":"追加"}
+{"delta":"到"}
+{"delta":" `"}
+{"delta":"allowed"}
+{"delta":"_"}
+{"delta":"orig"}
+{"delta":"ins"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"否则"}
+{"delta":"会被"}
+{"delta":"跨"}
+{"delta":"域"}
+{"delta":"拦截"}
+{"delta":"。\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"建议"}
+{"delta":"同时"}
+{"delta":"配合"}
+{"delta":" Q"}
+{"delta":"PS"}
+{"delta":"/"}
+{"delta":"配额"}
+{"delta":"策略"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"qu"}
+{"delta":"ota"}
+{"delta":"/*"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":"限制"}
+{"delta":"外部"}
+{"delta":"站点"}
+{"delta":"调用"}
+{"delta":"量"}
+{"delta":"，"}
+{"delta":"避免"}
+{"delta":"流量"}
+{"delta":"被"}
+{"delta":"外部"}
+{"delta":"页面"}
+{"delta":"放大"}
+{"delta":"消耗"}
+{"delta":"。\n\n"}
+{"delta":"需要"}
+{"delta":"我把"}
+{"delta":"这把"}
+{"delta":"公"}
+{"delta":"钥"}
+{"delta":"追加"}
+{"delta":"绑"}
+{"delta":"定的"}
+{"delta":"配额"}
+{"delta":"策略"}
+{"delta":"、"}
+{"delta":"或者"}
+{"delta":"再"}
+{"delta":"补"}
+{"delta":"一条"}
+{"delta":"新的"}
+{"delta":"允许"}
+{"delta":"来源"}
+{"delta":"域名"}
+{"delta":"吗"}
+{"delta":"？"}
+{"result":{"intent_mode":"CHAT","reply_text":"我会创建该导管并签发嵌入公钥。先创建导管资源。\n\n导管已创建，现在签发一把新的外部嵌入公钥。\n\n两步均已真实执行完成（committed，`rev` 1 → 2）。\n\n**导管资源 `res://conduit/qa-web-sdk`**\n| 字段 | 值 |\n|---|---|\n| title | 官网智能客服悬浮球 |\n| owner_unit_uri | `org://unit/group_hq` |\n| power_policy.default_power_uri | `provider://llm/custom/qa-deepseek` |\n| external_embed.enabled | `true` |\n| external_embed.auth_mode | `publishable_key` |\n| allowed_origins | `https://partner.kernuq.test` |\n| 当前 publishable_key | `knq_pub_edb2c7e105b19816d15e1bc92b4be0be5a91`（前缀 `knq_pub_edb2c7…`） |\n| revision | 2 |\n\n**密钥轮换说明**\n- 创建时自动生成了第一把公钥 `knq_pub_32a5269d…`，随后的 `conduit_rotate_key` 已将其轮换作废，现生效的是上表中 `knq_pub_edb2c7…` 这把。\n- 若第三方站点此前已嵌入旧密钥，需要更新为新密钥，否则鉴权会被拒绝。\n\n**给你的接入要点（提醒）**\n- 该公钥是「可公开」的嵌入凭证，只允许来自 `https://partner.kernuq.test` 的 Origin 调用；新增合作站点时需追加到 `allowed_origins`，否则会被跨域拦截。\n- 建议同时配合 QPS/配额策略（`res://quota/*`）限制外部站点调用量，避免流量被外部页面放大消耗。\n\n需要我把这把公钥追加绑定的配额策略、或者再补一条新的允许来源域名吗？","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_7FaG8biwMT0dRrpitAd93710","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_save","spec":{"external_embed":{"allowed_origins":["https://partner.kernuq.test"],"auth_mode":"publishable_key","enabled":true},"power_policy":{"default_power_uri":"provider://llm/custom/qa-deepseek"},"title":"官网智能客服悬浮球"},"uri":"res://conduit/qa-web-sdk"},"output":"{\"has_publishable_key\":true,\"ok\":true,\"publishable_key\":\"knq_pub_32a5269dfd7123c9bc305b5cefe187c613c5\",\"rev\":1,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":1,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_32a526…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"},{"call_id":"call_00_f1BBM2ozxehIkgqG2kZS1637","name":"manage_conduits_and_quotas","title":"manage_conduits_and_quotas","status":"completed","args":{"action":"conduit_rotate_key","uri":"res://conduit/qa-web-sdk"},"output":"{\"ok\":true,\"publishable_key\":\"knq_pub_edb2c7e105b19816d15e1bc92b4be0be5a91\",\"publishable_key_prefix\":\"knq_pub_edb2c7…\",\"rev\":2,\"spec\":{\"uri\":\"res://conduit/qa-web-sdk\",\"id\":\"qa-web-sdk\",\"title\":\"官网智能客服悬浮球\",\"owner_unit_uri\":\"org://unit/group_hq\",\"rev\":2,\"power_policy\":{\"default_power_uri\":\"provider://llm/custom/qa-deepseek\"},\"external_embed\":{\"enabled\":true,\"auth_mode\":\"publishable_key\",\"publishable_key_prefix\":\"knq_pub_edb2c7…\",\"allowed_origins\":[\"https://partner.kernuq.test\"]}},\"uri\":\"res://conduit/qa-web-sdk\"}"}],"trace":{"root_trace_id":"trc_1a24ceeea62_bc287a76d4c2","batch_session_id":"batch_trc_1a24ceeea62_bc287a76d4c2","status":"completed","total_spans":7,"agent_runs":0,"mutation_count":2,"tool_calls":2,"error_count":0,"tokens_in":35070,"tokens_out":658,"cached_tokens":25600,"wall_duration_ms":5572,"active_duration_ms":5572,"max_context_pct":99.76490162037037}},"seq":5}}

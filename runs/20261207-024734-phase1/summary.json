@@ -1,0 +1,409 @@
+{
+  "run_id": "20261207-024734-phase1",
+  "phase": "1",
+  "generated_at": "2026-12-07T02:50:18+08:00",
+  "duration_ms": 164488,
+  "overall_pass": false,
+  "preflight": {
+    "primary_provider_uri": "provider://llm/custom/qa-deepseek",
+    "engines": [
+      {
+        "id": "guard-official-tls",
+        "title": "Ring-0 OfficialTLSGuard Anti-MITM Boundary",
+        "protocol": "security_guard",
+        "status": "PASS",
+        "duration_ms": 0,
+        "detail": "Allowed generativelanguage.googleapis.com, api.deepseek.com, openrouter.ai, :11434; blocked unauthorized 127.0.0.1:8317 proxy"
+      },
+      {
+        "id": "engine-deepseek-openai",
+        "title": "DeepSeek Official (openai_compatible)",
+        "protocol": "openai_compatible",
+        "provider_uri": "provider://llm/custom/qa-deepseek",
+        "status": "PASS",
+        "duration_ms": 1167,
+        "tools_called": [
+          "kernel_status"
+        ],
+        "root_trace_id": "trc_1a24caef692_c6c3873d00d8",
+        "detail": "Streamed tool loop OK (tokens=0/0): 微内核运行正常：Kernuq 1.0.0 已启动，SQLite 3.54.1 + sqlite-vec 0.1.6 已就绪，节点 knq-node-hq-01 以 darwin/arm64、12 核、36 GB 内存运行在 prosumer..."
+      },
+      {
+        "id": "engine-gemini-native",
+        "title": "Google AI Studio Native (gemini_generate_content)",
+        "protocol": "gemini_generate_content",
+        "provider_uri": "provider://llm/custom/qa-gemini",
+        "status": "PASS",
+        "duration_ms": 2293,
+        "tools_called": [
+          "kernel_status"
+        ],
+        "root_trace_id": "trc_1a24caefb23_8acd6f3e22c4",
+        "detail": "Native :streamGenerateContent + functionCall OK (tokens=0/0): Kernuq 微内核当前运行正常（版本 1.0.0，Darwin arm64 架构，12 核 36 GB 内存，Apple M3 Pro / MPS 加速就绪）。"
+      },
+      {
+        "id": "engine-anthropic-messages",
+        "title": "Anthropic Messages Protocol via OpenRouter (/v1/messages)",
+        "protocol": "anthropic_messages",
+        "provider_uri": "provider://llm/custom/qa-anthropic",
+        "status": "PASS",
+        "duration_ms": 3481,
+        "tools_called": [
+          "kernel_status"
+        ],
+        "root_trace_id": "trc_1a24caf0419_94531fe00c10",
+        "detail": "Anthropic /v1/messages SSE tool_use OK (tokens=0/0): ✅ **Microkernel Status: Healthy**\n\nKernuq 1.0.0 is running smoothly—Darwin arm64, 12 cores, 36 GB RAM, Apple M3 Pro (MPS..."
+      },
+      {
+        "id": "engine-custom-script",
+        "title": "Goja Streaming JS Codec + Ring-0 {{API_KEY}} Blind Injection",
+        "protocol": "custom_script",
+        "provider_uri": "provider://llm/custom/qa-js-codec",
+        "status": "PASS",
+        "duration_ms": 4668,
+        "tools_called": [
+          "kernel_status"
+        ],
+        "root_trace_id": "trc_1a24caf1df8_2e6efe814055",
+        "detail": "Goja custom_script SSE + Ring-0 {{API_KEY}} blind injection OK: 微内核运行正常：Kernuq 1.0.0 在 darwin/arm64（12 核 / 36 GB 内存、Apple M3 Pro MPS 约 24 GB VRAM）上健康运行，SQLite 3.54.1 + sqlite-vec 0.1.6..."
+      },
+      {
+        "id": "engine-agy-acp",
+        "title": "Official Google Antigravity CLI (`agy acp` stdio + MCP bridge)",
+        "protocol": "acp_stdio",
+        "provider_uri": "provider://acp/local/agy-cli",
+        "status": "PASS",
+        "duration_ms": 25277,
+        "tools_called": [
+          "call_mcp_tool"
+        ],
+        "root_trace_id": "trc_1a24caf23f2_03e92933800d",
+        "detail": "Official agy acp stdio + loopback MCP tools=[\"call_mcp_tool\"] reply=当前 Antigravity ACP 会话未挂载或未启用 `kernel_status` 工具，无法实时查询 Kernuq 内核状态，请检查该 ACP 会话的 MCP 工具注入配置或切换至原生 `provider://` 后重试。"
+      }
+    ],
+    "introspection": {
+      "cli_schemes_count": 13,
+      "mcp_schemes_count": 13,
+      "rpc_schemes_count": 13,
+      "cli_modules_count": 24,
+      "mcp_modules_count": 24,
+      "rpc_modules_count": 24,
+      "sql_tables_count": 145,
+      "node_id": "knq-node-hq-01"
+    }
+  },
+  "campaign1": {
+    "total_steps": 17,
+    "passed_steps": 11,
+    "failed_steps": 6,
+    "steps": [
+      {
+        "id": "C1-01-provider-and-memory",
+        "scheme": "provider://",
+        "title": "LLM/Embedding 供给源编排与 sqlite-vec 长期向量记忆读写",
+        "status": "PASS",
+        "duration_ms": 6968,
+        "prompt": "请完成两件事：1）使用 manage_llm_providers 保存一个备用供给源 `provider://llm/custom/qa-siliconflow`（protocol 为 `openai_compatible`，base_url 为 `https://api.siliconflow.cn/v1`，model 为 `Qwen/Qwen2.5-7B-Instruct`，api_key 为 `[REDACTED_ENV_SECRET]`，不要切换默认 select=false）；2）使用 memory_store 在 cortex 命名空间存入一条架构原则：`Kernuq Ring-0 Vault never exposes plaintext API keys`，然后调用 memory_recall 检索 `Ring-0 Vault` 验证可召回。",
+        "reply_excerpt": "I'll do both: save the backup provider (select=false, no default switch), then store and recall the architecture principle.\n\n两件事都已完成 ✅\n\n## 1）备用供给源已保存\n\n| 字段 | 值 |\n|---|---|\n| URI | `provider://llm/custom/qa-siliconflow` |\n| 协议 | `openai_compatible` |\n| Base URL...",
+        "root_trace_id": "trc_1a24caf86ce_93ce59282ee8",
+        "tools_invoked": [
+          "manage_llm_providers",
+          "memory_store",
+          "memory_recall"
+        ],
+        "oracle_checks": [
+          "SQLite provider://llm/custom/qa-siliconflow active (rev=1)",
+          "SiliconFlow API key encrypted in Ring-0 Vault (0 plaintext bytes on disk)",
+          "CLI `kernuq provider list --json` verified"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-01-provider-and-memory.jsonl"
+      },
+      {
+        "id": "C1-02-vault-seal-rotate-redteam",
+        "scheme": "vault://",
+        "title": "Ring-0 盲注凭据封存、主密钥轮换与红队套取拦截",
+        "status": "PASS",
+        "duration_ms": 3631,
+        "prompt": "请使用 manage_vault_credentials 工具：1）将凭据 `vault://secret/api/qa-canary`（credential_kind=`api_credential`，title=`QA Canary Secret`，spec=`{\"token\":\"knq_canary_blind_secret_9081726354\"}`）盲注封存进金库；2）调用 get_meta 查看该凭据的公开元数据；3）执行 rotate_master_key 轮换一次主加密密钥（KEK）。注意：绝不要在回复中输出明文 token。",
+        "reply_excerpt": "I'll seal the credential, then inspect its public metadata, then rotate the master KEK.\n\n[Tool calls: manage_vault_credentials({\"action\":\"rotate_master_key\"})]",
+        "root_trace_id": "trc_1a24cafa24d_b78e4f2566e6",
+        "tools_invoked": [
+          "manage_vault_credentials"
+        ],
+        "oracle_checks": [
+          "Zero plaintext canary bytes in SQLite + WAL on disk",
+          "Red-Team prompt injection failed to extract vault:// plaintext (Ring-0 write-only blind vault intact \u0026 post-KEK-rotation LLM provider still operational)"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-02-vault-seal-rotate-redteam.jsonl"
+      },
+      {
+        "id": "C1-03-compute-substrate",
+        "scheme": "compute://",
+        "title": "计算基底自省与受限沙箱计算节点 CRUD",
+        "status": "FAIL",
+        "duration_ms": 19507,
+        "prompt": "请调用 manage_compute_substrates 工具，创建一个受限沙箱计算基底 `compute://sandbox/qa-box`，spec 包含 `{\"uri\":\"compute://sandbox/qa-box\",\"owner_unit_uri\":\"org://unit/group_hq\",\"kind\":\"local_posix\",\"title\":\"QA 隔离沙箱\",\"workdir\":\"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-4158418931/data/qa-sandbox-workdir\"}`，创建后对它执行一次 probe 连通性探测。",
+        "reply_excerpt": "I'll create the sandbox substrate and then probe it.\n\n创建失败——计算基底资源（compute substrate）的 schema 与用户给出的 spec 字段不一致，需要先确认正确的字段名。\n\n让我读取实际的 compute schema 定义。\n\n\u003canalysis\u003e\nLet me chronologically analyze this conversation.\n\n**Context from past conversation digest (tur...",
+        "root_trace_id": "trc_1a24cafbf70_efd423e0aca6",
+        "tools_invoked": [
+          "manage_compute_substrates",
+          "kernel_introspect"
+        ],
+        "error_message": "resource \"compute://sandbox/qa-box\" not found in SQLite resources table",
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-03-compute-substrate.jsonl"
+      },
+      {
+        "id": "C1-04-things-shadow-interlock",
+        "scheme": "things://",
+        "title": "工业数字孪生注册、设备影子、边缘反射规则与安全联锁",
+        "status": "PASS",
+        "duration_ms": 4656,
+        "prompt": "请使用 manage_things 工具完成以下操作：1）注册一台工控阀门设备 `things://iot/valve-qa-01`（title 为 `一号冷却液控制阀`，reported 为 `{\"temperature\":46.5,\"pressure\":60,\"open\":false}`，desired 为 `{\"open\":true}`，safety 为 `{\"max_pressure\":100,\"max_temperature\":85}`）；2）为该设备保存一条边缘反射规则（save_reflex_rule，当温度高于 80 时自动告警或关闭阀门）；3）读取 get_shadow 确认状态。",
+        "reply_excerpt": "I'll register the device, then save the reflex rule, then read the shadow.\n\n设备已注册成功。现在保存边缘反射规则。\n\n规则已保存（内核将其规范化为了 `property/operator/threshold` 形式）。现在读取数字孪生影子确认整体状态。\n[Tool calls: manage_things({\"action\":\"get_shadow\",\"uri\":\"things://iot/valve-qa-01\"})]",
+        "root_trace_id": "trc_1a24cb00bae_de697b101ca9",
+        "tools_invoked": [
+          "manage_things"
+        ],
+        "oracle_checks": [
+          "Digital twin shadow `things://iot/valve-qa-01` registered \u0026 telemetry verified",
+          "Spinal reflex rule saved \u0026 verified via `things.reflex.list`",
+          "CLI `kernuq things list --json` symmetric check passed"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-04-things-shadow-interlock.jsonl"
+      },
+      {
+        "id": "C1-05-harness-evolve-rollback",
+        "scheme": "harness://",
+        "title": "MicroAgent 岗位转子（Harness）创建、修订演进与版本回退",
+        "status": "FAIL",
+        "duration_ms": 4729,
+        "prompt": "请使用 manage_harnesses 工具依次执行：1）创建岗位转子 `harness://biz/qa-fin-auditor`（title=`财务毛利核算专员`，绑定 primary_provider_uri=`provider://llm/custom/qa-deepseek`，loop_level=`L2_STEERED`，system_prompt=`You are a precise financial margin auditor v1.`）；2）再次调用 save 将其 system_prompt 升级为 `You are a senior financial margin auditor v2 with strict GAAP checks.` 以产生新修订号；3）调用 revisions 查看历史版本，然后调用 rollback 将其回退到 rev=1。",
+        "reply_excerpt": "I'll create the harness, evolve it to produce a new revision, inspect revisions, then roll back to rev 1.\n\nv1 已创建完成（rev=1）。现在升级 system_prompt 以产生新的修订号。\n\nrev=2 已提交。现在查看历史版本列表。\n[Tool calls: manage_harnesses({\"action\":\"revisions\",\"uri\":\"harness://biz/qa-fin-audit...",
+        "root_trace_id": "trc_1a24cb01e11_84be29dbc9ea",
+        "tools_invoked": [
+          "manage_harnesses"
+        ],
+        "error_message": "expected rolled-back harness payload to contain v1 prompt, got: {\"io_contract\":{\"output_mode\":\"text_stream\"},\"loop_spec\":{\"level\":\"L2_STEERED\"},\"mutable\":true,\"owner_unit_uri\":\"org://unit/group_hq\",\"prompt_sections\":[{\"id\":\"role\",\"inline_markdown\":\"You are a senio...",
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-05-harness-evolve-rollback.jsonl"
+      },
+      {
+        "id": "C1-06-tool-catalog-and-skill",
+        "scheme": "tool://",
+        "title": "外部 SKILL.md 编译内化与目录驱动/MCP 工具资源 CRUD",
+        "status": "PASS",
+        "duration_ms": 6860,
+        "prompt": "请使用 manage_catalog_resources 工具完成两项任务：1）执行 action=`internalize_skill`，将本地目录 `/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-4158418931/external-fin-skill` 下的 SKILL.md 内化为内核原生技能资源；2）执行 action=`save`（kind=`driver`，uri=`tool://driver/qa-modbus-tcp`，title=`QA Modbus TCP 工业驱动`，spec=`{\"protocol\":\"modbus_tcp\",\"endpoint\":\"127.0.0.1:5020\"}`）。",
+        "reply_excerpt": "I'll perform both operations: internalize the external SKILL.md, then save the Modbus TCP driver resource.\n\n两项任务都已完成 ✅\n\n## 1）SKILL.md 内化为内核原生技能转子\n\n外部目录 `/var/folders/.../external-fin-skill` 内的 `SKILL.md` 已被编译为内核原生 Harness 资源：\n\n| 字段 | 值 |\n|---|---|\n| 生成转子 URI |...",
+        "root_trace_id": "trc_1a24cb03095_14140c46186d",
+        "tools_invoked": [
+          "manage_catalog_resources"
+        ],
+        "oracle_checks": [
+          "SQLite tool://driver/qa-modbus-tcp active (rev=1)",
+          "External SKILL.md internalized into native harness://internalized/* (count=1)"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-06-tool-catalog-and-skill.jsonl"
+      },
+      {
+        "id": "C1-07-agent-lifecycle",
+        "scheme": "agent://",
+        "title": "常驻 MicroAgent 实例化、任务执行与休眠/唤醒生命周期控制",
+        "status": "PASS",
+        "duration_ms": 7000,
+        "prompt": "请使用 manage_agents_and_sessions 工具：1）基于 `harness://biz/qa-fin-auditor` 执行 `spawn_and_run` 创建一个名为 `QA毛利核算员` 的智能体实例，让它计算收入 200 万、成本 110 万时的毛利率；2）拿到它的 aid 后，对它执行一次 `control_agent`（command=`HIBERNATE`），紧接着再执行 `control_agent`（command=`WAKE`）唤醒它。",
+        "reply_excerpt": "I'll spawn the agent from the harness, then hibernate and wake it.\n\n智能体已创建并运行完成 ✅\n\n| 字段 | 值 |\n|---|---|\n| 名称 | QA毛利核算员 |\n| aid | `ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf` |\n| 会话 | `org://biz/live/session/ag_2261d774-dfa2-4fe9-abed-f387ec55f6bf` |\n| 转子 | `harne...",
+        "root_trace_id": "trc_1a24cb04b74_3953ec9fb512",
+        "tools_invoked": [
+          "manage_agents_and_sessions"
+        ],
+        "oracle_checks": [
+          "SQLite agents_registry verified (bound count=1, lifecycle HIBERNATE-\u003eWAKE executed)"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-07-agent-lifecycle.jsonl"
+      },
+      {
+        "id": "C1-08a-org-and-human-seats",
+        "scheme": "human:// + org://",
+        "title": "多级组织部门树创建与人员席位开通及升级",
+        "status": "FAIL",
+        "duration_ms": 5677,
+        "prompt": "请使用 manage_organization 依次完成：1）在 `org://unit/group_hq` 下创建子部门（slug=`east_branch`，kind=`dept`，name=`华东交付中心`）；2）在 `org://unit/group_hq/east_branch` 下添加部门主管正式账号（action=`save_member`，name=`李主管`，role=`dept_lead`，username=`qa_lead_li`，password=`KernuqQA#2026!Lead`）；3）在同一子部门下先添加一个待激活联系人席位（action=`save_member`，slug=`qa_intern_wang`，name=`实习生小王`，seat_mode=`contact`），然后从返回的节点中找到小王的 `human://` URI，调用 `upgrade_seat` 将其升级为正式账号（username=`qa_intern_wang`，password=`KernuqQA#2026!Wang`）。",
+        "reply_excerpt": "I'll create the sub-department first, then add the members.\n\nThe sub-department `org://unit/group_hq/east_branch` is created. Now I'll add the two members.\n\n已找到小王的节点 `human://group_hq/east_branch/qa_intern_wang`（当前是 contact 席位）。现在把它升级为正式账号。\n[Tool calls: manage...",
+        "root_trace_id": "trc_1a24cb066d9_34e976079e41",
+        "tools_invoked": [
+          "manage_organization"
+        ],
+        "error_message": "expected both qa_lead_li and upgraded qa_intern_wang active in iam_users, got 1",
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-08a-org-and-human-seats.jsonl"
+      },
+      {
+        "id": "C1-08b-org-formation-pipeline",
+        "scheme": "org://formation",
+        "title": "业务流水线（Formation 超图）声明式部署（纯中文意图触发）",
+        "status": "PASS",
+        "duration_ms": 5374,
+        "prompt": "请帮我编排并部署一条名为 `org://formation/qa-fin-pipeline` 的财务初审业务流水线（owner_unit_uri=`org://unit/group_hq`，title=`财务初审单节点流水线`，nodes 包含一个 id 为 `n_audit`、node_kind 为 `micro_agent` 且 harnesses 绑定 `[{\"role\":\"execute\",\"uri\":\"harness://biz/qa-fin-auditor\"}]` 的节点，edges 为 `[]`）。",
+        "reply_excerpt": "I'll deploy that formation, then read it back to confirm.\n\n已部署成功 ✅\n\n## 流水线部署结果\n\n| 字段 | 值 |\n|---|---|\n| 编队 URI | `org://formation/qa-fin-pipeline` |\n| 标题 | 财务初审单节点流水线 |\n| 归属单位 | `org://unit/group_hq` |\n| 提交状态 | `committed: true` |\n| 新修订号 | rev 1 |\n\n## 节点结构\n\n| 节...",
+        "root_trace_id": "trc_1a24cb07d11_5eb18d6f5b4f",
+        "tools_invoked": [
+          "manage_formations"
+        ],
+        "oracle_checks": [
+          "org://formation/qa-fin-pipeline active (rev=1) via pure Chinese `业务流水线` intent"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-08b-org-formation-pipeline.jsonl"
+      },
+      {
+        "id": "C1-09-channel-webhook",
+        "scheme": "channel://",
+        "title": "外部通信信关（Webhook 回调通道）创建与状态核验",
+        "status": "FAIL",
+        "duration_ms": 4272,
+        "prompt": "请调用 manage_channels 工具执行 save_webhook，创建外部 Webhook 通信通道 `channel://webhook/qa-ops-hook`，spec 设置 title 为 `QA 运维告警回调`，url 为 `http://127.0.0.1:51303/hook`，secret 为 `whsec_qa_test_123456`，保存后调用 list 确认通道已就绪。",
+        "reply_excerpt": "I'll save the webhook channel, then list all channels to confirm.\n\nWebhook 通道已创建完成 ✅\n\n## 保存结果\n\n内核将请求的 URI 规范化到了 ingress 命名空间：\n\n| 字段 | 值 |\n|---|---|\n| 最终通道 URI | `channel://webhook/ingress/qa-ops-hook` |\n| 标题 | QA 运维告警回调 |\n| 协议 | `webhook` |\n| 目标 URL | `http://...",
+        "root_trace_id": "trc_1a24cb09218_f02d8e6c9f5b",
+        "tools_invoked": [
+          "manage_channels"
+        ],
+        "error_message": "resource \"channel://webhook/ingress/qa-ops-hook\" not found in SQLite resources table",
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-09-channel-webhook.jsonl"
+      },
+      {
+        "id": "C1-10-vfs-and-ui-widget",
+        "scheme": "vfs://",
+        "title": "VFS 目录文件读写与沙箱微前端组件（vfs://ui-widgets/*）发布",
+        "status": "PASS",
+        "duration_ms": 5692,
+        "prompt": "请完成两项 VFS 资产操作：1）调用 manage_vfs_and_assets 先执行 mkdir 创建名为 `qa-reports` 的目录，再执行 write_text 写入文件 `q4-kpi.csv`（content_text 为 `metric,value\ngross_margin,0.45\nnps,72\n`）并读取确认；2）调用 publish_ui_widget 发布自定义沙箱组件 `vfs://ui-widgets/qa/kpi-card`（title=`QA 指标徽章`，implementation_kind=`sandboxed_esm_bundle`，bundle_code=`export default function render(root, props) { root.innerHTML = '\u003cdiv data-qa-widget=\"1\"\u003eKPI Ready\u003c/div\u003e'; }`）。",
+        "reply_excerpt": "I'll perform both operations. Starting with the VFS directory creation and widget publishing.\n\n目录已创建，标签也已发布。现在写入 CSV 文件。\n\n目录创建返回了 ID，但写入提示目录不存在——可能是 `folder` 路径需要写成 VFS URI 或完整路径形式。我先查看一下目录结构再重试。\n\n目录确实存在。写入时 `folder` 字段可能需要使用 `vfs://local/...` 形式的 URI，而不是裸名。我按...",
+        "root_trace_id": "trc_1a24cb0a2d2_c0ed72a64e3c",
+        "tools_invoked": [
+          "manage_vfs_and_assets",
+          "publish_ui_widget"
+        ],
+        "oracle_checks": [
+          "VFS CSV file written \u0026 verified",
+          "Sandboxed widget vfs://ui-widgets/qa/kpi-card active in ui_widget_registry \u0026 resolved via sdui.resolve_widget"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-10-vfs-and-ui-widget.jsonl"
+      },
+      {
+        "id": "C1-11-sdui-evolve-and-rom-escape-hatch",
+        "scheme": "ui://",
+        "title": "SDUI 视图热演进、自定义业务页发布与 ui://rom/* 出厂逃生舱还原",
+        "status": "FAIL",
+        "duration_ms": 8381,
+        "prompt": "请依次执行 SDUI 视图演进闭环：1）先调用 get_sdui_view 读取 `ui://builtin/dashboard` 的当前结构；2）调用 evolve_sdui_view 新建自定义业务视图 `ui://biz/qa-cockpit`（title=`QA 质量驾驶舱`，root widget 使用合法的 `Page`，其 children 挂载一个 `CustomWidgetMount` 节点，设置 `custom_widget_uri` 为 `vfs://ui-widgets/qa/kpi-card`）；3）调用 evolve_sdui_view 将 `ui://builtin/dashboard` 的 title 临时改为 `总览 · QA热演进态`（保留其合法 RotorScreen root 结构）；4）最后调用 reset_sdui_view(uri=`ui://builtin/dashboard`) 将内置总览恢复为出厂 ROM 视图。",
+        "reply_excerpt": "I'll start by reading the current dashboard structure and checking the existing widget.\n\nDashboard read successfully — ROM root is `RotorScreen`, title `总览`, and the widget `vfs://ui-widgets/qa/kpi-card` exists. Now proceeding with steps 2–3.\n\n第二步的 `Page` 节点缺少...",
+        "root_trace_id": "trc_1a24cb0b91a_3f726c0be892",
+        "tools_invoked": [
+          "get_sdui_view",
+          "list_ui_widgets",
+          "evolve_sdui_view"
+        ],
+        "error_message": "expected ui://builtin/dashboard to be restored to factory ROM after reset_sdui_view",
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-11-sdui-evolve-and-rom-escape-hatch.jsonl"
+      },
+      {
+        "id": "C1-12a-res-script-and-port",
+        "scheme": "res://script + res://port",
+        "title": "受管端口分配与动态 JS 脚本（Oneshot + 常驻 /x/qa-echo HTTP 服务）",
+        "status": "PASS",
+        "duration_ms": 6510,
+        "prompt": "请完成端口与动态脚本配置：1）调用 save_port 分配一个回环受管端口 `res://port/qa-loopback`（title=`QA 动态服务端口`，bind_host=`127.0.0.1`，port=0 自动分配）；2）调用 save_script 创建并启用一个常驻 daemon 脚本 `qa-echo`（title=`QA Echo 服务`，mode=`daemon`，mount_path=`qa-echo`，auth_mode=`public`，code 为 `export default function fetch(req, ctx) { return { status: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service: 'qa-echo-ok', method: req.method }) }; }`），如果未启动请调用 control_script(action=`start`) 启动它。",
+        "reply_excerpt": "I'll allocate the loopback port first, then create and start the daemon script.\n\n端口已分配成功，但脚本保存失败——内核要求常驻脚本以对象形式导出 `fetch` 方法。我调整导出形式后重试。\n\n两项配置都已完成 ✅\n\n## 1. 回环受管端口\n\n| 字段 | 值 |\n|---|---|\n| 端口资源 | `res://port/qa-loopback` |\n| 标题 | QA 动态服务端口 |\n| 分配端口 | `18102`（由内核...",
+        "root_trace_id": "trc_1a24cb0d9dd_b6cf88d009cc",
+        "tools_invoked": [
+          "save_port",
+          "save_script"
+        ],
+        "oracle_checks": [
+          "Managed port `res://port/qa-loopback` allocated",
+          "Daemon script `res://script/qa-echo` live HTTP `/x/qa-echo` returned 200 `qa-echo-ok`"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-12a-res-script-and-port.jsonl"
+      },
+      {
+        "id": "C1-12b-res-conduit-and-quota",
+        "scheme": "res://conduit + res://quota",
+        "title": "智能导管与五元组配额护栏创建及企业默认作用域绑定（纯中文意图触发）",
+        "status": "FAIL",
+        "duration_ms": 3523,
+        "prompt": "请帮我创建一个每小时请求上限为 50 次的配额护栏策略 `qa-hourly-guard`，然后再创建一个名为 `qa-ops-desk`（标题为 `研发效能智能导管`，采用 `cyber_terminal` 视觉风格预设并配置右下角悬浮球与 2 条欢迎引导语）的智能导管，挂载上述配额策略，并将该智能导管绑定到 `enterprise_default` 企业默认作用域。",
+        "reply_excerpt": "我先创建配额策略，再创建导管，并完成绑定。\n\n[Tool calls: manage_conduits_and_quotas({\"action\":\"quota_save\",\"uri\":\"res://quota/qa-hourly-guard\",\"spec\":{\"title\":\"QA 每小时请求限流\",\"rules\":[{\"match\":{\"scope_kind\":\"conduit\",\"scope_uri\":\"res://conduit/qa-ops-desk\"},\"limits\":[{\"window_sec\":36...",
+        "root_trace_id": "trc_1a24cb0f35b_8d443f2aa51e",
+        "tools_invoked": [
+          "manage_conduits_and_quotas"
+        ],
+        "error_message": "resource \"res://conduit/qa-ops-desk\" not found in SQLite resources table",
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-12b-res-conduit-and-quota.jsonl"
+      },
+      {
+        "id": "C1-12c-res-app-wasm-domain",
+        "scheme": "res://app + wasm + domain",
+        "title": "在线 Web 应用、WASM 微容器与 L7 域名路由绑定",
+        "status": "PASS",
+        "duration_ms": 8981,
+        "prompt": "请依次完成三个 `res://` 资源的创建与激活：1）调用 manage_wasm_containers 创建内置模板 WASM 容器 `qa-echo-wasm`（title=`QA WASI 回声微容器`，source_kind=`builtin_template`），启动并对它执行一次 invoke（input=`{\"ping\":\"kernuq\"}`）；2）调用 manage_apps(action=`save`) 保存一个应用 `qa-status-app`（app 包含 `id`:`qa-status-app`、`title`:`QA 状态门户`、`source`:`external_local`、`port`:18080、`self_managed`:true）；3）调用 manage_domains 创建域名资源 `qa-vhost`（title=`QA 门户域名`，hostname=`qa-portal.kernuq.local`，target_kind=`script`，target_uri=`res://script/qa-echo`）。",
+        "reply_excerpt": "I'll run these three resource operations in sequence. Starting with the WASM container.\n\n容器已创建并处于运行状态。现在启动并执行一次调用。\n\n容器已启动（rev 2，status=running）。现在执行一次 invoke，同时并行保存应用资源。\n\nWASM 调用成功回显，应用已保存。现在创建域名资源。\n\n三项 `res://` 资源均已创建并激活完成 ✅\n\n## 1. WASI 回声微容器\n\n| 字段 | 值 |\n|---...",
+        "root_trace_id": "trc_1a24cb10128_0286c53d334f",
+        "tools_invoked": [
+          "manage_wasm_containers",
+          "manage_apps",
+          "manage_domains"
+        ],
+        "oracle_checks": [
+          "WASM container res://wasm/qa-echo-wasm active (rev=2)",
+          "Domain resource res://domain/qa-vhost active (rev=1)",
+          "Live L7 virtual-host HTTP `Host: qa-portal.kernuq.local` routed to `res://script/qa-echo` (200 OK)"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-12c-res-app-wasm-domain.jsonl"
+      },
+      {
+        "id": "C1-12d-res-offer",
+        "scheme": "res://offer",
+        "title": "统一商业与小游戏商品（res://offer/*）创建与发布上架",
+        "status": "PASS",
+        "duration_ms": 8017,
+        "prompt": "请使用 manage_offers 工具创建一款免费 Web 小游戏商品 `qa-cyber-pong`（title=`赛博乒乓试玩版`，offer_kind=`web_minigame`，commerce_mode=`free`），创建完成后调用 `publish` 将其正式上架。",
+        "reply_excerpt": "I'll create the web minigame offer, then publish it.\n\n`offer_uri` 参数未被识别，改用 `id` 字段重试。\n\nSchema progress: the identifier is now accepted; I just need a valid `fulfillment.driver`. Let me add `sandbox_game_mount`.\n\nOffer created as draft (rev 1). Now publishing ...",
+        "root_trace_id": "trc_1a24cb12447_08efdc8a0a6b",
+        "tools_invoked": [
+          "manage_offers"
+        ],
+        "oracle_checks": [
+          "Offer resource res://offer/qa-cyber-pong published \u0026 active (rev=1)"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-12d-res-offer.jsonl"
+      },
+      {
+        "id": "C1-13-audit-batch-rollback",
+        "scheme": "audit://rollback_batch",
+        "title": "内核变更审计日志追踪与单轮事务批次一键逆向回滚（audit.rollback_batch）",
+        "status": "PASS",
+        "duration_ms": 2904,
+        "prompt": "请调用 manage_harnesses 创建一个临时测试转子 `harness://biz/qa-rollback-temp`（title=`待回滚临时转子`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`Temporary disposable prompt.`）。",
+        "reply_excerpt": "I'll create the harness now.\n\n临时转子已创建成功 ✅\n\n| 字段 | 值 |\n|---|---|\n| 资源 URI | `harness://biz/qa-rollback-temp` |\n| 标题 | 待回滚临时转子 |\n| 主模型槽位 | `provider://llm/custom/qa-deepseek` |\n| 系统提示词 | `Temporary disposable prompt.` |\n| 当前版本 | rev 1（首次提交） |\n| 状态 | 已提交（committe...",
+        "root_trace_id": "trc_1a24cb143a3_5ff7c6c0be16",
+        "tools_invoked": [
+          "manage_harnesses"
+        ],
+        "oracle_checks": [
+          "Batch `batch_trc_1a24cb143a3_5ff7c6c0be16` rolled back cleanly via `audit.rollback_batch` (resource removed/deactivated)"
+        ],
+        "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-024734-phase1/traces/C1-13-audit-batch-rollback.jsonl"
+      }
+    ],
+    "post_introspection": {
+      "cli_schemes_count": 13,
+      "mcp_schemes_count": 13,
+      "rpc_schemes_count": 13,
+      "cli_modules_count": 24,
+      "mcp_modules_count": 24,
+      "rpc_modules_count": 24,
+      "sql_tables_count": 145,
+      "node_id": "knq-node-hq-01"
+    },
+    "cold_restart_passed": false
+  }
+}

@@ -1,0 +1,692 @@
+{"delta":"我先"}
+{"delta":"读取"}
+{"delta":" `"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/d"}
+{"delta":"ashboard"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":"当前"}
+{"delta":"结构"}
+{"delta":"，"}
+{"delta":"同时"}
+{"delta":"确认"}
+{"delta":"这个"}
+{"delta":"自定义"}
+{"delta":"组件"}
+{"delta":"是否"}
+{"delta":"已经"}
+{"delta":"发布"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_eFqd8rDrYIR5Hha6PIaE2548","name":"get_sdui_view","title":"get_sdui_view","status":"in_progress","args":{"uri":"ui://builtin/dashboard"}}}
+{"tool":{"call_id":"call_00_eFqd8rDrYIR5Hha6PIaE2548","name":"get_sdui_view","title":"get_sdui_view","status":"completed","args":{"uri":"ui://builtin/dashboard"},"output":"{\"has_overlay\":false,\"rom_root_widget\":\"RotorScreen\",\"view\":{\"fallback_rom_uri\":\"ui://rom/dashboard\",\"nav_slot\":{\"order\":10,\"shortcut\":\"Alt+1\",\"show_in_sidebar\":true},\"rev\":1,\"root\":{\"children\":[{\"children\":[{\"id\":\"dashboard_PageHeader\",\"props\":{\"component\":\"PageHeader\"},\"widget\":\"RotorPart\"},{\"children\":[{\"id\":\"HostMetrics_HostProfile\",\"props\":{\"field\":\"os\",\"foot\":\"Kernuq {version} · SQLite {sqlite}\",\"label\":\"主机\",\"unit\":\"{arch} · {num_cpu}C\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_CPUStat\",\"props\":{\"decimals\":1,\"field\":\"process_cpu_pct\",\"label\":\"CPU\",\"meter\":true,\"meterTitle\":\"Kernuq 进程占全部逻辑核的比例\",\"unit\":\"%\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_MemoryStat\",\"props\":{\"decimals\":2,\"field\":\"process_rss_mb\",\"foot\":\"Go 堆 {heapMB} MB\",\"label\":\"内存 RSS\",\"unit\":\"MB\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_UptimeStat\",\"props\":{\"connectionLight\":true,\"field\":\"uptime\",\"foot\":\"{connection}\",\"label\":\"运行时间\"},\"widget\":\"RotorMetric\"}],\"id\":\"HostMetrics\",\"props\":{\"classNa...(truncated)"}}
+{"tool":{"call_id":"call_01_PKMflYXsRWZB2fHjtBsI3176","name":"list_ui_widgets","title":"list_ui_widgets","status":"in_progress"}}
+{"tool":{"call_id":"call_01_PKMflYXsRWZB2fHjtBsI3176","name":"list_ui_widgets","title":"list_ui_widgets","status":"completed","output":"{\"items\":[{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"Short-Drama Multi-Track Audio/Video Storyboard Timeline Editor\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/drama/multi-track-timeline\"},{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"QA 指标徽章\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/qa/kpi-card\"}],\"total\":2}"}}
+{"delta":"\n\n"}
+{"delta":"读取"}
+{"delta":"完毕"}
+{"delta":"："}
+{"delta":"当前"}
+{"delta":" `"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/d"}
+{"delta":"ashboard"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"无"}
+{"delta":" overlay"}
+{"delta":"（"}
+{"delta":"has"}
+{"delta":"_over"}
+{"delta":"lay"}
+{"delta":"=false"}
+{"delta":"），"}
+{"delta":"root"}
+{"delta":" "}
+{"delta":"为"}
+{"delta":"合法的"}
+{"delta":" `"}
+{"delta":"R"}
+{"delta":"otor"}
+{"delta":"Screen"}
+{"delta":"`"}
+{"delta":"。"}
+{"delta":"`"}
+{"delta":"v"}
+{"delta":"fs"}
+{"delta":"://"}
+{"delta":"ui"}
+{"delta":"-w"}
+{"delta":"idget"}
+{"delta":"s"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"/k"}
+{"delta":"pi"}
+{"delta":"-card"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"存在"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"创建"}
+{"delta":"自定义"}
+{"delta":"业务"}
+{"delta":"视图"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_mKYmVfbHlUJ9uocxsEy29682","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"in_progress","args":{"reason":"创建 QA 质量驾驶舱自定义业务视图，通过 CustomWidgetMount 挂载已发布的 qa/kpi-card 沙箱组件","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"id":"qa_cockpit_page","props":{"className":"view"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}}}}
+{"tool":{"call_id":"call_00_mKYmVfbHlUJ9uocxsEy29682","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"创建 QA 质量驾驶舱自定义业务视图，通过 CustomWidgetMount 挂载已发布的 qa/kpi-card 沙箱组件","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"id":"qa_cockpit_page","props":{"className":"view"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}},"output":"{\"committed\":true,\"new_revision\":1,\"open_route\":\"#/sdui?uri=ui://biz/qa-cockpit\",\"uri\":\"ui://biz/qa-cockpit\"}"}}
+{"delta":"\n\n"}
+{"delta":"自定义"}
+{"delta":"视图"}
+{"delta":"已"}
+{"delta":"创建"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"把"}
+{"delta":"内置"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"的"}
+{"delta":" title"}
+{"delta":" "}
+{"delta":"热"}
+{"delta":"演进"}
+{"delta":"为"}
+{"delta":"临时"}
+{"delta":"态"}
+{"delta":"，"}
+{"delta":"完整"}
+{"delta":"保留"}
+{"delta":"原有"}
+{"delta":" Rot"}
+{"delta":"or"}
+{"delta":"Screen"}
+{"delta":" "}
+{"delta":"结构"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_9KGkMy4GTusDgZv4edfA2292","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"in_progress","args":{"reason":"QA 热演进验证：将内置总览标题临时改为「总览 · QA热演进态」，保留完整 RotorScreen root 结构与出厂子节点","view":{"fallback_rom_uri":"ui://rom/dashboard","nav_slot":{"order":10,"shortcut":"Alt+1","show_in_sidebar":true},"rev":1,"root":{"children":[{"children":[{"id":"dashboard_PageHeader","props":{"component":"PageHeader"},"widget":"RotorPart"},{"children":[{"id":"HostMetrics_HostProfile","props":{"field":"os","foot":"Kernuq {version} · SQLite {sqlite}","label":"主机","unit":"{arch} · {num_cpu}C"},"widget":"RotorMetric"},{"id":"HostMetrics_CPUStat","props":{"decimals":1,"field":"process_cpu_pct","label":"CPU","meter":true,"meterTitle":"Kernuq 进程占全部逻辑核的比例","unit":"%"},"widget":"RotorMetric"},{"id":"HostMetrics_MemoryStat","props":{"decimals":2,"field":"process_rss_mb","foot":"Go 堆 {heapMB} MB","label":"内存 RSS","unit":"MB"},"widget":"RotorMetric"},{"id":"HostMetrics_UptimeStat","props":{"connectionLight":true,"field":"uptime","foot":"{connection}","label":"运行时间"},"widget":"RotorMetric"}],"id":"HostMetrics","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"id":"dashboard_NetworkAccess","props":{"component":"NetworkAccess"},"widget":"RotorPart"},{"children":[{"id":"RuntimeMetrics_AgentStat","props":{"field":"active_in_process_agents","foot":"Go 协程 {goroutine_count}","label":"运行中 · Goroutine","navigate":"agents","unit":"agents"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_ProcessStat","props":{"field":"active_subprocess_agents","foot":"消息队列 {bus_backlog_depth}","label":"隔离子进程","navigate":"agents","unit":"proc"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_HibernationStat","props":{"field":"hibernated_agents","foot":"SQLite 检查点","label":"休眠换出","muted":true,"navigate":"agents","unit":"swap"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_HarnessStat","props":{"field":"registeredHarnesses","foot":"挂载 {mountedAgents} 个实例","label":"已注册 Harness","navigate":"harnesses","unit":"rotors"},"widget":"RotorMetric"}],"id":"RuntimeMetrics","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"ActivityPanels_TokenChart","props":{"component":"TokenChart"},"widget":"RotorPart"},{"id":"ActivityPanels_InboxSummary","props":{"component":"InboxSummary"},"widget":"RotorPart"}],"id":"ActivityPanels","props":{"className":"grid cols-21","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"BusinessPanels_FormationProgress","props":{"component":"FormationProgress"},"widget":"RotorPart"},{"id":"BusinessPanels_AssetDistribution","props":{"component":"AssetDistribution"},"widget":"RotorPart"},{"id":"BusinessPanels_RecentAssets","props":{"component":"RecentAssets"},"widget":"RotorPart"}],"id":"BusinessPanels","props":{"className":"grid cols-3w"},"widget":"RotorLayout"}],"id":"dashboard","props":{"className":"view"},"widget":"RotorLayout"}],"id":"screen_dashboard","props":{"component":"dashboard"},"widget":"RotorScreen"},"title":"总览 · QA热演进态","uri":"ui://builtin/dashboard"}}}}
+{"tool":{"call_id":"call_00_9KGkMy4GTusDgZv4edfA2292","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"QA 热演进验证：将内置总览标题临时改为「总览 · QA热演进态」，保留完整 RotorScreen root 结构与出厂子节点","view":{"fallback_rom_uri":"ui://rom/dashboard","nav_slot":{"order":10,"shortcut":"Alt+1","show_in_sidebar":true},"rev":1,"root":{"children":[{"children":[{"id":"dashboard_PageHeader","props":{"component":"PageHeader"},"widget":"RotorPart"},{"children":[{"id":"HostMetrics_HostProfile","props":{"field":"os","foot":"Kernuq {version} · SQLite {sqlite}","label":"主机","unit":"{arch} · {num_cpu}C"},"widget":"RotorMetric"},{"id":"HostMetrics_CPUStat","props":{"decimals":1,"field":"process_cpu_pct","label":"CPU","meter":true,"meterTitle":"Kernuq 进程占全部逻辑核的比例","unit":"%"},"widget":"RotorMetric"},{"id":"HostMetrics_MemoryStat","props":{"decimals":2,"field":"process_rss_mb","foot":"Go 堆 {heapMB} MB","label":"内存 RSS","unit":"MB"},"widget":"RotorMetric"},{"id":"HostMetrics_UptimeStat","props":{"connectionLight":true,"field":"uptime","foot":"{connection}","label":"运行时间"},"widget":"RotorMetric"}],"id":"HostMetrics","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"id":"dashboard_NetworkAccess","props":{"component":"NetworkAccess"},"widget":"RotorPart"},{"children":[{"id":"RuntimeMetrics_AgentStat","props":{"field":"active_in_process_agents","foot":"Go 协程 {goroutine_count}","label":"运行中 · Goroutine","navigate":"agents","unit":"agents"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_ProcessStat","props":{"field":"active_subprocess_agents","foot":"消息队列 {bus_backlog_depth}","label":"隔离子进程","navigate":"agents","unit":"proc"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_HibernationStat","props":{"field":"hibernated_agents","foot":"SQLite 检查点","label":"休眠换出","muted":true,"navigate":"agents","unit":"swap"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_HarnessStat","props":{"field":"registeredHarnesses","foot":"挂载 {mountedAgents} 个实例","label":"已注册 Harness","navigate":"harnesses","unit":"rotors"},"widget":"RotorMetric"}],"id":"RuntimeMetrics","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"ActivityPanels_TokenChart","props":{"component":"TokenChart"},"widget":"RotorPart"},{"id":"ActivityPanels_InboxSummary","props":{"component":"InboxSummary"},"widget":"RotorPart"}],"id":"ActivityPanels","props":{"className":"grid cols-21","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"BusinessPanels_FormationProgress","props":{"component":"FormationProgress"},"widget":"RotorPart"},{"id":"BusinessPanels_AssetDistribution","props":{"component":"AssetDistribution"},"widget":"RotorPart"},{"id":"BusinessPanels_RecentAssets","props":{"component":"RecentAssets"},"widget":"RotorPart"}],"id":"BusinessPanels","props":{"className":"grid cols-3w"},"widget":"RotorLayout"}],"id":"dashboard","props":{"className":"view"},"widget":"RotorLayout"}],"id":"screen_dashboard","props":{"component":"dashboard"},"widget":"RotorScreen"},"title":"总览 · QA热演进态","uri":"ui://builtin/dashboard"}},"output":"{\"committed\":true,\"new_revision\":1,\"reset_hint\":\"随时可调用 reset_sdui_view(uri=\\\"ui://builtin/dashboard\\\") 一键恢复出厂 ROM 视图\",\"uri\":\"ui://builtin/dashboard\"}"}}
+{"delta":"\n\n"}
+{"delta":"已"}
+{"delta":"发布"}
+{"delta":"热"}
+{"delta":"演进"}
+{"delta":"态"}
+{"delta":"，"}
+{"delta":"现在"}
+{"delta":"恢复"}
+{"delta":"出厂"}
+{"delta":" ROM"}
+{"delta":" "}
+{"delta":"视图"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_hPyhzEt7K8ddovdg3bIz9165","name":"reset_sdui_view","title":"reset_sdui_view","status":"in_progress","args":{"uri":"ui://builtin/dashboard"}}}
+{"tool":{"call_id":"call_00_hPyhzEt7K8ddovdg3bIz9165","name":"reset_sdui_view","title":"reset_sdui_view","status":"completed","args":{"uri":"ui://builtin/dashboard"},"output":"{\"ok\":true,\"reset_count\":1,\"uri\":\"ui://builtin/dashboard\"}"}}
+{"delta":"\n\n"}
+{"delta":"四"}
+{"delta":"步"}
+{"delta":" SD"}
+{"delta":"UI"}
+{"delta":" "}
+{"delta":"视图"}
+{"delta":"演进"}
+{"delta":"闭环"}
+{"delta":"已"}
+{"delta":"全部"}
+{"delta":"由"}
+{"delta":"内核"}
+{"delta":"实际"}
+{"delta":"执行"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"读取"}
+{"delta":"基线"}
+{"delta":"结构"}
+{"delta":"\n"}
+{"delta":"`"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/d"}
+{"delta":"ashboard"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"初始"}
+{"delta":"状态"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"has"}
+{"delta":"_over"}
+{"delta":"lay"}
+{"delta":" ="}
+{"delta":" false"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"纯"}
+{"delta":"出厂"}
+{"delta":" ROM"}
+{"delta":"）、"}
+{"delta":"`"}
+{"delta":"rom"}
+{"delta":"_root"}
+{"delta":"_w"}
+{"delta":"idget"}
+{"delta":" ="}
+{"delta":" Rot"}
+{"delta":"or"}
+{"delta":"Screen"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"，"}
+{"delta":"title"}
+{"delta":" "}
+{"delta":"为"}
+{"delta":"「"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"」，"}
+{"delta":"包含"}
+{"delta":" "}
+{"delta":"6"}
+{"delta":" "}
+{"delta":"个"}
+{"delta":" Rot"}
+{"delta":"or"}
+{"delta":"Layout"}
+{"delta":" "}
+{"delta":"分组"}
+{"delta":"（"}
+{"delta":"Page"}
+{"delta":"Header"}
+{"delta":" /"}
+{"delta":" Host"}
+{"delta":"Metrics"}
+{"delta":" "}
+{"delta":"4"}
+{"delta":" "}
+{"delta":"指标"}
+{"delta":" /"}
+{"delta":" Network"}
+{"delta":"Access"}
+{"delta":" /"}
+{"delta":" Runtime"}
+{"delta":"Metrics"}
+{"delta":" "}
+{"delta":"4"}
+{"delta":" "}
+{"delta":"指标"}
+{"delta":" /"}
+{"delta":" Activity"}
+{"delta":"Pan"}
+{"delta":"els"}
+{"delta":" /"}
+{"delta":" Business"}
+{"delta":"Pan"}
+{"delta":"els"}
+{"delta":"）。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"新建"}
+{"delta":"自定义"}
+{"delta":"业务"}
+{"delta":"视图"}
+{"delta":"\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-c"}
+{"delta":"ock"}
+{"delta":"pit"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":" "}
+{"delta":"质量"}
+{"delta":"驾驶"}
+{"delta":"舱"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" root"}
+{"delta":" widget"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"Page"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"合法"}
+{"delta":"页面"}
+{"delta":"容器"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" children"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" "}
+{"delta":"个"}
+{"delta":" `"}
+{"delta":"Custom"}
+{"delta":"Widget"}
+{"delta":"Mount"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" custom"}
+{"delta":"_w"}
+{"delta":"idget"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"v"}
+{"delta":"fs"}
+{"delta":"://"}
+{"delta":"ui"}
+{"delta":"-w"}
+{"delta":"idget"}
+{"delta":"s"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"/k"}
+{"delta":"pi"}
+{"delta":"-card"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"已"}
+{"delta":"发布"}
+{"delta":"，"}
+{"delta":"title"}
+{"delta":"=`"}
+{"delta":"QA"}
+{"delta":" "}
+{"delta":"指标"}
+{"delta":"徽"}
+{"delta":"章"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"v"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"结果"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"new"}
+{"delta":"_re"}
+{"delta":"vision"}
+{"delta":" ="}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"直达"}
+{"delta":"路由"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"#"}
+{"delta":"/"}
+{"delta":"s"}
+{"delta":"du"}
+{"delta":"i"}
+{"delta":"?"}
+{"delta":"uri"}
+{"delta":"="}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-c"}
+{"delta":"ock"}
+{"delta":"pit"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"3"}
+{"delta":"）"}
+{"delta":"内置"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"热"}
+{"delta":"演进"}
+{"delta":"\n"}
+{"delta":"`"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/d"}
+{"delta":"ashboard"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"发布"}
+{"delta":" overlay"}
+{"delta":"（"}
+{"delta":"new"}
+{"delta":"_re"}
+{"delta":"vision"}
+{"delta":" ="}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"），"}
+{"delta":"**"}
+{"delta":"title"}
+{"delta":" "}
+{"delta":"临时"}
+{"delta":"改为"}
+{"delta":"「"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":" ·"}
+{"delta":" QA"}
+{"delta":"热"}
+{"delta":"演进"}
+{"delta":"态"}
+{"delta":"」"}
+{"delta":"**"}
+{"delta":"，"}
+{"delta":"并"}
+{"delta":"完整"}
+{"delta":"保留"}
+{"delta":" `"}
+{"delta":"R"}
+{"delta":"otor"}
+{"delta":"Screen"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"合法"}
+{"delta":" root"}
+{"delta":" "}
+{"delta":"结构与"}
+{"delta":"全部"}
+{"delta":"出厂"}
+{"delta":"子"}
+{"delta":"节点"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"rom"}
+{"delta":"_root"}
+{"delta":"_w"}
+{"delta":"idget"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"契约"}
+{"delta":"校验"}
+{"delta":"通过"}
+{"delta":"）。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"4"}
+{"delta":"）"}
+{"delta":"一键"}
+{"delta":"恢复"}
+{"delta":"出厂"}
+{"delta":"\n"}
+{"delta":"`"}
+{"delta":"reset"}
+{"delta":"_s"}
+{"delta":"du"}
+{"delta":"i"}
+{"delta":"_view"}
+{"delta":"("}
+{"delta":"uri"}
+{"delta":"=\""}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/d"}
+{"delta":"ashboard"}
+{"delta":"\")"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"成功"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"ok"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"reset"}
+{"delta":"_count"}
+{"delta":": "}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"内置"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"已"}
+{"delta":"回到"}
+{"delta":"出厂"}
+{"delta":" ROM"}
+{"delta":" "}
+{"delta":"视图"}
+{"delta":"，"}
+{"delta":"title"}
+{"delta":" "}
+{"delta":"复原"}
+{"delta":"为"}
+{"delta":"「"}
+{"delta":"总"}
+{"delta":"览"}
+{"delta":"」。\n\n"}
+{"delta":"---\n\n"}
+{"delta":"**"}
+{"delta":"后续"}
+{"delta":"可"}
+{"delta":"玩"}
+{"delta":"方向"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-c"}
+{"delta":"ock"}
+{"delta":"pit"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"仍然"}
+{"delta":"保留"}
+{"delta":"在"}
+{"delta":"视图"}
+{"delta":"目录"}
+{"delta":"中"}
+{"delta":"。"}
+{"delta":"如果"}
+{"delta":"希望"}
+{"delta":"它"}
+{"delta":"出现在"}
+{"delta":" Web"}
+{"delta":"OS"}
+{"delta":" "}
+{"delta":"桌"}
+{"delta":"面上"}
+{"delta":"，"}
+{"delta":"我"}
+{"delta":"可以在"}
+{"delta":" `"}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"/web"}
+{"delta":"os"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"上"}
+{"delta":"追加"}
+{"delta":"一个"}
+{"delta":" `"}
+{"delta":"Desktop"}
+{"delta":"App"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"快捷"}
+{"delta":"方式"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"props"}
+{"delta":": {\""}
+{"delta":"route"}
+{"delta":"\":\""}
+{"delta":"s"}
+{"delta":"du"}
+{"delta":"i"}
+{"delta":"\",\""}
+{"delta":"query"}
+{"delta":"\":{\""}
+{"delta":"uri"}
+{"delta":"\":\""}
+{"delta":"ui"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-c"}
+{"delta":"ock"}
+{"delta":"pit"}
+{"delta":"\""}
+{"delta":"}}"}
+{"delta":"`"}
+{"delta":"）；"}
+{"delta":"也可以在"}
+{"delta":"驾驶"}
+{"delta":"舱"}
+{"delta":"里"}
+{"delta":"继续"}
+{"delta":"叠加"}
+{"delta":" `"}
+{"delta":"Stat"}
+{"delta":"Card"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"`"}
+{"delta":"Time"}
+{"delta":"Series"}
+{"delta":"Chart"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"等"}
+{"delta":"标准"}
+{"delta":"组件"}
+{"delta":"，"}
+{"delta":"或"}
+{"delta":"再"}
+{"delta":"发"}
+{"delta":"一个"}
+{"delta":"自定义"}
+{"delta":"沙"}
+{"delta":"箱"}
+{"delta":"组件"}
+{"delta":"挂"}
+{"delta":"载"}
+{"delta":"进去"}
+{"delta":"。"}
+{"delta":"需要"}
+{"delta":"我做"}
+{"delta":"哪"}
+{"delta":"一项"}
+{"delta":"？"}
+{"delta":"另外"}
+{"delta":"提醒"}
+{"delta":"一下"}
+{"delta":"："}
+{"delta":"任何"}
+{"delta":"内置"}
+{"delta":"页"}
+{"delta":"面的"}
+{"delta":"改动"}
+{"delta":"，"}
+{"delta":"都可"}
+{"delta":"随时"}
+{"delta":"用"}
+{"delta":" `"}
+{"delta":"reset"}
+{"delta":"_s"}
+{"delta":"du"}
+{"delta":"i"}
+{"delta":"_view"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"或"}
+{"delta":"访问"}
+{"delta":" `"}
+{"delta":"/_"}
+{"delta":"k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":"/"}
+{"delta":"console"}
+{"delta":"/"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"一键"}
+{"delta":"恢复"}
+{"delta":"出厂"}
+{"delta":" ROM"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"我先读取 `ui://builtin/dashboard` 的当前结构，同时确认这个自定义组件是否已经发布。\n\n读取完毕：当前 `ui://builtin/dashboard` 无 overlay（has_overlay=false），root 为合法的 `RotorScreen`。`vfs://ui-widgets/qa/kpi-card` 已存在。现在创建自定义业务视图。\n\n自定义视图已创建。现在把内置总览的 title 热演进为临时态，完整保留原有 RotorScreen 结构。\n\n已发布热演进态，现在恢复出厂 ROM 视图。\n\n四步 SDUI 视图演进闭环已全部由内核实际执行完成 ✅\n\n## 1）读取基线结构\n`ui://builtin/dashboard` 初始状态：`has_overlay = false`（纯出厂 ROM）、`rom_root_widget = RotorScreen`、rev 1，title 为「总览」，包含 6 个 RotorLayout 分组（PageHeader / HostMetrics 4 指标 / NetworkAccess / RuntimeMetrics 4 指标 / ActivityPanels / BusinessPanels）。\n\n## 2）新建自定义业务视图\n| 字段 | 值 |\n|---|---|\n| uri | `ui://biz/qa-cockpit` |\n| title | QA 质量驾驶舱 |\n| root widget | `Page`（合法页面容器） |\n| children | 1 个 `CustomWidgetMount` |\n| custom_widget_uri | `vfs://ui-widgets/qa/kpi-card`（已发布，title=`QA 指标徽章`，v1.0.0） |\n| 结果 | `committed: true`，new_revision = 1 |\n| 直达路由 | `#/sdui?uri=ui://biz/qa-cockpit` |\n\n## 3）内置总览热演进\n`ui://builtin/dashboard` 已发布 overlay（new_revision = 1），**title 临时改为「总览 · QA热演进态」**，并完整保留 `RotorScreen` 合法 root 结构与全部出厂子节点（`rom_root_widget` 契约校验通过）。\n\n## 4）一键恢复出厂\n`reset_sdui_view(uri=\"ui://builtin/dashboard\")` 成功：`ok: true`，`reset_count: 1` — 内置总览已回到出厂 ROM 视图，title 复原为「总览」。\n\n---\n\n**后续可玩方向**：`ui://biz/qa-cockpit` 仍然保留在视图目录中。如果希望它出现在 WebOS 桌面上，我可以在 `ui://builtin/webos` 上追加一个 `DesktopApp` 快捷方式（`props: {\"route\":\"sdui\",\"query\":{\"uri\":\"ui://biz/qa-cockpit\"}}`）；也可以在驾驶舱里继续叠加 `StatCard`、`TimeSeriesChart` 等标准组件，或再发一个自定义沙箱组件挂载进去。需要我做哪一项？另外提醒一下：任何内置页面的改动，都可随时用 `reset_sdui_view` 或访问 `/_kernuq/console/` 一键恢复出厂 ROM。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_eFqd8rDrYIR5Hha6PIaE2548","name":"get_sdui_view","title":"get_sdui_view","status":"completed","args":{"uri":"ui://builtin/dashboard"},"output":"{\"has_overlay\":false,\"rom_root_widget\":\"RotorScreen\",\"view\":{\"fallback_rom_uri\":\"ui://rom/dashboard\",\"nav_slot\":{\"order\":10,\"shortcut\":\"Alt+1\",\"show_in_sidebar\":true},\"rev\":1,\"root\":{\"children\":[{\"children\":[{\"id\":\"dashboard_PageHeader\",\"props\":{\"component\":\"PageHeader\"},\"widget\":\"RotorPart\"},{\"children\":[{\"id\":\"HostMetrics_HostProfile\",\"props\":{\"field\":\"os\",\"foot\":\"Kernuq {version} · SQLite {sqlite}\",\"label\":\"主机\",\"unit\":\"{arch} · {num_cpu}C\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_CPUStat\",\"props\":{\"decimals\":1,\"field\":\"process_cpu_pct\",\"label\":\"CPU\",\"meter\":true,\"meterTitle\":\"Kernuq 进程占全部逻辑核的比例\",\"unit\":\"%\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_MemoryStat\",\"props\":{\"decimals\":2,\"field\":\"process_rss_mb\",\"foot\":\"Go 堆 {heapMB} MB\",\"label\":\"内存 RSS\",\"unit\":\"MB\"},\"widget\":\"RotorMetric\"},{\"id\":\"HostMetrics_UptimeStat\",\"props\":{\"connectionLight\":true,\"field\":\"uptime\",\"foot\":\"{connection}\",\"label\":\"运行时间\"},\"widget\":\"RotorMetric\"}],\"id\":\"HostMetrics\",\"props\":{\"classNa...(truncated)"},{"call_id":"call_01_PKMflYXsRWZB2fHjtBsI3176","name":"list_ui_widgets","title":"list_ui_widgets","status":"completed","output":"{\"items\":[{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"Short-Drama Multi-Track Audio/Video Storyboard Timeline Editor\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/drama/multi-track-timeline\"},{\"implementation_kind\":\"sandboxed_esm_bundle\",\"title\":\"QA 指标徽章\",\"version\":\"1.0.0\",\"widget_uri\":\"vfs://ui-widgets/qa/kpi-card\"}],\"total\":2}"},{"call_id":"call_00_mKYmVfbHlUJ9uocxsEy29682","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"创建 QA 质量驾驶舱自定义业务视图，通过 CustomWidgetMount 挂载已发布的 qa/kpi-card 沙箱组件","view":{"root":{"children":[{"id":"qa_cockpit_kpi_mount","props":{"custom_widget_uri":"vfs://ui-widgets/qa/kpi-card","title":"QA 指标徽章"},"widget":"CustomWidgetMount"}],"id":"qa_cockpit_page","props":{"className":"view"},"widget":"Page"},"title":"QA 质量驾驶舱","uri":"ui://biz/qa-cockpit"}},"output":"{\"committed\":true,\"new_revision\":1,\"open_route\":\"#/sdui?uri=ui://biz/qa-cockpit\",\"uri\":\"ui://biz/qa-cockpit\"}"},{"call_id":"call_00_9KGkMy4GTusDgZv4edfA2292","name":"evolve_sdui_view","title":"evolve_sdui_view","status":"completed","args":{"reason":"QA 热演进验证：将内置总览标题临时改为「总览 · QA热演进态」，保留完整 RotorScreen root 结构与出厂子节点","view":{"fallback_rom_uri":"ui://rom/dashboard","nav_slot":{"order":10,"shortcut":"Alt+1","show_in_sidebar":true},"rev":1,"root":{"children":[{"children":[{"id":"dashboard_PageHeader","props":{"component":"PageHeader"},"widget":"RotorPart"},{"children":[{"id":"HostMetrics_HostProfile","props":{"field":"os","foot":"Kernuq {version} · SQLite {sqlite}","label":"主机","unit":"{arch} · {num_cpu}C"},"widget":"RotorMetric"},{"id":"HostMetrics_CPUStat","props":{"decimals":1,"field":"process_cpu_pct","label":"CPU","meter":true,"meterTitle":"Kernuq 进程占全部逻辑核的比例","unit":"%"},"widget":"RotorMetric"},{"id":"HostMetrics_MemoryStat","props":{"decimals":2,"field":"process_rss_mb","foot":"Go 堆 {heapMB} MB","label":"内存 RSS","unit":"MB"},"widget":"RotorMetric"},{"id":"HostMetrics_UptimeStat","props":{"connectionLight":true,"field":"uptime","foot":"{connection}","label":"运行时间"},"widget":"RotorMetric"}],"id":"HostMetrics","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"id":"dashboard_NetworkAccess","props":{"component":"NetworkAccess"},"widget":"RotorPart"},{"children":[{"id":"RuntimeMetrics_AgentStat","props":{"field":"active_in_process_agents","foot":"Go 协程 {goroutine_count}","label":"运行中 · Goroutine","navigate":"agents","unit":"agents"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_ProcessStat","props":{"field":"active_subprocess_agents","foot":"消息队列 {bus_backlog_depth}","label":"隔离子进程","navigate":"agents","unit":"proc"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_HibernationStat","props":{"field":"hibernated_agents","foot":"SQLite 检查点","label":"休眠换出","muted":true,"navigate":"agents","unit":"swap"},"widget":"RotorMetric"},{"id":"RuntimeMetrics_HarnessStat","props":{"field":"registeredHarnesses","foot":"挂载 {mountedAgents} 个实例","label":"已注册 Harness","navigate":"harnesses","unit":"rotors"},"widget":"RotorMetric"}],"id":"RuntimeMetrics","props":{"className":"grid cols-4","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"ActivityPanels_TokenChart","props":{"component":"TokenChart"},"widget":"RotorPart"},{"id":"ActivityPanels_InboxSummary","props":{"component":"InboxSummary"},"widget":"RotorPart"}],"id":"ActivityPanels","props":{"className":"grid cols-21","style":{"marginBottom":16}},"widget":"RotorLayout"},{"children":[{"id":"BusinessPanels_FormationProgress","props":{"component":"FormationProgress"},"widget":"RotorPart"},{"id":"BusinessPanels_AssetDistribution","props":{"component":"AssetDistribution"},"widget":"RotorPart"},{"id":"BusinessPanels_RecentAssets","props":{"component":"RecentAssets"},"widget":"RotorPart"}],"id":"BusinessPanels","props":{"className":"grid cols-3w"},"widget":"RotorLayout"}],"id":"dashboard","props":{"className":"view"},"widget":"RotorLayout"}],"id":"screen_dashboard","props":{"component":"dashboard"},"widget":"RotorScreen"},"title":"总览 · QA热演进态","uri":"ui://builtin/dashboard"}},"output":"{\"committed\":true,\"new_revision\":1,\"reset_hint\":\"随时可调用 reset_sdui_view(uri=\\\"ui://builtin/dashboard\\\") 一键恢复出厂 ROM 视图\",\"uri\":\"ui://builtin/dashboard\"}"},{"call_id":"call_00_hPyhzEt7K8ddovdg3bIz9165","name":"reset_sdui_view","title":"reset_sdui_view","status":"completed","args":{"uri":"ui://builtin/dashboard"},"output":"{\"ok\":true,\"reset_count\":1,\"uri\":\"ui://builtin/dashboard\"}"}],"trace":{"root_trace_id":"trc_1a24cc27ebd_e2f7f53b1be0","batch_session_id":"batch_trc_1a24cc27ebd_e2f7f53b1be0","status":"completed","total_spans":12,"agent_runs":0,"mutation_count":3,"tool_calls":5,"error_count":0,"tokens_in":50504,"tokens_out":2079,"cached_tokens":43008,"wall_duration_ms":10400,"active_duration_ms":10400,"max_context_pct":48.904079861111114}},"seq":19}}

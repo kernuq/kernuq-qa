@@ -1,0 +1,13 @@
+# Secrets & local environment — NEVER COMMIT
+.env
+.env.*
+!.env.example
+*.priv
+*.key
+*.pem
+
+# OS & temporary scratch
+.DS_Store
+tmp/
+.tmp/
+node_modules/

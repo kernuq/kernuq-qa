@@ -1,0 +1,686 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" execute"}
+{"delta":" these"}
+{"delta":" three"}
+{"delta":" resource"}
+{"delta":" operations"}
+{"delta":" in"}
+{"delta":" sequence"}
+{"delta":"."}
+{"delta":" Let"}
+{"delta":" me"}
+{"delta":" start"}
+{"delta":" with"}
+{"delta":" the"}
+{"delta":" WAS"}
+{"delta":"M"}
+{"delta":" container"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_mwRsuJihzgl1f4hC10OI1870","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"in_progress","args":{"action":"save","id":"qa-echo-wasm","source_kind":"builtin_template","title":"QA WASI 回声微容器"}}}
+{"tool":{"call_id":"call_00_mwRsuJihzgl1f4hC10OI1870","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"save","id":"qa-echo-wasm","source_kind":"builtin_template","title":"QA WASI 回声微容器"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796584173263,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":1,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":1,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"Container"}
+{"delta":" created"}
+{"delta":" and"}
+{"delta":" already"}
+{"delta":" running"}
+{"delta":"."}
+{"delta":" Now"}
+{"delta":" let"}
+{"delta":" me"}
+{"delta":" start"}
+{"delta":" it"}
+{"delta":" explicitly"}
+{"delta":" and"}
+{"delta":" invoke"}
+{"delta":" it"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_V15VxqMjrdJT43thKwhM3063","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"in_progress","args":{"action":"start","id":"qa-echo-wasm"}}}
+{"tool":{"call_id":"call_00_V15VxqMjrdJT43thKwhM3063","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"start","id":"qa-echo-wasm"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796584173726,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":2,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":2,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"}}
+{"tool":{"call_id":"call_00_vmn7sKU3Fw9SQKrGXyKX4521","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"in_progress","args":{"action":"invoke","id":"qa-echo-wasm","input":{"ping":"kernuq"}}}}
+{"tool":{"call_id":"call_00_vmn7sKU3Fw9SQKrGXyKX4521","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"invoke","id":"qa-echo-wasm","input":{"ping":"kernuq"}},"output":"{\"bytes\":17,\"id\":\"qa-echo-wasm\",\"json\":{\"ping\":\"kernuq\"},\"output\":\"{\\\"ping\\\":\\\"kernuq\\\"}\"}"}}
+{"delta":"\n\n"}
+{"delta":"W"}
+{"delta":"AS"}
+{"delta":"M"}
+{"delta":" "}
+{"delta":"微"}
+{"delta":"容器"}
+{"delta":"创建"}
+{"delta":"、"}
+{"delta":"启动"}
+{"delta":"和"}
+{"delta":"调用"}
+{"delta":"均"}
+{"delta":"已完成"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"保存"}
+{"delta":"应用"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_iSygonuQZUOFKBljqHQe3910","name":"manage_apps","title":"manage_apps","status":"in_progress","args":{"action":"save","app":{"id":"qa-status-app","port":18080,"self_managed":true,"source":"external_local","title":"QA 状态门户"}}}}
+{"tool":{"call_id":"call_00_iSygonuQZUOFKBljqHQe3910","name":"manage_apps","title":"manage_apps","status":"completed","args":{"action":"save","app":{"id":"qa-status-app","port":18080,"self_managed":true,"source":"external_local","title":"QA 状态门户"}},"output":"{\"enabled\":true,\"id\":\"qa-status-app\",\"rev\":1}"}}
+{"delta":"\n\n"}
+{"delta":"应用"}
+{"delta":"已"}
+{"delta":"保存"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"创建"}
+{"delta":"域名"}
+{"delta":"资源"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_GZxltpj8CAfheCK1ZVDz9693","name":"manage_domains","title":"manage_domains","status":"in_progress","args":{"action":"save","domain":{"hostname":"qa-portal.kernuq.local","target_kind":"script","target_uri":"res://script/qa-echo","title":"QA 门户域名"},"id":"qa-vhost"}}}
+{"tool":{"call_id":"call_00_GZxltpj8CAfheCK1ZVDz9693","name":"manage_domains","title":"manage_domains","status":"completed","args":{"action":"save","domain":{"hostname":"qa-portal.kernuq.local","target_kind":"script","target_uri":"res://script/qa-echo","title":"QA 门户域名"},"id":"qa-vhost"},"output":"{\"auth_mode\":\"public\",\"cors_origins\":null,\"custom_headers\":null,\"dns_zone_uri\":\"\",\"enabled\":true,\"force_https\":false,\"hostname\":\"qa-portal.kernuq.local\",\"id\":\"qa-vhost\",\"notes\":\"\",\"owner_unit_uri\":\"org://unit/group_hq\",\"path_prefix\":\"/\",\"public_url\":\"http://qa-portal.kernuq.local/\",\"rev\":1,\"spa_fallback\":true,\"spec\":{\"id\":\"qa-vhost\",\"title\":\"QA 门户域名\",\"hostname\":\"qa-portal.kernuq.local\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":1,\"enabled\":true,\"tls_mode\":\"auto_inherit\",\"target_kind\":\"script\",\"target_uri\":\"res://script/qa-echo\",\"path_prefix\":\"/\",\"auth_mode\":\"public\",\"spa_fallback\":true},\"strip_prefix\":false,\"target_healthy\":true,\"target_kind\":\"script\",\"target_status\":\"running\",\"target_title\":\"QA Echo 服务\",\"target_uri\":\"res://script/qa-echo\",\"title\":\"QA 门户域名\",\"tls_mode\":\"auto_inherit\",\"uri\":\"res://domain/qa-vhost\"}"}}
+{"delta":"\n\n"}
+{"delta":"三项"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"资源"}
+{"delta":"均已"}
+{"delta":"由"}
+{"delta":"内核"}
+{"delta":"实际"}
+{"delta":"执行"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"W"}
+{"delta":"AS"}
+{"delta":"I"}
+{"delta":" "}
+{"delta":"微"}
+{"delta":"容器"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"was"}
+{"delta":"m"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"-w"}
+{"delta":"asm"}
+{"delta":"`\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":" WAS"}
+{"delta":"I"}
+{"delta":" "}
+{"delta":"回声"}
+{"delta":"微"}
+{"delta":"容器"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" source"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"built"}
+{"delta":"in"}
+{"delta":"_template"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"模板"}
+{"delta":" `"}
+{"delta":"abi"}
+{"delta":"_v"}
+{"delta":"2"}
+{"delta":"_"}
+{"delta":"http"}
+{"delta":"_"}
+{"delta":"echo"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" A"}
+{"delta":"BI"}
+{"delta":" "}
+{"delta":"版本"}
+{"delta":" |"}
+{"delta":" v"}
+{"delta":"2"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"二进制"}
+{"delta":"大小"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"276"}
+{"delta":" B"}
+{"delta":"（"}
+{"delta":"sha"}
+{"delta":"256"}
+{"delta":" `"}
+{"delta":"075"}
+{"delta":"d"}
+{"delta":"371"}
+{"delta":"4"}
+{"delta":"…"}
+{"delta":"498"}
+{"delta":"60"}
+{"delta":"f"}
+{"delta":"1"}
+{"delta":"e"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"内存"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" "}
+{"delta":"页"}
+{"delta":" /"}
+{"delta":" "}
+{"delta":"64"}
+{"delta":" KiB"}
+{"delta":"（"}
+{"delta":"上限"}
+{"delta":" "}
+{"delta":"256"}
+{"delta":" "}
+{"delta":"页"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"生命周期"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"status"}
+{"delta":" ="}
+{"delta":" running"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" HTTP"}
+{"delta":" "}
+{"delta":"入口"}
+{"delta":" |"}
+{"delta":" `/"}
+{"delta":"was"}
+{"delta":"m"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"-w"}
+{"delta":"asm"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"认证"}
+{"delta":"模式"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"iam"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"**"}
+{"delta":"inv"}
+{"delta":"oke"}
+{"delta":" "}
+{"delta":"结果"}
+{"delta":"**"}
+{"delta":"（"}
+{"delta":"input"}
+{"delta":" `"}
+{"delta":"{\""}
+{"delta":"ping"}
+{"delta":"\":\""}
+{"delta":"k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":"\""}
+{"delta":"}`"}
+{"delta":"）：\n\n"}
+{"delta":"```"}
+{"delta":"json"}
+{"delta":"\n"}
+{"delta":"{\""}
+{"delta":"ping"}
+{"delta":"\":\""}
+{"delta":"k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":"\"}\n"}
+{"delta":"```\n\n"}
+{"delta":"返回"}
+{"delta":" "}
+{"delta":"17"}
+{"delta":" "}
+{"delta":"字节"}
+{"delta":"，"}
+{"delta":"回"}
+{"delta":"显"}
+{"delta":"内容"}
+{"delta":"与"}
+{"delta":"输入"}
+{"delta":"完全"}
+{"delta":"一致"}
+{"delta":"，"}
+{"delta":"容器"}
+{"delta":"运行"}
+{"delta":"正常"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"应用"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"app"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-status"}
+{"delta":"-app"}
+{"delta":"`\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" id"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-status"}
+{"delta":"-app"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":"门户"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" source"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"external"}
+{"delta":"_local"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" port"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"180"}
+{"delta":"80"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" self"}
+{"delta":"_"}
+{"delta":"managed"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"true"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" enabled"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"true"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":" |\n\n"}
+{"delta":"说明"}
+{"delta":"："}
+{"delta":"该"}
+{"delta":"应用"}
+{"delta":"为"}
+{"delta":"外部"}
+{"delta":"自"}
+{"delta":"托管"}
+{"delta":"模式"}
+{"delta":"，"}
+{"delta":"生命周期"}
+{"delta":"由"}
+{"delta":"你自己的"}
+{"delta":"进程"}
+{"delta":"负责"}
+{"delta":"；"}
+{"delta":"K"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":" "}
+{"delta":"仅"}
+{"delta":"做"}
+{"delta":"登记"}
+{"delta":"与"}
+{"delta":"反向"}
+{"delta":"代理"}
+{"delta":"绑定"}
+{"delta":"，"}
+{"delta":"不会"}
+{"delta":"代"}
+{"delta":"管"}
+{"delta":"其"}
+{"delta":"启"}
+{"delta":"停"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"3"}
+{"delta":"）"}
+{"delta":"域名"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"domain"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-v"}
+{"delta":"host"}
+{"delta":"`\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" QA"}
+{"delta":" "}
+{"delta":"门户"}
+{"delta":"域名"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" host"}
+{"delta":"name"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-port"}
+{"delta":"al"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".local"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" public"}
+{"delta":"_url"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"http"}
+{"delta":"://"}
+{"delta":"qa"}
+{"delta":"-port"}
+{"delta":"al"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".local"}
+{"delta":"/"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" target"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"script"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" target"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"script"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"上游"}
+{"delta":"状态"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"target"}
+{"delta":"_"}
+{"delta":"healthy"}
+{"delta":" ="}
+{"delta":" true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"target"}
+{"delta":"_status"}
+{"delta":" ="}
+{"delta":" running"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"QA"}
+{"delta":" Echo"}
+{"delta":" "}
+{"delta":"服务"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"路径"}
+{"delta":"前缀"}
+{"delta":" |"}
+{"delta":" `/"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"精确"}
+{"delta":"匹配"}
+{"delta":"，"}
+{"delta":"不"}
+{"delta":"剥离"}
+{"delta":"前缀"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" auth"}
+{"delta":"_mode"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"public"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" TLS"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"auto"}
+{"delta":"_in"}
+{"delta":"her"}
+{"delta":"it"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"上游"}
+{"delta":"脚本"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"script"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"健康"}
+{"delta":"检查"}
+{"delta":"已"}
+{"delta":"通过"}
+{"delta":"，"}
+{"delta":"域名"}
+{"delta":"绑定"}
+{"delta":"处于"}
+{"delta":"可用"}
+{"delta":"态"}
+{"delta":"。"}
+{"delta":"注意"}
+{"delta":" host"}
+{"delta":"name"}
+{"delta":" "}
+{"delta":"是"}
+{"delta":" `."}
+{"delta":"local"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"本地"}
+{"delta":"域"}
+{"delta":"，"}
+{"delta":"需"}
+{"delta":"在"}
+{"delta":"客户端"}
+{"delta":" hosts"}
+{"delta":" "}
+{"delta":"文件"}
+{"delta":"或"}
+{"delta":"本地"}
+{"delta":" DNS"}
+{"delta":" "}
+{"delta":"中"}
+{"delta":"把"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-port"}
+{"delta":"al"}
+{"delta":".k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":".local"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"指向"}
+{"delta":"实例"}
+{"delta":"监听"}
+{"delta":"地址"}
+{"delta":"才能"}
+{"delta":"解析"}
+{"delta":"访问"}
+{"delta":"。\n\n"}
+{"delta":"---\n\n"}
+{"delta":"如需"}
+{"delta":"继续"}
+{"delta":"，"}
+{"delta":"可以"}
+{"delta":"："}
+{"delta":"用"}
+{"delta":" `"}
+{"delta":"pro"}
+{"delta":"be"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"复"}
+{"delta":"检"}
+{"delta":"域名"}
+{"delta":"上游"}
+{"delta":"健康"}
+{"delta":"、"}
+{"delta":"给"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-status"}
+{"delta":"-app"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"建立"}
+{"delta":" `/"}
+{"delta":"v"}
+{"delta":"1"}
+{"delta":"/"}
+{"delta":"..."}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"health"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"探"}
+{"delta":"针"}
+{"delta":"、"}
+{"delta":"或"}
+{"delta":"把"}
+{"delta":"域名"}
+{"delta":" `"}
+{"delta":"target"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"改为"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"app"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-status"}
+{"delta":"-app"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"做"}
+{"delta":"切换"}
+{"delta":"测试"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll execute these three resource operations in sequence. Let me start with the WASM container.\n\nContainer created and already running. Now let me start it explicitly and invoke it.\n\nWASM 微容器创建、启动和调用均已完成。现在保存应用。\n\n应用已保存。现在创建域名资源。\n\n三项 `res://` 资源均已由内核实际执行完成 ✅\n\n## 1）WASI 微容器 `res://wasm/qa-echo-wasm`\n\n| 字段 | 值 |\n|---|---|\n| title | QA WASI 回声微容器 |\n| source_kind | `builtin_template`（模板 `abi_v2_http_echo`） |\n| ABI 版本 | v2 |\n| 二进制大小 | 276 B（sha256 `075d3714…49860f1e`） |\n| 内存 | 1 页 / 64 KiB（上限 256 页） |\n| 生命周期 | `status = running`（rev 2） |\n| HTTP 入口 | `/wasm/qa-echo-wasm` |\n| 认证模式 | `iam` |\n\n**invoke 结果**（input `{\"ping\":\"kernuq\"}`）：\n\n```json\n{\"ping\":\"kernuq\"}\n```\n\n返回 17 字节，回显内容与输入完全一致，容器运行正常。\n\n## 2）应用 `res://app/qa-status-app`\n\n| 字段 | 值 |\n|---|---|\n| id | `qa-status-app` |\n| title | QA 状态门户 |\n| source | `external_local` |\n| port | `18080` |\n| self_managed | `true` |\n| enabled | `true`（rev 1） |\n\n说明：该应用为外部自托管模式，生命周期由你自己的进程负责；Kernuq 仅做登记与反向代理绑定，不会代管其启停。\n\n## 3）域名 `res://domain/qa-vhost`\n\n| 字段 | 值 |\n|---|---|\n| title | QA 门户域名 |\n| hostname | `qa-portal.kernuq.local` |\n| public_url | `http://qa-portal.kernuq.local/` |\n| target_kind | `script` |\n| target_uri | `res://script/qa-echo` |\n| 上游状态 | `target_healthy = true`，`target_status = running`（QA Echo 服务） |\n| 路径前缀 | `/`（精确匹配，不剥离前缀） |\n| auth_mode | `public` |\n| TLS | `auto_inherit` |\n\n上游脚本 `res://script/qa-echo` 健康检查已通过，域名绑定处于可用态。注意 hostname 是 `.local` 本地域，需在客户端 hosts 文件或本地 DNS 中把 `qa-portal.kernuq.local` 指向实例监听地址才能解析访问。\n\n---\n\n如需继续，可以：用 `probe` 复检域名上游健康、给 `qa-status-app` 建立 `/v1/...` 的 `health` 探针、或把域名 `target_uri` 改为 `res://app/qa-status-app` 做切换测试。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_mwRsuJihzgl1f4hC10OI1870","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"save","id":"qa-echo-wasm","source_kind":"builtin_template","title":"QA WASI 回声微容器"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796584173263,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":1,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":1,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"},{"call_id":"call_00_V15VxqMjrdJT43thKwhM3063","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"start","id":"qa-echo-wasm"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796584173726,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":2,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":2,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"},{"call_id":"call_00_vmn7sKU3Fw9SQKrGXyKX4521","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"invoke","id":"qa-echo-wasm","input":{"ping":"kernuq"}},"output":"{\"bytes\":17,\"id\":\"qa-echo-wasm\",\"json\":{\"ping\":\"kernuq\"},\"output\":\"{\\\"ping\\\":\\\"kernuq\\\"}\"}"},{"call_id":"call_00_iSygonuQZUOFKBljqHQe3910","name":"manage_apps","title":"manage_apps","status":"completed","args":{"action":"save","app":{"id":"qa-status-app","port":18080,"self_managed":true,"source":"external_local","title":"QA 状态门户"}},"output":"{\"enabled\":true,\"id\":\"qa-status-app\",\"rev\":1}"},{"call_id":"call_00_GZxltpj8CAfheCK1ZVDz9693","name":"manage_domains","title":"manage_domains","status":"completed","args":{"action":"save","domain":{"hostname":"qa-portal.kernuq.local","target_kind":"script","target_uri":"res://script/qa-echo","title":"QA 门户域名"},"id":"qa-vhost"},"output":"{\"auth_mode\":\"public\",\"cors_origins\":null,\"custom_headers\":null,\"dns_zone_uri\":\"\",\"enabled\":true,\"force_https\":false,\"hostname\":\"qa-portal.kernuq.local\",\"id\":\"qa-vhost\",\"notes\":\"\",\"owner_unit_uri\":\"org://unit/group_hq\",\"path_prefix\":\"/\",\"public_url\":\"http://qa-portal.kernuq.local/\",\"rev\":1,\"spa_fallback\":true,\"spec\":{\"id\":\"qa-vhost\",\"title\":\"QA 门户域名\",\"hostname\":\"qa-portal.kernuq.local\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":1,\"enabled\":true,\"tls_mode\":\"auto_inherit\",\"target_kind\":\"script\",\"target_uri\":\"res://script/qa-echo\",\"path_prefix\":\"/\",\"auth_mode\":\"public\",\"spa_fallback\":true},\"strip_prefix\":false,\"target_healthy\":true,\"target_kind\":\"script\",\"target_status\":\"running\",\"target_title\":\"QA Echo 服务\",\"target_uri\":\"res://script/qa-echo\",\"title\":\"QA 门户域名\",\"tls_mode\":\"auto_inherit\",\"uri\":\"res://domain/qa-vhost\"}"}],"trace":{"root_trace_id":"trc_1a24cc2dd72_53e4cfb176ca","batch_session_id":"batch_trc_1a24cc2dd72_53e4cfb176ca","status":"completed","total_spans":13,"agent_runs":0,"mutation_count":0,"tool_calls":5,"error_count":0,"tokens_in":65501,"tokens_out":1125,"cached_tokens":56192,"wall_duration_ms":9477,"active_duration_ms":9477,"max_context_pct":69.68677662037037}},"seq":22}}

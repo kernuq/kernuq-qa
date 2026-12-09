@@ -1,0 +1,130 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" create"}
+{"delta":" the"}
+{"delta":" sand"}
+{"delta":"box"}
+{"delta":" compute"}
+{"delta":" substrate"}
+{"delta":" and"}
+{"delta":" then"}
+{"delta":" probe"}
+{"delta":" it"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_teZZDAAE3gBKbATIjWVK7152","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"in_progress","args":{"action":"save","spec":{"kind":"local_posix","owner_unit_uri":"org://unit/group_hq","title":"QA 隔离沙箱","uri":"compute://sandbox/qa-box","workdir":"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-1910744660/data/qa-sandbox-workdir"},"uri":"compute://sandbox/qa-box"}}}
+{"tool":{"call_id":"call_00_teZZDAAE3gBKbATIjWVK7152","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"failed","args":{"action":"save","spec":{"kind":"local_posix","owner_unit_uri":"org://unit/group_hq","title":"QA 隔离沙箱","uri":"compute://sandbox/qa-box","workdir":"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-1910744660/data/qa-sandbox-workdir"},"uri":"compute://sandbox/qa-box"},"output":"ERROR: [ERR_SCHEMA_INVALID] compute schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/compute.schema.json#'\n- at '': missing property 'substrate_kind'\n- at '': additional properties 'kind', 'workdir' not allowed"}}
+{"delta":"\n\n"}
+{"delta":"The"}
+{"delta":" save"}
+{"delta":" failed"}
+{"delta":" schema"}
+{"delta":" validation"}
+{"delta":"."}
+{"delta":" Let"}
+{"delta":" me"}
+{"delta":" inspect"}
+{"delta":" an"}
+{"delta":" existing"}
+{"delta":" substrate"}
+{"delta":" to"}
+{"delta":" learn"}
+{"delta":" the"}
+{"delta":" correct"}
+{"delta":" schema"}
+{"delta":" shape"}
+{"delta":" rather"}
+{"delta":" than"}
+{"delta":" guessing"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_j1koIpFzQnOory1ij9lQ8451","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"in_progress","args":{"action":"list"}}}
+{"tool":{"call_id":"call_00_j1koIpFzQnOory1ij9lQ8451","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"compute://builtin/local-host\",\"owner_unit_uri\":\"org://unit/group_hq\",\"scheme\":\"compute\",\"category\":\"compute\",\"title\":\"Default Controlled Local Host Substrate\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed\",\"meta_schema_uri\":\"https://kernuq.io/specs/v1/compute.schema.json\",\"status\":\"active\",\"payload_json\":\"{\\\"declared_capabilities\\\":[\\\"exec\\\",\\\"fs_rw\\\",\\\"pty\\\"],\\\"local_host_config\\\":{\\\"isolate_subprocess\\\":true,\\\"workspace_root\\\":\\\"~/.kernuq/workspaces\\\"},\\\"owner_unit_uri\\\":\\\"org://unit/group_hq\\\",\\\"substrate_kind\\\":\\\"local_host\\\",\\\"title\\\":\\\"Default Controlled Local Host Substrate\\\",\\\"uri\\\":\\\"compute://builtin/local-host\\\"}\",\"sha256_hash\":\"931a8fe6aeb382910cb3e340fab5fd7330d450474c197ae629aff311410de28e\",\"created_at_ms\":1796582378811,\"updated_at_ms\":1796582378811},{\"uri\":\"compute://cloudflare/desktop-computer-01\",\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"scheme\":\"compute\",\"category\":\"compute\",\"title\":\"Cloudflare Isolated Cloud Desktop Computer 01\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed...(truncated)"}}
+{"tool":{"call_id":"call_00_SRY3sOwldoeBpcTAXQDT2747","name":"kernel_introspect","title":"kernel_introspect","status":"in_progress","args":{"section":"protocols"}}}
+{"tool":{"call_id":"call_00_SRY3sOwldoeBpcTAXQDT2747","name":"kernel_introspect","title":"kernel_introspect","status":"completed","args":{"section":"protocols"},"output":"{\"live_instance\":true,\"section\":\"protocols\",\"version\":\"1.0.0\",\"ksp_version\":\"1.0.0\",\"edition\":{\"name\":\"oss\",\"product_name\":\"Kernuq\",\"vendor\":\"Kernuq Contributors\",\"edition_version\":\"\"},\"node_id\":\"knq-node-hq-01\",\"kernel_mode\":\"enterprise\",\"manual_topics\":[\"admin-crud\",\"api-frontend\",\"apps\",\"config-reference\",\"customers\",\"formation\",\"harness\",\"infra\",\"network-listen\",\"offers\",\"operating\",\"plans\",\"protocols-catalogs\",\"quickstart\",\"scripts\",\"sdui-lowcode\",\"security-boundaries\",\"trace-debug\",\"ui-custom\",\"uri-vfs\",\"widget-sandbox\"],\"schema_kinds\":[\"application\",\"compute\",\"conduit\",\"domain\",\"event\",\"formation\",\"harness\",\"hypertext-input\",\"offer\",\"plan\",\"quota-policy\",\"resource-catalog\",\"sdui\",\"ui-widget\",\"wasm-container\"],\"protocols\":{\"envelopes\":[{\"id\":\"conduit.active_role_scope\",\"domain\":\"kcf_context\",\"description\":\"Section header injecting a Conduit's configured role description into the runtime persona.\",\"required_vars\":[\"description\"],\"template\":\"[Active Conduit Role \\u0026 Scope]\\n{{description}}\",\"source_tie...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" ret"}
+{"delta":"ry"}
+{"delta":" with"}
+{"delta":" the"}
+{"delta":" correct"}
+{"delta":" schema"}
+{"delta":" shape"}
+{"delta":": `"}
+{"delta":"sub"}
+{"delta":"strate"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":": \""}
+{"delta":"local"}
+{"delta":"_host"}
+{"delta":"\""}
+{"delta":"`"}
+{"delta":" plus"}
+{"delta":" a"}
+{"delta":" nested"}
+{"delta":" `"}
+{"delta":"local"}
+{"delta":"_host"}
+{"delta":"_config"}
+{"delta":"."}
+{"delta":"works"}
+{"delta":"pace"}
+{"delta":"_root"}
+{"delta":"`"}
+{"delta":" ("}
+{"delta":"the"}
+{"delta":" flat"}
+{"delta":" `"}
+{"delta":"kind"}
+{"delta":"`"}
+{"delta":"/"}
+{"delta":"`"}
+{"delta":"work"}
+{"delta":"dir"}
+{"delta":"`"}
+{"delta":" keys"}
+{"delta":" aren"}
+{"delta":"'t"}
+{"delta":" allowed"}
+{"delta":")."}
+{"tool":{"call_id":"call_00_4KUhbNSJAwWPgLcMujUk1312","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"in_progress","args":{"action":"save","spec":{"declared_capabilities":["exec","fs_rw"],"local_host_config":{"isolate_subprocess":true,"workspace_root":"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-1910744660/data/qa-sandbox-workdir"},"owner_unit_uri":"org://unit/group_hq","substrate_kind":"local_host","title":"QA 隔离沙箱","uri":"compute://sandbox/qa-box"},"uri":"compute://sandbox/qa-box"}}}
+{"tool":{"call_id":"call_00_4KUhbNSJAwWPgLcMujUk1312","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"completed","args":{"action":"save","spec":{"declared_capabilities":["exec","fs_rw"],"local_host_config":{"isolate_subprocess":true,"workspace_root":"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-1910744660/data/qa-sandbox-workdir"},"owner_unit_uri":"org://unit/group_hq","substrate_kind":"local_host","title":"QA 隔离沙箱","uri":"compute://sandbox/qa-box"},"uri":"compute://sandbox/qa-box"},"output":"{\"uri\":\"compute://sandbox/qa-box\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"The"}
+{"delta":" save"}
+{"delta":" succeeded"}
+{"delta":"."}
+{"delta":" Now"}
+{"delta":" running"}
+{"delta":" the"}
+{"delta":" probe"}
+{"delta":".\n"}
+{"delta":"["}
+{"delta":"Tool"}
+{"delta":" calls"}
+{"delta":": manage"}
+{"delta":"_com"}
+{"delta":"pute"}
+{"delta":"_sub"}
+{"delta":"str"}
+{"delta":"ates"}
+{"delta":"({\""}
+{"delta":"action"}
+{"delta":"\":\""}
+{"delta":"pro"}
+{"delta":"be"}
+{"delta":"\",\""}
+{"delta":"uri"}
+{"delta":"\":\""}
+{"delta":"compute"}
+{"delta":"://"}
+{"delta":"sand"}
+{"delta":"box"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-box"}
+{"delta":"\""}
+{"delta":"})"}
+{"delta":"]"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll create the sandbox compute substrate and then probe it.\n\nThe save failed schema validation. Let me inspect an existing substrate to learn the correct schema shape rather than guessing.\n\nI'll retry with the correct schema shape: `substrate_kind: \"local_host\"` plus a nested `local_host_config.workspace_root` (the flat `kind`/`workdir` keys aren't allowed).\n\nThe save succeeded. Now running the probe.\n[Tool calls: manage_compute_substrates({\"action\":\"probe\",\"uri\":\"compute://sandbox/qa-box\"})]","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_teZZDAAE3gBKbATIjWVK7152","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"failed","args":{"action":"save","spec":{"kind":"local_posix","owner_unit_uri":"org://unit/group_hq","title":"QA 隔离沙箱","uri":"compute://sandbox/qa-box","workdir":"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-1910744660/data/qa-sandbox-workdir"},"uri":"compute://sandbox/qa-box"},"output":"ERROR: [ERR_SCHEMA_INVALID] compute schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/compute.schema.json#'\n- at '': missing property 'substrate_kind'\n- at '': additional properties 'kind', 'workdir' not allowed"},{"call_id":"call_00_j1koIpFzQnOory1ij9lQ8451","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"compute://builtin/local-host\",\"owner_unit_uri\":\"org://unit/group_hq\",\"scheme\":\"compute\",\"category\":\"compute\",\"title\":\"Default Controlled Local Host Substrate\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed\",\"meta_schema_uri\":\"https://kernuq.io/specs/v1/compute.schema.json\",\"status\":\"active\",\"payload_json\":\"{\\\"declared_capabilities\\\":[\\\"exec\\\",\\\"fs_rw\\\",\\\"pty\\\"],\\\"local_host_config\\\":{\\\"isolate_subprocess\\\":true,\\\"workspace_root\\\":\\\"~/.kernuq/workspaces\\\"},\\\"owner_unit_uri\\\":\\\"org://unit/group_hq\\\",\\\"substrate_kind\\\":\\\"local_host\\\",\\\"title\\\":\\\"Default Controlled Local Host Substrate\\\",\\\"uri\\\":\\\"compute://builtin/local-host\\\"}\",\"sha256_hash\":\"931a8fe6aeb382910cb3e340fab5fd7330d450474c197ae629aff311410de28e\",\"created_at_ms\":1796582378811,\"updated_at_ms\":1796582378811},{\"uri\":\"compute://cloudflare/desktop-computer-01\",\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"scheme\":\"compute\",\"category\":\"compute\",\"title\":\"Cloudflare Isolated Cloud Desktop Computer 01\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed...(truncated)"},{"call_id":"call_00_SRY3sOwldoeBpcTAXQDT2747","name":"kernel_introspect","title":"kernel_introspect","status":"completed","args":{"section":"protocols"},"output":"{\"live_instance\":true,\"section\":\"protocols\",\"version\":\"1.0.0\",\"ksp_version\":\"1.0.0\",\"edition\":{\"name\":\"oss\",\"product_name\":\"Kernuq\",\"vendor\":\"Kernuq Contributors\",\"edition_version\":\"\"},\"node_id\":\"knq-node-hq-01\",\"kernel_mode\":\"enterprise\",\"manual_topics\":[\"admin-crud\",\"api-frontend\",\"apps\",\"config-reference\",\"customers\",\"formation\",\"harness\",\"infra\",\"network-listen\",\"offers\",\"operating\",\"plans\",\"protocols-catalogs\",\"quickstart\",\"scripts\",\"sdui-lowcode\",\"security-boundaries\",\"trace-debug\",\"ui-custom\",\"uri-vfs\",\"widget-sandbox\"],\"schema_kinds\":[\"application\",\"compute\",\"conduit\",\"domain\",\"event\",\"formation\",\"harness\",\"hypertext-input\",\"offer\",\"plan\",\"quota-policy\",\"resource-catalog\",\"sdui\",\"ui-widget\",\"wasm-container\"],\"protocols\":{\"envelopes\":[{\"id\":\"conduit.active_role_scope\",\"domain\":\"kcf_context\",\"description\":\"Section header injecting a Conduit's configured role description into the runtime persona.\",\"required_vars\":[\"description\"],\"template\":\"[Active Conduit Role \\u0026 Scope]\\n{{description}}\",\"source_tie...(truncated)"},{"call_id":"call_00_4KUhbNSJAwWPgLcMujUk1312","name":"manage_compute_substrates","title":"manage_compute_substrates","status":"completed","args":{"action":"save","spec":{"declared_capabilities":["exec","fs_rw"],"local_host_config":{"isolate_subprocess":true,"workspace_root":"/var/folders/52/mkm9shln40x3hjzr_swl3qfc0000gp/T/kernuq-selftest-sbx-1910744660/data/qa-sandbox-workdir"},"owner_unit_uri":"org://unit/group_hq","substrate_kind":"local_host","title":"QA 隔离沙箱","uri":"compute://sandbox/qa-box"},"uri":"compute://sandbox/qa-box"},"output":"{\"uri\":\"compute://sandbox/qa-box\",\"committed\":true,\"new_revision\":1}"}],"trace":{"root_trace_id":"trc_1a24ca877ef_9e8e1878e54d","batch_session_id":"batch_trc_1a24ca877ef_9e8e1878e54d","status":"completed","total_spans":11,"agent_runs":0,"mutation_count":1,"tool_calls":4,"error_count":1,"tokens_in":50893,"tokens_out":586,"cached_tokens":39936,"wall_duration_ms":6275,"active_duration_ms":6275,"max_context_pct":43.51128472222222}},"seq":10}}

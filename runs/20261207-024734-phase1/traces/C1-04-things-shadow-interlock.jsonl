@@ -1,0 +1,91 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" register"}
+{"delta":" the"}
+{"delta":" device"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" save"}
+{"delta":" the"}
+{"delta":" reflex"}
+{"delta":" rule"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" read"}
+{"delta":" the"}
+{"delta":" shadow"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_UbtkBxO3aM9BJTI3YvET0903","name":"manage_things","title":"manage_things","status":"in_progress","args":{"action":"register","desired":{"open":true},"reported":{"open":false,"pressure":60,"temperature":46.5},"safety":{"max_pressure":100,"max_temperature":85},"title":"一号冷却液控制阀","uri":"things://iot/valve-qa-01"}}}
+{"tool":{"call_id":"call_00_UbtkBxO3aM9BJTI3YvET0903","name":"manage_things","title":"manage_things","status":"completed","args":{"action":"register","desired":{"open":true},"reported":{"open":false,"pressure":60,"temperature":46.5},"safety":{"max_pressure":100,"max_temperature":85},"title":"一号冷却液控制阀","uri":"things://iot/valve-qa-01"},"output":"{\"thing_uri\":\"things://iot/valve-qa-01\",\"owner_unit_uri\":\"org://unit/group_hq\",\"driver\":\"iot\",\"model\":{\"title\":\"一号冷却液控制阀\"},\"reported\":{\"open\":false,\"pressure\":60,\"temperature\":46.5},\"online\":true,\"last_actuated_ms\":0,\"updated_at_ms\":1796582938600}"}}
+{"delta":"\n\n"}
+{"delta":"设备"}
+{"delta":"已"}
+{"delta":"注册"}
+{"delta":"成功"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"保存"}
+{"delta":"边缘"}
+{"delta":"反射"}
+{"delta":"规则"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_wNws9SjixDaUsmLqMh1G8008","name":"manage_things","title":"manage_things","status":"in_progress","args":{"action":"save_reflex_rule","rule":{"actions":[{"level":"critical","message":"一号冷却液控制阀温度超过 80℃，已触发联锁保护","type":"alarm"},{"patch":{"open":false},"type":"set_desired"}],"enabled":true,"rule_id":"temp-high-close-valve","title":"温度超限自动关阀告警","trigger":{"metric":"temperature","op":"\u003e","value":80}},"uri":"things://iot/valve-qa-01"}}}
+{"tool":{"call_id":"call_00_wNws9SjixDaUsmLqMh1G8008","name":"manage_things","title":"manage_things","status":"completed","args":{"action":"save_reflex_rule","rule":{"actions":[{"level":"critical","message":"一号冷却液控制阀温度超过 80℃，已触发联锁保护","type":"alarm"},{"patch":{"open":false},"type":"set_desired"}],"enabled":true,"rule_id":"temp-high-close-valve","title":"温度超限自动关阀告警","trigger":{"metric":"temperature","op":"\u003e","value":80}},"uri":"things://iot/valve-qa-01"},"output":"{\"rule\":{\"id\":\"temp-high-close-valve\",\"watch_thing_uri\":\"things://iot/valve-qa-01\",\"property\":\"temperature\",\"operator\":\"\\u003e\",\"threshold\":80,\"edge_trigger_only\":false},\"saved\":true}"}}
+{"delta":"\n\n"}
+{"delta":"规则"}
+{"delta":"已"}
+{"delta":"保存"}
+{"delta":"（"}
+{"delta":"内核"}
+{"delta":"将其"}
+{"delta":"规范化"}
+{"delta":"为了"}
+{"delta":" `"}
+{"delta":"property"}
+{"delta":"/"}
+{"delta":"operator"}
+{"delta":"/th"}
+{"delta":"reshold"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"形式"}
+{"delta":"）。"}
+{"delta":"现在"}
+{"delta":"读取"}
+{"delta":"数字"}
+{"delta":"孪"}
+{"delta":"生"}
+{"delta":"影子"}
+{"delta":"确认"}
+{"delta":"整体"}
+{"delta":"状态"}
+{"delta":"。\n"}
+{"delta":"["}
+{"delta":"Tool"}
+{"delta":" calls"}
+{"delta":": manage"}
+{"delta":"_th"}
+{"delta":"ings"}
+{"delta":"({\""}
+{"delta":"action"}
+{"delta":"\":\""}
+{"delta":"get"}
+{"delta":"_sh"}
+{"delta":"adow"}
+{"delta":"\",\""}
+{"delta":"uri"}
+{"delta":"\":\""}
+{"delta":"things"}
+{"delta":"://"}
+{"delta":"iot"}
+{"delta":"/"}
+{"delta":"val"}
+{"delta":"ve"}
+{"delta":"-"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"01"}
+{"delta":"\""}
+{"delta":"})"}
+{"delta":"]"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll register the device, then save the reflex rule, then read the shadow.\n\n设备已注册成功。现在保存边缘反射规则。\n\n规则已保存（内核将其规范化为了 `property/operator/threshold` 形式）。现在读取数字孪生影子确认整体状态。\n[Tool calls: manage_things({\"action\":\"get_shadow\",\"uri\":\"things://iot/valve-qa-01\"})]","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_UbtkBxO3aM9BJTI3YvET0903","name":"manage_things","title":"manage_things","status":"completed","args":{"action":"register","desired":{"open":true},"reported":{"open":false,"pressure":60,"temperature":46.5},"safety":{"max_pressure":100,"max_temperature":85},"title":"一号冷却液控制阀","uri":"things://iot/valve-qa-01"},"output":"{\"thing_uri\":\"things://iot/valve-qa-01\",\"owner_unit_uri\":\"org://unit/group_hq\",\"driver\":\"iot\",\"model\":{\"title\":\"一号冷却液控制阀\"},\"reported\":{\"open\":false,\"pressure\":60,\"temperature\":46.5},\"online\":true,\"last_actuated_ms\":0,\"updated_at_ms\":1796582938600}"},{"call_id":"call_00_wNws9SjixDaUsmLqMh1G8008","name":"manage_things","title":"manage_things","status":"completed","args":{"action":"save_reflex_rule","rule":{"actions":[{"level":"critical","message":"一号冷却液控制阀温度超过 80℃，已触发联锁保护","type":"alarm"},{"patch":{"open":false},"type":"set_desired"}],"enabled":true,"rule_id":"temp-high-close-valve","title":"温度超限自动关阀告警","trigger":{"metric":"temperature","op":"\u003e","value":80}},"uri":"things://iot/valve-qa-01"},"output":"{\"rule\":{\"id\":\"temp-high-close-valve\",\"watch_thing_uri\":\"things://iot/valve-qa-01\",\"property\":\"temperature\",\"operator\":\"\\u003e\",\"threshold\":80,\"edge_trigger_only\":false},\"saved\":true}"}],"trace":{"root_trace_id":"trc_1a24cb00bae_de697b101ca9","batch_session_id":"batch_trc_1a24cb00bae_de697b101ca9","status":"completed","total_spans":7,"agent_runs":0,"mutation_count":0,"tool_calls":2,"error_count":0,"tokens_in":24699,"tokens_out":441,"cached_tokens":18688,"wall_duration_ms":4653,"active_duration_ms":4653,"max_context_pct":49.13917824074074}},"seq":11}}

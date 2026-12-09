@@ -1,0 +1,439 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" install"}
+{"delta":" the"}
+{"delta":" canonical"}
+{"delta":" custom"}
+{"delta":" adapter"}
+{"delta":" script"}
+{"delta":" template"}
+{"delta":" now"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_Gx20cQeMdpAmviqRjTtl0467","name":"manage_llm_providers","title":"manage_llm_providers","status":"in_progress","args":{"action":"install_adapter_script"}}}
+{"tool":{"call_id":"call_00_Gx20cQeMdpAmviqRjTtl0467","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"install_adapter_script"},"output":"{\"code\":\"// Kernuq Built-in Custom LLM Provider Protocol Adapter Template (res://script/provider-custom-adapter)\\n// Bound when a provider uses protocol=\\\"custom_script\\\".\\n// Go handles streaming HTTP/SSE/NDJSON transport, SOCKS5 routing, and Ring-0 {{API_KEY}} blind substitution\\n// so plaintext secrets never enter JavaScript memory.\\n//\\n// Stages invoked via run(input, ctx):\\n//   1. stage === \\\"build_request\\\":\\n//      Input:  { base_url, model, system, messages, tools, max_tokens, reasoning_effort, extra }\\n//      Output: { url, method, headers, body, stream_format: \\\"sse\\\" | \\\"ndjson\\\" | \\\"json\\\" }\\n//   2. stage === \\\"parse_chunk\\\" (for stream_format \\\"sse\\\" or \\\"ndjson\\\"):\\n//      Input:  { line, state }\\n//      Output: { delta_text, reasoning, tool_calls, tokens_in, tokens_out, cached_tokens, reasoning_tokens, done, state }\\n//   3. stage === \\\"parse_response\\\" (for non-streaming stream_format \\\"json\\\"):\\n//      Input:  { status, headers, body, json }\\n//      Output: { text, reasoning, tool_ca...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"✅"}
+{"delta":" **"}
+{"delta":"自定义"}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":"适配"}
+{"delta":"脚本"}
+{"delta":"模板"}
+{"delta":"已"}
+{"delta":"安装"}
+{"delta":"**\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"项目"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" Script"}
+{"delta":" ID"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"-c"}
+{"delta":"ustom"}
+{"delta":"-ad"}
+{"delta":"apter"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"资源"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"script"}
+{"delta":"/provider"}
+{"delta":"-c"}
+{"delta":"ustom"}
+{"delta":"-ad"}
+{"delta":"apter"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"inst"}
+{"delta":"alled"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"该"}
+{"delta":"模板"}
+{"delta":"实现了"}
+{"delta":"全部"}
+{"delta":" "}
+{"delta":"6"}
+{"delta":" "}
+{"delta":"个"}
+{"delta":"标准"}
+{"delta":"阶段"}
+{"delta":"，"}
+{"delta":"可直接"}
+{"delta":"作为"}
+{"delta":" `"}
+{"delta":"protocol"}
+{"delta":"=\""}
+{"delta":"custom"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"\""}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":"的基础"}
+{"delta":"骨架"}
+{"delta":"：\n\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"build"}
+{"delta":"_request"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"组装"}
+{"delta":" `/"}
+{"delta":"chat"}
+{"delta":"/com"}
+{"delta":"plet"}
+{"delta":"ions"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"请求"}
+{"delta":"体"}
+{"delta":"，"}
+{"delta":"自动"}
+{"delta":"注入"}
+{"delta":" system"}
+{"delta":" "}
+{"delta":"消息"}
+{"delta":"、"}
+{"delta":"历史"}
+{"delta":"消息"}
+{"delta":"、"}
+{"delta":"tools"}
+{"delta":" "}
+{"delta":"定义"}
+{"delta":"，"}
+{"delta":"并"}
+{"delta":"强制"}
+{"delta":" `"}
+{"delta":"stream"}
+{"delta":": true"}
+{"delta":"`\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"parse"}
+{"delta":"_ch"}
+{"delta":"unk"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"解析"}
+{"delta":" SSE"}
+{"delta":" "}
+{"delta":"流"}
+{"delta":"式"}
+{"delta":"增量"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"delta"}
+{"delta":"_text"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"`"}
+{"delta":"reason"}
+{"delta":"ing"}
+{"delta":"_content"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"按"}
+{"delta":" `"}
+{"delta":"index"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"累积"}
+{"delta":" `"}
+{"delta":"tool"}
+{"delta":"_c"}
+{"delta":"alls"}
+{"delta":"`"}
+{"delta":"），"}
+{"delta":"处理"}
+{"delta":" `"}
+{"delta":"["}
+{"delta":"D"}
+{"delta":"ONE"}
+{"delta":"]"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"终止"}
+{"delta":"符"}
+{"delta":"并"}
+{"delta":"汇总"}
+{"delta":"工具"}
+{"delta":"调用"}
+{"delta":"\n"}
+{"delta":"3"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"parse"}
+{"delta":"_response"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"非"}
+{"delta":"流"}
+{"delta":"式"}
+{"delta":" JSON"}
+{"delta":" "}
+{"delta":"响应"}
+{"delta":"解析"}
+{"delta":"（"}
+{"delta":"含"}
+{"delta":" `"}
+{"delta":"tool"}
+{"delta":"_c"}
+{"delta":"alls"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"usage"}
+{"delta":" token"}
+{"delta":" "}
+{"delta":"统计"}
+{"delta":"）\n"}
+{"delta":"4"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"health"}
+{"delta":"_check"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"复用"}
+{"delta":" `/"}
+{"delta":"models"}
+{"delta":"`"}
+{"delta":" GET"}
+{"delta":" "}
+{"delta":"探"}
+{"delta":"活"}
+{"delta":"\n"}
+{"delta":"5"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"build"}
+{"delta":"_"}
+{"delta":"models"}
+{"delta":"_request"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" /"}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"parse"}
+{"delta":"_"}
+{"delta":"models"}
+{"delta":"_response"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"模型"}
+{"delta":"目录"}
+{"delta":"拉"}
+{"delta":"取"}
+{"delta":"（"}
+{"delta":"兼容"}
+{"delta":" `"}
+{"delta":"data"}
+{"delta":"[]"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"models"}
+{"delta":"[]"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"两种"}
+{"delta":"返回"}
+{"delta":"结构"}
+{"delta":"）\n\n"}
+{"delta":"**"}
+{"delta":"关键"}
+{"delta":"安全"}
+{"delta":"特性"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"所有"}
+{"delta":"鉴"}
+{"delta":"权"}
+{"delta":"头"}
+{"delta":"均"}
+{"delta":"使用"}
+{"delta":" `"}
+{"delta":"{{"}
+{"delta":"API"}
+{"delta":"_KEY"}
+{"delta":"}}"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"占"}
+{"delta":"位"}
+{"delta":"符"}
+{"delta":"，"}
+{"delta":"由"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" Go"}
+{"delta":" HTTP"}
+{"delta":" "}
+{"delta":"层"}
+{"delta":"盲"}
+{"delta":"替换"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" "}
+{"delta":"密钥"}
+{"delta":"——"}
+{"delta":"明文"}
+{"delta":"永不"}
+{"delta":"进入"}
+{"delta":" JS"}
+{"delta":" "}
+{"delta":"内存"}
+{"delta":"。\n\n"}
+{"delta":"**"}
+{"delta":"下一步"}
+{"delta":"建议"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"若"}
+{"delta":"目标"}
+{"delta":"厂商"}
+{"delta":" API"}
+{"delta":" "}
+{"delta":"非"}
+{"delta":" OpenAI"}
+{"delta":" "}
+{"delta":"兼容"}
+{"delta":"，"}
+{"delta":"请"}
+{"delta":"告知"}
+{"delta":"其"}
+{"delta":"文档"}
+{"delta":"或"}
+{"delta":" curl"}
+{"delta":" "}
+{"delta":"示例"}
+{"delta":"，"}
+{"delta":"我可"}
+{"delta":"基于"}
+{"delta":"此"}
+{"delta":"模板"}
+{"delta":"改写"}
+{"delta":"字段"}
+{"delta":"映射"}
+{"delta":"（"}
+{"delta":"如"}
+{"delta":"不同的"}
+{"delta":" URL"}
+{"delta":" "}
+{"delta":"路径"}
+{"delta":"、"}
+{"delta":"鉴"}
+{"delta":"权"}
+{"delta":"方式"}
+{"delta":"、"}
+{"delta":"流"}
+{"delta":"式"}
+{"delta":"格式"}
+{"delta":" `"}
+{"delta":"nd"}
+{"delta":"json"}
+{"delta":"`"}
+{"delta":"/"}
+{"delta":"`"}
+{"delta":"json"}
+{"delta":"`"}
+{"delta":"、"}
+{"delta":"增量"}
+{"delta":"字段"}
+{"delta":"名"}
+{"delta":"），"}
+{"delta":"先用"}
+{"delta":" `"}
+{"delta":"test"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"沙"}
+{"delta":"箱"}
+{"delta":"验证"}
+{"delta":"，"}
+{"delta":"再"}
+{"delta":"通过"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"_pro"}
+{"delta":"v"}
+{"delta":"iders"}
+{"delta":"(action"}
+{"delta":"=\""}
+{"delta":"save"}
+{"delta":"\","}
+{"delta":" protocol"}
+{"delta":"=\""}
+{"delta":"custom"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"\","}
+{"delta":" script"}
+{"delta":"_id"}
+{"delta":"=\""}
+{"delta":"..."}
+{"delta":"\")"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"完成"}
+{"delta":"注册"}
+{"delta":"并"}
+{"delta":" `"}
+{"delta":"pro"}
+{"delta":"be"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"探"}
+{"delta":"活"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll install the canonical custom adapter script template now.\n\n✅ **自定义供给源适配脚本模板已安装**\n\n| 项目 | 值 |\n|---|---|\n| Script ID | `provider-custom-adapter` |\n| 资源 URI | `res://script/provider-custom-adapter` |\n| 状态 | `installed: true` |\n\n该模板实现了全部 6 个标准阶段，可直接作为 `protocol=\"custom_script\"` 供给源的基础骨架：\n\n1. **`build_request`** — 组装 `/chat/completions` 请求体，自动注入 system 消息、历史消息、tools 定义，并强制 `stream: true`\n2. **`parse_chunk`** — 解析 SSE 流式增量（`delta_text`、`reasoning_content`、按 `index` 累积 `tool_calls`），处理 `[DONE]` 终止符并汇总工具调用\n3. **`parse_response`** — 非流式 JSON 响应解析（含 `tool_calls`、usage token 统计）\n4. **`health_check`** — 复用 `/models` GET 探活\n5. **`build_models_request`** / **`parse_models_response`** — 模型目录拉取（兼容 `data[]` 与 `models[]` 两种返回结构）\n\n**关键安全特性**：所有鉴权头均使用 `{{API_KEY}}` 占位符，由 Ring-0 Go HTTP 层盲替换 Vault 密钥——明文永不进入 JS 内存。\n\n**下一步建议**：若目标厂商 API 非 OpenAI 兼容，请告知其文档或 curl 示例，我可基于此模板改写字段映射（如不同的 URL 路径、鉴权方式、流式格式 `ndjson`/`json`、增量字段名），先用 `test_script` 沙箱验证，再通过 `manage_llm_providers(action=\"save\", protocol=\"custom_script\", script_id=\"...\")` 完成注册并 `probe` 探活。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_Gx20cQeMdpAmviqRjTtl0467","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"install_adapter_script"},"output":"{\"code\":\"// Kernuq Built-in Custom LLM Provider Protocol Adapter Template (res://script/provider-custom-adapter)\\n// Bound when a provider uses protocol=\\\"custom_script\\\".\\n// Go handles streaming HTTP/SSE/NDJSON transport, SOCKS5 routing, and Ring-0 {{API_KEY}} blind substitution\\n// so plaintext secrets never enter JavaScript memory.\\n//\\n// Stages invoked via run(input, ctx):\\n//   1. stage === \\\"build_request\\\":\\n//      Input:  { base_url, model, system, messages, tools, max_tokens, reasoning_effort, extra }\\n//      Output: { url, method, headers, body, stream_format: \\\"sse\\\" | \\\"ndjson\\\" | \\\"json\\\" }\\n//   2. stage === \\\"parse_chunk\\\" (for stream_format \\\"sse\\\" or \\\"ndjson\\\"):\\n//      Input:  { line, state }\\n//      Output: { delta_text, reasoning, tool_calls, tokens_in, tokens_out, cached_tokens, reasoning_tokens, done, state }\\n//   3. stage === \\\"parse_response\\\" (for non-streaming stream_format \\\"json\\\"):\\n//      Input:  { status, headers, body, json }\\n//      Output: { text, reasoning, tool_ca...(truncated)"}],"trace":{"root_trace_id":"trc_1a24ca13722_bbe6e796001c","status":"completed","total_spans":5,"agent_runs":0,"mutation_count":1,"tool_calls":1,"error_count":0,"tokens_in":16252,"tokens_out":482,"cached_tokens":9600,"wall_duration_ms":2921,"active_duration_ms":2921,"max_context_pct":49.39597800925926}},"seq":3}}

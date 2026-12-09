@@ -1,0 +1,30 @@
+{"ts": "2026-12-07T10:18:57.168431+00:00", "method": "console.workspace.org.add_seat", "locale": "default", "duration_ms": 30, "has_error": false, "params_keys": ["email", "name", "parent", "password", "role", "seatMode", "slug", "username"]}
+{"ts": "2026-12-07T10:18:57.192851+00:00", "method": "portal.login", "locale": "default", "duration_ms": 22, "has_error": false, "params_keys": ["password", "username"]}
+{"ts": "2026-12-07T10:18:57.205896+00:00", "method": "vfs.upload", "locale": "default", "duration_ms": 11, "has_error": false, "params_keys": ["content_b64", "filename", "mime_type"]}
+{"ts": "2026-12-07T10:18:57.210813+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 4, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.218801+00:00", "method": "sdui.list_nodes", "locale": "default", "duration_ms": 6, "has_error": false, "params_keys": ["include_source"]}
+{"ts": "2026-12-07T10:18:57.223379+00:00", "method": "sdui.save_node_template", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["category", "default_props", "layer", "node_type", "template_html", "title"]}
+{"ts": "2026-12-07T10:18:57.226063+00:00", "method": "sdui.render_preview", "locale": "default", "duration_ms": 1, "has_error": false, "params_keys": ["locale", "node"]}
+{"ts": "2026-12-07T10:18:57.230721+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.234948+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.241032+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.245631+00:00", "method": "sdui.publish_widget", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["bundle_code", "implementation_kind", "rpc_allowlist", "runtime_spec", "title", "widget_uri"]}
+{"ts": "2026-12-07T10:18:57.249613+00:00", "method": "sdui.publish_widget", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["bundle_code", "implementation_kind", "rpc_allowlist", "runtime_spec", "title", "widget_uri"]}
+{"ts": "2026-12-07T10:18:57.253983+00:00", "method": "sdui.publish_widget", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["bundle_code", "implementation_kind", "rpc_allowlist", "title", "widget_uri"]}
+{"ts": "2026-12-07T10:18:57.257923+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.286254+00:00", "method": "sandbox.exec", "locale": "default", "duration_ms": 27, "has_error": false, "params_keys": ["command"]}
+{"ts": "2026-12-07T10:18:57.291078+00:00", "method": "sandbox.set_keep_awake", "locale": "default", "duration_ms": 4, "has_error": false, "params_keys": ["idle_timeout_sec", "keep_awake"]}
+{"ts": "2026-12-07T10:18:57.295312+00:00", "method": "portal.assistant.workstation.keep_awake", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["keep_awake"]}
+{"ts": "2026-12-07T10:18:57.300092+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.306766+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:18:57.313786+00:00", "method": "sdui.evolve_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["reason", "view"]}
+{"ts": "2026-12-07T10:19:16.268122+00:00", "method": "sdui.patch_node", "locale": "default", "duration_ms": 4, "has_error": false, "params_keys": ["node_id", "op", "publish", "title", "uri"]}
+{"ts": "2026-12-07T10:19:16.272777+00:00", "method": "sdui.get_view", "locale": "default", "duration_ms": 3, "has_error": false, "params_keys": ["uri"]}
+{"ts": "2026-12-07T10:19:16.280021+00:00", "method": "sdui.publish_draft", "locale": "default", "duration_ms": 4, "has_error": false, "params_keys": ["draft_id", "reason"]}
+{"ts": "2026-12-07T10:19:18.061157+00:00", "method": "sdui.rollback_view", "locale": "default", "duration_ms": 4, "has_error": false, "params_keys": ["rev", "uri"]}
+{"ts": "2026-12-07T10:19:18.064535+00:00", "method": "sdui.get_view", "locale": "default", "duration_ms": 2, "has_error": false, "params_keys": ["uri"]}
+{"ts": "2026-12-07T10:19:33.934002+00:00", "method": "portal.composer.powers", "locale": "en", "duration_ms": 2, "has_error": false, "params_keys": []}
+{"ts": "2026-12-07T10:19:33.937717+00:00", "method": "portal.composer.powers", "locale": "zh-CN", "duration_ms": 2, "has_error": false, "params_keys": []}
+{"ts": "2026-12-07T10:19:33.941993+00:00", "method": "portal.assistant.workstation.unknown_op", "locale": "en", "duration_ms": 1, "has_error": true, "params_keys": []}
+{"ts": "2026-12-07T10:19:33.945150+00:00", "method": "locale.preference", "locale": "en", "duration_ms": 1, "has_error": false, "params_keys": ["tag"]}
+{"ts": "2026-12-07T10:19:33.949079+00:00", "method": "portal.locale.preference", "locale": "en", "duration_ms": 1, "has_error": false, "params_keys": ["tag"]}

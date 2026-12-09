@@ -1,0 +1,616 @@
+{"delta":"我会"}
+{"delta":"依次"}
+{"delta":"完成"}
+{"delta":"这两"}
+{"delta":"台"}
+{"delta":"转子"}
+{"delta":"与"}
+{"delta":"流水"}
+{"delta":"线的"}
+{"delta":"部署"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_lDWsYKjV6hHeDgEPH5e39798","name":"manage_harnesses","title":"manage_harnesses","status":"in_progress","args":{"action":"save","loop_level":"L0_ONESHOT","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"You are a market scout. Output concise cost baseline bullet points in 2 lines.","title":"市场成本调研员","uri":"harness://biz/qa-relay-scout"}}}
+{"tool":{"call_id":"call_00_lDWsYKjV6hHeDgEPH5e39798","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"save","loop_level":"L0_ONESHOT","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"You are a market scout. Output concise cost baseline bullet points in 2 lines.","title":"市场成本调研员","uri":"harness://biz/qa-relay-scout"},"output":"{\"uri\":\"harness://biz/qa-relay-scout\",\"committed\":true,\"new_revision\":1}"}}
+{"tool":{"call_id":"call_00_e32bfKvoEsbceN5rggsX9053","name":"manage_harnesses","title":"manage_harnesses","status":"in_progress","args":{"action":"save","loop_level":"L0_ONESHOT","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.","title":"定价毛利测算师","uri":"harness://biz/qa-relay-pricer"}}}
+{"tool":{"call_id":"call_00_e32bfKvoEsbceN5rggsX9053","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"save","loop_level":"L0_ONESHOT","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.","title":"定价毛利测算师","uri":"harness://biz/qa-relay-pricer"},"output":"{\"uri\":\"harness://biz/qa-relay-pricer\",\"committed\":true,\"new_revision\":1}"}}
+{"tool":{"call_id":"call_00_P9dfC6dwly0vx63xMItA2016","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[{"from":"n_research","kind":"pipe","to":"n_pricing"}],"entry_node_id":"n_research","nodes":[{"harness_uri":"harness://biz/qa-relay-scout","id":"n_research","title":"市场成本调研员"},{"harness_uri":"harness://biz/qa-relay-pricer","id":"n_pricing","title":"定价毛利测算师"}],"owner_unit_uri":"org://unit/group_hq","title":"成本调研到定价双级流水线","uri":"org://formation/qa-margin-relay"}}}}
+{"tool":{"call_id":"call_00_P9dfC6dwly0vx63xMItA2016","name":"manage_formations","title":"manage_formations","status":"failed","args":{"action":"deploy","formation":{"edges":[{"from":"n_research","kind":"pipe","to":"n_pricing"}],"entry_node_id":"n_research","nodes":[{"harness_uri":"harness://biz/qa-relay-scout","id":"n_research","title":"市场成本调研员"},{"harness_uri":"harness://biz/qa-relay-pricer","id":"n_pricing","title":"定价毛利测算师"}],"owner_unit_uri":"org://unit/group_hq","title":"成本调研到定价双级流水线","uri":"org://formation/qa-margin-relay"}},"output":"ERROR: [ERR_SCHEMA_INVALID] formation schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/formation.schema.json#'\n- at '/nodes/0': additional properties 'title' not allowed\n- at '/nodes/1': additional properties 'title' not allowed"}}
+{"delta":"\n\n"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"校验"}
+{"delta":"失败"}
+{"delta":"："}
+{"delta":"节点"}
+{"delta":"上"}
+{"delta":"不允许"}
+{"delta":" `"}
+{"delta":"title"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":"。"}
+{"delta":"我去"}
+{"delta":"掉"}
+{"delta":"该"}
+{"delta":"字段"}
+{"delta":"后"}
+{"delta":"重"}
+{"delta":"试"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_e8VOmQEfEgww15EUhFSd7299","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[{"from":"n_research","kind":"pipe","to":"n_pricing"}],"entry_node_id":"n_research","nodes":[{"harness_uri":"harness://biz/qa-relay-scout","id":"n_research"},{"harness_uri":"harness://biz/qa-relay-pricer","id":"n_pricing"}],"owner_unit_uri":"org://unit/group_hq","title":"成本调研到定价双级流水线","uri":"org://formation/qa-margin-relay"}}}}
+{"tool":{"call_id":"call_00_e8VOmQEfEgww15EUhFSd7299","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[{"from":"n_research","kind":"pipe","to":"n_pricing"}],"entry_node_id":"n_research","nodes":[{"harness_uri":"harness://biz/qa-relay-scout","id":"n_research"},{"harness_uri":"harness://biz/qa-relay-pricer","id":"n_pricing"}],"owner_unit_uri":"org://unit/group_hq","title":"成本调研到定价双级流水线","uri":"org://formation/qa-margin-relay"}},"output":"{\"uri\":\"org://formation/qa-margin-relay\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"三步"}
+{"delta":"全部"}
+{"delta":"成功"}
+{"delta":"落地"}
+{"delta":"（"}
+{"delta":"真实"}
+{"delta":"写入"}
+{"delta":"，"}
+{"delta":"非"}
+{"delta":"干"}
+{"delta":"跑"}
+{"delta":"）。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"部署"}
+{"delta":"结果"}
+{"delta":"\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"步骤"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"工具"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"资源"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"结果"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"har"}
+{"delta":"nesses"}
+{"delta":"`"}
+{"delta":" save"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-sc"}
+{"delta":"out"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" ✅"}
+{"delta":" committed"}
+{"delta":"，"}
+{"delta":"re"}
+{"delta":"vision"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"har"}
+{"delta":"nesses"}
+{"delta":"`"}
+{"delta":" save"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-p"}
+{"delta":"ric"}
+{"delta":"er"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" ✅"}
+{"delta":" committed"}
+{"delta":"，"}
+{"delta":"re"}
+{"delta":"vision"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"3"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_form"}
+{"delta":"ations"}
+{"delta":"`"}
+{"delta":" deploy"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-m"}
+{"delta":"argin"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" ✅"}
+{"delta":" committed"}
+{"delta":"，"}
+{"delta":"re"}
+{"delta":"vision"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":" |\n\n"}
+{"delta":"**"}
+{"delta":"转子"}
+{"delta":"配置"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-sc"}
+{"delta":"out"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"市场"}
+{"delta":"成本"}
+{"delta":"调研"}
+{"delta":"员"}
+{"delta":"）"}
+{"delta":"—"}
+{"delta":" `"}
+{"delta":"L"}
+{"delta":"0"}
+{"delta":"_ON"}
+{"delta":"ESH"}
+{"delta":"OT"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"provider"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-p"}
+{"delta":"ric"}
+{"delta":"er"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"定价"}
+{"delta":"毛利"}
+{"delta":"测算"}
+{"delta":"师"}
+{"delta":"）"}
+{"delta":"—"}
+{"delta":" `"}
+{"delta":"L"}
+{"delta":"0"}
+{"delta":"_ON"}
+{"delta":"ESH"}
+{"delta":"OT"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"provider"}
+{"delta":" "}
+{"delta":"同上"}
+{"delta":"，"}
+{"delta":"系统"}
+{"delta":"提示"}
+{"delta":"要求"}
+{"delta":"回"}
+{"delta":"显"}
+{"delta":"上游"}
+{"delta":"透"}
+{"delta":"传"}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"S"}
+{"delta":"UR"}
+{"delta":"G"}
+{"delta":"ICAL"}
+{"delta":"_T"}
+{"delta":"IER"}
+{"delta":"_CODE"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"标签"}
+{"delta":"并"}
+{"delta":"给出"}
+{"delta":"建议"}
+{"delta":"价"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"拓扑"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" owner"}
+{"delta":"_unit"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"入口"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"n"}
+{"delta":"_res"}
+{"delta":"earch"}
+{"delta":"`"}
+{"delta":" →"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"pipe"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"边"}
+{"delta":"）"}
+{"delta":"→"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_p"}
+{"delta":"ricing"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"两"}
+{"delta":"节点"}
+{"delta":"分别"}
+{"delta":"绑定"}
+{"delta":"上述"}
+{"delta":"两台"}
+{"delta":"转子"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"一个"}
+{"delta":"需要"}
+{"delta":"你"}
+{"delta":"知晓"}
+{"delta":"的"}
+{"delta":"修正"}
+{"delta":"\n\n"}
+{"delta":"首次"}
+{"delta":"部署"}
+{"delta":"被"}
+{"delta":" schema"}
+{"delta":" "}
+{"delta":"拒绝"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"formation"}
+{"delta":".s"}
+{"delta":"chema"}
+{"delta":".json"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"中"}
+{"delta":" **"}
+{"delta":"node"}
+{"delta":" "}
+{"delta":"对象"}
+{"delta":"不允许"}
+{"delta":" `"}
+{"delta":"title"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":"**"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"additional"}
+{"delta":" properties"}
+{"delta":" '"}
+{"delta":"title"}
+{"delta":"'"}
+{"delta":" not"}
+{"delta":" allowed"}
+{"delta":"`"}
+{"delta":"）。"}
+{"delta":"我"}
+{"delta":"移"}
+{"delta":"除了"}
+{"delta":"节点"}
+{"delta":"级"}
+{"delta":" `"}
+{"delta":"title"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"仅"}
+{"delta":"保留"}
+{"delta":" `"}
+{"delta":"id"}
+{"delta":"`"}
+{"delta":" +"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"后"}
+{"delta":"通过"}
+{"delta":"——"}
+{"delta":"节点"}
+{"delta":"展示"}
+{"delta":"名"}
+{"delta":"在"}
+{"delta":"控制"}
+{"delta":"台"}
+{"delta":"会"}
+{"delta":"回"}
+{"delta":"落到"}
+{"delta":"所"}
+{"delta":"绑定"}
+{"delta":"转"}
+{"delta":"子的"}
+{"delta":" title"}
+{"delta":"。"}
+{"delta":"若"}
+{"delta":"你"}
+{"delta":"希望"}
+{"delta":"节点"}
+{"delta":"拥有"}
+{"delta":"独立"}
+{"delta":"显示"}
+{"delta":"名"}
+{"delta":"，"}
+{"delta":"需要"}
+{"delta":"先在"}
+{"delta":" schema"}
+{"delta":" "}
+{"delta":"层"}
+{"delta":"放开"}
+{"delta":"该"}
+{"delta":"字段"}
+{"delta":"，"}
+{"delta":"我不"}
+{"delta":"建议"}
+{"delta":"通过"}
+{"delta":"其他"}
+{"delta":"旁"}
+{"delta":"路"}
+{"delta":"硬"}
+{"delta":"写"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"下一步"}
+{"delta":"建议"}
+{"delta":"\n\n"}
+{"delta":"这条"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"目前"}
+{"delta":"只"}
+{"delta":"做了"}
+{"delta":"结构"}
+{"delta":"部署"}
+{"delta":"，"}
+{"delta":"尚未"}
+{"delta":"执行"}
+{"delta":"。"}
+{"delta":"可以"}
+{"delta":"：\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"用"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"agents"}
+{"delta":"_and"}
+{"delta":"_s"}
+{"delta":"essions"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"create"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" `"}
+{"delta":"sp"}
+{"delta":"awn"}
+{"delta":"_and"}
+{"delta":"_run"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"绑定"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-m"}
+{"delta":"argin"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"实"}
+{"delta":"跑"}
+{"delta":"一轮"}
+{"delta":"，"}
+{"delta":"验证"}
+{"delta":" `"}
+{"delta":"S"}
+{"delta":"UR"}
+{"delta":"G"}
+{"delta":"ICAL"}
+{"delta":"_T"}
+{"delta":"IER"}
+{"delta":"_CODE"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"是否"}
+{"delta":"真的"}
+{"delta":"从"}
+{"delta":" scout"}
+{"delta":" "}
+{"delta":"透"}
+{"delta":"传到"}
+{"delta":" pr"}
+{"delta":"icer"}
+{"delta":"；\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"或用"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_form"}
+{"delta":"ations"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"get"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"复核"}
+{"delta":"已"}
+{"delta":"落"}
+{"delta":"库"}
+{"delta":"的"}
+{"delta":"节点"}
+{"delta":"/"}
+{"delta":"边"}
+{"delta":"定义"}
+{"delta":"；\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"由于"}
+{"delta":"两台"}
+{"delta":"转子"}
+{"delta":"都是"}
+{"delta":" `"}
+{"delta":"L"}
+{"delta":"0"}
+{"delta":"_ON"}
+{"delta":"ESH"}
+{"delta":"OT"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"如果你"}
+{"delta":"要"}
+{"delta":"的是"}
+{"delta":"长"}
+{"delta":"链路"}
+{"delta":"交付"}
+{"delta":"物"}
+{"delta":"（"}
+{"delta":"而非"}
+{"delta":"单"}
+{"delta":"步"}
+{"delta":"试"}
+{"delta":"跑"}
+{"delta":"），"}
+{"delta":"需要"}
+{"delta":"把"}
+{"delta":" `"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-p"}
+{"delta":"ric"}
+{"delta":"er"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"升级"}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"L"}
+{"delta":"2"}
+{"delta":"_ST"}
+{"delta":"E"}
+{"delta":"ER"}
+{"delta":"ED"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"或"}
+{"delta":" `"}
+{"delta":"L"}
+{"delta":"3"}
+{"delta":"_L"}
+{"delta":"IF"}
+{"delta":"EC"}
+{"delta":"YC"}
+{"delta":"LE"}
+{"delta":"`"}
+{"delta":"。\n\n"}
+{"delta":"需要"}
+{"delta":"我"}
+{"delta":"直接"}
+{"delta":"发起"}
+{"delta":"一次"}
+{"delta":"端"}
+{"delta":"到"}
+{"delta":"端"}
+{"delta":"试"}
+{"delta":"跑"}
+{"delta":"吗"}
+{"delta":"？"}
+{"result":{"intent_mode":"CHAT","reply_text":"我会依次完成这两台转子与流水线的部署。\n\n流水线校验失败：节点上不允许 `title` 字段。我去掉该字段后重试。\n\n三步全部成功落地（真实写入，非干跑）。\n\n## 部署结果\n\n| 步骤 | 工具 | 资源 URI | 结果 |\n|---|---|---|---|\n| 1 | `manage_harnesses` save | `harness://biz/qa-relay-scout` | ✅ committed，revision 1 |\n| 2 | `manage_harnesses` save | `harness://biz/qa-relay-pricer` | ✅ committed，revision 1 |\n| 3 | `manage_formations` deploy | `org://formation/qa-margin-relay` | ✅ committed，revision 1 |\n\n**转子配置**\n- `qa-relay-scout`（市场成本调研员）— `L0_ONESHOT`，provider `provider://llm/custom/qa-deepseek`\n- `qa-relay-pricer`（定价毛利测算师）— `L0_ONESHOT`，provider 同上，系统提示要求回显上游透传的 `SURGICAL_TIER_CODE` 标签并给出建议价\n\n**流水线拓扑**\n- owner_unit：`org://unit/group_hq`\n- 入口：`n_research` →（`pipe` 边）→ `n_pricing`\n- 两节点分别绑定上述两台转子\n\n## 一个需要你知晓的修正\n\n首次部署被 schema 拒绝：`formation.schema.json` 中 **node 对象不允许 `title` 字段**（`additional properties 'title' not allowed`）。我移除了节点级 `title`，仅保留 `id` + `harness_uri` 后通过——节点展示名在控制台会回落到所绑定转子的 title。若你希望节点拥有独立显示名，需要先在 schema 层放开该字段，我不建议通过其他旁路硬写。\n\n## 下一步建议\n\n这条流水线目前只做了结构部署，尚未执行。可以：\n- 用 `manage_agents_and_sessions` 的 `create_agent` / `spawn_and_run` 绑定 `org://formation/qa-margin-relay` 实跑一轮，验证 `SURGICAL_TIER_CODE` 是否真的从 scout 透传到 pricer；\n- 或用 `manage_formations` 的 `get` 复核已落库的节点/边定义；\n- 由于两台转子都是 `L0_ONESHOT`，如果你要的是长链路交付物（而非单步试跑），需要把 `qa-relay-pricer` 升级为 `L2_STEERED` 或 `L3_LIFECYCLE`。\n\n需要我直接发起一次端到端试跑吗？","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_lDWsYKjV6hHeDgEPH5e39798","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"save","loop_level":"L0_ONESHOT","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"You are a market scout. Output concise cost baseline bullet points in 2 lines.","title":"市场成本调研员","uri":"harness://biz/qa-relay-scout"},"output":"{\"uri\":\"harness://biz/qa-relay-scout\",\"committed\":true,\"new_revision\":1}"},{"call_id":"call_00_e32bfKvoEsbceN5rggsX9053","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"save","loop_level":"L0_ONESHOT","primary_provider_uri":"provider://llm/custom/qa-deepseek","system_prompt":"You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.","title":"定价毛利测算师","uri":"harness://biz/qa-relay-pricer"},"output":"{\"uri\":\"harness://biz/qa-relay-pricer\",\"committed\":true,\"new_revision\":1}"},{"call_id":"call_00_P9dfC6dwly0vx63xMItA2016","name":"manage_formations","title":"manage_formations","status":"failed","args":{"action":"deploy","formation":{"edges":[{"from":"n_research","kind":"pipe","to":"n_pricing"}],"entry_node_id":"n_research","nodes":[{"harness_uri":"harness://biz/qa-relay-scout","id":"n_research","title":"市场成本调研员"},{"harness_uri":"harness://biz/qa-relay-pricer","id":"n_pricing","title":"定价毛利测算师"}],"owner_unit_uri":"org://unit/group_hq","title":"成本调研到定价双级流水线","uri":"org://formation/qa-margin-relay"}},"output":"ERROR: [ERR_SCHEMA_INVALID] formation schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/formation.schema.json#'\n- at '/nodes/0': additional properties 'title' not allowed\n- at '/nodes/1': additional properties 'title' not allowed"},{"call_id":"call_00_e8VOmQEfEgww15EUhFSd7299","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[{"from":"n_research","kind":"pipe","to":"n_pricing"}],"entry_node_id":"n_research","nodes":[{"harness_uri":"harness://biz/qa-relay-scout","id":"n_research"},{"harness_uri":"harness://biz/qa-relay-pricer","id":"n_pricing"}],"owner_unit_uri":"org://unit/group_hq","title":"成本调研到定价双级流水线","uri":"org://formation/qa-margin-relay"}},"output":"{\"uri\":\"org://formation/qa-margin-relay\",\"committed\":true,\"new_revision\":1}"}],"trace":{"root_trace_id":"trc_1a24cea3bb7_1ad4f6b26ff3","batch_session_id":"batch_trc_1a24cea3bb7_1ad4f6b26ff3","status":"completed","total_spans":11,"agent_runs":0,"mutation_count":3,"tool_calls":4,"error_count":1,"tokens_in":52014,"tokens_out":1353,"cached_tokens":43648,"wall_duration_ms":8619,"active_duration_ms":8619,"max_context_pct":86.41854745370371}},"seq":2}}

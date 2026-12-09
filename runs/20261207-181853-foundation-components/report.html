@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Kernuq QA — Foundation Components & Multilingual Browser E2E Report (20261207-181853-foundation-components)</title>
+<style>
+  :root {
+    --bg: #0b0d11; --panel: #13171e; --line: #252b36; --fg: #eceef1; --muted: #9199a8;
+    --accent: #ff7a3d; --ok: #3ddc97; --err: #ff4d5e;
+  }
+  body { margin: 0; padding: 28px; background: var(--bg); color: var(--fg); font: 14px/1.55 Inter, system-ui, sans-serif; }
+  h1, h2, h3 { margin: 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .kpi { padding: 14px 16px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+  .kpi span { font-size: 12px; color: var(--muted); display: block; }
+  .kpi b { font-size: 24px; font-variant-numeric: tabular-nums; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 28px; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); background: #0f1319; }
+  td ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .pill.ok { background: rgba(61,220,151,.14); color: var(--ok); }
+  .pill.err { background: rgba(255,77,94,.16); color: var(--err); }
+  .err-box { margin-top: 6px; padding: 8px; border-radius: 6px; background: rgba(255,77,94,.12); color: var(--err); font-family: monospace; font-size: 12px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-top: 14px; }
+  .shot-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .shot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .shot-head h3 { font-size: 14px; margin: 2px 0; }
+  .shot-head small { color: var(--muted); font-size: 12px; }
+  .shot-card img { display: block; width: 100%; height: auto; background: #07080a; }
+  .shot-foot { padding: 10px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #ffb38a; }
+</style>
+</head>
+<body>
+  <header class="head">
+    <div>
+      <h1>Kernuq QA — 浏览器 API 驱动基础组件全谱系与多语言实测战报</h1>
+      <p style="margin:6px 0 0;color:var(--muted)">Run ID: <code>20261207-181853-foundation-components</code> · Generated: 2026-12-07T10:19:38.022686+00:00</p>
+    </div>
+    <span class="pill ok">ALL PASS</span>
+  </header>
+  <section class="kpis">
+    <div class="kpi"><span>API & Browser Test Cases</span><b>10 / 10</b></div>
+    <div class="kpi"><span>Browser Visual Captures</span><b>16 / 16</b></div>
+    <div class="kpi"><span>Foundation Widgets Verified</span><b>90</b></div>
+    <div class="kpi"><span>Duration</span><b>44908 ms</b></div>
+  </section>
+  <h2>1. 接口调用与组件挂载用例明细（FC-01 ~ FC-10）</h2>
+  <table>
+    <thead><tr><th>Case ID</th><th>Verification Scope & Assertions</th><th>Status</th><th class="num">Duration</th></tr></thead>
+    <tbody>
+            <tr>
+              <td><code>FC-01-api-atomic-layout</code></td>
+              <td><b>API 创建并挂载 12 类原子与布局基础组件（Page / Grid / SplitPane / Tabs / Drawer / StatCard / Badge / ProgressBar / AlertBanner / ResourceChip / MarkdownViewer / EmptyState）</b><ul><li>sdui.evolve_view persisted ui://biz/qa-foundation-atomic-layout (rev 1)</li><li>All 12 widget primitives validated against specs/sdui.schema.json</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">5 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-02-api-urc-isomorphic-nodes</code></td>
+              <td><b>API 注册 Layer-2 同构 .node.html 组件并组合 ROM 原子模板（layout/section-grid、atomic/*、biz/qa-telemetry-tile）</b><ul><li>sdui.list_nodes cataloged 52 nodes across ROM &amp; Island descriptors</li><li>sdui.save_node_template saved biz/qa-telemetry-tile to Layer-2 SQLite</li><li>sdui.render_preview Go SSR output verified for data-if &amp; data-each directives</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">19 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-03-api-data-telemetry-audit</code></td>
+              <td><b>API 编排数据与观测基础组件（TimeSeriesChart / TopologyGraph / DataTable / OrgTreeChart / AssetTreeExplorer / MutationAuditTimeline）</b><ul><li>ui://biz/qa-foundation-data-audit evolved and bound to live org.tree &amp; audit.recent RPCs</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">5 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-04-api-forms-hitl-cards</code></td>
+              <td><b>API 挂载低摩擦表单与 KIEP 治理卡片（FilterBar / SchemaForm / ApprovalCard / ChoiceCard / ActionButton / FileDropzone）</b><ul><li>ui://biz/qa-foundation-forms-hitl evolved with enum Select combobox &amp; HITL cards</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">4 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-05-api-multiruntime-widgets</code></td>
+              <td><b>API 发布并校验 3 类多运行时微件（micro_frontend_esm / canvas_viewport / pyscript_sandbox）与 SHA-256 完整性</b><ul><li>Published vfs://ui-widgets/qa/{micro-fe,canvas-worker,pyscript-metric} with automatic VFS SHA-256 sealing</li><li>Mounted all 3 via CustomWidgetMount in ui://biz/qa-foundation-multiruntime</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">17 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-07-api-agent-wasm-workstation</code></td>
+              <td><b>API 驱动 WASM-POSIX Linux 沙盒命令执行、常驻保活策略与 Agent 总线四件套组件挂载</b><ul><li>sandbox.exec POSIX pipeline returned exit_code=0 (Linux kernuq-sandbox 6.12.0-kernuq-wasm #1 SMP PREEMPT_DYNAMIC wasm32 GNU/Linux)</li><li>Keep-Awake policy persisted on both admin &amp; employee L3 workstations</li><li>Mounted LogStreamTerminal, KcfBlockInspector, TrajectoryTimelinePlayer, RemoteDesktopViewport</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">43 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-08-api-mobile-pwa-primitives</code></td>
+              <td><b>API 挂载 8 类移动端 Native PWA 基础组件（MobileAppShell / MobileNavStack / MobileTabScaffold / MobileListGroup / MobileSwipeRow / MobileBottomSheet / MobileComposerDock / MobileFAB）</b><ul><li>ui://biz/qa-foundation-mobile validated with shell_target=mobile</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">7 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-09-api-site-isomorphic-nodes</code></td>
+              <td><b>API 编排门户站点同构组件（site/hero / site/feature-grid / site/pricing）</b><ul><li>ui://biz/qa-foundation-site-nodes evolved and verified</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">6 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-06-stagecraft-patch-publish-rollback</code></td>
+              <td><b>API 单节点手术（sdui.patch_node 草稿隔离 -&gt; sdui.publish_draft 浏览器生效 -&gt; sdui.rollback_view 秒级回滚）</b><ul><li>Draft drf_6dcebbbd87d isolated from live sdui.get_view prior to publish</li><li>Browser DOM verified live &#x27;Stagecraft Surgical Patch Live v2&#x27; on rev 2</li><li>sdui.rollback_view(rev=1) atomically restored rev 1 baseline</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">1802 ms</td>
+            </tr>
+            
+            <tr>
+              <td><code>FC-10-multilingual-en-zh-e2e</code></td>
+              <td><b>全栈多语言（en / zh-CN）实测：CLI KERNUQ_LANG=en、后端 RPC X-Kernuq-Locale: en 与浏览器双端零中文硬编码残留</b><ul><li>KERNUQ_LANG=en CLI (--help, sandbox --help, sdui --help, serve --help) -&gt; 0 CJK characters</li><li>portal.composer.powers dynamically switches 100% between English (0 CJK) and Simplified Chinese</li><li>JSON-RPC error envelope (message + detail) returns 100% English under X-Kernuq-Locale: en</li><li>Browser Console &amp; Portal verified in en-US locale with 0 raw i18n keys and 0 layout overflow</li></ul></td>
+              <td><span class="pill ok">PASS</span></td>
+              <td class="num">4154 ms</td>
+            </tr>
+            </tbody>
+  </table>
+  <h2>2. 真实浏览器渲染快照画廊（Classic / WebOS / Mobile PWA / Dark & Light / zh-CN & en）</h2>
+  <div class="gallery">
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S01-atomic-layout-classic-dark</code>
+                  <h3>FC-01 原子与布局基础组件（Classic Dark · Tabs 切换 + Drawer 展开）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/01-fc01-atomic-layout-classic-dark.png" target="_blank">
+                <img src="screenshots/01-fc01-atomic-layout-classic-dark.png" alt="FC-01 原子与布局基础组件（Classic Dark · Tabs 切换 + Drawer 展开）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>AlertBanner, Badge, Drawer, EmptyState, Grid, Page, ProgressBar, ResourceChip, SplitPane, StatCard</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S02-atomic-layout-webos-light</code>
+                  <h3>FC-01 原子与布局基础组件（WebOS Desktop Window · Light 主题对比度校验）</h3>
+                  <small>1440x900 · webos · light · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/02-fc01-atomic-layout-webos-light.png" target="_blank">
+                <img src="screenshots/02-fc01-atomic-layout-webos-light.png" alt="FC-01 原子与布局基础组件（WebOS Desktop Window · Light 主题对比度校验）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>AlertBanner, Badge, Drawer, Grid, MarkdownViewer, Page, ProgressBar, ResourceChip, SplitPane, StatCard</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S03-urc-isomorphic-nodes</code>
+                  <h3>FC-02 SDUI 2.0 四层同构 .node.html 组件（ROM atomic/* + Layer-2 biz/qa-telemetry-tile）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/03-fc02-urc-isomorphic-nodes.png" target="_blank">
+                <img src="screenshots/03-fc02-urc-isomorphic-nodes.png" alt="FC-02 SDUI 2.0 四层同构 .node.html 组件（ROM atomic/* + Layer-2 biz/qa-telemetry-tile）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>Grid, Page, atomic/alert-banner, atomic/badge, atomic/empty-state, atomic/markdown-viewer, atomic/stat-card, biz/qa-telemetry-tile, layout/section-grid</code></div>
+                <div><b>URC Nodes:</b> <code>atomic/alert-banner, atomic/badge, atomic/empty-state, atomic/markdown-viewer, atomic/stat-card, biz/qa-telemetry-tile, layout/section-grid</code></div>
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S04-data-telemetry-topology-audit</code>
+                  <h3>FC-03 数据表格、时序图表、总线拓扑与审计时间线组件</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/04-fc03-data-telemetry-audit.png" target="_blank">
+                <img src="screenshots/04-fc03-data-telemetry-audit.png" alt="FC-03 数据表格、时序图表、总线拓扑与审计时间线组件" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>AssetTreeExplorer, DataTable, Grid, MutationAuditTimeline, OrgTreeChart, Page, SplitPane, TimeSeriesChart, TopologyGraph</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S05-forms-hitl-zero-raw-select</code>
+                  <h3>FC-04 低摩擦表单与 KIEP 审批/选择卡（0 原生 &lt;select&gt; 门禁校验）</h3>
+                  <small>1440x900 · classic · light · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/05-fc04-forms-hitl-cards.png" target="_blank">
+                <img src="screenshots/05-fc04-forms-hitl-cards.png" alt="FC-04 低摩擦表单与 KIEP 审批/选择卡（0 原生 &lt;select&gt; 门禁校验）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>ActionButton, ApprovalCard, ChoiceCard, FileDropzone, FilterBar, Grid, Page, SchemaForm, SplitPane</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S06-multiruntime-custom-widgets</code>
+                  <h3>FC-05 多运行时微件同屏挂载（Shadow DOM Micro-FE + OffscreenCanvas + PyScript）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/06-fc05-multiruntime-widgets.png" target="_blank">
+                <img src="screenshots/06-fc05-multiruntime-widgets.png" alt="FC-05 多运行时微件同屏挂载（Shadow DOM Micro-FE + OffscreenCanvas + PyScript）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>CustomWidgetMount, Grid, Page</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S07-component-studio-gallery-playground</code>
+                  <h3>FC-05 控制台组件工坊（Component Studio 图鉴 + 在线 Props/SSR 调试抽屉）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/07-fc05-component-studio.png" target="_blank">
+                <img src="screenshots/07-fc05-component-studio.png" alt="FC-05 控制台组件工坊（Component Studio 图鉴 + 在线 Props/SSR 调试抽屉）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>agent/kcf-block-inspector, agent/log-stream-terminal, agent/omni-chat-box, agent/remote-desktop-viewport, agent/session-live-inspector, agent/trajectory-timeline-player, atomic/alert-banner, atomic/badge, atomic/empty-state, atomic/markdown-viewer</code></div>
+                <div><b>URC Nodes:</b> <code>agent/kcf-block-inspector, agent/log-stream-terminal, agent/omni-chat-box, agent/remote-desktop-viewport, agent/session-live-inspector, agent/trajectory-timeline-player, atomic/alert-banner, atomic/badge</code></div>
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S08-stagecraft-surgical-patch-published</code>
+                  <h3>FC-06 Stagecraft 单节点草稿微创手术发布后浏览器实测（rev 2）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/08-fc06-stagecraft-patched-rev2.png" target="_blank">
+                <img src="screenshots/08-fc06-stagecraft-patched-rev2.png" alt="FC-06 Stagecraft 单节点草稿微创手术发布后浏览器实测（rev 2）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>AlertBanner, Badge, Drawer, Grid, MarkdownViewer, Page, ProgressBar, ResourceChip, SplitPane, StatCard</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S09-agent-bus-widgets</code>
+                  <h3>FC-07 Agent 调试基础组件（LogStreamTerminal / KcfBlockInspector / TrajectoryTimelinePlayer / RemoteDesktopViewport）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/09-fc07-agent-bus-widgets.png" target="_blank">
+                <img src="screenshots/09-fc07-agent-bus-widgets.png" alt="FC-07 Agent 调试基础组件（LogStreamTerminal / KcfBlockInspector / TrajectoryTimelinePlayer / RemoteDesktopViewport）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>Grid, KcfBlockInspector, LogStreamTerminal, Page, RemoteDesktopViewport, TrajectoryTimelinePlayer</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S10-console-wasm-linux-sandboxes</code>
+                  <h3>FC-07 控制台 WASM-Linux 与 L3 VNC 虚拟工位管理视图（#/wasm）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/10-fc07-console-wasm-sandboxes.png" target="_blank">
+                <img src="screenshots/10-fc07-console-wasm-sandboxes.png" alt="FC-07 控制台 WASM-Linux 与 L3 VNC 虚拟工位管理视图（#/wasm）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S11-portal-vnc-workstation-classic</code>
+                  <h3>FC-07 员工端 L3 助理虚拟工位（&lt;RotorVncCanvas /&gt; Classic + 浏览器端 WASM-POSIX 命令执行）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/11-fc07-portal-vnc-classic.png" target="_blank">
+                <img src="screenshots/11-fc07-portal-vnc-classic.png" alt="FC-07 员工端 L3 助理虚拟工位（&lt;RotorVncCanvas /&gt; Classic + 浏览器端 WASM-POSIX 命令执行）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S12-portal-vnc-workstation-webos</code>
+                  <h3>FC-07 员工端 L3 助理虚拟工位（PortalDesktop WebOS 独立桌面窗口 · Light 主题）</h3>
+                  <small>1440x900 · webos · light · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/12-fc07-portal-vnc-webos-light.png" target="_blank">
+                <img src="screenshots/12-fc07-portal-vnc-webos-light.png" alt="FC-07 员工端 L3 助理虚拟工位（PortalDesktop WebOS 独立桌面窗口 · Light 主题）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S13-mobile-pwa-primitives-390x844</code>
+                  <h3>FC-08 移动端 Native PWA 八大触控基础组件（390×844 · 零横向溢出）</h3>
+                  <small>390x844 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/13-fc08-mobile-pwa-390x844.png" target="_blank">
+                <img src="screenshots/13-fc08-mobile-pwa-390x844.png" alt="FC-08 移动端 Native PWA 八大触控基础组件（390×844 · 零横向溢出）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>MobileAppShell, MobileBottomSheet, MobileComposerDock, MobileFAB, MobileListGroup, MobileNavStack, MobileSwipeRow, MobileTabScaffold, StatCard</code></div>
+                
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S14-site-isomorphic-nodes</code>
+                  <h3>FC-09 门户站点 URC 同构组件（site/hero · site/feature-grid · site/pricing）</h3>
+                  <small>1440x900 · classic · dark · zh-CN</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/14-fc09-site-urc-nodes.png" target="_blank">
+                <img src="screenshots/14-fc09-site-urc-nodes.png" alt="FC-09 门户站点 URC 同构组件（site/hero · site/feature-grid · site/pricing）" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>Page, site/feature-grid, site/hero, site/pricing</code></div>
+                <div><b>URC Nodes:</b> <code>site/feature-grid, site/hero, site/pricing</code></div>
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S15-console-english-locale-studio</code>
+                  <h3>FC-10 英文语言环境（en-US）控制台组件工坊渲染校验</h3>
+                  <small>1440x900 · classic · dark · en-US</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/15-fc10-console-en-studio.png" target="_blank">
+                <img src="screenshots/15-fc10-console-en-studio.png" alt="FC-10 英文语言环境（en-US）控制台组件工坊渲染校验" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                <div><b>Widgets:</b> <code>agent/kcf-block-inspector, agent/log-stream-terminal, agent/omni-chat-box, agent/remote-desktop-viewport, agent/session-live-inspector, agent/trajectory-timeline-player, atomic/alert-banner, atomic/badge, atomic/empty-state, atomic/markdown-viewer</code></div>
+                <div><b>URC Nodes:</b> <code>agent/kcf-block-inspector, agent/log-stream-terminal, agent/omni-chat-box, agent/remote-desktop-viewport, agent/session-live-inspector, agent/trajectory-timeline-player, atomic/alert-banner, atomic/badge</code></div>
+              </div>
+            </article>
+            
+            <article class="shot-card">
+              <div class="shot-head">
+                <div>
+                  <code>S16-portal-english-locale-workstation</code>
+                  <h3>FC-10 英文语言环境（en-US）员工端 L3 助理 VNC 虚拟工位渲染校验</h3>
+                  <small>1440x900 · classic · light · en-US</small>
+                </div>
+                <span class="pill ok">PASS</span>
+              </div>
+              <a href="screenshots/16-fc10-portal-en-workstation.png" target="_blank">
+                <img src="screenshots/16-fc10-portal-en-workstation.png" alt="FC-10 英文语言环境（en-US）员工端 L3 助理 VNC 虚拟工位渲染校验" loading="lazy" />
+              </a>
+              <div class="shot-foot">
+                
+                
+              </div>
+            </article>
+            </div>
+</body>
+</html>

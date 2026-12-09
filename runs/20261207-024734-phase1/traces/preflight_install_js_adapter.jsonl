@@ -1,0 +1,386 @@
+{"tool":{"call_id":"call_00_1kxP6dqpWjcwQi2M4yUJ3905","name":"manage_llm_providers","title":"manage_llm_providers","status":"in_progress","args":{"action":"install_adapter_script"}}}
+{"tool":{"call_id":"call_00_1kxP6dqpWjcwQi2M4yUJ3905","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"install_adapter_script"},"output":"{\"code\":\"// Kernuq Built-in Custom LLM Provider Protocol Adapter Template (res://script/provider-custom-adapter)\\n// Bound when a provider uses protocol=\\\"custom_script\\\".\\n// Go handles streaming HTTP/SSE/NDJSON transport, SOCKS5 routing, and Ring-0 {{API_KEY}} blind substitution\\n// so plaintext secrets never enter JavaScript memory.\\n//\\n// Stages invoked via run(input, ctx):\\n//   1. stage === \\\"build_request\\\":\\n//      Input:  { base_url, model, system, messages, tools, max_tokens, reasoning_effort, extra }\\n//      Output: { url, method, headers, body, stream_format: \\\"sse\\\" | \\\"ndjson\\\" | \\\"json\\\" }\\n//   2. stage === \\\"parse_chunk\\\" (for stream_format \\\"sse\\\" or \\\"ndjson\\\"):\\n//      Input:  { line, state }\\n//      Output: { delta_text, reasoning, tool_calls, tokens_in, tokens_out, cached_tokens, reasoning_tokens, done, state }\\n//   3. stage === \\\"parse_response\\\" (for non-streaming stream_format \\\"json\\\"):\\n//      Input:  { status, headers, body, json }\\n//      Output: { text, reasoning, tool_ca...(truncated)"}}
+{"delta":"已"}
+{"delta":"安装"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"自定义"}
+{"delta":"供给"}
+{"delta":"源"}
+{"delta":"流"}
+{"delta":"式"}
+{"delta":"适配"}
+{"delta":"脚本"}
+{"delta":"模板"}
+{"delta":"已"}
+{"delta":"就"}
+{"delta":"位"}
+{"delta":"："}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"脚本"}
+{"delta":" ID"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"provider"}
+{"delta":"-c"}
+{"delta":"ustom"}
+{"delta":"-ad"}
+{"delta":"apter"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"资源"}
+{"delta":" URI"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"script"}
+{"delta":"/provider"}
+{"delta":"-c"}
+{"delta":"ustom"}
+{"delta":"-ad"}
+{"delta":"apter"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"inst"}
+{"delta":"alled"}
+{"delta":": true"}
+{"delta":"`\n\n"}
+{"delta":"该"}
+{"delta":"模板"}
+{"delta":"覆盖"}
+{"delta":"了"}
+{"delta":" `"}
+{"delta":"custom"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"协议"}
+{"delta":"的全部"}
+{"delta":"钩"}
+{"delta":"子"}
+{"delta":"阶段"}
+{"delta":"：\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"阶段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"作用"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"build"}
+{"delta":"_request"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"构造"}
+{"delta":" URL"}
+{"delta":" /"}
+{"delta":" headers"}
+{"delta":" /"}
+{"delta":" body"}
+{"delta":"，"}
+{"delta":"并"}
+{"delta":"声明"}
+{"delta":" `"}
+{"delta":"stream"}
+{"delta":"_format"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"s"}
+{"delta":"se"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" `"}
+{"delta":"nd"}
+{"delta":"json"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" `"}
+{"delta":"json"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"parse"}
+{"delta":"_ch"}
+{"delta":"unk"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"解析"}
+{"delta":"逐"}
+{"delta":"行"}
+{"delta":"流"}
+{"delta":"式"}
+{"delta":"分"}
+{"delta":"片"}
+{"delta":"，"}
+{"delta":"聚合"}
+{"delta":"文本"}
+{"delta":"增量"}
+{"delta":"、"}
+{"delta":"推理"}
+{"delta":"内容"}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"tool"}
+{"delta":"_c"}
+{"delta":"alls"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"parse"}
+{"delta":"_response"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"解析"}
+{"delta":"非"}
+{"delta":"流"}
+{"delta":"式"}
+{"delta":" JSON"}
+{"delta":" "}
+{"delta":"响应"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"health"}
+{"delta":"_check"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"可选"}
+{"delta":"，"}
+{"delta":"构造"}
+{"delta":"探"}
+{"delta":"活"}
+{"delta":"请求"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"build"}
+{"delta":"_"}
+{"delta":"models"}
+{"delta":"_request"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" `"}
+{"delta":"parse"}
+{"delta":"_"}
+{"delta":"models"}
+{"delta":"_response"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"可选"}
+{"delta":"，"}
+{"delta":"拉"}
+{"delta":"取"}
+{"delta":"模型"}
+{"delta":"清单"}
+{"delta":" |\n\n"}
+{"delta":"关键"}
+{"delta":"安全"}
+{"delta":"设计"}
+{"delta":"："}
+{"delta":"headers"}
+{"delta":" "}
+{"delta":"中使用"}
+{"delta":" `"}
+{"delta":"{{"}
+{"delta":"API"}
+{"delta":"_KEY"}
+{"delta":"}}"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"占"}
+{"delta":"位"}
+{"delta":"符"}
+{"delta":"，"}
+{"delta":"由"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" Go"}
+{"delta":" HTTP"}
+{"delta":" "}
+{"delta":"层"}
+{"delta":"盲"}
+{"delta":"替换"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" "}
+{"delta":"密钥"}
+{"delta":"，"}
+{"delta":"**"}
+{"delta":"明文"}
+{"delta":"密钥"}
+{"delta":"不会"}
+{"delta":"进入"}
+{"delta":" JavaScript"}
+{"delta":" "}
+{"delta":"内存"}
+{"delta":"**"}
+{"delta":"。\n\n"}
+{"delta":"**"}
+{"delta":"下一步"}
+{"delta":"建议"}
+{"delta":"（"}
+{"delta":"二"}
+{"delta":"选"}
+{"delta":"一"}
+{"delta":"）："}
+{"delta":"**\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" "}
+{"delta":"若"}
+{"delta":"您"}
+{"delta":"有"}
+{"delta":"某"}
+{"delta":"家"}
+{"delta":"厂商"}
+{"delta":"的"}
+{"delta":" API"}
+{"delta":" "}
+{"delta":"文档"}
+{"delta":"或"}
+{"delta":" curl"}
+{"delta":" "}
+{"delta":"示例"}
+{"delta":"，"}
+{"delta":"我可以"}
+{"delta":"基于"}
+{"delta":"此"}
+{"delta":"模板"}
+{"delta":"改"}
+{"delta":"写出"}
+{"delta":"可"}
+{"delta":"用的"}
+{"delta":"编"}
+{"delta":"解码"}
+{"delta":"脚本"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"run"}
+{"delta":"_"}
+{"delta":"ep"}
+{"delta":"hemer"}
+{"delta":"al"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"验证"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"save"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"持久"}
+{"delta":"化"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"_pro"}
+{"delta":"v"}
+{"delta":"iders"}
+{"delta":"(action"}
+{"delta":"=\""}
+{"delta":"save"}
+{"delta":"\","}
+{"delta":" protocol"}
+{"delta":"=\""}
+{"delta":"custom"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"\","}
+{"delta":" script"}
+{"delta":"_id"}
+{"delta":"=\""}
+{"delta":"..."}
+{"delta":"\")"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"注册"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"pro"}
+{"delta":"be"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"探"}
+{"delta":"活"}
+{"delta":"）。\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" "}
+{"delta":"若"}
+{"delta":"目标"}
+{"delta":"厂商"}
+{"delta":"本身"}
+{"delta":"兼容"}
+{"delta":" OpenAI"}
+{"delta":" "}
+{"delta":"协议"}
+{"delta":"，"}
+{"delta":"其实"}
+{"delta":"无需"}
+{"delta":"自定义"}
+{"delta":"脚本"}
+{"delta":"，"}
+{"delta":"直接"}
+{"delta":"以"}
+{"delta":" `"}
+{"delta":"open"}
+{"delta":"ai"}
+{"delta":"_com"}
+{"delta":"patible"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"协议"}
+{"delta":"接入"}
+{"delta":"更"}
+{"delta":"简单"}
+{"delta":"。\n\n"}
+{"delta":"请"}
+{"delta":"把"}
+{"delta":"厂商"}
+{"delta":"文档"}
+{"delta":"或"}
+{"delta":"示例"}
+{"delta":"请求"}
+{"delta":"发"}
+{"delta":"给我"}
+{"delta":"，"}
+{"delta":"我"}
+{"delta":"继续"}
+{"delta":"为您"}
+{"delta":"适配"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"已安装完成 ✅\n\n**自定义供给源流式适配脚本模板已就位：**\n- 脚本 ID：`provider-custom-adapter`\n- 资源 URI：`res://script/provider-custom-adapter`\n- 状态：`installed: true`\n\n该模板覆盖了 `custom_script` 协议的全部钩子阶段：\n\n| 阶段 | 作用 |\n|---|---|\n| `build_request` | 构造 URL / headers / body，并声明 `stream_format`（`sse` / `ndjson` / `json`） |\n| `parse_chunk` | 解析逐行流式分片，聚合文本增量、推理内容与 `tool_calls` |\n| `parse_response` | 解析非流式 JSON 响应 |\n| `health_check` | 可选，构造探活请求 |\n| `build_models_request` / `parse_models_response` | 可选，拉取模型清单 |\n\n关键安全设计：headers 中使用 `{{API_KEY}}` 占位符，由 Ring-0 的 Go HTTP 层盲替换 Vault 密钥，**明文密钥不会进入 JavaScript 内存**。\n\n**下一步建议（二选一）：**\n1. 若您有某家厂商的 API 文档或 curl 示例，我可以基于此模板改写出可用的编解码脚本（`run_ephemeral_script` 验证 → `save_script` 持久化 → `manage_llm_providers(action=\"save\", protocol=\"custom_script\", script_id=\"...\")` 注册 → `probe` 探活）。\n2. 若目标厂商本身兼容 OpenAI 协议，其实无需自定义脚本，直接以 `openai_compatible` 协议接入更简单。\n\n请把厂商文档或示例请求发给我，我继续为您适配。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_1kxP6dqpWjcwQi2M4yUJ3905","name":"manage_llm_providers","title":"manage_llm_providers","status":"completed","args":{"action":"install_adapter_script"},"output":"{\"code\":\"// Kernuq Built-in Custom LLM Provider Protocol Adapter Template (res://script/provider-custom-adapter)\\n// Bound when a provider uses protocol=\\\"custom_script\\\".\\n// Go handles streaming HTTP/SSE/NDJSON transport, SOCKS5 routing, and Ring-0 {{API_KEY}} blind substitution\\n// so plaintext secrets never enter JavaScript memory.\\n//\\n// Stages invoked via run(input, ctx):\\n//   1. stage === \\\"build_request\\\":\\n//      Input:  { base_url, model, system, messages, tools, max_tokens, reasoning_effort, extra }\\n//      Output: { url, method, headers, body, stream_format: \\\"sse\\\" | \\\"ndjson\\\" | \\\"json\\\" }\\n//   2. stage === \\\"parse_chunk\\\" (for stream_format \\\"sse\\\" or \\\"ndjson\\\"):\\n//      Input:  { line, state }\\n//      Output: { delta_text, reasoning, tool_calls, tokens_in, tokens_out, cached_tokens, reasoning_tokens, done, state }\\n//   3. stage === \\\"parse_response\\\" (for non-streaming stream_format \\\"json\\\"):\\n//      Input:  { status, headers, body, json }\\n//      Output: { text, reasoning, tool_ca...(truncated)"}],"trace":{"root_trace_id":"trc_1a24caf11ae_c05823520e52","batch_session_id":"batch_trc_1a24caf11ae_c05823520e52","status":"completed","total_spans":5,"agent_runs":0,"mutation_count":1,"tool_calls":1,"error_count":0,"tokens_in":16291,"tokens_out":430,"cached_tokens":9600,"wall_duration_ms":3137,"active_duration_ms":3137,"max_context_pct":49.39597800925926}},"seq":4}}

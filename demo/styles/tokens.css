@@ -1,0 +1,145 @@
+/**
+ * Kernuq Rotor Design System — Official Design Tokens (Mirrored for External Reference Web Demos)
+ * Supports [data-theme="dark"] (Xuan Ink, default) and [data-theme="light"] (Xuan Paper).
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink-0: #07080a;
+  --ink-1: #0c0e11;
+  --ink-2: #12151a;
+  --ink-3: #191d23;
+  --ink-4: #232830;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --line-focus: rgba(255, 255, 255, 0.28);
+
+  --fg-1: #eceef1;
+  --fg-2: #a3a9b4;
+  --fg-3: #6a717d;
+  --fg-4: #434851;
+  --fg-on-accent: #160a03;
+
+  --copper-200: #ffd2b8;
+  --copper-300: #ffb38a;
+  --copper-400: #ff955c;
+  --copper-500: #ff7a3d;
+  --copper-600: #e35f22;
+  --copper-700: #a8410f;
+  --accent: var(--copper-500);
+  --accent-hover: var(--copper-400);
+  --accent-soft: rgba(255, 122, 61, 0.12);
+  --accent-glow: rgba(255, 122, 61, 0.45);
+
+  --s-provider: #f2d43d;
+  --s-compute: #5b8cff;
+  --s-vault: #d2b06e;
+  --s-channel: #4cc2ff;
+  --s-vfs: #5fd49c;
+  --s-tool: #9aa5b5;
+  --s-harness: #ff7a3d;
+  --s-agent: #2fe0c8;
+  --s-human: #ff7eb3;
+  --s-org: #a98bff;
+  --s-ui: #d4d9e1;
+
+  --success: #3ddc97;
+  --info: #4cc2ff;
+  --warning: #f5b83d;
+  --urgent: #ff4d5e;
+  --success-soft: rgba(61, 220, 151, 0.12);
+  --info-soft: rgba(76, 194, 255, 0.12);
+  --warning-soft: rgba(245, 184, 61, 0.13);
+  --urgent-soft: rgba(255, 77, 94, 0.13);
+
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 64px -16px rgba(0, 0, 0, 0.75);
+  --glow-accent: 0 0 0 1px var(--copper-500), 0 0 24px -4px var(--accent-glow);
+  --grid-dot: rgba(255, 255, 255, 0.055);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --ink-0: #f3f0e9;
+  --ink-1: #faf8f3;
+  --ink-2: #ffffff;
+  --ink-3: #ffffff;
+  --ink-4: #ece8de;
+  --line: rgba(20, 18, 14, 0.09);
+  --line-strong: rgba(20, 18, 14, 0.16);
+  --line-focus: rgba(20, 18, 14, 0.34);
+
+  --fg-1: #16171a;
+  --fg-2: #4d525b;
+  --fg-3: #7c818a;
+  --fg-4: #b3b5b9;
+  --fg-on-accent: #ffffff;
+
+  --accent: #e0581c;
+  --accent-hover: #c94a12;
+  --accent-soft: rgba(224, 88, 28, 0.1);
+  --accent-glow: rgba(224, 88, 28, 0.3);
+
+  --s-provider: #b38f00;
+  --s-compute: #2f62e0;
+  --s-vault: #94702a;
+  --s-channel: #0a8ac9;
+  --s-vfs: #17935a;
+  --s-tool: #5e6878;
+  --s-harness: #e0581c;
+  --s-agent: #0b9f8b;
+  --s-human: #d6427f;
+  --s-org: #6d4ee0;
+  --s-ui: #5b6270;
+
+  --success: #12925b;
+  --info: #0a8ac9;
+  --warning: #b97a00;
+  --urgent: #d92d3f;
+  --success-soft: rgba(18, 146, 91, 0.1);
+  --info-soft: rgba(10, 138, 201, 0.1);
+  --warning-soft: rgba(185, 122, 0, 0.11);
+  --urgent-soft: rgba(217, 45, 63, 0.1);
+
+  --shadow-1: 0 1px 2px rgba(30, 24, 12, 0.06);
+  --shadow-2: 0 1px 2px rgba(30, 24, 12, 0.05), 0 8px 24px -10px rgba(30, 24, 12, 0.18);
+  --shadow-3: 0 2px 4px rgba(30, 24, 12, 0.05), 0 24px 56px -18px rgba(30, 24, 12, 0.28);
+  --glow-accent: 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+  --grid-dot: rgba(20, 18, 14, 0.07);
+}
+
+:root {
+  --font-display: 'Space Grotesk', 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Consolas, 'Noto Sans Mono CJK SC', monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --ease-spin-up: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+}

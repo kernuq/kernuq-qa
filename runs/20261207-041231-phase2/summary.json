@@ -1,0 +1,272 @@
+{
+  "run_id": "20261207-041231-phase2",
+  "phase": "2",
+  "generated_at": "2026-12-07T04:12:44+08:00",
+  "duration_ms": 183946,
+  "overall_pass": true,
+  "preflight": {
+    "primary_provider_uri": "provider://llm/custom/qa-deepseek",
+    "engines": null
+  },
+  "campaigns": [
+    {
+      "campaign_id": "campaign-2",
+      "title": "战役 2：MicroAgent L0-L3 编排、飞行记录仪实时断点、零浪费分叉与补丁转正",
+      "total_steps": 3,
+      "passed_steps": 3,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "id": "C2-01-debug-dryrun-breakpoint",
+          "scheme": "cortex.trace://before_mutation",
+          "title": "Cortex 调试试车 `/debug --dry-run` 实时 `before_mutation` 断点冻结、恢复与零污染验证",
+          "status": "PASS",
+          "duration_ms": 2320,
+          "prompt": "/debug --dry-run 请使用 manage_harnesses 创建一个仅用于干跑试车的转子 `harness://biz/qa-dryrun-ghost`（title=`干跑幽灵转子`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`Dry-run ghost prompt.`）。",
+          "reply_excerpt": "I'll create that harness resource now.\n\n已完成——不过有一点需要先说明：本次调用运行在**干跑沙箱模式**（`dry_run_mocked: true`），因此它只模拟了创建流程，**并未真正写入生产状态**。\n\n沙箱中校验通过的参数如下：\n\n| 字段 | 值 |\n|---|---|\n| URI | `harness://biz/qa-dryrun-ghost` |\n| title | 干跑幽灵转子 |\n| primary_provid...",
+          "root_trace_id": "trc_1a24cfcc702_5b61fab4a57f",
+          "tools_invoked": [
+            "manage_harnesses",
+            "cortex.trace.control_gate"
+          ],
+          "oracle_checks": [
+            "Live `before_mutation` gate `gate_0c80b9a0c3` intercepted \u0026 resumed mid-flight",
+            "Dry-run sandbox verified: 0 rows written for `harness://biz/qa-dryrun-ghost` in SQLite"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-041231-phase2/traces/C2-01-debug-dryrun-breakpoint.jsonl"
+        },
+        {
+          "id": "C2-02-testbench-handoff-injection",
+          "scheme": "org://formation + on_handoff",
+          "title": "双工位流水线部署、Testbench `on_handoff` 实时交接拦截改写与跨租户越权阻断",
+          "status": "PASS",
+          "duration_ms": 15740,
+          "prompt": "请依次使用工具完成双节点编排部署：1）调用 manage_harnesses 创建 `harness://biz/qa-relay-scout`（title=`市场成本调研员`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`You are a market scout. Output concise cost baseline bullet points in 2 lines.`）；2）调用 manage_harnesses 创建 `harness://biz/qa-relay-pricer`（title=`定价毛利测算师`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.`）；3）调用 manage_formations 部署流水线 `org://formation/qa-margin-relay`（owner_unit_uri=`org://unit/group_hq`，title=`成本调研到定价双级流水线`，entry_node_id=`n_research`，nodes 包含 `n_research` 绑定 `harness://biz/qa-relay-scout` 与 `n_pricing` 绑定 `harness://biz/qa-relay-pricer`，edges 包含从 `n_research` 到 `n_pricing` 的 `pipe` 边）。",
+          "reply_excerpt": "**Echoed tag: `SURGICAL_TIER_CODE_X99`**\n\n## Constraint conflict — flagging before I answer\n\nYour three inputs are mutually inconsistent. Two of them cannot both hold:\n\n**Constraint A — margin floor at 45%**\n- Cost floor price = BOM ÷ (1 − ...",
+          "root_trace_id": "trc_1a24cfce5e7_61d16afb1327",
+          "tools_invoked": [
+            "manage_harnesses",
+            "manage_formations",
+            "cortex.trace.testbench",
+            "cortex.trace.control_gate"
+          ],
+          "oracle_checks": [
+            "2-stage Formation `org://formation/qa-margin-relay` executed via real LLM (`tokens=5393/1370`, spans=6)",
+            "Live `on_handoff` breakpoint injected `SURGICAL_TIER_CODE_X99` and downstream stage incorporated it",
+            "Unauthorized member `qa_outsider_eve` blocked from hijacking active debug gate"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-041231-phase2/traces/C2-02-testbench-handoff-injection.jsonl"
+        },
+        {
+          "id": "C2-03-zero-waste-fork-diff-promote",
+          "scheme": "cortex.trace://fork_replay",
+          "title": "零浪费检查点分叉重跑（`fork_replay`）、A/B 轨迹对比（`diff`）与临时补丁转正（`promote_patch`）",
+          "status": "PASS",
+          "duration_ms": 8342,
+          "prompt": "从 `n_pricing` 节点执行 `cortex.trace.fork_replay`（零重算复用上游 `n_research` 交付物），注入表观提示词补丁要求附带 `[GAAP_VERIFIED_V2]` 标记，对比 A/B Token 节省量并将补丁一键转正为 `harness://biz/qa-relay-pricer` rev=2。",
+          "reply_excerpt": "[GAAP_VERIFIED_V2]\n**定价结论：North America 首发挂牌价 $289（MSRP $299 / 上市促销价 $269），CPA 审批口径下的 GAAP 毛利约 26.5%–29%，低于 30% 目标但风险敞口可控。**\n**风险定价底线：若 301 关税回升至 25%，需即时将 MAP 上调至 $279+ 并将促销价封顶在 $289，否则毛利跌破 22%。**\n\n---\n\n## 一、GAAP 口径落地成本重算（Cost Baseline Re-d...",
+          "root_trace_id": "trc_1a24cfd0d9e_902831f1a6b8",
+          "tools_invoked": [
+            "cortex.trace.fork_replay",
+            "cortex.trace.diff",
+            "cortex.trace.promote_patch"
+          ],
+          "oracle_checks": [
+            "Upstream stage `n_research` inherited at zero LLM recompute cost (saved_tokens=3160)",
+            "Patch `ptc_dbb94be5b5` promoted cleanly -\u003e `harness://biz/qa-relay-pricer` formal `rev=2` ({\"committed\":true,\"new_rev\":2,\"patch_id\":\"ptc_dbb94be5b5\",\"root_trace_id\":\"trc_1...)"
+          ]
+        }
+      ]
+    },
+    {
+      "campaign_id": "campaign-3",
+      "title": "战役 3：双层 UserAgent（主工作台三态分流/支线会话 + 常驻个人分身巡检与同事 IM 代答）",
+      "total_steps": 3,
+      "passed_steps": 3,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "id": "C3-01-portal-setup-and-git-session",
+          "scheme": "portal://session + git-worktree",
+          "title": "员工端供电绑定、双员工开户与 Git 仓库 `SessionEnvSpec` 环境锁定",
+          "status": "PASS",
+          "duration_ms": 11037,
+          "prompt": "请依次完成员工端（UserAgent）上线准备：1）调用 manage_access_control(action=`set_portal_provider`，provider_uri=`provider://llm/custom/qa-deepseek`) 为员工工作台绑定默认大模型；2）调用 manage_organization(action=`save_member`) 在 `org://unit/group_hq` 下创建正式员工账号 `qa_emp_alice`（name=`研发工程师Alice`，role=`member`，seat_mode=`active`，username=`qa_emp_alice`，password=`KernuqQA#2026!Alice`）；3）再在同一单位下创建正式员工账号 `qa_emp_bob`（name=`产品经理Bob`，role=`member`，seat_mode=`active`，username=`qa_emp_bob`，password=`KernuqQA#2026!Bob`）；4）调用 manage_vfs_and_assets(action=`mkdir` 创建 `docs`，再 `write_text` 在 `vfs://local/docs` 写入 `api-v2.md`，内容为 `# API v2 Release Spec\nRate limit header: X-Kernuq-Quota-Remaining\nLaunch Window: Friday 18:00 UTC+8`）。",
+          "reply_excerpt": "{\"anchor_meta\":{},\"ended\":false,\"env_spec\":{},\"id\":\"6892b7b3-a570-4393-8646-3fb95d151d32\",\"parent_session_id\":\"\",\"preview\":\"\",\"running\":\"\",\"side_sessions\":[],\"stages\":[],\"steps\":[],\"title\":\"Alice 核心架构工作流会话\",\"turns\":[]}",
+          "root_trace_id": "trc_1a24cfd2e36_4d4149c4bdd6",
+          "tools_invoked": [
+            "manage_access_control",
+            "manage_organization",
+            "manage_vfs_and_assets",
+            "portal.session.create"
+          ],
+          "oracle_checks": [
+            "Portal employees `qa_emp_alice` (human://group_hq/qa_emp_alice) \u0026 `qa_emp_bob` (human://group_hq/qa_emp_bob) authenticated via `kernuq_session` cookie",
+            "Portal session `6892b7b3-a570-4393-8646-3fb95d151d32` created with locked `SessionEnvSpec`"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-041231-phase2/traces/C3-01-portal-setup-and-git-session.jsonl"
+        },
+        {
+          "id": "C3-02-useragent-modes-sidesession-eval",
+          "scheme": "agent://user/* (chat/task/side-session)",
+          "title": "员工 UserAgent 对话/任务双模态驱动、锚点支线追问隔离与满意度评价落库",
+          "status": "PASS",
+          "duration_ms": 64238,
+          "prompt": "驱动 Alice 的 UserAgent 完成：1）普通对话回合（chat）；2）显式 L3 任务编排回合（mode=task）；3）基于主回合锚点创建右侧支线会话（parent_session_id + anchor_meta）独立追问；4）提交 TurnEvaluationBar 评分。",
+          "reply_excerpt": "chat=HTTP 429 状态码表示客户端在给定时间内发送了过多请求，触发了服务器的速率限制（Too Many Requests）。[CHAT_OK] | task=# 限流算法升级（令牌桶 vs 滑动窗口）技术方案评审文档\n\n\u003e 适用变更：限流实现由固定窗口计数切换为令牌桶（Token Bucket / GCRA）或滑动窗口（Sliding Window），可含\"计数由本地内存迁至 Redis / 集中式限流组件\"。\n\u003e 用途：技术方案评审 + 灰度前走查 ｜ 版本 v1...",
+          "tools_invoked": [
+            "portal.turn.send(chat)",
+            "portal.turn.send(task)",
+            "portal.session.create(side)",
+            "portal.turn.evaluate"
+          ],
+          "oracle_checks": [
+            "Main session executed both `chat` and `task` (`L3` orchestrated) turns cleanly",
+            "Anchored side-session `667cdb39-508d-4ce7-89a8-7de20ebf2eef` isolated from parent context (parent turns=2, side_sessions=1)",
+            "TurnEvaluationBar feedback persisted via `portal.turn.evaluate`"
+          ]
+        },
+        {
+          "id": "C3-03-assistant-patrol-and-im-takeover",
+          "scheme": "agent://assistant/* + portal.im",
+          "title": "常驻个人数字分身人设/色调配置、Cron 巡检调度与同事私信自动接管代答",
+          "status": "PASS",
+          "duration_ms": 1218,
+          "prompt": "配置 Alice 个人助理为 `小科助理`（avatar_tone=`mint`，开启 `patrol_cron=15 9 * * 1-5` 巡检与全局私信代答 `global_dm_takeover=true`），由同事 Bob 发送私信询问 API v2 限流响应头，验证小科助理自动代答并打标 `via_assistant=小科助理`。",
+          "reply_excerpt": "你好 Bob，API v2 的限流响应头确定为 `X-Kernuq-Quota-Remaining`，版本发布时间为本周五 18:00。如有联调需要，可提前按此字段适配。",
+          "tools_invoked": [
+            "portal.assistant.persona.save",
+            "portal.assistant.takeover.save",
+            "portal.im.send",
+            "portal.im.messages"
+          ],
+          "oracle_checks": [
+            "Resident Assistant `小科助理` (`tone=mint`) scheduled Cron patrol job `8e373471-b8b5-436f-9a6d-c71dfbf95bdf`",
+            "Autonomous colleague DM takeover verified (`via_assistant=\"小科助理\"`) with accurate handoff fact `X-Kernuq-Quota-Remaining`"
+          ]
+        }
+      ]
+    },
+    {
+      "campaign_id": "campaign-4",
+      "title": "战役 4：智能导管四级作用域级联、配额护栏熔断与跨域 `\u003cscript\u003e` 嵌入公钥轮换",
+      "total_steps": 3,
+      "passed_steps": 3,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "id": "C4-01-conduit-cascade-and-power-lock",
+          "scheme": "res://conduit/* (4-tier cascade)",
+          "title": "智能导管四级作用域优先级（个人 \u003e 部门 \u003e 企业 \u003e 内置）与 `lock_power` 强锁校验",
+          "status": "PASS",
+          "duration_ms": 14868,
+          "prompt": "请使用 manage_conduits_and_quotas 工具创建并绑定三级智能导管以验证治理级联优先级：1）保存企业默认导管 `qa-conduit-ent`（title=`集团通用导管`，visual_spec 设 style_preset=`minimal_glass`），并绑定到 `scope_kind=enterprise_default`；2）保存部门级导管 `qa-conduit-dept`（title=`华东交付专用导管`，visual_spec 设 style_preset=`cyber_terminal`），绑定到 `scope_kind=org_unit`、`scope_uri=org://unit/group_hq/east_branch`；3）保存个人专属锁定导管 `qa-conduit-alice`（title=`Alice 高保障研发导管`，power_policy 设 `default_power_uri`:`provider://llm/custom/qa-deepseek`、`allowed_power_uris`:`[\"provider://llm/custom/qa-deepseek\"]`、`lock_power`:true，visual_spec 含 `floating_orb_spec`:`{\"default_dock_mode\":\"floating_orb\",\"orb_label\":\"研发助手\",\"orb_icon\":{\"source\":\"custom_svg\",\"custom_svg_markup\":\"\u003csvg viewBox='0 0 24 24'\u003e\u003ccircle cx='12' cy='12' r='10'/\u003e\u003c/svg\u003e\"}}`），并绑定到 `scope_kind=human`、`scope_uri=human://group_hq/qa_emp_alice`。",
+          "reply_excerpt": "我会按三级级联的顺序创建并绑定这三个导管。先创建企业默认导管。\n\n三个资源保存调用都返回了「缺少智能导管 ID 或 URI」，说明 `conduit_save` 需要的是 `id`/`uri` 参数而非 `conduit_uri`。我先确认工具实际接受的字段签名。\n\n两个 schema 校验点需要按规范修正：`minimal_glass` 不在枚举内（最接近的玻璃质感是 `frosted_glass`），`floating_orb` 不...",
+          "root_trace_id": "trc_1a24cfe598e_d4f95c28feb2",
+          "tools_invoked": [
+            "manage_conduits_and_quotas",
+            "portal.conduit.resolve"
+          ],
+          "oracle_checks": [
+            "Bob (`group_hq`) resolved `res://conduit/qa-conduit-ent` (`enterprise_default`)",
+            "Lead Li (`east_branch`) resolved `res://conduit/qa-conduit-dept` (`org_unit` overrides `enterprise_default`)",
+            "Alice (`human`) resolved `res://conduit/qa-conduit-alice` (`human` overrides all ancestor scopes + sanitized SVG orb)"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-041231-phase2/traces/C4-01-conduit-cascade-and-power-lock.jsonl"
+        },
+        {
+          "id": "C4-02-conduit-quota-circuit-breaker",
+          "scheme": "res://quota/* (circuit-breaker)",
+          "title": "五元组配额护栏硬限流熔断（前 2 次放行、第 3 次触发 `QuotaExceededNotice` 拦截与遥测计数）",
+          "status": "PASS",
+          "duration_ms": 2138,
+          "prompt": "保存严格限额策略 `res://quota/qa-cap-2`（每小时最多 2 次请求）挂载至 Bob 个人导管 `res://conduit/qa-conduit-bob-cap`，连续发起 3 次请求验证第 3 次精确熔断。",
+          "reply_excerpt": "RPC error (-32000): 已达到「1小时」使用上限（2/2），请在 3436 秒后重试。",
+          "tools_invoked": [
+            "quota.save",
+            "conduit.save",
+            "conduit.bind",
+            "portal.turn.send",
+            "telemetry.conduits"
+          ],
+          "oracle_checks": [
+            "Requests #1 and #2 passed through `res://conduit/qa-conduit-bob-cap`",
+            "Request #3 deterministically circuit-broken: `RPC error (-32000): 已达到「1小时」使用上限（2/2），请在 3436 秒后重试。`",
+            "Conduit telemetry recorded `quota_blocked_count` (1869 bytes telemetry payload)"
+          ]
+        },
+        {
+          "id": "C4-03-external-embed-cors-and-key-rotation",
+          "scheme": "res://conduit/* (/api/v1/conduit)",
+          "title": "跨域 `\u003cscript\u003e` 嵌入 SDK（CORS 白名单拦截、`/bootstrap`、SSE `/invoke` 与公钥轮换即时吊销）",
+          "status": "PASS",
+          "duration_ms": 7378,
+          "prompt": "请使用 manage_conduits_and_quotas 创建一个支持第三方网站 `\u003cscript\u003e` 嵌入的智能导管 `qa-web-sdk`（title=`官网智能客服悬浮球`，power_policy 绑定 default_power_uri=`provider://llm/custom/qa-deepseek`，external_embed 设置 `enabled`:true、`auth_mode`:`publishable_key`、`allowed_origins`:`[\"https://partner.kernuq.test\"]`），创建后调用 `conduit_rotate_key` 签发一把外部嵌入公钥。",
+          "reply_excerpt": "event: chunk\ndata: {\"request_id\":\"ea4bea95-4564-4989-8e72-dd3717cb6561\",\"session_id\":\"7f248a07-4752-4385-8cbe-a1a9e6a0487d\",\"text\":\"EM\"}\n\nevent: chunk\ndata: {\"request_id\":\"ea4bea95-4564-4989-8e72-dd3717cb6561\",\"session_i...",
+          "root_trace_id": "trc_1a24cfe9bfe_242eaffbd8ce",
+          "tools_invoked": [
+            "manage_conduits_and_quotas",
+            "conduit.rotate_key",
+            "GET /bootstrap",
+            "POST /invoke"
+          ],
+          "oracle_checks": [
+            "Untrusted CORS `Origin: https://evil.attacker.example` blocked with `403 ERR_ORIGIN_DENIED`",
+            "Trusted `Origin: https://partner.kernuq.test` `/bootstrap` + SSE `/invoke` streamed live LLM response",
+            "Key rotation (`conduit.rotate_key`) immediately revoked old publishable key (`401`) and activated new key (`200`)"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-041231-phase2/traces/C4-03-external-embed-cors-and-key-rotation.jsonl"
+        }
+      ]
+    },
+    {
+      "campaign_id": "campaign-5",
+      "title": "战役 5：人机混编嵌套流水线、审批挂起期间杀进程重启自愈与复式账本零误差配平",
+      "total_steps": 2,
+      "passed_steps": 2,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "id": "C5-01-hybrid-nested-formation-and-cycle-guard",
+          "scheme": "org://formation/* (hybrid + nested)",
+          "title": "人机混编嵌套流水线（`micro_agent` -\u003e `human_seat` -\u003e `nested_formation`）实跑与环路死锁拦截",
+          "status": "PASS",
+          "duration_ms": 28082,
+          "prompt": "请使用 manage_formations 编排嵌套混合流水线：1）先部署子编队 `org://formation/qa-sub-packager`（owner_unit_uri=`org://unit/group_hq`，title=`归档打包子流水线`，entry_node_id=`sub_pack`，nodes 含一个 `micro_agent` 节点 `sub_pack` 绑定 `harness://biz/qa-relay-pricer`，edges 为 `[]`）；2）再部署父级混合流水线 `org://formation/qa-hybrid-release`（owner_unit_uri=`org://unit/group_hq`，title=`人机协同嵌套发布流水线`，entry_node_id=`n_draft`，nodes 包含三个节点：`n_draft` 为 `micro_agent` 绑定 `harness://biz/qa-relay-scout`、`n_director_gate` 为 `human_seat` 设置 `human_seat_spec` 的 `assignee_uri`:`human://group_hq/usr_founder` 且 `interaction_kind`:`approval`、`n_sub_pack` 为 `nested_formation` 设置 `sub_formation_uri`:`org://formation/qa-sub-packager`；edges 依次连接 `n_draft -\u003e n_director_gate -\u003e n_sub_pack`，kind 均为 `pipe`）。",
+          "reply_excerpt": "{\"trace\":{\"root_trace_id\":\"trc_1a24cfee2ab_f2539a0e3c14\",\"human_uri\":\"human://group_hq/usr_founder\",\"owner_unit_uri\":\"org://unit/group_hq\",\"intent_mode\":\"TESTBENCH\",\"target_uri\":\"org://formation/qa-hybrid-release\",\"provi...",
+          "tools_invoked": [
+            "manage_formations",
+            "cortex.trace.testbench",
+            "cortex.trace.control_gate"
+          ],
+          "oracle_checks": [
+            "Hybrid Formation `n_draft (micro_agent) -\u003e n_director_gate (human_seat) -\u003e n_sub_pack (nested_formation)` executed end-to-end",
+            "Circular `nested_formation` rejected by cycle guard: `RPC error (-32000): [ERR_LOOP_DETECTED] 检测到循环嵌套 Formation: org://formation/qa-cycle-self`"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-041231-phase2/traces/C5-01-hybrid-nested-formation-and-cycle-guard.jsonl"
+        },
+        {
+          "id": "C5-02-hitl-kill-restart-and-double-entry-ledger",
+          "scheme": "kiep://awaiting_hitl + ledger://",
+          "title": "人工门禁挂起期间强杀重启进程（`sb.Restart`）零内存自愈恢复、幂等唤醒与复式账本零误差配平",
+          "status": "PASS",
+          "duration_ms": 15687,
+          "prompt": "为 Alice 充值复式算力账本 -\u003e 发起触发 `request_user_choice` 门禁的 L3 任务使其进入 `awaiting_hitl` 零内存挂起态 -\u003e 强行重启 `kernuq serve` 守护进程 -\u003e 重启后连续两次提交 `portal.hitl.respond` 验证单次幂等恢复完结 -\u003e 审计 SQLite 复式账本借贷恒等（SUM=0）。",
+          "reply_excerpt": "我已收到你的选片决定（记录中的 `evt_01a24cff3d877163` → `decision=submitted; selected_keys=[opt_copper]; note=批准采用科努克赤铜色主视觉`），因此不再重复发起选片确认，直接输出最终发布文案。\n\n---\n\n# 科努克 · 首发视觉发布文案（主视觉：科努克赤铜色）\n\n## 一、发布主文案（对外通用版）\n\n**标题：科努克赤铜色 —— 为工业而生的一抹温度**\n\n在冰冷的钢铁与精密的算法之间，我们选择了...",
+          "tools_invoked": [
+            "ledger.deposit",
+            "portal.turn.send(task)",
+            "request_user_choice",
+            "sb.Restart",
+            "portal.hitl.respond"
+          ],
+          "oracle_checks": [
+            "Task turn `111cda84-d878-497b-a873-917f8f0bbcbe` suspended in zero-memory `awaiting_hitl` (event `evt_01a24cff3d877163`) \u0026 survived full daemon kill/restart",
+            "Duplicate `portal.hitl.respond` enforced strict CAS single-wakeup (`first=true`, `second=false`) \u0026 resumed to `completed`",
+            "SQLite double-entry ledger balanced to 0 (`entries=6`, `SUM(signed_minor)=0`, `unbalanced_tx=0`, `SUM(balance_minor)=0`)"
+          ]
+        }
+      ]
+    }
+  ]
+}

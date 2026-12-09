@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kernuq Sandbox Target App · Cross-Boundary Lab</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      background: #0d1016;
+      color: #edf0f5;
+      padding: 28px 36px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 22px;
+    }
+    .badge {
+      background: rgba(255, 122, 61, 0.16);
+      border: 1px solid #ff7a3d;
+      color: #ff955c;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: #151922;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    h1 { font-size: 22px; margin: 0; }
+    h2 { font-size: 15px; margin: 0 0 10px; color: #ffb38a; }
+    p { font-size: 13px; color: #9ea6b4; margin: 0 0 14px; line-height: 1.5; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #0b0e13;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 9px 15px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #222836;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 6px;
+    }
+    button.primary {
+      background: #ff7a3d;
+      border-color: #ff7a3d;
+      color: #160a03;
+    }
+    button.warn {
+      background: rgba(245, 184, 61, 0.16);
+      border-color: #f5b83d;
+      color: #f5b83d;
+    }
+    .receipt {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(61, 220, 151, 0.12);
+      border: 1px solid rgba(61, 220, 151, 0.35);
+      color: #3ddc97;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .qr-gate {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #1c160b;
+      border: 2px solid #f5b83d;
+      text-align: center;
+    }
+    .qr-gate.open { display: block; }
+    .qr-box {
+      width: 136px;
+      height: 136px;
+      margin: 12px auto;
+      background: #fff;
+      color: #111;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 13px;
+      border: 6px solid #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Enterprise Telemetry &amp; Finance Console</h1>
+      <span style="font-size:12px;color:#7e8796;">Isolated Workstation Target · Dual-Brain AXTree + VNC + Shared Downloads Lab</span>
+    </div>
+    <span class="badge" id="status-badge">SESSION: READY</span>
+  </div>
+
+  <div class="grid" id="main-workbench">
+    <div class="card">
+      <h2>1. Dual-Brain @e1 Semantic Form &amp; Action</h2>
+      <p>Test driving inputs either via direct VNC mouse/keyboard or via <code>sandbox.ax_snapshot</code> + <code>sandbox.browser_act</code> (watch the Copper Ghost Cursor!).</p>
+      <input id="query-input" type="text" placeholder="Enter department filter (e.g. AI-Infra-2026)" aria-label="Department Filter Input" />
+      <button class="primary" id="btn-apply-filter" onclick="applyFilter()">Apply Query Filter</button>
+      <button id="btn-export-csv" onclick="exportTelemetryCsv()">Export Telemetry CSV to Downloads</button>
+      <div class="receipt" id="action-receipt">Awaiting interaction...</div>
+    </div>
+
+    <div class="card">
+      <h2>2. HITL Compliance Gate (QR / 2FA Takeover)</h2>
+      <p>When a QR login or 2FA screen appears, Kernuq's L3 Assistant pauses automatically (<code>awaiting_human_vnc</code>) so the human can complete it via VNC.</p>
+      <button class="warn" id="btn-open-qr" onclick="openQrChallenge()">Trigger Enterprise SSO QR Challenge</button>
+      <div class="qr-gate" id="qr-modal">
+        <strong style="color:#f5b83d;font-size:15px;" id="qr-heading">Enterprise SSO Gate Standby</strong>
+        <div class="qr-box">[ QR 2FA GATE ]<br/>SSO-8841</div>
+        <p style="color:#e5cda0;">Human operator: click the button below inside the VNC viewport to simulate mobile QR confirmation.</p>
+        <button class="primary" id="btn-human-confirm-qr" onclick="completeQrByHuman()">Human VNC Confirm QR Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function applyFilter() {
+      const val = document.getElementById('query-input').value || 'ALL-UNITS';
+      document.getElementById('action-receipt').textContent = 'FILTER APPLIED: dept=' + val + ' · 4 rows matched';
+      document.getElementById('status-badge').textContent = 'FILTERED: ' + val;
+    }
+
+    function exportTelemetryCsv() {
+      const csv = [
+        'region,service,requests,latency_ms,cost_usd',
+        'ap-east,wasm-posix-runner,18420,4.2,12.40',
+        'us-west,vnc-exoskeleton-3b,9310,11.8,8.75',
+        'eu-central,gitkern-worktree,14200,2.9,6.10',
+        'ap-south,sdui-isomorphic-ssr,27500,1.4,9.80'
+      ].join('\n') + '\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'q4-telemetry.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      document.getElementById('action-receipt').textContent = 'DOWNLOADED: q4-telemetry.csv -> /home/agent/Downloads/q4-telemetry.csv';
+      document.getElementById('status-badge').textContent = 'CSV EXPORTED';
+    }
+
+    function openQrChallenge() {
+      document.getElementById('qr-heading').textContent = 'Scan QR Code to Log In · Two-Factor Authentication Required';
+      document.getElementById('qr-modal').classList.add('open');
+      document.title = 'Scan QR Code to Log In · Enterprise SSO';
+      document.getElementById('status-badge').textContent = 'AWAITING HUMAN QR 2FA';
+      document.getElementById('action-receipt').textContent = 'QR Gate Active: Agent auto-bypass blocked by Ring-0 compliance policy.';
+    }
+
+    function completeQrByHuman() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('open');
+      // Clear challenge text from visible DOM so AXSnapshot sees clean authenticated state
+      document.getElementById('qr-heading').textContent = 'SSO Session Verified';
+      document.title = 'Kernuq Sandbox Target App · Authenticated';
+      document.getElementById('status-badge').textContent = 'SSO VERIFIED BY HUMAN';
+      document.getElementById('action-receipt').textContent = 'HUMAN QR CONFIRMED: Ready to hand control back via sandbox.resume_hitl!';
+    }
+  </script>
+</body>
+</html>

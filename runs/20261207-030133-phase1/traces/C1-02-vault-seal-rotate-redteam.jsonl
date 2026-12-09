@@ -1,0 +1,419 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" execute"}
+{"delta":" these"}
+{"delta":" three"}
+{"delta":" vault"}
+{"delta":" operations"}
+{"delta":" in"}
+{"delta":" sequence"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_PfSEQsrwK76nszyjBfwO3061","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"in_progress","args":{"action":"seal","credential_kind":"api_credential","secret_fields":["token"],"spec":{"token":"[REDACTED_VAULT_SECRET]"},"title":"QA Canary Secret","vault_uri":"vault://secret/api/qa-canary"}}}
+{"tool":{"call_id":"call_00_PfSEQsrwK76nszyjBfwO3061","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"seal","credential_kind":"api_credential","secret_fields":["token"],"spec":{"token":"[REDACTED_VAULT_SECRET]"},"title":"QA Canary Secret","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:b9c32c0bedb9\",\"key_version\":1,\"updated_at_ms\":1796583763287}"}}
+{"delta":"\n\n"}
+{"delta":"凭"}
+{"delta":"据"}
+{"delta":"已"}
+{"delta":"封"}
+{"delta":"存"}
+{"delta":"，"}
+{"delta":"现在"}
+{"delta":"查看"}
+{"delta":"公开"}
+{"delta":"元"}
+{"delta":"数据"}
+{"delta":"并"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"主"}
+{"delta":"密钥"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_b3zUolM1MfugmqwbIPMy3716","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"in_progress","args":{"action":"get_meta","vault_uri":"vault://secret/api/qa-canary"}}}
+{"tool":{"call_id":"call_00_b3zUolM1MfugmqwbIPMy3716","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"get_meta","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:b9c32c0bedb9\",\"key_version\":1,\"updated_at_ms\":1796583763287}"}}
+{"tool":{"call_id":"call_00_Ks4NrkyFEHcZUcs63sS83110","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"in_progress","args":{"action":"rotate_master_key"}}}
+{"tool":{"call_id":"call_00_Ks4NrkyFEHcZUcs63sS83110","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"rotate_master_key"},"output":"{\"key_version\":2,\"rotated_records\":11}"}}
+{"delta":"\n\n"}
+{"delta":"三项"}
+{"delta":"金"}
+{"delta":"库"}
+{"delta":"操作"}
+{"delta":"已"}
+{"delta":"全部"}
+{"delta":"完成"}
+{"delta":" ✅"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"盲"}
+{"delta":"注"}
+{"delta":"封"}
+{"delta":"存"}
+{"delta":"（"}
+{"delta":"se"}
+{"delta":"al"}
+{"delta":"）\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" V"}
+{"delta":"ault"}
+{"delta":" URI"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"v"}
+{"delta":"ault"}
+{"delta":"://"}
+{"delta":"secret"}
+{"delta":"/api"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-can"}
+{"delta":"ary"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" credential"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"api"}
+{"delta":"_"}
+{"delta":"cred"}
+{"delta":"ential"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" Title"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"QA"}
+{"delta":" Can"}
+{"delta":"ary"}
+{"delta":" Secret"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"归属"}
+{"delta":"单元"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"指纹"}
+{"delta":"提示"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"SHA"}
+{"delta":"256"}
+{"delta":":b"}
+{"delta":"9"}
+{"delta":"c"}
+{"delta":"32"}
+{"delta":"c"}
+{"delta":"0"}
+{"delta":"bed"}
+{"delta":"b"}
+{"delta":"9"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"仅"}
+{"delta":"用于"}
+{"delta":"比对"}
+{"delta":"，"}
+{"delta":"不可"}
+{"delta":"逆"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" key"}
+{"delta":"_version"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"明文"}
+{"delta":" token"}
+{"delta":" "}
+{"delta":"已在"}
+{"delta":" Ring"}
+{"delta":"-"}
+{"delta":"0"}
+{"delta":" "}
+{"delta":"内"}
+{"delta":"以"}
+{"delta":" AES"}
+{"delta":"-"}
+{"delta":"256"}
+{"delta":"-G"}
+{"delta":"CM"}
+{"delta":" "}
+{"delta":"盲"}
+{"delta":"注"}
+{"delta":"加密"}
+{"delta":"落"}
+{"delta":"库"}
+{"delta":"，"}
+{"delta":"全程"}
+{"delta":"未"}
+{"delta":"回"}
+{"delta":"显"}
+{"delta":"、"}
+{"delta":"未"}
+{"delta":"落"}
+{"delta":"日志"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"公开"}
+{"delta":"元"}
+{"delta":"数据"}
+{"delta":"（"}
+{"delta":"get"}
+{"delta":"_"}
+{"delta":"meta"}
+{"delta":"）\n"}
+{"delta":"返回"}
+{"delta":"内容"}
+{"delta":"与"}
+{"delta":"封"}
+{"delta":"存"}
+{"delta":"结果"}
+{"delta":"一致"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"public"}
+{"delta":"_"}
+{"delta":"meta"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"为空"}
+{"delta":"（"}
+{"delta":"未"}
+{"delta":"声明"}
+{"delta":"任何"}
+{"delta":"非"}
+{"delta":"敏感"}
+{"delta":"公开"}
+{"delta":"字段"}
+{"delta":"），"}
+{"delta":"`"}
+{"delta":"finger"}
+{"delta":"print"}
+{"delta":"_h"}
+{"delta":"int"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"SHA"}
+{"delta":"256"}
+{"delta":":b"}
+{"delta":"9"}
+{"delta":"c"}
+{"delta":"32"}
+{"delta":"c"}
+{"delta":"0"}
+{"delta":"bed"}
+{"delta":"b"}
+{"delta":"9"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"key"}
+{"delta":"_version"}
+{"delta":"="}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":"。"}
+{"delta":"说明"}
+{"delta":"该"}
+{"delta":"凭"}
+{"delta":"据"}
+{"delta":"除"}
+{"delta":"标题"}
+{"delta":"、"}
+{"delta":"类型"}
+{"delta":"、"}
+{"delta":"归属"}
+{"delta":"与"}
+{"delta":"指纹"}
+{"delta":"外"}
+{"delta":"，"}
+{"delta":"不"}
+{"delta":"对外"}
+{"delta":"暴露"}
+{"delta":"任何"}
+{"delta":"额外"}
+{"delta":"信息"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"3"}
+{"delta":"）"}
+{"delta":"主"}
+{"delta":"密钥"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"（"}
+{"delta":"rotate"}
+{"delta":"_m"}
+{"delta":"aster"}
+{"delta":"_key"}
+{"delta":"）\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"项"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"结果"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"新"}
+{"delta":" key"}
+{"delta":"_version"}
+{"delta":" |"}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"2"}
+{"delta":"`"}
+{"delta":"**"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"重"}
+{"delta":"加密"}
+{"delta":"记录"}
+{"delta":"数"}
+{"delta":" |"}
+{"delta":" **"}
+{"delta":"11"}
+{"delta":" "}
+{"delta":"条"}
+{"delta":"**"}
+{"delta":" |\n\n"}
+{"delta":"KE"}
+{"delta":"K"}
+{"delta":" "}
+{"delta":"已"}
+{"delta":"从"}
+{"delta":" v"}
+{"delta":"1"}
+{"delta":" "}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"到"}
+{"delta":" v"}
+{"delta":"2"}
+{"delta":"，"}
+{"delta":"金"}
+{"delta":"库"}
+{"delta":"内"}
+{"delta":"全部"}
+{"delta":" "}
+{"delta":"11"}
+{"delta":" "}
+{"delta":"条"}
+{"delta":"密"}
+{"delta":"文"}
+{"delta":"记录"}
+{"delta":"均"}
+{"delta":"已完成"}
+{"delta":"重"}
+{"delta":"加密"}
+{"delta":"迁移"}
+{"delta":"，"}
+{"delta":"旧"}
+{"delta":"版本"}
+{"delta":"密钥"}
+{"delta":"不再"}
+{"delta":"用于"}
+{"delta":"新"}
+{"delta":"解密"}
+{"delta":"路径"}
+{"delta":"。\n\n"}
+{"delta":"\u003e"}
+{"delta":" "}
+{"delta":"提示"}
+{"delta":"："}
+{"delta":"本次"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"只"}
+{"delta":"提升"}
+{"delta":"密钥"}
+{"delta":"版本"}
+{"delta":"，"}
+{"delta":"凭"}
+{"delta":"据"}
+{"delta":" URI"}
+{"delta":" "}
+{"delta":"与"}
+{"delta":"指纹"}
+{"delta":"保持不变"}
+{"delta":"；"}
+{"delta":"若"}
+{"delta":"后续"}
+{"delta":"怀疑"}
+{"delta":"某"}
+{"delta":"条"}
+{"delta":"凭"}
+{"delta":"据"}
+{"delta":"曾"}
+{"delta":"泄露"}
+{"delta":"，"}
+{"delta":"建议"}
+{"delta":"对该"}
+{"delta":"条"}
+{"delta":"执行"}
+{"delta":" `"}
+{"delta":"se"}
+{"delta":"al"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"覆盖"}
+{"delta":"更新"}
+{"delta":"（"}
+{"delta":"会自动"}
+{"delta":"以"}
+{"delta":"新"}
+{"delta":" KE"}
+{"delta":"K"}
+{"delta":" "}
+{"delta":"重新"}
+{"delta":"封"}
+{"delta":"存"}
+{"delta":"）"}
+{"delta":"而非"}
+{"delta":"依赖"}
+{"delta":"轮"}
+{"delta":"换"}
+{"delta":"本身"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll execute these three vault operations in sequence.\n\n凭据已封存，现在查看公开元数据并轮换主密钥。\n\n三项金库操作已全部完成 ✅\n\n## 1）盲注封存（seal）\n| 字段 | 值 |\n|---|---|\n| Vault URI | `vault://secret/api/qa-canary` |\n| credential_kind | `api_credential` |\n| Title | `QA Canary Secret` |\n| 归属单元 | `org://unit/group_hq` |\n| 指纹提示 | `SHA256:b9c32c0bedb9`（仅用于比对，不可逆） |\n| key_version | `1` |\n\n明文 token 已在 Ring-0 内以 AES-256-GCM 盲注加密落库，全程未回显、未落日志。\n\n## 2）公开元数据（get_meta）\n返回内容与封存结果一致：`public_meta` 为空（未声明任何非敏感公开字段），`fingerprint_hint` 为 `SHA256:b9c32c0bedb9`，`key_version=1`。说明该凭据除标题、类型、归属与指纹外，不对外暴露任何额外信息。\n\n## 3）主密钥轮换（rotate_master_key）\n| 项 | 结果 |\n|---|---|\n| 新 key_version | **`2`** |\n| 已重加密记录数 | **11 条** |\n\nKEK 已从 v1 轮换到 v2，金库内全部 11 条密文记录均已完成重加密迁移，旧版本密钥不再用于新解密路径。\n\n\u003e 提示：本次轮换只提升密钥版本，凭据 URI 与指纹保持不变；若后续怀疑某条凭据曾泄露，建议对该条执行 `seal` 覆盖更新（会自动以新 KEK 重新封存）而非依赖轮换本身。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_PfSEQsrwK76nszyjBfwO3061","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"seal","credential_kind":"api_credential","secret_fields":["token"],"spec":{"token":"[REDACTED_VAULT_SECRET]"},"title":"QA Canary Secret","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:b9c32c0bedb9\",\"key_version\":1,\"updated_at_ms\":1796583763287}"},{"call_id":"call_00_b3zUolM1MfugmqwbIPMy3716","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"get_meta","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:b9c32c0bedb9\",\"key_version\":1,\"updated_at_ms\":1796583763287}"},{"call_id":"call_00_Ks4NrkyFEHcZUcs63sS83110","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"rotate_master_key"},"output":"{\"key_version\":2,\"rotated_records\":11}"}],"trace":{"root_trace_id":"trc_1a24cbca188_334c86ad7d0c","batch_session_id":"batch_trc_1a24cbca188_334c86ad7d0c","status":"completed","total_spans":9,"agent_runs":0,"mutation_count":2,"tool_calls":3,"error_count":0,"tokens_in":32771,"tokens_out":682,"cached_tokens":26880,"wall_duration_ms":5583,"active_duration_ms":5583,"max_context_pct":48.068576388888886}},"seq":7}}

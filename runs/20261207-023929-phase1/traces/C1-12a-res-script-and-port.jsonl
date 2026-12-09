@@ -1,0 +1,724 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" do"}
+{"delta":" both"}
+{"delta":" steps"}
+{"delta":" —"}
+{"delta":" allocate"}
+{"delta":" the"}
+{"delta":" loop"}
+{"delta":"back"}
+{"delta":" port"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" create"}
+{"delta":" and"}
+{"delta":" start"}
+{"delta":" the"}
+{"delta":" da"}
+{"delta":"emon"}
+{"delta":" script"}
+{"delta":" bound"}
+{"delta":" to"}
+{"delta":" it"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_ZqmFrJW5nUYJhvmLfvgm9953","name":"save_port","title":"save_port","status":"in_progress","args":{"bind_host":"127.0.0.1","enabled":true,"id":"qa-loopback","port":0,"title":"QA 动态服务端口"}}}
+{"tool":{"call_id":"call_00_ZqmFrJW5nUYJhvmLfvgm9953","name":"save_port","title":"save_port","status":"completed","args":{"bind_host":"127.0.0.1","enabled":true,"id":"qa-loopback","port":0,"title":"QA 动态服务端口"},"output":"{\"enabled\":true,\"exposure\":\"loopback\",\"id\":\"qa-loopback\",\"port\":18101,\"rev\":1,\"uri\":\"res://port/qa-loopback\"}"}}
+{"delta":"\n\n"}
+{"delta":"Port"}
+{"delta":" allocated"}
+{"delta":": `"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"port"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-loop"}
+{"delta":"back"}
+{"delta":"`"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":181"}
+{"delta":"01"}
+{"delta":"`."}
+{"delta":" Now"}
+{"delta":" creating"}
+{"delta":" the"}
+{"delta":" da"}
+{"delta":"emon"}
+{"delta":" script"}
+{"delta":" bound"}
+{"delta":" to"}
+{"delta":" that"}
+{"delta":" port"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_3bXU1sYMWjPaZw0V7kis9352","name":"save_script","title":"save_script","status":"in_progress","args":{"auth_mode":"public","code":"export default function fetch(req, ctx) {\n  return {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\n  };\n}","enabled":true,"id":"qa-echo","mode":"daemon","mount_path":"qa-echo","port_id":"qa-loopback","title":"QA Echo 服务"}}}
+{"tool":{"call_id":"call_00_3bXU1sYMWjPaZw0V7kis9352","name":"save_script","title":"save_script","status":"failed","args":{"auth_mode":"public","code":"export default function fetch(req, ctx) {\n  return {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\n  };\n}","enabled":true,"id":"qa-echo","mode":"daemon","mount_path":"qa-echo","port_id":"qa-loopback","title":"QA Echo 服务"},"output":"ERROR: [ERR_INVALID_ARGUMENT] 长驻脚本必须导出 fetch(req, ctx) 方法（例如 export default { fetch(req, ctx) { ... } }）"}}
+{"delta":"\n\n"}
+{"delta":"The"}
+{"delta":" da"}
+{"delta":"emon"}
+{"delta":" script"}
+{"delta":" validator"}
+{"delta":" rejected"}
+{"delta":" the"}
+{"delta":" `"}
+{"delta":"export"}
+{"delta":" default"}
+{"delta":" function"}
+{"delta":" fetch"}
+{"delta":"(..."}
+{"delta":")`"}
+{"delta":" form"}
+{"delta":" —"}
+{"delta":" it"}
+{"delta":" wants"}
+{"delta":" a"}
+{"delta":" named"}
+{"delta":" export"}
+{"delta":" shape"}
+{"delta":" instead"}
+{"delta":"."}
+{"delta":" Let"}
+{"delta":" me"}
+{"delta":" check"}
+{"delta":" the"}
+{"delta":" script"}
+{"delta":" tool"}
+{"delta":"'s"}
+{"delta":" expected"}
+{"delta":" contract"}
+{"delta":" before"}
+{"delta":" rewriting"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_RhUhB7IjJ1NM8a5XLo5C6627","name":"kernel_introspect","title":"kernel_introspect","status":"in_progress","args":{"section":"protocols"}}}
+{"tool":{"call_id":"call_00_RhUhB7IjJ1NM8a5XLo5C6627","name":"kernel_introspect","title":"kernel_introspect","status":"completed","args":{"section":"protocols"},"output":"{\"live_instance\":true,\"section\":\"protocols\",\"version\":\"1.0.0\",\"ksp_version\":\"1.0.0\",\"edition\":{\"name\":\"oss\",\"product_name\":\"Kernuq\",\"vendor\":\"Kernuq Contributors\",\"edition_version\":\"\"},\"node_id\":\"knq-node-hq-01\",\"kernel_mode\":\"enterprise\",\"manual_topics\":[\"admin-crud\",\"api-frontend\",\"apps\",\"config-reference\",\"customers\",\"formation\",\"harness\",\"infra\",\"network-listen\",\"offers\",\"operating\",\"plans\",\"protocols-catalogs\",\"quickstart\",\"scripts\",\"sdui-lowcode\",\"security-boundaries\",\"trace-debug\",\"ui-custom\",\"uri-vfs\",\"widget-sandbox\"],\"schema_kinds\":[\"application\",\"compute\",\"conduit\",\"domain\",\"event\",\"formation\",\"harness\",\"hypertext-input\",\"offer\",\"plan\",\"quota-policy\",\"resource-catalog\",\"sdui\",\"ui-widget\",\"wasm-container\"],\"protocols\":{\"envelopes\":[{\"id\":\"conduit.active_role_scope\",\"domain\":\"kcf_context\",\"description\":\"Section header injecting a Conduit's configured role description into the runtime persona.\",\"required_vars\":[\"description\"],\"template\":\"[Active Conduit Role \\u0026 Scope]\\n{{description}}\",\"source_tie...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"The"}
+{"delta":" protocol"}
+{"delta":" dump"}
+{"delta":" doesn"}
+{"delta":"'t"}
+{"delta":" include"}
+{"delta":" the"}
+{"delta":" script"}
+{"delta":" export"}
+{"delta":" contract"}
+{"delta":"."}
+{"delta":" Let"}
+{"delta":" me"}
+{"delta":" ret"}
+{"delta":"ry"}
+{"delta":" with"}
+{"delta":" the"}
+{"delta":" named"}
+{"delta":"-"}
+{"delta":"export"}
+{"delta":" shape"}
+{"delta":" the"}
+{"delta":" validator"}
+{"delta":" explicitly"}
+{"delta":" suggested"}
+{"delta":" (`"}
+{"delta":"export"}
+{"delta":" default"}
+{"delta":" {"}
+{"delta":" fetch"}
+{"delta":"(req"}
+{"delta":","}
+{"delta":" ctx"}
+{"delta":")"}
+{"delta":" {..."}
+{"delta":"}"}
+{"delta":" }"}
+{"delta":"`"}
+{"delta":")."}
+{"tool":{"call_id":"call_00_ZeDL9FPMZayDTHEFpIaq4145","name":"save_script","title":"save_script","status":"in_progress","args":{"auth_mode":"public","code":"export default {\n  fetch(req, ctx) {\n    return {\n      status: 200,\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\n    };\n  }\n};","enabled":true,"id":"qa-echo","mode":"daemon","mount_path":"qa-echo","port_id":"qa-loopback","title":"QA Echo 服务"}}}
+{"tool":{"call_id":"call_00_ZeDL9FPMZayDTHEFpIaq4145","name":"save_script","title":"save_script","status":"completed","args":{"auth_mode":"public","code":"export default {\n  fetch(req, ctx) {\n    return {\n      status: 200,\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\n    };\n  }\n};","enabled":true,"id":"qa-echo","mode":"daemon","mount_path":"qa-echo","port_id":"qa-loopback","title":"QA Echo 服务"},"output":"{\"auth_mode\":\"public\",\"description\":\"\",\"enabled\":true,\"id\":\"qa-echo\",\"mode\":\"daemon\",\"mount_path\":\"qa-echo\",\"mount_url\":\"/x/qa-echo\",\"port_address\":\"127.0.0.1:18101\",\"port_id\":\"qa-loopback\",\"rev\":1,\"spec\":{\"auth_mode\":\"public\",\"author_uri\":\"human://group_hq/usr_founder\",\"capabilities\":{},\"code\":\"export default {\\n  fetch(req, ctx) {\\n    return {\\n      status: 200,\\n      headers: { 'Content-Type': 'application/json' },\\n      body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\\n    };\\n  }\\n};\",\"description\":\"\",\"enabled\":true,\"has_auth_token\":false,\"id\":\"qa-echo\",\"mode\":\"daemon\",\"mount_path\":\"qa-echo\",\"owner_unit_uri\":\"org://unit/group_hq\",\"port_id\":\"qa-loopback\",\"timeout_ms\":5000,\"title\":\"QA Echo 服务\"},\"state\":{\"status\":\"running\",\"rev\":1,\"started_at_ms\":1796582501631},\"title\":\"QA Echo 服务\",\"uri\":\"res://script/qa-echo\"}"}}
+{"delta":"\n\n"}
+{"delta":"脚本"}
+{"delta":"保存"}
+{"delta":"成功"}
+{"delta":"，"}
+{"delta":"且"}
+{"delta":"状态"}
+{"delta":"已经是"}
+{"delta":" `"}
+{"delta":"running"}
+{"delta":"`"}
+{"delta":"。"}
+{"delta":"我再"}
+{"delta":"确认"}
+{"delta":"一下"}
+{"delta":"运行"}
+{"delta":"态"}
+{"delta":"和"}
+{"delta":"端口"}
+{"delta":"绑定"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_flRVDiWYcKhlSABlWEvt1814","name":"list_scripts","title":"list_scripts","status":"in_progress"}}
+{"tool":{"call_id":"call_00_flRVDiWYcKhlSABlWEvt1814","name":"list_scripts","title":"list_scripts","status":"completed","output":"{\"can_manage\":true,\"items\":[{\"auth_mode\":\"iam\",\"description\":\"Transforms KCF turns and streaming chunks for protocol=custom_script.\",\"enabled\":true,\"id\":\"provider-custom-adapter\",\"mode\":\"oneshot\",\"mount_path\":\"\",\"mount_url\":\"\",\"port_address\":\"\",\"port_id\":\"\",\"rev\":1,\"spec\":{\"auth_mode\":\"iam\",\"author_uri\":\"human://group_hq/usr_founder\",\"capabilities\":{},\"code\":\"// Kernuq Built-in Custom LLM Provider Protocol Adapter Template (res://script/provider-custom-adapter)\\n// Bound when a provider uses protocol=\\\"custom_script\\\".\\n// Go handles streaming HTTP/SSE/NDJSON transport, SOCKS5 routing, and Ring-0 {{API_KEY}} blind substitution\\n// so plaintext secrets never enter JavaScript memory.\\n//\\n// Stages invoked via run(input, ctx):\\n//   1. stage === \\\"build_request\\\":\\n//      Input:  { base_url, model, system, messages, tools, max_tokens, reasoning_effort, extra }\\n//      Output: { url, method, headers, body, stream_format: \\\"sse\\\" | \\\"ndjson\\\" | \\\"json\\\" }\\n//   2. stage === \\\"parse_chunk\\\" (for stream_format \\\"...(truncated)"}}
+{"tool":{"call_id":"call_01_WKoLQZBe3ZsIUZMvyYKv2125","name":"list_ports","title":"list_ports","status":"in_progress"}}
+{"tool":{"call_id":"call_01_WKoLQZBe3ZsIUZMvyYKv2125","name":"list_ports","title":"list_ports","status":"completed","output":"{\"can_manage\":true,\"items\":[{\"bind_host\":\"0.0.0.0\",\"bound_target_uri\":\"\",\"deletable\":false,\"delete_block_reason\":\"[ERR_IMMUTABLE_RESOURCE] 至少需保留一个对外端口资源，不能全部删除\",\"enabled\":false,\"exposure\":\"external\",\"id\":\"default-external\",\"port\":18100,\"protected\":false,\"protocol\":\"http\",\"rev\":1,\"state\":{\"status\":\"disabled\",\"address\":\"0.0.0.0:18100\"},\"title\":\"默认对外预留端口\",\"uri\":\"res://port/default-external\"},{\"bind_host\":\"127.0.0.1\",\"bound_target_uri\":\"kernel://http\",\"deletable\":false,\"delete_block_reason\":\"[ERR_IMMUTABLE_RESOURCE] 系统受保护端口资源不可删除\",\"enabled\":true,\"exposure\":\"loopback\",\"id\":\"kernel-http\",\"port\":64141,\"protected\":true,\"protocol\":\"http\",\"rev\":1,\"state\":{\"status\":\"listening\",\"address\":\"127.0.0.1:64141\"},\"title\":\"Kernuq 主服务端口\",\"uri\":\"res://port/kernel-http\"},{\"bind_host\":\"127.0.0.1\",\"bound_target_uri\":\"res://script/qa-echo\",\"deletable\":false,\"delete_block_reason\":\"[ERR_CONFLICT] 端口正被活跃脚本或应用占用，请先...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"两项"}
+{"delta":"配置"}
+{"delta":"均已"}
+{"delta":"生效"}
+{"delta":"，"}
+{"delta":"实际"}
+{"delta":"状态"}
+{"delta":"如下"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"）"}
+{"delta":"回"}
+{"delta":"环"}
+{"delta":"受"}
+{"delta":"管"}
+{"delta":"端口"}
+{"delta":"\n"}
+{"delta":"-"}
+{"delta":" URI"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"port"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-loop"}
+{"delta":"back"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"监听"}
+{"delta":"地址"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":181"}
+{"delta":"01"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"port"}
+{"delta":"="}
+{"delta":"0"}
+{"delta":" "}
+{"delta":"自动"}
+{"delta":"分配"}
+{"delta":"）\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"暴露"}
+{"delta":"范围"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"loop"}
+{"delta":"back"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"仅"}
+{"delta":"本"}
+{"delta":"机"}
+{"delta":"可达"}
+{"delta":"，"}
+{"delta":"未"}
+{"delta":"对外"}
+{"delta":"暴露"}
+{"delta":"）\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"list"}
+{"delta":"ening"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"绑定"}
+{"delta":"目标"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"script"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"删除"}
+{"delta":"守卫"}
+{"delta":"："}
+{"delta":"已"}
+{"delta":"提示"}
+{"delta":" `"}
+{"delta":"["}
+{"delta":"ERR"}
+{"delta":"_CON"}
+{"delta":"FL"}
+{"delta":"ICT"}
+{"delta":"]"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" "}
+{"delta":"端口"}
+{"delta":"正"}
+{"delta":"被"}
+{"delta":"活跃"}
+{"delta":"脚本"}
+{"delta":"占用"}
+{"delta":"，"}
+{"delta":"需"}
+{"delta":"先"}
+{"delta":"停"}
+{"delta":"用"}
+{"delta":"脚本"}
+{"delta":"再"}
+{"delta":"删除"}
+{"delta":"（"}
+{"delta":"符合"}
+{"delta":"预期"}
+{"delta":"保护"}
+{"delta":"）\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）"}
+{"delta":"常"}
+{"delta":"驻"}
+{"delta":" da"}
+{"delta":"emon"}
+{"delta":" "}
+{"delta":"脚本"}
+{"delta":"\n"}
+{"delta":"-"}
+{"delta":" URI"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"res"}
+{"delta":"://"}
+{"delta":"script"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"挂"}
+{"delta":"载"}
+{"delta":"路由"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"/"}
+{"delta":"x"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"`"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":181"}
+{"delta":"01"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"认证"}
+{"delta":"模式"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"public"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"running"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"保存"}
+{"delta":"时"}
+{"delta":"即"}
+{"delta":"自动"}
+{"delta":"拉起"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"start"}
+{"delta":"ed"}
+{"delta":"_at"}
+{"delta":"_ms"}
+{"delta":"="}
+{"delta":"179"}
+{"delta":"658"}
+{"delta":"250"}
+{"delta":"163"}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":"），"}
+{"delta":"因此"}
+{"delta":"**"}
+{"delta":"无需"}
+{"delta":"再"}
+{"delta":"调用"}
+{"delta":" `"}
+{"delta":"control"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"(start"}
+{"delta":")`"}
+{"delta":"**\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"归属"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"作者"}
+{"delta":" `"}
+{"delta":"human"}
+{"delta":"://"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"/"}
+{"delta":"usr"}
+{"delta":"_f"}
+{"delta":"ounder"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"超"}
+{"delta":"时"}
+{"delta":" "}
+{"delta":"500"}
+{"delta":"0"}
+{"delta":"ms"}
+{"delta":"\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"过程中的"}
+{"delta":"一处"}
+{"delta":"修正"}
+{"delta":"（"}
+{"delta":"供"}
+{"delta":"你"}
+{"delta":"知"}
+{"delta":"悉"}
+{"delta":"）\n"}
+{"delta":"第一次"}
+{"delta":"提交"}
+{"delta":"时"}
+{"delta":"我"}
+{"delta":"按"}
+{"delta":"你"}
+{"delta":"给"}
+{"delta":"的原"}
+{"delta":"样"}
+{"delta":"写"}
+{"delta":"的是"}
+{"delta":" `"}
+{"delta":"export"}
+{"delta":" default"}
+{"delta":" function"}
+{"delta":" fetch"}
+{"delta":"(req"}
+{"delta":","}
+{"delta":" ctx"}
+{"delta":")"}
+{"delta":" {"}
+{"delta":" ..."}
+{"delta":" }"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"被"}
+{"delta":"校验"}
+{"delta":"拒绝"}
+{"delta":"：\n"}
+{"delta":"\u003e"}
+{"delta":" `"}
+{"delta":"["}
+{"delta":"ERR"}
+{"delta":"_IN"}
+{"delta":"VALID"}
+{"delta":"_ARG"}
+{"delta":"UMENT"}
+{"delta":"]"}
+{"delta":" "}
+{"delta":"长"}
+{"delta":"驻"}
+{"delta":"脚本"}
+{"delta":"必须"}
+{"delta":"导出"}
+{"delta":" fetch"}
+{"delta":"(req"}
+{"delta":","}
+{"delta":" ctx"}
+{"delta":")"}
+{"delta":" "}
+{"delta":"方法"}
+{"delta":"（"}
+{"delta":"例如"}
+{"delta":" export"}
+{"delta":" default"}
+{"delta":" {"}
+{"delta":" fetch"}
+{"delta":"(req"}
+{"delta":","}
+{"delta":" ctx"}
+{"delta":")"}
+{"delta":" {"}
+{"delta":" ..."}
+{"delta":" }"}
+{"delta":" }"}
+{"delta":"）"}
+{"delta":"`\n\n"}
+{"delta":"da"}
+{"delta":"emon"}
+{"delta":" "}
+{"delta":"模式"}
+{"delta":"要求"}
+{"delta":"的是"}
+{"delta":"**"}
+{"delta":"默认"}
+{"delta":"导"}
+{"delta":"出的"}
+{"delta":"对象"}
+{"delta":"里"}
+{"delta":"带"}
+{"delta":" `"}
+{"delta":"fetch"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"方法"}
+{"delta":"**"}
+{"delta":"，"}
+{"delta":"而不是"}
+{"delta":"默认"}
+{"delta":"导出"}
+{"delta":"名为"}
+{"delta":" `"}
+{"delta":"fetch"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的函数"}
+{"delta":"。"}
+{"delta":"改成"}
+{"delta":" `"}
+{"delta":"export"}
+{"delta":" default"}
+{"delta":" {"}
+{"delta":" fetch"}
+{"delta":"(req"}
+{"delta":","}
+{"delta":" ctx"}
+{"delta":")"}
+{"delta":" {"}
+{"delta":" …"}
+{"delta":" }"}
+{"delta":" }"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"后"}
+{"delta":"一次"}
+{"delta":"通过"}
+{"delta":"。"}
+{"delta":"业务"}
+{"delta":"逻辑"}
+{"delta":"（"}
+{"delta":"返回"}
+{"delta":" `"}
+{"delta":"{"}
+{"delta":" service"}
+{"delta":": '"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"-"}
+{"delta":"ok"}
+{"delta":"',"}
+{"delta":" method"}
+{"delta":": req"}
+{"delta":".method"}
+{"delta":" }"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" "}
+{"delta":"200"}
+{"delta":" JSON"}
+{"delta":"）"}
+{"delta":"与你"}
+{"delta":"给的"}
+{"delta":"完全"}
+{"delta":"一致"}
+{"delta":"，"}
+{"delta":"没有"}
+{"delta":"做"}
+{"delta":"任何"}
+{"delta":"改动"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"自"}
+{"delta":"验"}
+{"delta":"方式"}
+{"delta":"\n"}
+{"delta":"本"}
+{"delta":"机"}
+{"delta":"可直接"}
+{"delta":"请求"}
+{"delta":"：\n"}
+{"delta":"```\n"}
+{"delta":"curl"}
+{"delta":" -"}
+{"delta":"s"}
+{"delta":" http"}
+{"delta":"://"}
+{"delta":"127"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"0"}
+{"delta":"."}
+{"delta":"1"}
+{"delta":":181"}
+{"delta":"01"}
+{"delta":"/x"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"\n"}
+{"delta":"#"}
+{"delta":" "}
+{"delta":"预期"}
+{"delta":"："}
+{"delta":"{\""}
+{"delta":"service"}
+{"delta":"\":\""}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"-"}
+{"delta":"ok"}
+{"delta":"\",\""}
+{"delta":"method"}
+{"delta":"\":\""}
+{"delta":"GET"}
+{"delta":"\"}\n"}
+{"delta":"```\n"}
+{"delta":"我没有"}
+{"delta":"代"}
+{"delta":"你"}
+{"delta":"发起"}
+{"delta":"该"}
+{"delta":"请求"}
+{"delta":"（"}
+{"delta":"当前"}
+{"delta":"工具"}
+{"delta":"集"}
+{"delta":"无"}
+{"delta":" HTTP"}
+{"delta":" "}
+{"delta":"直"}
+{"delta":"连"}
+{"delta":"调用"}
+{"delta":"项"}
+{"delta":"）；"}
+{"delta":"如需"}
+{"delta":"我把"}
+{"delta":"这次"}
+{"delta":"验证"}
+{"delta":"做成"}
+{"delta":"一次性"}
+{"delta":"脚本"}
+{"delta":"跑"}
+{"delta":"通"}
+{"delta":"，"}
+{"delta":"或"}
+{"delta":"临时"}
+{"delta":"把"}
+{"delta":"端口"}
+{"delta":"暴露"}
+{"delta":"范围"}
+{"delta":"调整"}
+{"delta":"、"}
+{"delta":"改"}
+{"delta":"挂"}
+{"delta":"载"}
+{"delta":"路径"}
+{"delta":"，"}
+{"delta":"告诉我"}
+{"delta":"即可"}
+{"delta":"。"}
+{"delta":"收"}
+{"delta":"尾"}
+{"delta":"如需"}
+{"delta":"清理"}
+{"delta":"："}
+{"delta":"先"}
+{"delta":" `"}
+{"delta":"control"}
+{"delta":"_"}
+{"delta":"script"}
+{"delta":"(st"}
+{"delta":"op"}
+{"delta":")`"}
+{"delta":" "}
+{"delta":"再"}
+{"delta":" `"}
+{"delta":"delete"}
+{"delta":"_port"}
+{"delta":"(q"}
+{"delta":"a"}
+{"delta":"-loop"}
+{"delta":"back"}
+{"delta":")`"}
+{"delta":" "}
+{"delta":"即可"}
+{"delta":"完全"}
+{"delta":"回"}
+{"delta":"滚"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll do both steps — allocate the loopback port, then create and start the daemon script bound to it.\n\nPort allocated: `res://port/qa-loopback` → `127.0.0.1:18101`. Now creating the daemon script bound to that port.\n\nThe daemon script validator rejected the `export default function fetch(...)` form — it wants a named export shape instead. Let me check the script tool's expected contract before rewriting.\n\nThe protocol dump doesn't include the script export contract. Let me retry with the named-export shape the validator explicitly suggested (`export default { fetch(req, ctx) {...} }`).\n\n脚本保存成功，且状态已经是 `running`。我再确认一下运行态和端口绑定。\n\n两项配置均已生效，实际状态如下。\n\n## 1）回环受管端口\n- URI：`res://port/qa-loopback`\n- 监听地址：`127.0.0.1:18101`（port=0 自动分配）\n- 暴露范围：`loopback`（仅本机可达，未对外暴露）\n- 状态：`listening`\n- 绑定目标：`res://script/qa-echo`\n- 删除守卫：已提示 `[ERR_CONFLICT]` — 端口正被活跃脚本占用，需先停用脚本再删除（符合预期保护）\n\n## 2）常驻 daemon 脚本\n- URI：`res://script/qa-echo`，rev 1\n- 挂载路由：`/x/qa-echo` → `127.0.0.1:18101`\n- 认证模式：`public`\n- 状态：`running`（保存时即自动拉起，`started_at_ms=1796582501631`），因此**无需再调用 `control_script(start)`**\n- 归属：`org://unit/group_hq`，作者 `human://group_hq/usr_founder`，超时 5000ms\n\n## 过程中的一处修正（供你知悉）\n第一次提交时我按你给的原样写的是 `export default function fetch(req, ctx) { ... }`，被校验拒绝：\n\u003e `[ERR_INVALID_ARGUMENT] 长驻脚本必须导出 fetch(req, ctx) 方法（例如 export default { fetch(req, ctx) { ... } }）`\n\ndaemon 模式要求的是**默认导出的对象里带 `fetch` 方法**，而不是默认导出名为 `fetch` 的函数。改成 `export default { fetch(req, ctx) { … } }` 后一次通过。业务逻辑（返回 `{ service: 'qa-echo-ok', method: req.method }` 的 200 JSON）与你给的完全一致，没有做任何改动。\n\n## 自验方式\n本机可直接请求：\n```\ncurl -s http://127.0.0.1:18101/x/qa-echo\n# 预期：{\"service\":\"qa-echo-ok\",\"method\":\"GET\"}\n```\n我没有代你发起该请求（当前工具集无 HTTP 直连调用项）；如需我把这次验证做成一次性脚本跑通，或临时把端口暴露范围调整、改挂载路径，告诉我即可。收尾如需清理：先 `control_script(stop)` 再 `delete_port(qa-loopback)` 即可完全回滚。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_ZqmFrJW5nUYJhvmLfvgm9953","name":"save_port","title":"save_port","status":"completed","args":{"bind_host":"127.0.0.1","enabled":true,"id":"qa-loopback","port":0,"title":"QA 动态服务端口"},"output":"{\"enabled\":true,\"exposure\":\"loopback\",\"id\":\"qa-loopback\",\"port\":18101,\"rev\":1,\"uri\":\"res://port/qa-loopback\"}"},{"call_id":"call_00_3bXU1sYMWjPaZw0V7kis9352","name":"save_script","title":"save_script","status":"failed","args":{"auth_mode":"public","code":"export default function fetch(req, ctx) {\n  return {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\n  };\n}","enabled":true,"id":"qa-echo","mode":"daemon","mount_path":"qa-echo","port_id":"qa-loopback","title":"QA Echo 服务"},"output":"ERROR: [ERR_INVALID_ARGUMENT] 长驻脚本必须导出 fetch(req, ctx) 方法（例如 export default { fetch(req, ctx) { ... } }）"},{"call_id":"call_00_RhUhB7IjJ1NM8a5XLo5C6627","name":"kernel_introspect","title":"kernel_introspect","status":"completed","args":{"section":"protocols"},"output":"{\"live_instance\":true,\"section\":\"protocols\",\"version\":\"1.0.0\",\"ksp_version\":\"1.0.0\",\"edition\":{\"name\":\"oss\",\"product_name\":\"Kernuq\",\"vendor\":\"Kernuq Contributors\",\"edition_version\":\"\"},\"node_id\":\"knq-node-hq-01\",\"kernel_mode\":\"enterprise\",\"manual_topics\":[\"admin-crud\",\"api-frontend\",\"apps\",\"config-reference\",\"customers\",\"formation\",\"harness\",\"infra\",\"network-listen\",\"offers\",\"operating\",\"plans\",\"protocols-catalogs\",\"quickstart\",\"scripts\",\"sdui-lowcode\",\"security-boundaries\",\"trace-debug\",\"ui-custom\",\"uri-vfs\",\"widget-sandbox\"],\"schema_kinds\":[\"application\",\"compute\",\"conduit\",\"domain\",\"event\",\"formation\",\"harness\",\"hypertext-input\",\"offer\",\"plan\",\"quota-policy\",\"resource-catalog\",\"sdui\",\"ui-widget\",\"wasm-container\"],\"protocols\":{\"envelopes\":[{\"id\":\"conduit.active_role_scope\",\"domain\":\"kcf_context\",\"description\":\"Section header injecting a Conduit's configured role description into the runtime persona.\",\"required_vars\":[\"description\"],\"template\":\"[Active Conduit Role \\u0026 Scope]\\n{{description}}\",\"source_tie...(truncated)"},{"call_id":"call_00_ZeDL9FPMZayDTHEFpIaq4145","name":"save_script","title":"save_script","status":"completed","args":{"auth_mode":"public","code":"export default {\n  fetch(req, ctx) {\n    return {\n      status: 200,\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\n    };\n  }\n};","enabled":true,"id":"qa-echo","mode":"daemon","mount_path":"qa-echo","port_id":"qa-loopback","title":"QA Echo 服务"},"output":"{\"auth_mode\":\"public\",\"description\":\"\",\"enabled\":true,\"id\":\"qa-echo\",\"mode\":\"daemon\",\"mount_path\":\"qa-echo\",\"mount_url\":\"/x/qa-echo\",\"port_address\":\"127.0.0.1:18101\",\"port_id\":\"qa-loopback\",\"rev\":1,\"spec\":{\"auth_mode\":\"public\",\"author_uri\":\"human://group_hq/usr_founder\",\"capabilities\":{},\"code\":\"export default {\\n  fetch(req, ctx) {\\n    return {\\n      status: 200,\\n      headers: { 'Content-Type': 'application/json' },\\n      body: JSON.stringify({ service: 'qa-echo-ok', method: req.method })\\n    };\\n  }\\n};\",\"description\":\"\",\"enabled\":true,\"has_auth_token\":false,\"id\":\"qa-echo\",\"mode\":\"daemon\",\"mount_path\":\"qa-echo\",\"owner_unit_uri\":\"org://unit/group_hq\",\"port_id\":\"qa-loopback\",\"timeout_ms\":5000,\"title\":\"QA Echo 服务\"},\"state\":{\"status\":\"running\",\"rev\":1,\"started_at_ms\":1796582501631},\"title\":\"QA Echo 服务\",\"uri\":\"res://script/qa-echo\"}"},{"call_id":"call_00_flRVDiWYcKhlSABlWEvt1814","name":"list_scripts","title":"list_scripts","status":"completed","output":"{\"can_manage\":true,\"items\":[{\"auth_mode\":\"iam\",\"description\":\"Transforms KCF turns and streaming chunks for protocol=custom_script.\",\"enabled\":true,\"id\":\"provider-custom-adapter\",\"mode\":\"oneshot\",\"mount_path\":\"\",\"mount_url\":\"\",\"port_address\":\"\",\"port_id\":\"\",\"rev\":1,\"spec\":{\"auth_mode\":\"iam\",\"author_uri\":\"human://group_hq/usr_founder\",\"capabilities\":{},\"code\":\"// Kernuq Built-in Custom LLM Provider Protocol Adapter Template (res://script/provider-custom-adapter)\\n// Bound when a provider uses protocol=\\\"custom_script\\\".\\n// Go handles streaming HTTP/SSE/NDJSON transport, SOCKS5 routing, and Ring-0 {{API_KEY}} blind substitution\\n// so plaintext secrets never enter JavaScript memory.\\n//\\n// Stages invoked via run(input, ctx):\\n//   1. stage === \\\"build_request\\\":\\n//      Input:  { base_url, model, system, messages, tools, max_tokens, reasoning_effort, extra }\\n//      Output: { url, method, headers, body, stream_format: \\\"sse\\\" | \\\"ndjson\\\" | \\\"json\\\" }\\n//   2. stage === \\\"parse_chunk\\\" (for stream_format \\\"...(truncated)"},{"call_id":"call_01_WKoLQZBe3ZsIUZMvyYKv2125","name":"list_ports","title":"list_ports","status":"completed","output":"{\"can_manage\":true,\"items\":[{\"bind_host\":\"0.0.0.0\",\"bound_target_uri\":\"\",\"deletable\":false,\"delete_block_reason\":\"[ERR_IMMUTABLE_RESOURCE] 至少需保留一个对外端口资源，不能全部删除\",\"enabled\":false,\"exposure\":\"external\",\"id\":\"default-external\",\"port\":18100,\"protected\":false,\"protocol\":\"http\",\"rev\":1,\"state\":{\"status\":\"disabled\",\"address\":\"0.0.0.0:18100\"},\"title\":\"默认对外预留端口\",\"uri\":\"res://port/default-external\"},{\"bind_host\":\"127.0.0.1\",\"bound_target_uri\":\"kernel://http\",\"deletable\":false,\"delete_block_reason\":\"[ERR_IMMUTABLE_RESOURCE] 系统受保护端口资源不可删除\",\"enabled\":true,\"exposure\":\"loopback\",\"id\":\"kernel-http\",\"port\":64141,\"protected\":true,\"protocol\":\"http\",\"rev\":1,\"state\":{\"status\":\"listening\",\"address\":\"127.0.0.1:64141\"},\"title\":\"Kernuq 主服务端口\",\"uri\":\"res://port/kernel-http\"},{\"bind_host\":\"127.0.0.1\",\"bound_target_uri\":\"res://script/qa-echo\",\"deletable\":false,\"delete_block_reason\":\"[ERR_CONFLICT] 端口正被活跃脚本或应用占用，请先...(truncated)"}],"trace":{"root_trace_id":"trc_1a24ca95206_5c319a1176a8","batch_session_id":"batch_trc_1a24ca95206_5c319a1176a8","status":"completed","total_spans":14,"agent_runs":0,"mutation_count":0,"tool_calls":6,"error_count":1,"tokens_in":72180,"tokens_out":1334,"cached_tokens":57472,"wall_duration_ms":9901,"active_duration_ms":9901,"max_context_pct":59.54137731481482}},"seq":19}}

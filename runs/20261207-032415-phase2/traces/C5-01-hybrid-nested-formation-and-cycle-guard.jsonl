@@ -1,0 +1,742 @@
+{"delta":"我先"}
+{"delta":"检查"}
+{"delta":"现有"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"与"}
+{"delta":"可用"}
+{"delta":" harness"}
+{"delta":"，"}
+{"delta":"确认"}
+{"delta":"节点"}
+{"delta":" schema"}
+{"delta":" "}
+{"delta":"后再"}
+{"delta":"依次"}
+{"delta":"部署"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_80xkI53ZFSDBKlMf3B6j4699","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"list"}}}
+{"tool":{"call_id":"call_00_80xkI53ZFSDBKlMf3B6j4699","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"org://formation/ancient-mystery-drama\",\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"scheme\":\"org\",\"category\":\"formation\",\"title\":\"Period Mystery Short-Drama Human-Agent Production Crew\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed\",\"meta_schema_uri\":\"https://kernuq.io/specs/v1/formation.schema.json\",\"status\":\"active\",\"payload_json\":\"{\\\"business_line_uri\\\":\\\"org://biz/short-drama\\\",\\\"edges\\\":[{\\\"from\\\":\\\"chief_director\\\",\\\"kind\\\":\\\"delegate\\\",\\\"to\\\":\\\"script_writer\\\"},{\\\"fan_in\\\":{\\\"on_partial_failure\\\":\\\"escalate_supervisor\\\",\\\"strategy\\\":\\\"barrier_all\\\"},\\\"fan_out\\\":{\\\"branch_timeout_ms\\\":180000,\\\"max_branch_retries\\\":2,\\\"max_concurrency\\\":8,\\\"split_json_path\\\":\\\"$.scenes[*]\\\"},\\\"from\\\":\\\"script_writer\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"storyboard_painters\\\"},{\\\"from\\\":\\\"storyboard_painters\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"producer_final_review\\\"},{\\\"from\\\":\\\"producer_final_review\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"chief_director\\\"}],\\\"entry_node_id\\\":\\\"chief_director\\\",\\\"mutable\\\":true,\\\"nodes\\\":[{\\\"carrier\\...(truncated)"}}
+{"tool":{"call_id":"call_01_Ag0YJBIemcGcrcMiLThZ0698","name":"manage_harnesses","title":"manage_harnesses","status":"in_progress","args":{"action":"list"}}}
+{"tool":{"call_id":"call_01_Ag0YJBIemcGcrcMiLThZ0698","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"harness://biz/qa-relay-pricer\",\"owner_unit_uri\":\"org://unit/group_hq\",\"scheme\":\"harness\",\"category\":\"harness\",\"title\":\"定价毛利测算师\",\"current_rev\":1,\"mutable\":true,\"origin\":\"cortex\",\"status\":\"active\",\"payload_json\":\"{\\\"io_contract\\\":{\\\"output_mode\\\":\\\"text_stream\\\"},\\\"loop_spec\\\":{\\\"level\\\":\\\"L2_STEERED\\\"},\\\"mutable\\\":true,\\\"owner_unit_uri\\\":\\\"org://unit/group_hq\\\",\\\"prompt_sections\\\":[{\\\"id\\\":\\\"role\\\",\\\"inline_markdown\\\":\\\"You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.\\\"}],\\\"provider_binding\\\":{\\\"primary_uri\\\":\\\"provider://llm/custom/qa-deepseek\\\"},\\\"title\\\":\\\"定价毛利测算师\\\",\\\"uri\\\":\\\"harness://biz/qa-relay-pricer\\\"}\",\"sha256_hash\":\"a459e535fa02205d57a752470421a6391da560c8811b59203b061ef6fbf885df\",\"created_at_ms\":1796585068361,\"updated_at_ms\":1796585068361},{\"uri\":\"harness://biz/qa-relay-scout\",\"owner_unit_uri\":\"org://unit/group_hq\",\"scheme\":\"harness\",\"category\":\"harness\",\"title\":\"市场成本调研员\",\"current...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"现有"}
+{"delta":"两个"}
+{"delta":" harness"}
+{"delta":" "}
+{"delta":"均"}
+{"delta":"存在"}
+{"delta":"，"}
+{"delta":"我先"}
+{"delta":"部署"}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_KBmlVpMFqxGRwES2uOh80405","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-pricer"}],"id":"sub_pack","node_kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}}}}
+{"tool":{"call_id":"call_00_KBmlVpMFqxGRwES2uOh80405","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-pricer"}],"id":"sub_pack","node_kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}},"output":"{\"uri\":\"org://formation/qa-sub-packager\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"已"}
+{"delta":"提交"}
+{"delta":"到"}
+{"delta":"版本"}
+{"delta":"库"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"部署"}
+{"delta":"包含"}
+{"delta":"人工"}
+{"delta":"审批"}
+{"delta":"节点的"}
+{"delta":"父"}
+{"delta":"级"}
+{"delta":"混合"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_PqeNzerQ62nZFBqGdo6E9589","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[{"from":"n_draft","kind":"pipe","to":"n_director_gate"},{"from":"n_director_gate","kind":"pipe","to":"n_sub_pack"}],"entry_node_id":"n_draft","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-scout"}],"id":"n_draft","node_kind":"micro_agent"},{"human_seat_spec":{"assignee_uri":"human://group_hq/usr_founder","interaction_kind":"approval"},"id":"n_director_gate","node_kind":"human_seat"},{"id":"n_sub_pack","node_kind":"nested_formation","sub_formation_uri":"org://formation/qa-sub-packager"}],"owner_unit_uri":"org://unit/group_hq","title":"人机协同嵌套发布流水线","uri":"org://formation/qa-hybrid-release"}}}}
+{"tool":{"call_id":"call_00_PqeNzerQ62nZFBqGdo6E9589","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[{"from":"n_draft","kind":"pipe","to":"n_director_gate"},{"from":"n_director_gate","kind":"pipe","to":"n_sub_pack"}],"entry_node_id":"n_draft","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-scout"}],"id":"n_draft","node_kind":"micro_agent"},{"human_seat_spec":{"assignee_uri":"human://group_hq/usr_founder","interaction_kind":"approval"},"id":"n_director_gate","node_kind":"human_seat"},{"id":"n_sub_pack","node_kind":"nested_formation","sub_formation_uri":"org://formation/qa-sub-packager"}],"owner_unit_uri":"org://unit/group_hq","title":"人机协同嵌套发布流水线","uri":"org://formation/qa-hybrid-release"}},"output":"{\"uri\":\"org://formation/qa-hybrid-release\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"两级"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"已"}
+{"delta":"按"}
+{"delta":"顺序"}
+{"delta":"全部"}
+{"delta":"提交"}
+{"delta":"到"}
+{"delta":"版本"}
+{"delta":"库"}
+{"delta":"（"}
+{"delta":"均为"}
+{"delta":" `"}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"`"}
+{"delta":"）。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"部署"}
+{"delta":"结果"}
+{"delta":"\n\n"}
+{"delta":"**"}
+{"delta":"①"}
+{"delta":" "}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-sub"}
+{"delta":"-pack"}
+{"delta":"ager"}
+{"delta":"`"}
+{"delta":"**\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"归档"}
+{"delta":"打包"}
+{"delta":"子"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" owner"}
+{"delta":"_unit"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" entry"}
+{"delta":"_node"}
+{"delta":"_id"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"节点"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`"}
+{"delta":" —"}
+{"delta":" `"}
+{"delta":"micro"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":"`"}
+{"delta":" →"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-p"}
+{"delta":"ric"}
+{"delta":"er"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"定价"}
+{"delta":"毛利"}
+{"delta":"测算"}
+{"delta":"师"}
+{"delta":"，"}
+{"delta":"L"}
+{"delta":"2"}
+{"delta":"_ST"}
+{"delta":"E"}
+{"delta":"ER"}
+{"delta":"ED"}
+{"delta":"，"}
+{"delta":"绑定"}
+{"delta":" `"}
+{"delta":"provider"}
+{"delta":"://"}
+{"delta":"ll"}
+{"delta":"m"}
+{"delta":"/c"}
+{"delta":"ustom"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-de"}
+{"delta":"ep"}
+{"delta":"seek"}
+{"delta":"`"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" edges"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"[]"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"单"}
+{"delta":"节点"}
+{"delta":"直"}
+{"delta":"通"}
+{"delta":"，"}
+{"delta":"无"}
+{"delta":"下游"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"提交"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" new"}
+{"delta":"_re"}
+{"delta":"vision"}
+{"delta":"="}
+{"delta":"1"}
+{"delta":" |\n\n"}
+{"delta":"**"}
+{"delta":"②"}
+{"delta":" "}
+{"delta":"父"}
+{"delta":"级"}
+{"delta":"混合"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-h"}
+{"delta":"y"}
+{"delta":"brid"}
+{"delta":"-release"}
+{"delta":"`"}
+{"delta":"**\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"值"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" title"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"人"}
+{"delta":"机"}
+{"delta":"协同"}
+{"delta":"嵌套"}
+{"delta":"发布"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" owner"}
+{"delta":"_unit"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" entry"}
+{"delta":"_node"}
+{"delta":"_id"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"raft"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"提交"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":" /"}
+{"delta":" new"}
+{"delta":"_re"}
+{"delta":"vision"}
+{"delta":"="}
+{"delta":"1"}
+{"delta":" |\n\n"}
+{"delta":"节点"}
+{"delta":"结构"}
+{"delta":"：\n\n"}
+{"delta":"```\n"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"raft"}
+{"delta":" ─"}
+{"delta":"─"}
+{"delta":"pipe"}
+{"delta":"──"}
+{"delta":"▶"}
+{"delta":" n"}
+{"delta":"_d"}
+{"delta":"irect"}
+{"delta":"or"}
+{"delta":"_g"}
+{"delta":"ate"}
+{"delta":" ─"}
+{"delta":"─"}
+{"delta":"pipe"}
+{"delta":"──"}
+{"delta":"▶"}
+{"delta":" n"}
+{"delta":"_sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"\n"}
+{"delta":"```\n\n"}
+{"delta":"|"}
+{"delta":" "}
+{"delta":"节点"}
+{"delta":" ID"}
+{"delta":" |"}
+{"delta":" node"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":" |"}
+{"delta":" "}
+{"delta":"关键"}
+{"delta":"配置"}
+{"delta":" |\n"}
+{"delta":"|---|---"}
+{"delta":"|---"}
+{"delta":"|\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"raft"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"micro"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-sc"}
+{"delta":"out"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"市场"}
+{"delta":"成本"}
+{"delta":"调研"}
+{"delta":"员"}
+{"delta":"）"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"irect"}
+{"delta":"or"}
+{"delta":"_g"}
+{"delta":"ate"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"human"}
+{"delta":"_se"}
+{"delta":"at"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"assign"}
+{"delta":"ee"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":":human"}
+{"delta":"://"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"/"}
+{"delta":"usr"}
+{"delta":"_f"}
+{"delta":"ounder"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"inter"}
+{"delta":"action"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":":appro"}
+{"delta":"val"}
+{"delta":"`"}
+{"delta":" |\n"}
+{"delta":"|"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"ested"}
+{"delta":"_"}
+{"delta":"formation"}
+{"delta":"`"}
+{"delta":" |"}
+{"delta":" `"}
+{"delta":"sub"}
+{"delta":"_"}
+{"delta":"formation"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":":org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-sub"}
+{"delta":"-pack"}
+{"delta":"ager"}
+{"delta":"`"}
+{"delta":" |\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"拓扑"}
+{"delta":"语义"}
+{"delta":"\n\n"}
+{"delta":"这是一个"}
+{"delta":"典型"}
+{"delta":"的三"}
+{"delta":"段"}
+{"delta":"式"}
+{"delta":"人"}
+{"delta":"机"}
+{"delta":"协同"}
+{"delta":"链路"}
+{"delta":"："}
+{"delta":"AI"}
+{"delta":" "}
+{"delta":"调研"}
+{"delta":"起草"}
+{"delta":" →"}
+{"delta":" **"}
+{"delta":"人工"}
+{"delta":"审批"}
+{"delta":"闸"}
+{"delta":"门"}
+{"delta":"**"}
+{"delta":"（"}
+{"delta":"Found"}
+{"delta":"er"}
+{"delta":" "}
+{"delta":"批准"}
+{"delta":"后才"}
+{"delta":"放"}
+{"delta":"行"}
+{"delta":"）"}
+{"delta":"→"}
+{"delta":" "}
+{"delta":"嵌套"}
+{"delta":"展开"}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"完成"}
+{"delta":"定价"}
+{"delta":"与"}
+{"delta":"归档"}
+{"delta":"打包"}
+{"delta":"。"}
+{"delta":"人工"}
+{"delta":"闸"}
+{"delta":"门"}
+{"delta":"位于"}
+{"delta":"中"}
+{"delta":"段"}
+{"delta":"，"}
+{"delta":"一旦"}
+{"delta":" Founder"}
+{"delta":" "}
+{"delta":"不"}
+{"delta":"批"}
+{"delta":"，"}
+{"delta":"后"}
+{"delta":"段"}
+{"delta":"整"}
+{"delta":"条"}
+{"delta":"子"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"都不会"}
+{"delta":"被"}
+{"delta":"触发"}
+{"delta":"，"}
+{"delta":"天然"}
+{"delta":"形成"}
+{"delta":"成本"}
+{"delta":"止损"}
+{"delta":"点"}
+{"delta":"。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"两点"}
+{"delta":"需要"}
+{"delta":"你"}
+{"delta":"留意"}
+{"delta":"\n\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"内部"}
+{"delta":"无"}
+{"delta":"出口"}
+{"delta":"边"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"edges"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"[]"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"因此"}
+{"delta":"它在"}
+{"delta":"父"}
+{"delta":"级"}
+{"delta":"里"}
+{"delta":"是"}
+{"delta":"终点"}
+{"delta":"节点"}
+{"delta":"，"}
+{"delta":"结果"}
+{"delta":"不会"}
+{"delta":"回"}
+{"delta":"传给"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"raft"}
+{"delta":"`"}
+{"delta":"。"}
+{"delta":"如果你"}
+{"delta":"希望"}
+{"delta":"形成一个"}
+{"delta":"闭环"}
+{"delta":"（"}
+{"delta":"打包"}
+{"delta":"结果"}
+{"delta":"回流"}
+{"delta":"给"}
+{"delta":"调研"}
+{"delta":"员"}
+{"delta":"做"}
+{"delta":"复盘"}
+{"delta":"），"}
+{"delta":"需要"}
+{"delta":"我"}
+{"delta":"加"}
+{"delta":"一条"}
+{"delta":"从"}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"回"}
+{"delta":"指的"}
+{"delta":"边"}
+{"delta":"。\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"`"}
+{"delta":"usr"}
+{"delta":"_f"}
+{"delta":"ounder"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"尚未"}
+{"delta":"核"}
+{"delta":"验"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"我"}
+{"delta":"按"}
+{"delta":"你"}
+{"delta":"给定的"}
+{"delta":" `"}
+{"delta":"human"}
+{"delta":"://"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"/"}
+{"delta":"usr"}
+{"delta":"_f"}
+{"delta":"ounder"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"原"}
+{"delta":"样"}
+{"delta":"写入"}
+{"delta":"，"}
+{"delta":"但"}
+{"delta":"本次"}
+{"delta":"未"}
+{"delta":"校验"}
+{"delta":"该"}
+{"delta":"成员"}
+{"delta":"账号"}
+{"delta":"是否存在"}
+{"delta":"且"}
+{"delta":"为"}
+{"delta":" active"}
+{"delta":" "}
+{"delta":"席位"}
+{"delta":"。"}
+{"delta":"若"}
+{"delta":"该"}
+{"delta":"用户名"}
+{"delta":"与实际"}
+{"delta":"目录"}
+{"delta":"不一致"}
+{"delta":"，"}
+{"delta":"审批"}
+{"delta":"闸"}
+{"delta":"门"}
+{"delta":"会"}
+{"delta":"无人"}
+{"delta":"签"}
+{"delta":"收"}
+{"delta":"——"}
+{"delta":"需要"}
+{"delta":"我用"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_"}
+{"delta":"organization"}
+{"delta":"(action"}
+{"delta":"=\""}
+{"delta":"get"}
+{"delta":"_tree"}
+{"delta":"\")"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"核对"}
+{"delta":"一下"}
+{"delta":"真实"}
+{"delta":"成员"}
+{"delta":" URI"}
+{"delta":" "}
+{"delta":"吗"}
+{"delta":"？\n\n"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"资源"}
+{"delta":"本身"}
+{"delta":"支持"}
+{"delta":"后续"}
+{"delta":"演进"}
+{"delta":"（"}
+{"delta":"重新"}
+{"delta":" deploy"}
+{"delta":" "}
+{"delta":"即"}
+{"delta":"产生"}
+{"delta":"新"}
+{"delta":" revision"}
+{"delta":"），"}
+{"delta":"需要"}
+{"delta":"调整"}
+{"delta":"节点"}
+{"delta":"或"}
+{"delta":"补"}
+{"delta":"边"}
+{"delta":"随时"}
+{"delta":"说"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"我先检查现有编队与可用 harness，确认节点 schema 后再依次部署。\n\n现有两个 harness 均存在，我先部署子编队。\n\n子编队已提交到版本库。现在部署包含人工审批节点的父级混合流水线。\n\n两级流水线已按顺序全部提交到版本库（均为 `rev 1`）。\n\n## 部署结果\n\n**① 子编队 `org://formation/qa-sub-packager`**\n\n| 字段 | 值 |\n|---|---|\n| title | 归档打包子流水线 |\n| owner_unit_uri | `org://unit/group_hq` |\n| entry_node_id | `sub_pack` |\n| 节点 | `sub_pack` — `micro_agent` → `harness://biz/qa-relay-pricer`（定价毛利测算师，L2_STEERED，绑定 `provider://llm/custom/qa-deepseek`） |\n| edges | `[]`（单节点直通，无下游） |\n| 提交 | `committed: true` / new_revision=1 |\n\n**② 父级混合流水线 `org://formation/qa-hybrid-release`**\n\n| 字段 | 值 |\n|---|---|\n| title | 人机协同嵌套发布流水线 |\n| owner_unit_uri | `org://unit/group_hq` |\n| entry_node_id | `n_draft` |\n| 提交 | `committed: true` / new_revision=1 |\n\n节点结构：\n\n```\nn_draft ──pipe──▶ n_director_gate ──pipe──▶ n_sub_pack\n```\n\n| 节点 ID | node_kind | 关键配置 |\n|---|---|---|\n| `n_draft` | `micro_agent` | `harness://biz/qa-relay-scout`（市场成本调研员） |\n| `n_director_gate` | `human_seat` | `assignee_uri:human://group_hq/usr_founder`，`interaction_kind:approval` |\n| `n_sub_pack` | `nested_formation` | `sub_formation_uri:org://formation/qa-sub-packager` |\n\n## 拓扑语义\n\n这是一个典型的三段式人机协同链路：AI 调研起草 → **人工审批闸门**（Founder 批准后才放行）→ 嵌套展开子编队完成定价与归档打包。人工闸门位于中段，一旦 Founder 不批，后段整条子流水线都不会被触发，天然形成成本止损点。\n\n## 两点需要你留意\n\n1. **子编队内部无出口边**：`sub_pack` 的 `edges` 为 `[]`，因此它在父级里是终点节点，结果不会回传给 `n_draft`。如果你希望形成一个闭环（打包结果回流给调研员做复盘），需要我加一条从子编队回指的边。\n2. **`usr_founder` 尚未核验**：我按你给定的 `human://group_hq/usr_founder` 原样写入，但本次未校验该成员账号是否存在且为 active 席位。若该用户名与实际目录不一致，审批闸门会无人签收——需要我用 `manage_organization(action=\"get_tree\")` 核对一下真实成员 URI 吗？\n\n编队资源本身支持后续演进（重新 deploy 即产生新 revision），需要调整节点或补边随时说。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_80xkI53ZFSDBKlMf3B6j4699","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"org://formation/ancient-mystery-drama\",\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"scheme\":\"org\",\"category\":\"formation\",\"title\":\"Period Mystery Short-Drama Human-Agent Production Crew\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed\",\"meta_schema_uri\":\"https://kernuq.io/specs/v1/formation.schema.json\",\"status\":\"active\",\"payload_json\":\"{\\\"business_line_uri\\\":\\\"org://biz/short-drama\\\",\\\"edges\\\":[{\\\"from\\\":\\\"chief_director\\\",\\\"kind\\\":\\\"delegate\\\",\\\"to\\\":\\\"script_writer\\\"},{\\\"fan_in\\\":{\\\"on_partial_failure\\\":\\\"escalate_supervisor\\\",\\\"strategy\\\":\\\"barrier_all\\\"},\\\"fan_out\\\":{\\\"branch_timeout_ms\\\":180000,\\\"max_branch_retries\\\":2,\\\"max_concurrency\\\":8,\\\"split_json_path\\\":\\\"$.scenes[*]\\\"},\\\"from\\\":\\\"script_writer\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"storyboard_painters\\\"},{\\\"from\\\":\\\"storyboard_painters\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"producer_final_review\\\"},{\\\"from\\\":\\\"producer_final_review\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"chief_director\\\"}],\\\"entry_node_id\\\":\\\"chief_director\\\",\\\"mutable\\\":true,\\\"nodes\\\":[{\\\"carrier\\...(truncated)"},{"call_id":"call_01_Ag0YJBIemcGcrcMiLThZ0698","name":"manage_harnesses","title":"manage_harnesses","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"harness://biz/qa-relay-pricer\",\"owner_unit_uri\":\"org://unit/group_hq\",\"scheme\":\"harness\",\"category\":\"harness\",\"title\":\"定价毛利测算师\",\"current_rev\":1,\"mutable\":true,\"origin\":\"cortex\",\"status\":\"active\",\"payload_json\":\"{\\\"io_contract\\\":{\\\"output_mode\\\":\\\"text_stream\\\"},\\\"loop_spec\\\":{\\\"level\\\":\\\"L2_STEERED\\\"},\\\"mutable\\\":true,\\\"owner_unit_uri\\\":\\\"org://unit/group_hq\\\",\\\"prompt_sections\\\":[{\\\"id\\\":\\\"role\\\",\\\"inline_markdown\\\":\\\"You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.\\\"}],\\\"provider_binding\\\":{\\\"primary_uri\\\":\\\"provider://llm/custom/qa-deepseek\\\"},\\\"title\\\":\\\"定价毛利测算师\\\",\\\"uri\\\":\\\"harness://biz/qa-relay-pricer\\\"}\",\"sha256_hash\":\"a459e535fa02205d57a752470421a6391da560c8811b59203b061ef6fbf885df\",\"created_at_ms\":1796585068361,\"updated_at_ms\":1796585068361},{\"uri\":\"harness://biz/qa-relay-scout\",\"owner_unit_uri\":\"org://unit/group_hq\",\"scheme\":\"harness\",\"category\":\"harness\",\"title\":\"市场成本调研员\",\"current...(truncated)"},{"call_id":"call_00_KBmlVpMFqxGRwES2uOh80405","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-pricer"}],"id":"sub_pack","node_kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}},"output":"{\"uri\":\"org://formation/qa-sub-packager\",\"committed\":true,\"new_revision\":1}"},{"call_id":"call_00_PqeNzerQ62nZFBqGdo6E9589","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[{"from":"n_draft","kind":"pipe","to":"n_director_gate"},{"from":"n_director_gate","kind":"pipe","to":"n_sub_pack"}],"entry_node_id":"n_draft","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-scout"}],"id":"n_draft","node_kind":"micro_agent"},{"human_seat_spec":{"assignee_uri":"human://group_hq/usr_founder","interaction_kind":"approval"},"id":"n_director_gate","node_kind":"human_seat"},{"id":"n_sub_pack","node_kind":"nested_formation","sub_formation_uri":"org://formation/qa-sub-packager"}],"owner_unit_uri":"org://unit/group_hq","title":"人机协同嵌套发布流水线","uri":"org://formation/qa-hybrid-release"}},"output":"{\"uri\":\"org://formation/qa-hybrid-release\",\"committed\":true,\"new_revision\":1}"}],"trace":{"root_trace_id":"trc_1a24cd1a5db_60c42af8f674","batch_session_id":"batch_trc_1a24cd1a5db_60c42af8f674","status":"completed","total_spans":10,"agent_runs":0,"mutation_count":2,"tool_calls":4,"error_count":0,"tokens_in":48739,"tokens_out":1265,"cached_tokens":38144,"wall_duration_ms":10795,"active_duration_ms":10795,"max_context_pct":75.87167245370371}},"seq":4}}

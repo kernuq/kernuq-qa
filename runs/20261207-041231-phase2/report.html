@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernuq Autonomous Self-Test Report — 20261207-041231-phase2</title>
+<style>
+:root {
+  --ink-0: #0b0d10;
+  --ink-1: #12161c;
+  --ink-2: #191f28;
+  --ink-3: #242c38;
+  --fg-1: #f3f5f8;
+  --fg-2: #b6c0ce;
+  --fg-3: #7d899b;
+  --accent: #d97736;
+  --ok: #22c55e;
+  --warn: #eab308;
+  --err: #ef4444;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 24px 64px;
+  background: var(--ink-0); color: var(--fg-1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+.wrap { max-width: 1240px; margin: 0 auto; }
+header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--ink-3); margin-bottom: 24px;
+}
+h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
+.sub { color: var(--fg-3); font-size: 13px; font-family: var(--mono); }
+.kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px;
+}
+.kpi {
+  background: var(--ink-1); border: 1px solid var(--ink-3); border-radius: 10px; padding: 16px;
+}
+.kpi .lbl { color: var(--fg-3); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi .val { font-size: 26px; font-weight: 700; font-family: var(--mono); margin-top: 6px; font-variant-numeric: tabular-nums; }
+h2 { font-size: 16px; margin: 28px 0 12px; color: var(--fg-1); border-left: 3px solid var(--accent); padding-left: 10px; }
+table {
+  width: 100%; border-collapse: collapse; background: var(--ink-1);
+  border: 1px solid var(--ink-3); border-radius: 10px; overflow: hidden; font-size: 13px;
+}
+th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--ink-2); vertical-align: top; }
+th { background: var(--ink-2); color: var(--fg-2); font-weight: 600; font-size: 12px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 12px; color: var(--fg-2); }
+.pill {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--mono);
+  font-size: 11px; font-weight: 600;
+}
+.pill.pass { background: rgba(34,197,94,0.16); color: var(--ok); border: 1px solid rgba(34,197,94,0.35); }
+.pill.warn { background: rgba(234,179,8,0.16); color: var(--warn); border: 1px solid rgba(234,179,8,0.35); }
+.pill.fail { background: rgba(239,68,68,0.16); color: var(--err); border: 1px solid rgba(239,68,68,0.35); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.chip {
+  background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 5px;
+  padding: 1px 6px; font-family: var(--mono); font-size: 11px; color: #f4a261;
+}
+.checks { margin: 6px 0 0; padding-left: 18px; color: var(--fg-2); font-size: 12px; }
+.errbox { margin-top: 6px; padding: 8px 10px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); border-radius: 6px; color: #fca5a5; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Kernuq 全链路 Cortex 自举自测战报（Phase 2）</h1>
+      <div class="sub">RunID: 20261207-041231-phase2 · Time: 2026-12-07T04:12:44+08:00 · Primary: provider://llm/custom/qa-deepseek</div>
+    </div>
+    <div><span class="pill pass">ALL GATES PASSED</span></div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">供电协议与视觉快照</div><div class="val">0 Eng / 0 Snap</div></div>
+    <div class="kpi"><div class="lbl">全战役步骤通过率</div><div class="val">11 / 11</div></div>
+    <div class="kpi"><div class="lbl">三端自省对称与隔离</div><div class="val">04:15:35</div></div>
+    <div class="kpi"><div class="lbl">杀进程自愈 · 总耗时</div><div class="val">VERIFIED · 183.9s</div></div>
+  </section>
+<h2>战役 2：MicroAgent L0-L3 编排、飞行记录仪实时断点、零浪费分叉与补丁转正（3 / 3 PASS）</h2><table><thead><tr><th>状态</th><th>编号 / 协议域</th><th>场景与测试载荷摘要</th><th>执行轨迹 & 权威不变量断言</th><th class="num">耗时 (ms)</th></tr></thead><tbody><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C2-01-debug-dryrun-breakpoint</strong><br>cortex.trace://before_mutation<br><span style="color:#7d899b">trc_1a24cfcc702_5b61fab4a57f</span></td><td><strong>Cortex 调试试车 `/debug --dry-run` 实时 `before_mutation` 断点冻结、恢复与零污染验证</strong><div class="mono" style="margin-top:4px">/debug --dry-run 请使用 manage_harnesses 创建一个仅用于干跑试车的转子 `harness://biz/qa-dryrun-ghost`（title=`干跑幽灵转子`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`Dry-run ghost prompt.`）。</div></td><td><div class="chips"><span class="chip">manage_harnesses</span><span class="chip">cortex.trace.control_gate</span></div><ul class="checks"><li>Live `before_mutation` gate `gate_0c80b9a0c3` intercepted &amp; resumed mid-flight</li><li>Dry-run sandbox verified: 0 rows written for `harness://biz/qa-dryrun-ghost` in SQLite</li></ul></td><td class="num">2320</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C2-02-testbench-handoff-injection</strong><br>org://formation + on_handoff<br><span style="color:#7d899b">trc_1a24cfce5e7_61d16afb1327</span></td><td><strong>双工位流水线部署、Testbench `on_handoff` 实时交接拦截改写与跨租户越权阻断</strong><div class="mono" style="margin-top:4px">请依次使用工具完成双节点编排部署：1）调用 manage_harnesses 创建 `harness://biz/qa-relay-scout`（title=`市场成本调研员`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`You are a market scout. Output concise cost baseline bullet...</div></td><td><div class="chips"><span class="chip">manage_harnesses</span><span class="chip">manage_formations</span><span class="chip">cortex.trace.testbench</span><span class="chip">cortex.trace.control_gate</span></div><ul class="checks"><li>2-stage Formation `org://formation/qa-margin-relay` executed via real LLM (`tokens=5393/1370`, spans=6)</li><li>Live `on_handoff` breakpoint injected `SURGICAL_TIER_CODE_X99` and downstream stage incorporated it</li><li>Unauthorized member `qa_outsider_eve` blocked from hijacking active debug gate</li></ul></td><td class="num">15740</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C2-03-zero-waste-fork-diff-promote</strong><br>cortex.trace://fork_replay<br><span style="color:#7d899b">trc_1a24cfd0d9e_902831f1a6b8</span></td><td><strong>零浪费检查点分叉重跑（`fork_replay`）、A/B 轨迹对比（`diff`）与临时补丁转正（`promote_patch`）</strong><div class="mono" style="margin-top:4px">从 `n_pricing` 节点执行 `cortex.trace.fork_replay`（零重算复用上游 `n_research` 交付物），注入表观提示词补丁要求附带 `[GAAP_VERIFIED_V2]` 标记，对比 A/B Token 节省量并将补丁一键转正为 `harness://biz/qa-relay-pricer` rev=2。</div></td><td><div class="chips"><span class="chip">cortex.trace.fork_replay</span><span class="chip">cortex.trace.diff</span><span class="chip">cortex.trace.promote_patch</span></div><ul class="checks"><li>Upstream stage `n_research` inherited at zero LLM recompute cost (saved_tokens=3160)</li><li>Patch `ptc_dbb94be5b5` promoted cleanly -&gt; `harness://biz/qa-relay-pricer` formal `rev=2` ({&#34;committed&#34;:true,&#34;new_rev&#34;:2,&#34;patch_id&#34;:&#34;ptc_dbb94be5b5&#34;,&#34;root_trace_id&#34;:&#34;trc_1...)</li></ul></td><td class="num">8342</td></tr></tbody></table><h2>战役 3：双层 UserAgent（主工作台三态分流/支线会话 + 常驻个人分身巡检与同事 IM 代答）（3 / 3 PASS）</h2><table><thead><tr><th>状态</th><th>编号 / 协议域</th><th>场景与测试载荷摘要</th><th>执行轨迹 & 权威不变量断言</th><th class="num">耗时 (ms)</th></tr></thead><tbody><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C3-01-portal-setup-and-git-session</strong><br>portal://session + git-worktree<br><span style="color:#7d899b">trc_1a24cfd2e36_4d4149c4bdd6</span></td><td><strong>员工端供电绑定、双员工开户与 Git 仓库 `SessionEnvSpec` 环境锁定</strong><div class="mono" style="margin-top:4px">请依次完成员工端（UserAgent）上线准备：1）调用 manage_access_control(action=`set_portal_provider`，provider_uri=`provider://llm/custom/qa-deepseek`) 为员工工作台绑定默认大模型；2）调用 manage_organization(action=`save_member`) 在 `org://unit/group_hq` 下创建正式...</div></td><td><div class="chips"><span class="chip">manage_access_control</span><span class="chip">manage_organization</span><span class="chip">manage_vfs_and_assets</span><span class="chip">portal.session.create</span></div><ul class="checks"><li>Portal employees `qa_emp_alice` (human://group_hq/qa_emp_alice) &amp; `qa_emp_bob` (human://group_hq/qa_emp_bob) authenticated via `kernuq_session` cookie</li><li>Portal session `6892b7b3-a570-4393-8646-3fb95d151d32` created with locked `SessionEnvSpec`</li></ul></td><td class="num">11037</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C3-02-useragent-modes-sidesession-eval</strong><br>agent://user/* (chat/task/side-session)<br><span style="color:#7d899b"></span></td><td><strong>员工 UserAgent 对话/任务双模态驱动、锚点支线追问隔离与满意度评价落库</strong><div class="mono" style="margin-top:4px">驱动 Alice 的 UserAgent 完成：1）普通对话回合（chat）；2）显式 L3 任务编排回合（mode=task）；3）基于主回合锚点创建右侧支线会话（parent_session_id + anchor_meta）独立追问；4）提交 TurnEvaluationBar 评分。</div></td><td><div class="chips"><span class="chip">portal.turn.send(chat)</span><span class="chip">portal.turn.send(task)</span><span class="chip">portal.session.create(side)</span><span class="chip">portal.turn.evaluate</span></div><ul class="checks"><li>Main session executed both `chat` and `task` (`L3` orchestrated) turns cleanly</li><li>Anchored side-session `667cdb39-508d-4ce7-89a8-7de20ebf2eef` isolated from parent context (parent turns=2, side_sessions=1)</li><li>TurnEvaluationBar feedback persisted via `portal.turn.evaluate`</li></ul></td><td class="num">64238</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C3-03-assistant-patrol-and-im-takeover</strong><br>agent://assistant/* + portal.im<br><span style="color:#7d899b"></span></td><td><strong>常驻个人数字分身人设/色调配置、Cron 巡检调度与同事私信自动接管代答</strong><div class="mono" style="margin-top:4px">配置 Alice 个人助理为 `小科助理`（avatar_tone=`mint`，开启 `patrol_cron=15 9 * * 1-5` 巡检与全局私信代答 `global_dm_takeover=true`），由同事 Bob 发送私信询问 API v2 限流响应头，验证小科助理自动代答并打标 `via_assistant=小科助理`。</div></td><td><div class="chips"><span class="chip">portal.assistant.persona.save</span><span class="chip">portal.assistant.takeover.save</span><span class="chip">portal.im.send</span><span class="chip">portal.im.messages</span></div><ul class="checks"><li>Resident Assistant `小科助理` (`tone=mint`) scheduled Cron patrol job `8e373471-b8b5-436f-9a6d-c71dfbf95bdf`</li><li>Autonomous colleague DM takeover verified (`via_assistant=&#34;小科助理&#34;`) with accurate handoff fact `X-Kernuq-Quota-Remaining`</li></ul></td><td class="num">1218</td></tr></tbody></table><h2>战役 4：智能导管四级作用域级联、配额护栏熔断与跨域 `&lt;script&gt;` 嵌入公钥轮换（3 / 3 PASS）</h2><table><thead><tr><th>状态</th><th>编号 / 协议域</th><th>场景与测试载荷摘要</th><th>执行轨迹 & 权威不变量断言</th><th class="num">耗时 (ms)</th></tr></thead><tbody><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C4-01-conduit-cascade-and-power-lock</strong><br>res://conduit/* (4-tier cascade)<br><span style="color:#7d899b">trc_1a24cfe598e_d4f95c28feb2</span></td><td><strong>智能导管四级作用域优先级（个人 &gt; 部门 &gt; 企业 &gt; 内置）与 `lock_power` 强锁校验</strong><div class="mono" style="margin-top:4px">请使用 manage_conduits_and_quotas 工具创建并绑定三级智能导管以验证治理级联优先级：1）保存企业默认导管 `qa-conduit-ent`（title=`集团通用导管`，visual_spec 设 style_preset=`minimal_glass`），并绑定到 `scope_kind=enterprise_default`；2）保存部门级导管 `qa-conduit-dept`（title=`华东交付专用...</div></td><td><div class="chips"><span class="chip">manage_conduits_and_quotas</span><span class="chip">portal.conduit.resolve</span></div><ul class="checks"><li>Bob (`group_hq`) resolved `res://conduit/qa-conduit-ent` (`enterprise_default`)</li><li>Lead Li (`east_branch`) resolved `res://conduit/qa-conduit-dept` (`org_unit` overrides `enterprise_default`)</li><li>Alice (`human`) resolved `res://conduit/qa-conduit-alice` (`human` overrides all ancestor scopes + sanitized SVG orb)</li></ul></td><td class="num">14868</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C4-02-conduit-quota-circuit-breaker</strong><br>res://quota/* (circuit-breaker)<br><span style="color:#7d899b"></span></td><td><strong>五元组配额护栏硬限流熔断（前 2 次放行、第 3 次触发 `QuotaExceededNotice` 拦截与遥测计数）</strong><div class="mono" style="margin-top:4px">保存严格限额策略 `res://quota/qa-cap-2`（每小时最多 2 次请求）挂载至 Bob 个人导管 `res://conduit/qa-conduit-bob-cap`，连续发起 3 次请求验证第 3 次精确熔断。</div></td><td><div class="chips"><span class="chip">quota.save</span><span class="chip">conduit.save</span><span class="chip">conduit.bind</span><span class="chip">portal.turn.send</span><span class="chip">telemetry.conduits</span></div><ul class="checks"><li>Requests #1 and #2 passed through `res://conduit/qa-conduit-bob-cap`</li><li>Request #3 deterministically circuit-broken: `RPC error (-32000): 已达到「1小时」使用上限（2/2），请在 3436 秒后重试。`</li><li>Conduit telemetry recorded `quota_blocked_count` (1869 bytes telemetry payload)</li></ul></td><td class="num">2138</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C4-03-external-embed-cors-and-key-rotation</strong><br>res://conduit/* (/api/v1/conduit)<br><span style="color:#7d899b">trc_1a24cfe9bfe_242eaffbd8ce</span></td><td><strong>跨域 `&lt;script&gt;` 嵌入 SDK（CORS 白名单拦截、`/bootstrap`、SSE `/invoke` 与公钥轮换即时吊销）</strong><div class="mono" style="margin-top:4px">请使用 manage_conduits_and_quotas 创建一个支持第三方网站 `&lt;script&gt;` 嵌入的智能导管 `qa-web-sdk`（title=`官网智能客服悬浮球`，power_policy 绑定 default_power_uri=`provider://llm/custom/qa-deepseek`，external_embed 设置 `enabled`:true、`auth_mode`:`publishable...</div></td><td><div class="chips"><span class="chip">manage_conduits_and_quotas</span><span class="chip">conduit.rotate_key</span><span class="chip">GET /bootstrap</span><span class="chip">POST /invoke</span></div><ul class="checks"><li>Untrusted CORS `Origin: https://evil.attacker.example` blocked with `403 ERR_ORIGIN_DENIED`</li><li>Trusted `Origin: https://partner.kernuq.test` `/bootstrap` + SSE `/invoke` streamed live LLM response</li><li>Key rotation (`conduit.rotate_key`) immediately revoked old publishable key (`401`) and activated new key (`200`)</li></ul></td><td class="num">7378</td></tr></tbody></table><h2>战役 5：人机混编嵌套流水线、审批挂起期间杀进程重启自愈与复式账本零误差配平（2 / 2 PASS）</h2><table><thead><tr><th>状态</th><th>编号 / 协议域</th><th>场景与测试载荷摘要</th><th>执行轨迹 & 权威不变量断言</th><th class="num">耗时 (ms)</th></tr></thead><tbody><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C5-01-hybrid-nested-formation-and-cycle-guard</strong><br>org://formation/* (hybrid + nested)<br><span style="color:#7d899b"></span></td><td><strong>人机混编嵌套流水线（`micro_agent` -&gt; `human_seat` -&gt; `nested_formation`）实跑与环路死锁拦截</strong><div class="mono" style="margin-top:4px">请使用 manage_formations 编排嵌套混合流水线：1）先部署子编队 `org://formation/qa-sub-packager`（owner_unit_uri=`org://unit/group_hq`，title=`归档打包子流水线`，entry_node_id=`sub_pack`，nodes 含一个 `micro_agent` 节点 `sub_pack` 绑定 `harness://biz/qa-relay-p...</div></td><td><div class="chips"><span class="chip">manage_formations</span><span class="chip">cortex.trace.testbench</span><span class="chip">cortex.trace.control_gate</span></div><ul class="checks"><li>Hybrid Formation `n_draft (micro_agent) -&gt; n_director_gate (human_seat) -&gt; n_sub_pack (nested_formation)` executed end-to-end</li><li>Circular `nested_formation` rejected by cycle guard: `RPC error (-32000): [ERR_LOOP_DETECTED] 检测到循环嵌套 Formation: org://formation/qa-cycle-self`</li></ul></td><td class="num">28082</td></tr><tr><td><span class="pill pass">PASS</span></td><td class="mono"><strong>C5-02-hitl-kill-restart-and-double-entry-ledger</strong><br>kiep://awaiting_hitl + ledger://<br><span style="color:#7d899b"></span></td><td><strong>人工门禁挂起期间强杀重启进程（`sb.Restart`）零内存自愈恢复、幂等唤醒与复式账本零误差配平</strong><div class="mono" style="margin-top:4px">为 Alice 充值复式算力账本 -&gt; 发起触发 `request_user_choice` 门禁的 L3 任务使其进入 `awaiting_hitl` 零内存挂起态 -&gt; 强行重启 `kernuq serve` 守护进程 -&gt; 重启后连续两次提交 `portal.hitl.respond` 验证单次幂等恢复完结 -&gt; 审计 SQLite 复式账本借贷恒等（SUM=0）。</div></td><td><div class="chips"><span class="chip">ledger.deposit</span><span class="chip">portal.turn.send(task)</span><span class="chip">request_user_choice</span><span class="chip">sb.Restart</span><span class="chip">portal.hitl.respond</span></div><ul class="checks"><li>Task turn `111cda84-d878-497b-a873-917f8f0bbcbe` suspended in zero-memory `awaiting_hitl` (event `evt_01a24cff3d877163`) &amp; survived full daemon kill/restart</li><li>Duplicate `portal.hitl.respond` enforced strict CAS single-wakeup (`first=true`, `second=false`) &amp; resumed to `completed`</li><li>SQLite double-entry ledger balanced to 0 (`entries=6`, `SUM(signed_minor)=0`, `unbalanced_tx=0`, `SUM(balance_minor)=0`)</li></ul></td><td class="num">15687</td></tr></tbody></table></div></body></html>

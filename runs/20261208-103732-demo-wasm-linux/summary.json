@@ -1,0 +1,74 @@
+{
+  "run_id": "20261208-103732-demo-wasm-linux",
+  "suite": "demo-wasm-linux-5modes-e2e",
+  "generated_at": "2026-12-08T02:38:06.071792+00:00",
+  "overall_pass": true,
+  "total_steps": 5,
+  "passed_steps": 5,
+  "total_screens": 6,
+  "duration_ms": 33896,
+  "steps": [
+    {
+      "id": "DEMO-01-mode1-wasm-posix",
+      "title": "Mode 1 (wasm_linux_only): 交互终端、POSIX 管道、内置纯 Go Gitkern、.env 自动脱敏与 FHS 在线编辑",
+      "status": "PASS",
+      "duration_ms": 6825
+    },
+    {
+      "id": "DEMO-02-mode3b-exoskeleton-vnc-dual-brain",
+      "title": "Mode 3B (exoskeleton_headless): RFB 003.008 实时像素流、@e1 语义点击、Chrome->Linux CSV 管道与 QR HITL 接力",
+      "status": "PASS",
+      "duration_ms": 9348
+    },
+    {
+      "id": "DEMO-03-mode3a-alpine-xvnc-probe",
+      "title": "Mode 3A (alpine_xvnc): 服务端微容器模式切换与无 vnc.sock 宿主机 Ring-0 Fail-Closed 验证",
+      "status": "PASS",
+      "duration_ms": 1836
+    },
+    {
+      "id": "DEMO-04-tier2-browser-unkernel-pod",
+      "title": "Mode 2 (Tier 2 wasm_linux_vm): /_knq_wasm/vm_host.html 同源算力舱、HTTP Range 与边缘 .env 脱敏检索",
+      "status": "PASS",
+      "duration_ms": 1805
+    },
+    {
+      "id": "DEMO-05-auto-matrix-rbac-bilingual-wire",
+      "title": "Auto 路由矩阵、多租户席位自动开通切换、中/英双语 + 玄墨/宣纸双主题与实时协议抓包器",
+      "status": "PASS",
+      "duration_ms": 2477
+    }
+  ],
+  "screens": [
+    {
+      "id": "D01-mode1-wasm-posix",
+      "title": "Mode 1 · 纯 WASM-POSIX 终端、极客剧本与 FHS 浏览器",
+      "file": "01-demo-mode1-wasm-posix-terminal-fhs.png"
+    },
+    {
+      "id": "D02-mode3b-vnc-dual-brain",
+      "title": "Mode 3B · 外骨骼 Chrome RFB 003.008 实时画面 + @e1 语义点击 + 跨界 CSV 分析",
+      "file": "02-demo-mode3b-vnc-rfb-axtree-csv-bridge.png"
+    },
+    {
+      "id": "D03-mode3b-qr-hitl",
+      "title": "Mode 3B · SSO 扫码门禁自动触发 awaiting_human_vnc 人机接力",
+      "file": "03-demo-mode3b-qr-hitl-takeover.png"
+    },
+    {
+      "id": "D04-mode3a-alpine-xvnc",
+      "title": "Mode 3A · Alpine Xvnc 探测与 Ring-0 Fail-Closed 保护回执",
+      "file": "04-demo-mode3a-alpine-xvnc-fail-closed.png"
+    },
+    {
+      "id": "D05-tier2-browser-vm",
+      "title": "Mode 2 (Tier 2) · /_knq_wasm/vm_host.html 局部 COOP/COEP 算力舱与零上传边缘 DevBox",
+      "file": "05-demo-mode2-tier2-browser-vm-edge-devbox.png"
+    },
+    {
+      "id": "D06-auto-matrix-en-light",
+      "title": "Auto 矩阵 + 多租户员工席位隔离 + 英文宣纸浅色主题 + 实时协议抓包抽屉",
+      "file": "06-demo-auto-matrix-en-light-wire-inspector.png"
+    }
+  ]
+}

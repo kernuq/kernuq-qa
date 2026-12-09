@@ -1,0 +1,665 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" deploy"}
+{"delta":" the"}
+{"delta":" sub"}
+{"delta":"-"}
+{"delta":"formation"}
+{"delta":" first"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" the"}
+{"delta":" parent"}
+{"delta":" hybrid"}
+{"delta":" pipeline"}
+{"delta":" that"}
+{"delta":" nests"}
+{"delta":" it"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_lUNjZhyTfsWdjgJxS4q38332","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harness_uri":"harness://biz/qa-relay-pricer","id":"sub_pack","kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}}}}
+{"tool":{"call_id":"call_00_lUNjZhyTfsWdjgJxS4q38332","name":"manage_formations","title":"manage_formations","status":"failed","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harness_uri":"harness://biz/qa-relay-pricer","id":"sub_pack","kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}},"output":"ERROR: [ERR_SCHEMA_INVALID] formation schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/formation.schema.json#'\n- at '/nodes/0': additional properties 'kind' not allowed"}}
+{"delta":"\n\n"}
+{"delta":"The"}
+{"delta":" node"}
+{"delta":" schema"}
+{"delta":" doesn"}
+{"delta":"'t"}
+{"delta":" use"}
+{"delta":" `"}
+{"delta":"kind"}
+{"delta":"`."}
+{"delta":" Let"}
+{"delta":" me"}
+{"delta":" inspect"}
+{"delta":" existing"}
+{"delta":" formations"}
+{"delta":" to"}
+{"delta":" see"}
+{"delta":" the"}
+{"delta":" correct"}
+{"delta":" node"}
+{"delta":" field"}
+{"delta":" shape"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_DVJ0sLV2FfMzpkGJnAE90480","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"list"}}}
+{"tool":{"call_id":"call_00_DVJ0sLV2FfMzpkGJnAE90480","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"org://formation/ancient-mystery-drama\",\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"scheme\":\"org\",\"category\":\"formation\",\"title\":\"Period Mystery Short-Drama Human-Agent Production Crew\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed\",\"meta_schema_uri\":\"https://kernuq.io/specs/v1/formation.schema.json\",\"status\":\"active\",\"payload_json\":\"{\\\"business_line_uri\\\":\\\"org://biz/short-drama\\\",\\\"edges\\\":[{\\\"from\\\":\\\"chief_director\\\",\\\"kind\\\":\\\"delegate\\\",\\\"to\\\":\\\"script_writer\\\"},{\\\"fan_in\\\":{\\\"on_partial_failure\\\":\\\"escalate_supervisor\\\",\\\"strategy\\\":\\\"barrier_all\\\"},\\\"fan_out\\\":{\\\"branch_timeout_ms\\\":180000,\\\"max_branch_retries\\\":2,\\\"max_concurrency\\\":8,\\\"split_json_path\\\":\\\"$.scenes[*]\\\"},\\\"from\\\":\\\"script_writer\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"storyboard_painters\\\"},{\\\"from\\\":\\\"storyboard_painters\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"producer_final_review\\\"},{\\\"from\\\":\\\"producer_final_review\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"chief_director\\\"}],\\\"entry_node_id\\\":\\\"chief_director\\\",\\\"mutable\\\":true,\\\"nodes\\\":[{\\\"carrier\\...(truncated)"}}
+{"delta":"\n\n"}
+{"delta":"I"}
+{"delta":" see"}
+{"delta":" the"}
+{"delta":" shape"}
+{"delta":" now"}
+{"delta":": `"}
+{"delta":"node"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":"`"}
+{"delta":" and"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"nesses"}
+{"delta":"`"}
+{"delta":" array"}
+{"delta":"."}
+{"delta":" De"}
+{"delta":"ploy"}
+{"delta":"ing"}
+{"delta":" the"}
+{"delta":" sub"}
+{"delta":"-"}
+{"delta":"formation"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_GvVEUtPav0dv8VfwYuZx8788","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-pricer"}],"id":"sub_pack","node_kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}}}}
+{"tool":{"call_id":"call_00_GvVEUtPav0dv8VfwYuZx8788","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-pricer"}],"id":"sub_pack","node_kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}},"output":"{\"uri\":\"org://formation/qa-sub-packager\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"Sub"}
+{"delta":"-"}
+{"delta":"formation"}
+{"delta":" committed"}
+{"delta":" ("}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":")."}
+{"delta":" Now"}
+{"delta":" deploying"}
+{"delta":" the"}
+{"delta":" parent"}
+{"delta":" hybrid"}
+{"delta":" pipeline"}
+{"delta":" that"}
+{"delta":" nests"}
+{"delta":" it"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_GyQWai3otpcbE7ga44iO1063","name":"manage_formations","title":"manage_formations","status":"in_progress","args":{"action":"deploy","formation":{"edges":[{"from":"n_draft","kind":"pipe","to":"n_director_gate"},{"from":"n_director_gate","kind":"pipe","to":"n_sub_pack"}],"entry_node_id":"n_draft","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-scout"}],"id":"n_draft","node_kind":"micro_agent"},{"human_seat_spec":{"assignee_uri":"human://group_hq/usr_founder","interaction_kind":"approval"},"id":"n_director_gate","node_kind":"human_seat"},{"id":"n_sub_pack","node_kind":"nested_formation","sub_formation_uri":"org://formation/qa-sub-packager"}],"owner_unit_uri":"org://unit/group_hq","title":"人机协同嵌套发布流水线","uri":"org://formation/qa-hybrid-release"}}}}
+{"tool":{"call_id":"call_00_GyQWai3otpcbE7ga44iO1063","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[{"from":"n_draft","kind":"pipe","to":"n_director_gate"},{"from":"n_director_gate","kind":"pipe","to":"n_sub_pack"}],"entry_node_id":"n_draft","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-scout"}],"id":"n_draft","node_kind":"micro_agent"},{"human_seat_spec":{"assignee_uri":"human://group_hq/usr_founder","interaction_kind":"approval"},"id":"n_director_gate","node_kind":"human_seat"},{"id":"n_sub_pack","node_kind":"nested_formation","sub_formation_uri":"org://formation/qa-sub-packager"}],"owner_unit_uri":"org://unit/group_hq","title":"人机协同嵌套发布流水线","uri":"org://formation/qa-hybrid-release"}},"output":"{\"uri\":\"org://formation/qa-hybrid-release\",\"committed\":true,\"new_revision\":1}"}}
+{"delta":"\n\n"}
+{"delta":"嵌套"}
+{"delta":"混合"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"已"}
+{"delta":"全部"}
+{"delta":"真实"}
+{"delta":"部署"}
+{"delta":"完成"}
+{"delta":"（"}
+{"delta":"两次"}
+{"delta":"提交"}
+{"delta":"均"}
+{"delta":"成功"}
+{"delta":"，"}
+{"delta":"未"}
+{"delta":"启用"}
+{"delta":"干"}
+{"delta":"跑"}
+{"delta":"沙"}
+{"delta":"箱"}
+{"delta":"）。\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"部署"}
+{"delta":"结果"}
+{"delta":"\n\n"}
+{"delta":"###"}
+{"delta":" "}
+{"delta":"步骤"}
+{"delta":" "}
+{"delta":"1"}
+{"delta":"："}
+{"delta":"子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-sub"}
+{"delta":"-pack"}
+{"delta":"ager"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" **"}
+{"delta":"提交"}
+{"delta":"结果"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"new"}
+{"delta":"_re"}
+{"delta":"vision"}
+{"delta":": "}
+{"delta":"1"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"标题"}
+{"delta":"："}
+{"delta":"归档"}
+{"delta":"打包"}
+{"delta":"子"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"\n"}
+{"delta":"-"}
+{"delta":" owner"}
+{"delta":"_unit"}
+{"delta":"_"}
+{"delta":"uri"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"unit"}
+{"delta":"/"}
+{"delta":"group"}
+{"delta":"_h"}
+{"delta":"q"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"入口"}
+{"delta":"节点"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"节点"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"node"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":": micro"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":"`"}
+{"delta":"），"}
+{"delta":"绑定"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"ness"}
+{"delta":"://"}
+{"delta":"b"}
+{"delta":"iz"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-p"}
+{"delta":"ric"}
+{"delta":"er"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"边"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"[]"}
+{"delta":"`"}
+{"delta":"（"}
+{"delta":"单"}
+{"delta":"节点"}
+{"delta":"终止"}
+{"delta":"）\n\n"}
+{"delta":"###"}
+{"delta":" "}
+{"delta":"步骤"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"："}
+{"delta":"父"}
+{"delta":"级"}
+{"delta":"混合"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":" `"}
+{"delta":"org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-h"}
+{"delta":"y"}
+{"delta":"brid"}
+{"delta":"-release"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" **"}
+{"delta":"提交"}
+{"delta":"结果"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"comm"}
+{"delta":"itted"}
+{"delta":": true"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"`"}
+{"delta":"new"}
+{"delta":"_re"}
+{"delta":"vision"}
+{"delta":": "}
+{"delta":"1"}
+{"delta":"`\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"标题"}
+{"delta":"："}
+{"delta":"人"}
+{"delta":"机"}
+{"delta":"协同"}
+{"delta":"嵌套"}
+{"delta":"发布"}
+{"delta":"流水"}
+{"delta":"线"}
+{"delta":"\n"}
+{"delta":"-"}
+{"delta":" "}
+{"delta":"入口"}
+{"delta":"节点"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"raft"}
+{"delta":"`\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"拓扑"}
+{"delta":"结构"}
+{"delta":"\n\n"}
+{"delta":"```\n"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"raft"}
+{"delta":" ("}
+{"delta":"micro"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":" ·"}
+{"delta":" q"}
+{"delta":"a"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-sc"}
+{"delta":"out"}
+{"delta":")\n"}
+{"delta":"  "}
+{"delta":" └"}
+{"delta":"─"}
+{"delta":"pipe"}
+{"delta":"→"}
+{"delta":" n"}
+{"delta":"_d"}
+{"delta":"irect"}
+{"delta":"or"}
+{"delta":"_g"}
+{"delta":"ate"}
+{"delta":" ("}
+{"delta":"human"}
+{"delta":"_se"}
+{"delta":"at"}
+{"delta":" ·"}
+{"delta":" us"}
+{"delta":"r"}
+{"delta":"_f"}
+{"delta":"ounder"}
+{"delta":" ·"}
+{"delta":" approval"}
+{"delta":")\n"}
+{"delta":"             "}
+{"delta":" └"}
+{"delta":"─"}
+{"delta":"pipe"}
+{"delta":"→"}
+{"delta":" n"}
+{"delta":"_sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":" ("}
+{"delta":"n"}
+{"delta":"ested"}
+{"delta":"_"}
+{"delta":"formation"}
+{"delta":")\n"}
+{"delta":"                         "}
+{"delta":" └"}
+{"delta":"─"}
+{"delta":"嵌套"}
+{"delta":"引用"}
+{"delta":"→"}
+{"delta":" org"}
+{"delta":"://"}
+{"delta":"formation"}
+{"delta":"/"}
+{"delta":"qa"}
+{"delta":"-sub"}
+{"delta":"-pack"}
+{"delta":"ager"}
+{"delta":"\n"}
+{"delta":"                                        "}
+{"delta":" └"}
+{"delta":"─"}
+{"delta":" sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":" ("}
+{"delta":"micro"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":" ·"}
+{"delta":" q"}
+{"delta":"a"}
+{"delta":"-rel"}
+{"delta":"ay"}
+{"delta":"-p"}
+{"delta":"ric"}
+{"delta":"er"}
+{"delta":")\n"}
+{"delta":"```\n\n"}
+{"delta":"##"}
+{"delta":" "}
+{"delta":"值得"}
+{"delta":"注意"}
+{"delta":"的两"}
+{"delta":"点"}
+{"delta":"\n\n"}
+{"delta":"1"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"Schema"}
+{"delta":" "}
+{"delta":"修正"}
+{"delta":"与"}
+{"delta":"提示"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"初次"}
+{"delta":"提交"}
+{"delta":"时"}
+{"delta":"节点"}
+{"delta":"使用了"}
+{"delta":" `"}
+{"delta":"kind"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"字段"}
+{"delta":"被"}
+{"delta":" schema"}
+{"delta":" "}
+{"delta":"拒绝"}
+{"delta":"——"}
+{"delta":"实际"}
+{"delta":"契约"}
+{"delta":"字段"}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"node"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"且"}
+{"delta":" `"}
+{"delta":"micro"}
+{"delta":"_"}
+{"delta":"agent"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"节点的"}
+{"delta":"转子"}
+{"delta":"需"}
+{"delta":"放在"}
+{"delta":" `"}
+{"delta":"har"}
+{"delta":"nesses"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"数组"}
+{"delta":"中以"}
+{"delta":" `"}
+{"delta":"{"}
+{"delta":"role"}
+{"delta":","}
+{"delta":" uri"}
+{"delta":"}`"}
+{"delta":" "}
+{"delta":"形式"}
+{"delta":"声明"}
+{"delta":"（"}
+{"delta":"`"}
+{"delta":"role"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"取"}
+{"delta":" `"}
+{"delta":"execute"}
+{"delta":"`"}
+{"delta":"）。"}
+{"delta":"我"}
+{"delta":"随后"}
+{"delta":"按"}
+{"delta":"正确的"}
+{"delta":" `"}
+{"delta":"formation"}
+{"delta":".s"}
+{"delta":"chema"}
+{"delta":".json"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"契约"}
+{"delta":"重新"}
+{"delta":"提交"}
+{"delta":"成功"}
+{"delta":"。\n\n"}
+{"delta":"2"}
+{"delta":"."}
+{"delta":" **"}
+{"delta":"人工"}
+{"delta":"审批"}
+{"delta":"闸"}
+{"delta":"门"}
+{"delta":"是"}
+{"delta":"阻塞"}
+{"delta":"式"}
+{"delta":"依赖"}
+{"delta":"**"}
+{"delta":"："}
+{"delta":"`"}
+{"delta":"n"}
+{"delta":"_d"}
+{"delta":"irect"}
+{"delta":"or"}
+{"delta":"_g"}
+{"delta":"ate"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"的"}
+{"delta":" `"}
+{"delta":"inter"}
+{"delta":"action"}
+{"delta":"_k"}
+{"delta":"ind"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"为"}
+{"delta":" `"}
+{"delta":"appro"}
+{"delta":"val"}
+{"delta":"`"}
+{"delta":"，"}
+{"delta":"意味着"}
+{"delta":"自动化"}
+{"delta":"链条"}
+{"delta":"会在"}
+{"delta":"创始人"}
+{"delta":"审批"}
+{"delta":"通过"}
+{"delta":"后才"}
+{"delta":"向"}
+{"delta":" `"}
+{"delta":"n"}
+{"delta":"_sub"}
+{"delta":"_p"}
+{"delta":"ack"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"推进"}
+{"delta":"。"}
+{"delta":"同时"}
+{"delta":"我"}
+{"delta":"**"}
+{"delta":"未"}
+{"delta":"指定"}
+{"delta":"**"}
+{"delta":" `"}
+{"delta":"human"}
+{"delta":"_se"}
+{"delta":"at"}
+{"delta":"_s"}
+{"delta":"pec"}
+{"delta":".time"}
+{"delta":"out"}
+{"delta":"_"}
+{"delta":"sec"}
+{"delta":"`"}
+{"delta":"——"}
+{"delta":"种子"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"中"}
+{"delta":"该"}
+{"delta":"字段"}
+{"delta":"示例"}
+{"delta":"值为"}
+{"delta":" "}
+{"delta":"720"}
+{"delta":"0"}
+{"delta":" "}
+{"delta":"秒"}
+{"delta":"（"}
+{"delta":"2"}
+{"delta":" "}
+{"delta":"小时"}
+{"delta":"）。"}
+{"delta":"若"}
+{"delta":"希望"}
+{"delta":"审批"}
+{"delta":"超"}
+{"delta":"时"}
+{"delta":"后"}
+{"delta":"自动"}
+{"delta":"升级"}
+{"delta":"或"}
+{"delta":"直接"}
+{"delta":"放"}
+{"delta":"行"}
+{"delta":"，"}
+{"delta":"可以"}
+{"delta":"再"}
+{"delta":"补充"}
+{"delta":" `"}
+{"delta":"time"}
+{"delta":"out"}
+{"delta":"_"}
+{"delta":"sec"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"与"}
+{"delta":" `"}
+{"delta":"del"}
+{"delta":"ivery"}
+{"delta":"_mode"}
+{"delta":"`"}
+{"delta":"；"}
+{"delta":"当前"}
+{"delta":"留"}
+{"delta":"空"}
+{"delta":"，"}
+{"delta":"行为"}
+{"delta":"由"}
+{"delta":"运行时"}
+{"delta":"默认"}
+{"delta":"策略"}
+{"delta":"接管"}
+{"delta":"。\n\n"}
+{"delta":"如需"}
+{"delta":"现在"}
+{"delta":"试"}
+{"delta":"跑"}
+{"delta":"，"}
+{"delta":"我可以"}
+{"delta":"调用"}
+{"delta":" `"}
+{"delta":"sp"}
+{"delta":"awn"}
+{"delta":"_and"}
+{"delta":"_run"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"起"}
+{"delta":"一次"}
+{"delta":"执行"}
+{"delta":"会话"}
+{"delta":"观察"}
+{"delta":"轨迹"}
+{"delta":"；"}
+{"delta":"也可以"}
+{"delta":"随时"}
+{"delta":"用"}
+{"delta":" `"}
+{"delta":"manage"}
+{"delta":"_form"}
+{"delta":"ations"}
+{"delta":"(action"}
+{"delta":"=\""}
+{"delta":"delete"}
+{"delta":"\")"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"撤销"}
+{"delta":"这两个"}
+{"delta":"编"}
+{"delta":"队"}
+{"delta":"。"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll deploy the sub-formation first, then the parent hybrid pipeline that nests it.\n\nThe node schema doesn't use `kind`. Let me inspect existing formations to see the correct node field shape.\n\nI see the shape now: `node_kind` and `harnesses` array. Deploying the sub-formation.\n\nSub-formation committed (rev 1). Now deploying the parent hybrid pipeline that nests it.\n\n嵌套混合流水线已全部真实部署完成（两次提交均成功，未启用干跑沙箱）。\n\n## 部署结果\n\n### 步骤 1：子编队 `org://formation/qa-sub-packager`\n- **提交结果**：`committed: true`，`new_revision: 1`\n- 标题：归档打包子流水线\n- owner_unit_uri：`org://unit/group_hq`\n- 入口节点：`sub_pack`\n- 节点：`sub_pack`（`node_kind: micro_agent`），绑定 `harness://biz/qa-relay-pricer`\n- 边：`[]`（单节点终止）\n\n### 步骤 2：父级混合流水线 `org://formation/qa-hybrid-release`\n- **提交结果**：`committed: true`，`new_revision: 1`\n- 标题：人机协同嵌套发布流水线\n- 入口节点：`n_draft`\n\n## 拓扑结构\n\n```\nn_draft (micro_agent · qa-relay-scout)\n   └─pipe→ n_director_gate (human_seat · usr_founder · approval)\n              └─pipe→ n_sub_pack (nested_formation)\n                          └─嵌套引用→ org://formation/qa-sub-packager\n                                         └─ sub_pack (micro_agent · qa-relay-pricer)\n```\n\n## 值得注意的两点\n\n1. **Schema 修正与提示**：初次提交时节点使用了 `kind` 字段被 schema 拒绝——实际契约字段为 `node_kind`，且 `micro_agent` 节点的转子需放在 `harnesses` 数组中以 `{role, uri}` 形式声明（`role` 取 `execute`）。我随后按正确的 `formation.schema.json` 契约重新提交成功。\n\n2. **人工审批闸门是阻塞式依赖**：`n_director_gate` 的 `interaction_kind` 为 `approval`，意味着自动化链条会在创始人审批通过后才向 `n_sub_pack` 推进。同时我**未指定** `human_seat_spec.timeout_sec`——种子编队中该字段示例值为 7200 秒（2 小时）。若希望审批超时后自动升级或直接放行，可以再补充 `timeout_sec` 与 `delivery_mode`；当前留空，行为由运行时默认策略接管。\n\n如需现在试跑，我可以调用 `spawn_and_run` 起一次执行会话观察轨迹；也可以随时用 `manage_formations(action=\"delete\")` 撤销这两个编队。","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_lUNjZhyTfsWdjgJxS4q38332","name":"manage_formations","title":"manage_formations","status":"failed","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harness_uri":"harness://biz/qa-relay-pricer","id":"sub_pack","kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}},"output":"ERROR: [ERR_SCHEMA_INVALID] formation schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/formation.schema.json#'\n- at '/nodes/0': additional properties 'kind' not allowed"},{"call_id":"call_00_DVJ0sLV2FfMzpkGJnAE90480","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"list"},"output":"[{\"uri\":\"org://formation/ancient-mystery-drama\",\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"scheme\":\"org\",\"category\":\"formation\",\"title\":\"Period Mystery Short-Drama Human-Agent Production Crew\",\"current_rev\":1,\"mutable\":true,\"origin\":\"seed\",\"meta_schema_uri\":\"https://kernuq.io/specs/v1/formation.schema.json\",\"status\":\"active\",\"payload_json\":\"{\\\"business_line_uri\\\":\\\"org://biz/short-drama\\\",\\\"edges\\\":[{\\\"from\\\":\\\"chief_director\\\",\\\"kind\\\":\\\"delegate\\\",\\\"to\\\":\\\"script_writer\\\"},{\\\"fan_in\\\":{\\\"on_partial_failure\\\":\\\"escalate_supervisor\\\",\\\"strategy\\\":\\\"barrier_all\\\"},\\\"fan_out\\\":{\\\"branch_timeout_ms\\\":180000,\\\"max_branch_retries\\\":2,\\\"max_concurrency\\\":8,\\\"split_json_path\\\":\\\"$.scenes[*]\\\"},\\\"from\\\":\\\"script_writer\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"storyboard_painters\\\"},{\\\"from\\\":\\\"storyboard_painters\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"producer_final_review\\\"},{\\\"from\\\":\\\"producer_final_review\\\",\\\"kind\\\":\\\"pipe\\\",\\\"to\\\":\\\"chief_director\\\"}],\\\"entry_node_id\\\":\\\"chief_director\\\",\\\"mutable\\\":true,\\\"nodes\\\":[{\\\"carrier\\...(truncated)"},{"call_id":"call_00_GvVEUtPav0dv8VfwYuZx8788","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[],"entry_node_id":"sub_pack","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-pricer"}],"id":"sub_pack","node_kind":"micro_agent"}],"owner_unit_uri":"org://unit/group_hq","title":"归档打包子流水线","uri":"org://formation/qa-sub-packager"}},"output":"{\"uri\":\"org://formation/qa-sub-packager\",\"committed\":true,\"new_revision\":1}"},{"call_id":"call_00_GyQWai3otpcbE7ga44iO1063","name":"manage_formations","title":"manage_formations","status":"completed","args":{"action":"deploy","formation":{"edges":[{"from":"n_draft","kind":"pipe","to":"n_director_gate"},{"from":"n_director_gate","kind":"pipe","to":"n_sub_pack"}],"entry_node_id":"n_draft","nodes":[{"harnesses":[{"role":"execute","uri":"harness://biz/qa-relay-scout"}],"id":"n_draft","node_kind":"micro_agent"},{"human_seat_spec":{"assignee_uri":"human://group_hq/usr_founder","interaction_kind":"approval"},"id":"n_director_gate","node_kind":"human_seat"},{"id":"n_sub_pack","node_kind":"nested_formation","sub_formation_uri":"org://formation/qa-sub-packager"}],"owner_unit_uri":"org://unit/group_hq","title":"人机协同嵌套发布流水线","uri":"org://formation/qa-hybrid-release"}},"output":"{\"uri\":\"org://formation/qa-hybrid-release\",\"committed\":true,\"new_revision\":1}"}],"trace":{"root_trace_id":"trc_1a24cf6dd3e_d9249ab84482","batch_session_id":"batch_trc_1a24cf6dd3e_d9249ab84482","status":"completed","total_spans":11,"agent_runs":0,"mutation_count":2,"tool_calls":4,"error_count":1,"tokens_in":55643,"tokens_out":1305,"cached_tokens":46208,"wall_duration_ms":11469,"active_duration_ms":11469,"max_context_pct":75.87167245370371}},"seq":6}}

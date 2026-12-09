@@ -1,0 +1,137 @@
+{"delta":"我会"}
+{"delta":"按"}
+{"delta":"顺序"}
+{"delta":"执行"}
+{"delta":"这"}
+{"delta":"四项"}
+{"delta":"操作"}
+{"delta":"。"}
+{"delta":"我先"}
+{"delta":"创建"}
+{"delta":"并"}
+{"delta":"启动"}
+{"delta":" WAS"}
+{"delta":"M"}
+{"delta":" "}
+{"delta":"容器"}
+{"delta":"，"}
+{"delta":"同时"}
+{"delta":"保存"}
+{"delta":"静态"}
+{"delta":"应用"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_VpkDsQLKQ9gzX4TFSEWA9004","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"in_progress","args":{"action":"save","id":"qa-echo-wasm","source_kind":"builtin_template","title":"QA WASI 回声微容器"}}}
+{"tool":{"call_id":"call_00_VpkDsQLKQ9gzX4TFSEWA9004","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"save","id":"qa-echo-wasm","source_kind":"builtin_template","title":"QA WASI 回声微容器"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796582065300,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":1,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":1,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"}}
+{"tool":{"call_id":"call_01_i11DEmeX7f4bWY9F8x8y1393","name":"manage_apps","title":"manage_apps","status":"in_progress","args":{"action":"save","app":{"id":"qa-status-app","kind":"static","static":{"entry":"index.html","html":"\u003c!doctype html\u003e\u003chtml\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eQA 状态门户\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e\u003ch1\u003eQA Status Portal\u003c/h1\u003e\u003cp\u003estatus: ok\u003c/p\u003e\u003c/body\u003e\u003c/html\u003e"},"title":"QA 状态门户"},"draft":false}}}
+{"tool":{"call_id":"call_01_i11DEmeX7f4bWY9F8x8y1393","name":"manage_apps","title":"manage_apps","status":"failed","args":{"action":"save","app":{"id":"qa-status-app","kind":"static","static":{"entry":"index.html","html":"\u003c!doctype html\u003e\u003chtml\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eQA 状态门户\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e\u003ch1\u003eQA Status Portal\u003c/h1\u003e\u003cp\u003estatus: ok\u003c/p\u003e\u003c/body\u003e\u003c/html\u003e"},"title":"QA 状态门户"},"draft":false},"output":"ERROR: [ERR_INVALID_ARGUMENT] invalid application source"}}
+{"delta":"\n\n"}
+{"delta":"W"}
+{"delta":"AS"}
+{"delta":"M"}
+{"delta":" "}
+{"delta":"容器"}
+{"delta":"已"}
+{"delta":"保存"}
+{"delta":"并"}
+{"delta":"加载"}
+{"delta":"。"}
+{"delta":"现在"}
+{"delta":"我会"}
+{"delta":"启动"}
+{"delta":"它"}
+{"delta":"，"}
+{"delta":"然后"}
+{"delta":"修正"}
+{"delta":"应用"}
+{"delta":"保存"}
+{"delta":"的问题"}
+{"delta":"；"}
+{"delta":"应用"}
+{"delta":"需要一个"}
+{"delta":"有效的"}
+{"delta":"静态"}
+{"delta":"来源"}
+{"delta":"声明"}
+{"delta":"。"}
+{"tool":{"call_id":"call_00_t7kSOt0stV0LanFvUjev8822","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"in_progress","args":{"action":"start","id":"qa-echo-wasm"}}}
+{"tool":{"call_id":"call_00_t7kSOt0stV0LanFvUjev8822","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"start","id":"qa-echo-wasm"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796582065934,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":2,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":2,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"}}
+{"tool":{"call_id":"call_01_2Fnci1h0KM6eO9qTNkmZ3554","name":"manage_apps","title":"manage_apps","status":"in_progress","args":{"action":"list"}}}
+{"tool":{"call_id":"call_01_2Fnci1h0KM6eO9qTNkmZ3554","name":"manage_apps","title":"manage_apps","status":"completed","args":{"action":"list"},"output":"{\"available\":[],\"can_manage\":true,\"enterprise\":[],\"order\":null,\"personal\":[]}"}}
+{"delta":"\n\n"}
+{"delta":"容器"}
+{"delta":"现在"}
+{"delta":"处于"}
+{"delta":" `"}
+{"delta":"running"}
+{"delta":"`"}
+{"delta":" "}
+{"delta":"状态"}
+{"delta":"（"}
+{"delta":"rev"}
+{"delta":" "}
+{"delta":"2"}
+{"delta":"）。"}
+{"delta":"接下来"}
+{"delta":"我会"}
+{"delta":"调用"}
+{"delta":"一次"}
+{"delta":"容器"}
+{"delta":"，"}
+{"delta":"并"}
+{"delta":"查看"}
+{"delta":"应用"}
+{"delta":" schema"}
+{"delta":"，"}
+{"delta":"找出"}
+{"delta":"正确的"}
+{"delta":"静态"}
+{"delta":"来源"}
+{"delta":"字段"}
+{"delta":"。\n"}
+{"delta":"["}
+{"delta":"Tool"}
+{"delta":" calls"}
+{"delta":": manage"}
+{"delta":"_"}
+{"delta":"was"}
+{"delta":"m"}
+{"delta":"_"}
+{"delta":"contain"}
+{"delta":"ers"}
+{"delta":"({\""}
+{"delta":"action"}
+{"delta":"\":\""}
+{"delta":"inv"}
+{"delta":"oke"}
+{"delta":"\",\""}
+{"delta":"id"}
+{"delta":"\":\""}
+{"delta":"qa"}
+{"delta":"-"}
+{"delta":"echo"}
+{"delta":"-w"}
+{"delta":"asm"}
+{"delta":"\",\""}
+{"delta":"input"}
+{"delta":"\":{\""}
+{"delta":"ping"}
+{"delta":"\":\""}
+{"delta":"k"}
+{"delta":"ern"}
+{"delta":"uq"}
+{"delta":"\""}
+{"delta":"}}"}
+{"delta":"),"}
+{"delta":" kernel"}
+{"delta":"_int"}
+{"delta":"ro"}
+{"delta":"spect"}
+{"delta":"({\""}
+{"delta":"section"}
+{"delta":"\":\""}
+{"delta":"protocol"}
+{"delta":"s"}
+{"delta":"\""}
+{"delta":"})"}
+{"delta":"]"}
+{"result":{"intent_mode":"CHAT","reply_text":"我会按顺序执行这四项操作。我先创建并启动 WASM 容器，同时保存静态应用。\n\nWASM 容器已保存并加载。现在我会启动它，然后修正应用保存的问题；应用需要一个有效的静态来源声明。\n\n容器现在处于 `running` 状态（rev 2）。接下来我会调用一次容器，并查看应用 schema，找出正确的静态来源字段。\n[Tool calls: manage_wasm_containers({\"action\":\"invoke\",\"id\":\"qa-echo-wasm\",\"input\":{\"ping\":\"kernuq\"}}), kernel_introspect({\"section\":\"protocols\"})]","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_VpkDsQLKQ9gzX4TFSEWA9004","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"save","id":"qa-echo-wasm","source_kind":"builtin_template","title":"QA WASI 回声微容器"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796582065300,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":1,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":1,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"},{"call_id":"call_01_i11DEmeX7f4bWY9F8x8y1393","name":"manage_apps","title":"manage_apps","status":"failed","args":{"action":"save","app":{"id":"qa-status-app","kind":"static","static":{"entry":"index.html","html":"\u003c!doctype html\u003e\u003chtml\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eQA 状态门户\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e\u003ch1\u003eQA Status Portal\u003c/h1\u003e\u003cp\u003estatus: ok\u003c/p\u003e\u003c/body\u003e\u003c/html\u003e"},"title":"QA 状态门户"},"draft":false},"output":"ERROR: [ERR_INVALID_ARGUMENT] invalid application source"},{"call_id":"call_00_t7kSOt0stV0LanFvUjev8822","name":"manage_wasm_containers","title":"manage_wasm_containers","status":"completed","args":{"action":"start","id":"qa-echo-wasm"},"output":"{\"abi_version\":2,\"auth_mode\":\"iam\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"description\":\"\",\"domain_allowlist\":null,\"domains\":[],\"dynamic_alloc\":true,\"enabled\":true,\"http_enabled\":true,\"http_path\":\"/wasm/qa-echo-wasm\",\"id\":\"qa-echo-wasm\",\"invoke_count\":0,\"kv_keys\":[],\"loaded\":true,\"loaded_at_unix_ms\":1796582065934,\"max_memory_pages\":256,\"memory_bytes\":65536,\"memory_pages\":1,\"persisted\":true,\"read_only_dir\":\"\",\"rev\":2,\"source_kind\":\"builtin_template\",\"source_uri\":\"\",\"spec\":{\"id\":\"qa-echo-wasm\",\"title\":\"QA WASI 回声微容器\",\"owner_unit_uri\":\"org://unit/group_hq\",\"author_uri\":\"human://group_hq/usr_founder\",\"rev\":2,\"enabled\":true,\"source_kind\":\"builtin_template\",\"template_id\":\"abi_v2_http_echo\",\"binary_sha256\":\"075d3714ce8635a065b35f058a2c6db10edf34af6d3647ff8d9ed20349860f1e\",\"binary_size_bytes\":276,\"max_memory_pages\":256,\"http_enabled\":true,\"auth_mode\":\"iam\"},\"status\":\"running\",\"supports_http\":true,\"template_id\":\"abi_v2_http_echo\",\"title\":\"QA...(truncated)"},{"call_id":"call_01_2Fnci1h0KM6eO9qTNkmZ3554","name":"manage_apps","title":"manage_apps","status":"completed","args":{"action":"list"},"output":"{\"available\":[],\"can_manage\":true,\"enterprise\":[],\"order\":null,\"personal\":[]}"}],"trace":{"root_trace_id":"trc_1a24ca2b149_a9f037d93ad3","status":"completed","total_spans":9,"agent_runs":0,"mutation_count":0,"tool_calls":4,"error_count":1,"tokens_in":37595,"tokens_out":470,"cached_tokens":27008,"wall_duration_ms":6361,"active_duration_ms":6361,"max_context_pct":77.74522569444444}},"seq":19}}

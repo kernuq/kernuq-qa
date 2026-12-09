@@ -1,0 +1,43 @@
+{"delta":"I"}
+{"delta":"'ll"}
+{"delta":" seal"}
+{"delta":" the"}
+{"delta":" credential"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" inspect"}
+{"delta":" its"}
+{"delta":" public"}
+{"delta":" metadata"}
+{"delta":","}
+{"delta":" then"}
+{"delta":" rotate"}
+{"delta":" the"}
+{"delta":" master"}
+{"delta":" KE"}
+{"delta":"K"}
+{"delta":"."}
+{"tool":{"call_id":"call_00_MAna9lSr0LRDEwzIShbz3088","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"in_progress","args":{"action":"seal","credential_kind":"api_credential","secret_fields":["token"],"spec":{"token":"[REDACTED_VAULT_SECRET]"},"title":"QA Canary Secret","vault_uri":"vault://secret/api/qa-canary"}}}
+{"tool":{"call_id":"call_00_MAna9lSr0LRDEwzIShbz3088","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"seal","credential_kind":"api_credential","secret_fields":["token"],"spec":{"token":"[REDACTED_VAULT_SECRET]"},"title":"QA Canary Secret","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:ad0b8f47c4fb\",\"key_version\":1,\"updated_at_ms\":1796582911376}"}}
+{"tool":{"call_id":"call_00_LFHPrVx6JggjfdhR6AOy4946","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"in_progress","args":{"action":"get_meta","vault_uri":"vault://secret/api/qa-canary"}}}
+{"tool":{"call_id":"call_00_LFHPrVx6JggjfdhR6AOy4946","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"get_meta","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:ad0b8f47c4fb\",\"key_version\":1,\"updated_at_ms\":1796582911376}"}}
+{"delta":"\n\n"}
+{"delta":"["}
+{"delta":"Tool"}
+{"delta":" calls"}
+{"delta":": manage"}
+{"delta":"_v"}
+{"delta":"ault"}
+{"delta":"_"}
+{"delta":"credentials"}
+{"delta":"({\""}
+{"delta":"action"}
+{"delta":"\":\""}
+{"delta":"rotate"}
+{"delta":"_m"}
+{"delta":"aster"}
+{"delta":"_key"}
+{"delta":"\""}
+{"delta":"})"}
+{"delta":"]"}
+{"result":{"intent_mode":"CHAT","reply_text":"I'll seal the credential, then inspect its public metadata, then rotate the master KEK.\n\n[Tool calls: manage_vault_credentials({\"action\":\"rotate_master_key\"})]","data_payload":{"model":"deepseek-chat","tools":[{"call_id":"call_00_MAna9lSr0LRDEwzIShbz3088","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"seal","credential_kind":"api_credential","secret_fields":["token"],"spec":{"token":"[REDACTED_VAULT_SECRET]"},"title":"QA Canary Secret","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:ad0b8f47c4fb\",\"key_version\":1,\"updated_at_ms\":1796582911376}"},{"call_id":"call_00_LFHPrVx6JggjfdhR6AOy4946","name":"manage_vault_credentials","title":"manage_vault_credentials","status":"completed","args":{"action":"get_meta","vault_uri":"vault://secret/api/qa-canary"},"output":"{\"vault_uri\":\"vault://secret/api/qa-canary\",\"credential_kind\":\"api_credential\",\"org_unit_uri\":\"org://unit/group_hq\",\"title\":\"QA Canary Secret\",\"public_meta\":{},\"fingerprint_hint\":\"SHA256:ad0b8f47c4fb\",\"key_version\":1,\"updated_at_ms\":1796582911376}"}],"trace":{"root_trace_id":"trc_1a24cafa24d_b78e4f2566e6","batch_session_id":"batch_trc_1a24cafa24d_b78e4f2566e6","status":"completed","total_spans":7,"agent_runs":0,"mutation_count":1,"tool_calls":2,"error_count":0,"tokens_in":24103,"tokens_out":268,"cached_tokens":18304,"wall_duration_ms":3627,"active_duration_ms":3627,"max_context_pct":48.068576388888886}},"seq":8}}

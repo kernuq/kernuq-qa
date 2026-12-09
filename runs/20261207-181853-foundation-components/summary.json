@@ -1,0 +1,207 @@
+{
+  "run_id": "20261207-181853-foundation-components",
+  "suite": "foundation-components-browser-e2e",
+  "generated_at": "2026-12-07T10:19:38.022686+00:00",
+  "overall_pass": true,
+  "total_steps": 10,
+  "passed_steps": 10,
+  "total_screens": 16,
+  "passed_screens": 16,
+  "unique_widgets_verified": 90,
+  "verified_widgets": [
+    "ActionButton",
+    "AlertBanner",
+    "ApprovalCard",
+    "AssetTreeExplorer",
+    "Badge",
+    "ChoiceCard",
+    "CustomWidgetMount",
+    "DataTable",
+    "Drawer",
+    "EmptyState",
+    "FileDropzone",
+    "FilterBar",
+    "Grid",
+    "KcfBlockInspector",
+    "LogStreamTerminal",
+    "MarkdownViewer",
+    "MobileAppShell",
+    "MobileBottomSheet",
+    "MobileComposerDock",
+    "MobileFAB",
+    "MobileListGroup",
+    "MobileNavStack",
+    "MobileSwipeRow",
+    "MobileTabScaffold",
+    "MutationAuditTimeline",
+    "OrgTreeChart",
+    "Page",
+    "ProgressBar",
+    "RemoteDesktopViewport",
+    "ResourceChip",
+    "SchemaForm",
+    "SplitPane",
+    "StatCard",
+    "Tabs",
+    "TimeSeriesChart",
+    "TopologyGraph",
+    "TrajectoryTimelinePlayer",
+    "agent/kcf-block-inspector",
+    "agent/log-stream-terminal",
+    "agent/omni-chat-box",
+    "agent/remote-desktop-viewport",
+    "agent/session-live-inspector",
+    "agent/trajectory-timeline-player",
+    "atomic/alert-banner",
+    "atomic/badge",
+    "atomic/empty-state",
+    "atomic/markdown-viewer",
+    "atomic/progress-bar",
+    "atomic/resource-chip",
+    "atomic/stat-card",
+    "biz/qa-telemetry-tile",
+    "custom/widget-mount",
+    "data/asset-gallery",
+    "data/asset-tree-explorer",
+    "data/data-table",
+    "data/mutation-audit-timeline",
+    "data/org-tree-chart",
+    "data/time-series-chart",
+    "data/topology-graph",
+    "data/universal-file-viewer",
+    "form/action-button",
+    "form/approval-card",
+    "form/choice-card",
+    "form/commerce-product-card",
+    "form/file-dropzone",
+    "form/filter-bar",
+    "form/payment-card",
+    "form/schema-form",
+    "layout/drawer",
+    "layout/section-grid",
+    "layout/tabs",
+    "mobile/app-shell",
+    "mobile/bottom-sheet",
+    "mobile/list-group",
+    "mobile/nav-stack",
+    "mobile/swipe-row",
+    "mobile/tab-scaffold",
+    "site/api-docs",
+    "site/auth-card",
+    "site/cta-band",
+    "site/faq",
+    "site/feature-grid",
+    "site/footer",
+    "site/hero",
+    "site/layout",
+    "site/model-matrix",
+    "site/navbar",
+    "site/pricing",
+    "site/stats",
+    "site/steps"
+  ],
+  "duration_ms": 44908,
+  "steps": [
+    {
+      "id": "FC-01-api-atomic-layout",
+      "title": "API 创建并挂载 12 类原子与布局基础组件（Page / Grid / SplitPane / Tabs / Drawer / StatCard / Badge / ProgressBar / AlertBanner / ResourceChip / MarkdownViewer / EmptyState）",
+      "status": "PASS",
+      "duration_ms": 5,
+      "checks": [
+        "sdui.evolve_view persisted ui://biz/qa-foundation-atomic-layout (rev 1)",
+        "All 12 widget primitives validated against specs/sdui.schema.json"
+      ]
+    },
+    {
+      "id": "FC-02-api-urc-isomorphic-nodes",
+      "title": "API 注册 Layer-2 同构 .node.html 组件并组合 ROM 原子模板（layout/section-grid、atomic/*、biz/qa-telemetry-tile）",
+      "status": "PASS",
+      "duration_ms": 19,
+      "checks": [
+        "sdui.list_nodes cataloged 52 nodes across ROM & Island descriptors",
+        "sdui.save_node_template saved biz/qa-telemetry-tile to Layer-2 SQLite",
+        "sdui.render_preview Go SSR output verified for data-if & data-each directives"
+      ]
+    },
+    {
+      "id": "FC-03-api-data-telemetry-audit",
+      "title": "API 编排数据与观测基础组件（TimeSeriesChart / TopologyGraph / DataTable / OrgTreeChart / AssetTreeExplorer / MutationAuditTimeline）",
+      "status": "PASS",
+      "duration_ms": 5,
+      "checks": [
+        "ui://biz/qa-foundation-data-audit evolved and bound to live org.tree & audit.recent RPCs"
+      ]
+    },
+    {
+      "id": "FC-04-api-forms-hitl-cards",
+      "title": "API 挂载低摩擦表单与 KIEP 治理卡片（FilterBar / SchemaForm / ApprovalCard / ChoiceCard / ActionButton / FileDropzone）",
+      "status": "PASS",
+      "duration_ms": 4,
+      "checks": [
+        "ui://biz/qa-foundation-forms-hitl evolved with enum Select combobox & HITL cards"
+      ]
+    },
+    {
+      "id": "FC-05-api-multiruntime-widgets",
+      "title": "API 发布并校验 3 类多运行时微件（micro_frontend_esm / canvas_viewport / pyscript_sandbox）与 SHA-256 完整性",
+      "status": "PASS",
+      "duration_ms": 17,
+      "checks": [
+        "Published vfs://ui-widgets/qa/{micro-fe,canvas-worker,pyscript-metric} with automatic VFS SHA-256 sealing",
+        "Mounted all 3 via CustomWidgetMount in ui://biz/qa-foundation-multiruntime"
+      ]
+    },
+    {
+      "id": "FC-07-api-agent-wasm-workstation",
+      "title": "API 驱动 WASM-POSIX Linux 沙盒命令执行、常驻保活策略与 Agent 总线四件套组件挂载",
+      "status": "PASS",
+      "duration_ms": 43,
+      "checks": [
+        "sandbox.exec POSIX pipeline returned exit_code=0 (Linux kernuq-sandbox 6.12.0-kernuq-wasm #1 SMP PREEMPT_DYNAMIC wasm32 GNU/Linux)",
+        "Keep-Awake policy persisted on both admin & employee L3 workstations",
+        "Mounted LogStreamTerminal, KcfBlockInspector, TrajectoryTimelinePlayer, RemoteDesktopViewport"
+      ]
+    },
+    {
+      "id": "FC-08-api-mobile-pwa-primitives",
+      "title": "API 挂载 8 类移动端 Native PWA 基础组件（MobileAppShell / MobileNavStack / MobileTabScaffold / MobileListGroup / MobileSwipeRow / MobileBottomSheet / MobileComposerDock / MobileFAB）",
+      "status": "PASS",
+      "duration_ms": 7,
+      "checks": [
+        "ui://biz/qa-foundation-mobile validated with shell_target=mobile"
+      ]
+    },
+    {
+      "id": "FC-09-api-site-isomorphic-nodes",
+      "title": "API 编排门户站点同构组件（site/hero / site/feature-grid / site/pricing）",
+      "status": "PASS",
+      "duration_ms": 6,
+      "checks": [
+        "ui://biz/qa-foundation-site-nodes evolved and verified"
+      ]
+    },
+    {
+      "id": "FC-06-stagecraft-patch-publish-rollback",
+      "title": "API 单节点手术（sdui.patch_node 草稿隔离 -> sdui.publish_draft 浏览器生效 -> sdui.rollback_view 秒级回滚）",
+      "status": "PASS",
+      "duration_ms": 1802,
+      "checks": [
+        "Draft drf_6dcebbbd87d isolated from live sdui.get_view prior to publish",
+        "Browser DOM verified live 'Stagecraft Surgical Patch Live v2' on rev 2",
+        "sdui.rollback_view(rev=1) atomically restored rev 1 baseline"
+      ]
+    },
+    {
+      "id": "FC-10-multilingual-en-zh-e2e",
+      "title": "全栈多语言（en / zh-CN）实测：CLI KERNUQ_LANG=en、后端 RPC X-Kernuq-Locale: en 与浏览器双端零中文硬编码残留",
+      "status": "PASS",
+      "duration_ms": 4154,
+      "checks": [
+        "KERNUQ_LANG=en CLI (--help, sandbox --help, sdui --help, serve --help) -> 0 CJK characters",
+        "portal.composer.powers dynamically switches 100% between English (0 CJK) and Simplified Chinese",
+        "JSON-RPC error envelope (message + detail) returns 100% English under X-Kernuq-Locale: en",
+        "Browser Console & Portal verified in en-US locale with 0 raw i18n keys and 0 layout overflow"
+      ]
+    }
+  ]
+}

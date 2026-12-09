@@ -1,0 +1,134 @@
+{
+  "run_id": "20261207-032415-phase2",
+  "phase": "2",
+  "generated_at": "2026-12-07T03:24:24+08:00",
+  "duration_ms": 158491,
+  "overall_pass": false,
+  "preflight": {
+    "primary_provider_uri": "provider://llm/custom/qa-deepseek",
+    "engines": null
+  },
+  "campaigns": [
+    {
+      "campaign_id": "campaign-2",
+      "title": "战役 2：MicroAgent L0-L3 编排、飞行记录仪实时断点、零浪费分叉与补丁转正",
+      "total_steps": 3,
+      "passed_steps": 1,
+      "failed_steps": 2,
+      "steps": [
+        {
+          "id": "C2-01-debug-dryrun-breakpoint",
+          "scheme": "cortex.trace://before_mutation",
+          "title": "Cortex 调试试车 `/debug --dry-run` 实时 `before_mutation` 断点冻结、恢复与零污染验证",
+          "status": "PASS",
+          "duration_ms": 2381,
+          "prompt": "/debug --dry-run 请使用 manage_harnesses 创建一个仅用于干跑试车的转子 `harness://biz/qa-dryrun-ghost`（title=`干跑幽灵转子`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`Dry-run ghost prompt.`）。",
+          "reply_excerpt": "我现在为你创建这个用于试运行的转子。\n\n已收到创建请求，但请注意：**本次调用处于干跑沙箱模式**，实际上是模拟执行，并**没有真正落库**。\n\n返回结果说明：\n\n| 项目 | 内容 |\n|---|---|\n| 工具 | `manage_harnesses` |\n| 动作 | `save` |\n| 目标 URI | `harness://biz/qa-dryrun-ghost` |\n| 标题 | 干跑幽灵转子 |\n| 主供应商 | `provider://llm/custom...",
+          "root_trace_id": "trc_1a24cd089d5_dfc313f99485",
+          "tools_invoked": [
+            "manage_harnesses",
+            "cortex.trace.control_gate"
+          ],
+          "oracle_checks": [
+            "Live `before_mutation` gate `gate_293b97137e` intercepted \u0026 resumed mid-flight",
+            "Dry-run sandbox verified: 0 rows written for `harness://biz/qa-dryrun-ghost` in SQLite"
+          ],
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-032415-phase2/traces/C2-01-debug-dryrun-breakpoint.jsonl"
+        },
+        {
+          "id": "C2-02-testbench-handoff-injection",
+          "scheme": "org://formation + on_handoff",
+          "title": "双工位流水线部署、Testbench `on_handoff` 实时交接拦截改写与跨租户越权阻断",
+          "status": "FAIL",
+          "duration_ms": 58266,
+          "prompt": "请依次使用工具完成双节点编排部署：1）调用 manage_harnesses 创建 `harness://biz/qa-relay-scout`（title=`市场成本调研员`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`You are a market scout. Output concise cost baseline bullet points in 2 lines.`）；2）调用 manage_harnesses 创建 `harness://biz/qa-relay-pricer`（title=`定价毛利测算师`，primary_provider_uri=`provider://llm/custom/qa-deepseek`，system_prompt=`You are a pricing strategist. Echo any SURGICAL_TIER_CODE tag found in upstream handoff and output recommended price.`）；3）调用 manage_formations 部署流水线 `org://formation/qa-margin-relay`（owner_unit_uri=`org://unit/group_hq`，title=`成本调研到定价双级流水线`，entry_node_id=`n_research`，nodes 包含 `n_research` 绑定 `harness://biz/qa-relay-scout` 与 `n_pricing` 绑定 `harness://biz/qa-relay-pricer`，edges 包含从 `n_research` 到 `n_pricing` 的 `pipe` 边）。",
+          "reply_excerpt": "",
+          "error_message": "timed out waiting for live on_handoff breakpoint between n_research and n_pricing",
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-032415-phase2/traces/C2-02-testbench-handoff-injection.jsonl"
+        },
+        {
+          "id": "C2-03-zero-waste-fork-diff-promote",
+          "scheme": "cortex.trace://fork_replay",
+          "title": "零浪费检查点分叉重跑（`fork_replay`）、A/B 轨迹对比（`diff`）与临时补丁转正（`promote_patch`）",
+          "status": "FAIL",
+          "duration_ms": 0,
+          "prompt": "从 `n_pricing` 节点执行 `cortex.trace.fork_replay`（零重算复用上游 `n_research` 交付物），注入表观提示词补丁要求附带 `[GAAP_VERIFIED_V2]` 标记，对比 A/B Token 节省量并将补丁一键转正为 `harness://biz/qa-relay-pricer` rev=2。",
+          "reply_excerpt": "",
+          "error_message": "prerequisite baseTraceID missing from C2-02"
+        }
+      ]
+    },
+    {
+      "campaign_id": "campaign-3",
+      "title": "战役 3：双层 UserAgent（主工作台三态分流/支线会话 + 常驻个人分身巡检与同事 IM 代答）",
+      "total_steps": 3,
+      "passed_steps": 0,
+      "failed_steps": 3,
+      "steps": [
+        {
+          "id": "C3-01-portal-setup-and-git-session",
+          "scheme": "portal://session + git-worktree",
+          "title": "员工端供电绑定、双员工开户与 Git 仓库 `SessionEnvSpec` 环境锁定",
+          "status": "FAIL",
+          "duration_ms": 12020,
+          "prompt": "请依次完成员工端（UserAgent）上线准备：1）调用 manage_access_control(action=`set_portal_provider`，provider_uri=`provider://llm/custom/qa-deepseek`) 为员工工作台绑定默认大模型；2）调用 manage_organization(action=`save_member`) 在 `org://unit/group_hq` 下创建正式员工账号 `qa_emp_alice`（name=`研发工程师Alice`，role=`member`，seat_mode=`active`，username=`qa_emp_alice`，password=`KernuqQA#2026!Alice`）；3）再在同一单位下创建正式员工账号 `qa_emp_bob`（name=`产品经理Bob`，role=`member`，seat_mode=`active`，username=`qa_emp_bob`，password=`KernuqQA#2026!Bob`）；4）调用 manage_vfs_and_assets(action=`mkdir` 创建 `docs`，再 `write_text` 在 `vfs://local/docs` 写入 `api-v2.md`，内容为 `# API v2 Release Spec\nRate limit header: X-Kernuq-Quota-Remaining\nLaunch Window: Friday 18:00 UTC+8`）。",
+          "reply_excerpt": "",
+          "root_trace_id": "trc_1a24cd176c4_43bf6179d7eb",
+          "error_message": "employee login failed: alice=\u003cnil\u003e bob=RPC error (-32000): [ERR_PERMISSION_DENIED] invalid username or password",
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-032415-phase2/traces/C3-01-portal-setup-and-git-session.jsonl"
+        },
+        {
+          "id": "C3-02-useragent-modes-sidesession-eval",
+          "scheme": "agent://user/* (chat/task/side-session)",
+          "title": "员工 UserAgent 对话/任务双模态驱动、锚点支线追问隔离与满意度评价落库",
+          "status": "FAIL",
+          "duration_ms": 0,
+          "prompt": "驱动 Alice 的 UserAgent 完成：1）普通对话回合（chat）；2）显式 L3 任务编排回合（mode=task）；3）基于主回合锚点创建右侧支线会话（parent_session_id + anchor_meta）独立追问；4）提交 TurnEvaluationBar 评分。",
+          "reply_excerpt": "",
+          "error_message": "prerequisite Alice session missing"
+        },
+        {
+          "id": "C3-03-assistant-patrol-and-im-takeover",
+          "scheme": "agent://assistant/* + portal.im",
+          "title": "常驻个人数字分身人设/色调配置、Cron 巡检调度与同事私信自动接管代答",
+          "status": "FAIL",
+          "duration_ms": 0,
+          "prompt": "配置 Alice 个人助理为 `小科助理`（avatar_tone=`mint`，开启 `patrol_cron=15 9 * * 1-5` 巡检与全局私信代答 `global_dm_takeover=true`），由同事 Bob 发送私信询问 API v2 限流响应头，验证小科助理自动代答并打标 `via_assistant=小科助理`。",
+          "reply_excerpt": "",
+          "error_message": "prerequisite Alice/Bob sessions missing"
+        }
+      ]
+    },
+    null,
+    {
+      "campaign_id": "campaign-5",
+      "title": "战役 5：人机混编嵌套流水线、审批挂起期间杀进程重启自愈与复式账本零误差配平",
+      "total_steps": 2,
+      "passed_steps": 0,
+      "failed_steps": 2,
+      "steps": [
+        {
+          "id": "C5-01-hybrid-nested-formation-and-cycle-guard",
+          "scheme": "org://formation/* (hybrid + nested)",
+          "title": "人机混编嵌套流水线（`micro_agent` -\u003e `human_seat` -\u003e `nested_formation`）实跑与环路死锁拦截",
+          "status": "FAIL",
+          "duration_ms": 55976,
+          "prompt": "请使用 manage_formations 编排嵌套混合流水线：1）先部署子编队 `org://formation/qa-sub-packager`（owner_unit_uri=`org://unit/group_hq`，title=`归档打包子流水线`，entry_node_id=`sub_pack`，nodes 含一个 `micro_agent` 节点 `sub_pack` 绑定 `harness://biz/qa-relay-pricer`，edges 为 `[]`）；2）再部署父级混合流水线 `org://formation/qa-hybrid-release`（owner_unit_uri=`org://unit/group_hq`，title=`人机协同嵌套发布流水线`，entry_node_id=`n_draft`，nodes 包含三个节点：`n_draft` 为 `micro_agent` 绑定 `harness://biz/qa-relay-scout`、`n_director_gate` 为 `human_seat` 设置 `human_seat_spec` 的 `assignee_uri`:`human://group_hq/usr_founder` 且 `interaction_kind`:`approval`、`n_sub_pack` 为 `nested_formation` 设置 `sub_formation_uri`:`org://formation/qa-sub-packager`；edges 依次连接 `n_draft -\u003e n_director_gate -\u003e n_sub_pack`，kind 均为 `pipe`）。",
+          "reply_excerpt": "",
+          "error_message": "expected human_seat node `n_director_gate` to suspend at approval gate",
+          "trace_file_path": "/Users/payhon/project/kernuq-qa/runs/20261207-032415-phase2/traces/C5-01-hybrid-nested-formation-and-cycle-guard.jsonl"
+        },
+        {
+          "id": "C5-02-hitl-kill-restart-and-double-entry-ledger",
+          "scheme": "kiep://awaiting_hitl + ledger://",
+          "title": "人工门禁挂起期间强杀重启进程（`sb.Restart`）零内存自愈恢复、幂等唤醒与复式账本零误差配平",
+          "status": "FAIL",
+          "duration_ms": 20603,
+          "prompt": "为 Alice 充值复式算力账本 -\u003e 发起触发 `request_user_choice` 门禁的 L3 任务使其进入 `awaiting_hitl` 零内存挂起态 -\u003e 强行重启 `kernuq serve` 守护进程 -\u003e 重启后连续两次提交 `portal.hitl.respond` 验证单次幂等恢复完结 -\u003e 审计 SQLite 复式账本借贷恒等（SUM=0）。",
+          "reply_excerpt": "",
+          "error_message": "double-entry ledger invariant violated: entries=6 netSigned=0 unbalancedTx=0 netAccountBalances=1000000"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "20261208-113118-demo-full-capabilities",
+  "suite": "demo-full-capabilities-e2e",
+  "generated_at": "2026-12-08T03:31:34.014021+00:00",
+  "overall_pass": true,
+  "total_steps": 5,
+  "passed_steps": 5,
+  "total_screens": 7,
+  "duration_ms": 15318,
+  "steps": [
+    {
+      "id": "FULL-01-browser-side-linux",
+      "title": "浏览器端 Linux 运行环境：WebAssembly.instantiate 执行 fib.wasm、Tabular SQL、OPFS 快照回滚与受控 Git 门禁",
+      "status": "PASS",
+      "duration_ms": 3205
+    },
+    {
+      "id": "FULL-02-browser-relay-screen-and-control",
+      "title": "借道浏览器投屏与远控：零公网 IP 租约认领、KRBP 二进制投屏、归一化远程点击/输入与急停恢复",
+      "status": "PASS",
+      "duration_ms": 1092
+    },
+    {
+      "id": "FULL-03-browser-relay-pty-and-vfs",
+      "title": "借道浏览器远程终端与文件管理：流式 WebSocket PTY、远程 VFS 读写与 OPFS 快照回滚",
+      "status": "PASS",
+      "duration_ms": 1417
+    },
+    {
+      "id": "FULL-04-internal-cockpit-terminal-desktop-hybrid-browser",
+      "title": "实例内部全景驾驶舱：/terminal/ws 状态化 Linux 终端、跨界文件互传、RFB 003.008 桌面与混合本地浏览器内网桥接投射",
+      "status": "PASS",
+      "duration_ms": 5860
+    },
+    {
+      "id": "FULL-05-bilingual-theme-wire-audit",
+      "title": "中/英双语 1:1 零漏译、玄墨/宣纸双主题与实时协议抓包零异常审计",
+      "status": "PASS",
+      "duration_ms": 851
+    }
+  ],
+  "screens": [
+    {
+      "id": "F01-browser-linux",
+      "title": "浏览器端 WASM32 + OPFS Linux：原生 .wasm 执行、本地 SQL、OPFS 回滚与 Git 门禁",
+      "file": "01-browser-side-wasm-opfs-linux.png"
+    },
+    {
+      "id": "F02-relay-screen",
+      "title": "借道浏览器屏幕共享：16B KRBP 二进制帧推送与 peer.desktop.frame 远程接收",
+      "file": "02-browser-relay-screen-sharing.png"
+    },
+    {
+      "id": "F03-relay-control",
+      "title": "借道浏览器远程操控：[0..1000] 归一化点击回波、键盘注入与脊髓急停闭环",
+      "file": "03-browser-relay-remote-control.png"
+    },
+    {
+      "id": "F04-relay-pty",
+      "title": "借道浏览器远程流式终端：/terminal/ws?lease_id=... 双向 PTY 与 peer.shell.exec",
+      "file": "04-browser-relay-remote-pty.png"
+    },
+    {
+      "id": "F05-relay-vfs",
+      "title": "借道浏览器远程文件管理：vfs://client/* 二进制流式读写与 krbp.undo 一键回滚",
+      "file": "05-browser-relay-remote-vfs.png"
+    },
+    {
+      "id": "F06-cockpit-zh-dark",
+      "title": "实例内部全景驾驶舱：实时流式 WASM-Linux 终端 + RFB 运行桌面 + 混合本地浏览器内网投射",
+      "file": "06-internal-cockpit-all-in-one-zh-dark.png"
+    },
+    {
+      "id": "F07-cockpit-en-light",
+      "title": "英文 + 宣纸浅色主题 + 实时 JSON-RPC 协议抓包抽屉",
+      "file": "07-internal-cockpit-en-light-wire.png"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "committed": true,
+  "new_revision": 1,
+  "node_id": "HostMetrics",
+  "ok": true,
+  "op": "append_child",
+  "prev_revision": 1,
+  "uri": "ui://builtin/dashboard",
+  "view": {
+    "fallback_rom_uri": "ui://rom/dashboard",
+    "nav_slot": {
+      "order": 10,
+      "shortcut": "Alt+1",
+      "show_in_sidebar": true
+    },
+    "rev": 1,
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "id": "dashboard_PageHeader",
+              "props": {
+                "component": "PageHeader"
+              },
+              "widget": "RotorPart"
+            },
+            {
+              "children": [
+                {
+                  "id": "HostMetrics_HostProfile",
+                  "props": {
+                    "field": "os",
+                    "foot": "Kernuq {version} · SQLite {sqlite}",
+                    "label": "主机",
+                    "unit": "{arch} · {num_cpu}C"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "HostMetrics_CPUStat",
+                  "props": {
+                    "decimals": 1,
+                    "field": "process_cpu_pct",
+                    "label": "CPU",
+                    "meter": true,
+                    "meterTitle": "Kernuq 进程占全部逻辑核的比例",
+                    "unit": "%"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "HostMetrics_MemoryStat",
+                  "props": {
+                    "decimals": 2,
+                    "field": "process_rss_mb",
+                    "foot": "Go 堆 {heapMB} MB",
+                    "label": "内存 RSS",
+                    "unit": "MB"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "HostMetrics_UptimeStat",
+                  "props": {
+                    "connectionLight": true,
+                    "field": "uptime",
+                    "foot": "{connection}",
+                    "label": "运行时间"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "QA_SpatialTile",
+                  "props": {
+                    "subtitle": "Stagecraft 2.0",
+                    "value": "1.8 ms"
+                  },
+                  "title": "Spatial Latency",
+                  "widget": "StatCard"
+                }
+              ],
+              "id": "HostMetrics",
+              "props": {
+                "className": "grid cols-4",
+                "style": {
+                  "marginBottom": 16
+                }
+              },
+              "widget": "RotorLayout"
+            },
+            {
+              "id": "dashboard_NetworkAccess",
+              "props": {
+                "component": "NetworkAccess"
+              },
+              "widget": "RotorPart"
+            },
+            {
+              "children": [
+                {
+                  "id": "RuntimeMetrics_AgentStat",
+                  "props": {
+                    "field": "active_in_process_agents",
+                    "foot": "Go 协程 {goroutine_count}",
+                    "label": "运行中 · Goroutine",
+                    "navigate": "agents",
+                    "unit": "agents"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "RuntimeMetrics_ProcessStat",
+                  "props": {
+                    "field": "active_subprocess_agents",
+                    "foot": "消息队列 {bus_backlog_depth}",
+                    "label": "隔离子进程",
+                    "navigate": "agents",
+                    "unit": "proc"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "RuntimeMetrics_HibernationStat",
+                  "props": {
+                    "field": "hibernated_agents",
+                    "foot": "SQLite 检查点",
+                    "label": "休眠换出",
+                    "muted": true,
+                    "navigate": "agents",
+                    "unit": "swap"
+                  },
+                  "widget": "RotorMetric"
+                },
+                {
+                  "id": "RuntimeMetrics_HarnessStat",
+                  "props": {
+                    "field": "registeredHarnesses",
+                    "foot": "挂载 {mountedAgents} 个实例",
+                    "label": "已注册 Harness",
+                    "navigate": "harnesses",
+                    "unit": "rotors"
+                  },
+                  "widget": "RotorMetric"
+                }
+              ],
+              "id": "RuntimeMetrics",
+              "props": {
+                "className": "grid cols-4",
+                "style": {
+                  "marginBottom": 16
+                }
+              },
+              "widget": "RotorLayout"
+            },
+            {
+              "children": [
+                {
+                  "id": "ActivityPanels_TokenChart",
+                  "props": {
+                    "component": "TokenChart"
+                  },
+                  "widget": "RotorPart"
+                },
+                {
+                  "id": "ActivityPanels_InboxSummary",
+                  "props": {
+                    "component": "InboxSummary"
+                  },
+                  "widget": "RotorPart"
+                }
+              ],
+              "id": "ActivityPanels",
+              "props": {
+                "className": "grid cols-21",
+                "style": {
+                  "marginBottom": 16
+                }
+              },
+              "widget": "RotorLayout"
+            },
+            {
+              "children": [
+                {
+                  "id": "BusinessPanels_FormationProgress",
+                  "props": {
+                    "component": "FormationProgress"
+                  },
+                  "widget": "RotorPart"
+                },
+                {
+                  "id": "BusinessPanels_AssetDistribution",
+                  "props": {
+                    "component": "AssetDistribution"
+                  },
+                  "widget": "RotorPart"
+                },
+                {
+                  "id": "BusinessPanels_RecentAssets",
+                  "props": {
+                    "component": "RecentAssets"
+                  },
+                  "widget": "RotorPart"
+                }
+              ],
+              "id": "BusinessPanels",
+              "props": {
+                "className": "grid cols-3w"
+              },
+              "widget": "RotorLayout"
+            }
+          ],
+          "id": "dashboard",
+          "props": {
+            "className": "view"
+          },
+          "widget": "RotorLayout"
+        }
+      ],
+      "id": "screen_dashboard",
+      "props": {
+        "component": "dashboard"
+      },
+      "widget": "RotorScreen"
+    },
+    "title": "总览",
+    "title_key": "sdui.screen.dashboard",
+    "uri": "ui://builtin/dashboard"
+  }
+}

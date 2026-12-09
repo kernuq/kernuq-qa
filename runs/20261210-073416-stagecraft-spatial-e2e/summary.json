@@ -1,0 +1,29 @@
+{
+  "suite": "stagecraft_spatial_e2e",
+  "run_id": "20261210-073416-stagecraft-spatial-e2e",
+  "status": "passed",
+  "checks": [
+    {
+      "id": "SC-01",
+      "idle_boxes": 13,
+      "chips": 3,
+      "screenshot": "01-classic-dark-zh-mini-prompt.png"
+    },
+    {
+      "id": "SC-02",
+      "nametag_before": "#screen_dashboard\n▸\n#dashboard\n▸\n#dashboard_PageHeader",
+      "nametag_after": "#screen_dashboard\n▸\n#dashboard",
+      "screenshot": "02-classic-dark-parent-climb.png"
+    },
+    {
+      "id": "SC-03",
+      "hud_en": "UI Edit Mode\nui://builtin/webos\n24 components editable\nLive Apply\nDraft Sandbox\nWhole Page\nExit (Esc)",
+      "screenshot": "03-webos-light-en-spatial-overlay.png"
+    },
+    {
+      "id": "SC-04",
+      "demo_failed_rpcs": 0,
+      "screenshot": "04-demo-mode-applied-inline.png"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "run_id": "20261210-110211-comms-email-channel-hitl",
+  "suite": "comms_email_channel_hitl_e2e",
+  "status": "PASS",
+  "mail_endpoints_verified": {
+    "primary_account": "qa-primary@qq.example.com",
+    "alias_account": "qa-alias@qq.example.com",
+    "smtp_ssl": "smtp.qq.com:465",
+    "smtp_starttls": "smtp.qq.com:587",
+    "imap_ssl": "imap.qq.com:993",
+    "pop3_ssl": "pop.qq.com:995"
+  },
+  "intelligence_provider": {
+    "provider_uri": "provider://llm/deepseek/qa-comms-chat",
+    "protocol": "openai_compatible",
+    "model": "deepseek-chat"
+  },
+  "total_duration_sec": 830.62,
+  "scenarios_passed": 7,
+  "scenarios_total": 7,
+  "scenarios": [
+    {
+      "id": "EM-01",
+      "title": "Base Send & Receive Closed-Loop (SMTP 465 SSL + SMTP 587 STARTTLS + IMAP 993 SSL + Alias Loop)",
+      "status": "PASS",
+      "duration_ms": 132455,
+      "metrics": {
+        "smtp_465_self_uid": "84",
+        "smtp_587_alias_uid": "85",
+        "alias_to_primary_notice_id": "evt_7d97055915ae4157db8c1d4c0208b3ea",
+        "cumulative_stats_after_idle_poll": {
+          "last_checked_at_ms": 1796871864261,
+          "received": 86,
+          "rejected": 21,
+          "routed": 65
+        },
+        "outbound_587_msg_id": "<mail.1796871774471106000@kernuq.local>",
+        "outbound_465_msg_id": "<mail.1796871747454359000@kernuq.local>"
+      }
+    },
+    {
+      "id": "EM-02",
+      "title": "POP3 995 SSL Inbound Polling & Bidirectional IMAP <-> POP3 Zero-Duplicate Deduplication",
+      "status": "PASS",
+      "duration_ms": 42918,
+      "metrics": {
+        "pop3_notice_event_id": "evt_b00a9bb48aec826c36cc9da48631f7ee",
+        "pop3_poll_stats": {
+          "received": 85,
+          "routed": 65,
+          "rejected": 20,
+          "last_checked_at_ms": 1796871906735
+        },
+        "em01_notice_count_after_pop3": 1,
+        "em02_notice_count_after_imap_return": 1
+      }
+    },
+    {
+      "id": "EM-03",
+      "title": "Real-Token Cortex Full Email + External Employee + Virtual Workstation + Formation HITL Launch",
+      "status": "PASS",
+      "duration_ms": 59086,
+      "metrics": {
+        "cortex_completed_tools": 11,
+        "cortex_failed_tools": 0,
+        "external_employee_uri": "human://group_hq/ext_auditor_lin",
+        "virtual_workstation_id": "wks_25423d049de6",
+        "formation_run_id": "frun_dd54b6bb4a10",
+        "approval_event_id": "evt_01a25dea30967b37",
+        "qq_imap_hitl_uid": "89",
+        "sqlite_zero_secret_leak": true
+      }
+    },
+    {
+      "id": "EM-04",
+      "title": "External Employee Real Email HITL Closed-Loop (Anti-Spoof + 2-Step Reconfirm + Daemon Restart + Approve & Reject)",
+      "status": "PASS",
+      "duration_ms": 290822,
+      "metrics": {
+        "spoof_rejected_count": 2,
+        "approved_run_id": "frun_dd54b6bb4a10",
+        "approved_final_asset_id": "ast_frun_dd54b6bb4a10",
+        "reconfirm_email_uid": "92",
+        "rejected_run_id": "frun_899c6ba114c4",
+        "rejected_run_status": "rejected"
+      }
+    },
+    {
+      "id": "EM-05",
+      "title": "Extended Email HITL (KindChoice + KindFormInput) & MCP kernuq_channel / kernuq_formation Guards",
+      "status": "PASS",
+      "duration_ms": 213337,
+      "metrics": {
+        "choice_form_run_id": "frun_8f6afff40060",
+        "choice_event_id": "evt_01a25deebf9b775a",
+        "form_event_id": "evt_01a25df00a187ab2",
+        "observer_send_denied": true,
+        "mcp_operator_mail_uid": "100"
+      }
+    },
+    {
+      "id": "EM-06",
+      "title": "Customer 360 CRM Bidirectional Email Attribution & RFC 8058 One-Click List-Unsubscribe",
+      "status": "PASS",
+      "duration_ms": 80489,
+      "metrics": {
+        "customer_uri": "human://operating_users/cust_qq_464290a2",
+        "crm_outbound_msg_id": "<cust_5e33b25c0d8c.1796872470472@kernuq.local>",
+        "inbound_attributed_to_customer_360": true,
+        "zero_owner_notice_leak": true,
+        "rfc8058_one_click_opt_out": true
+      }
+    },
+    {
+      "id": "EM-07",
+      "title": "Dual-Shell Headless Playwright Visual Verification & Flight Recorder Telemetry Audit",
+      "status": "PASS",
+      "duration_ms": 11074,
+      "metrics": {
+        "page_errors": 0,
+        "screenshots": [
+          "01-classic-settings-channels.png",
+          "02-classic-organization-external-seat.png",
+          "03-classic-virtual-workstation.png",
+          "04-classic-sessions-formation-runs.png",
+          "05-webos-desktop-comms.png"
+        ],
+        "flight_recorder_span_counts": {
+          "cortex_tool": 11,
+          "cortex_turn": 1,
+          "kcf_assembly": 1,
+          "llm_step": 12
+        },
+        "mailbox_status_rows": [
+          [
+            "channel://email/workspace/group_hq",
+            16,
+            10,
+            6,
+            ""
+          ]
+        ]
+      }
+    }
+  ],
+  "flight_recorder_span_counts": {
+    "cortex_tool": 11,
+    "cortex_turn": 1,
+    "kcf_assembly": 1,
+    "llm_step": 12
+  },
+  "cortex_turn_traces": [
+    {
+      "trace_id": "trc_1a25de96797_0e937ddb39e0",
+      "status": "completed",
+      "provider_uri": "provider://llm/deepseek/qa-comms-chat",
+      "tokens_in": 189249,
+      "tokens_out": 3267,
+      "duration_ms": 58536
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-classic-settings-channels.png",
+      "caption": "Classic Shell — 工作区通讯通道与 QQ 邮箱配置状态"
+    },
+    {
+      "file": "02-classic-organization-external-seat.png",
+      "caption": "Classic Shell — 外部法务审核员（qa-alias@qq.example.com）联系席位"
+    },
+    {
+      "file": "03-classic-virtual-workstation.png",
+      "caption": "Classic Shell — 外部员工专属 WASM-Linux 虚拟工位"
+    },
+    {
+      "file": "04-classic-sessions-formation-runs.png",
+      "caption": "Classic Shell — 业务编队 HITL 邮件审批完成与驳回运行记录"
+    },
+    {
+      "file": "05-webos-desktop-comms.png",
+      "caption": "WebOS Desktop Shell — 双壳层通讯与系统设置视窗"
+    }
+  ]
+}

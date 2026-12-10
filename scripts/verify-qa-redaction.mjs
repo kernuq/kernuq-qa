@@ -26,6 +26,7 @@ const genericKeyRegexes = [
   /sk-[0-9A-Za-z]{28,}/,
   /KNQLIC1\.[A-Za-z0-9_-]{16,}/,
   /-----BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY-----/,
+  /\b(?!xxx@|qa\.ext\.)[A-Za-z0-9._%+-]+@(?:qq|163|126|gmail|outlook|hotmail)\.com\b/i,
 ]
 
 const violations = []

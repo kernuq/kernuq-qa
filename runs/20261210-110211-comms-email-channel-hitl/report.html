@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>Kernuq Communication Channel & Email HITL QA Report — 20261210-110211-comms-email-channel-hitl</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0f1115;color:#e5e7eb;padding:28px;max-width:1280px;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #2a2e39;padding:10px;vertical-align:top;text-align:left}
+th{background:#181b22}code,pre{font-family:ui-monospace,Menlo,monospace;color:#f59e0b}</style></head>
+<body>
+<h1>Kernuq 通讯通道基础设施与邮件 HITL 全链路实测报告</h1>
+<p>Run ID: <code>20261210-110211-comms-email-channel-hitl</code> · Duration: <code>830.62s</code> · Passed: <code>7/7</code> · Intelligence: <code>deepseek-chat</code> · Mail: <code>qa-primary@qq.example.com / qa-alias@qq.example.com</code></p>
+<table><thead><tr><th>ID</th><th>Scenario</th><th>Status</th><th>Duration</th><th>Verified Telemetry</th></tr></thead><tbody><tr><td><code>EM-01</code></td><td>Base Send &amp; Receive Closed-Loop (SMTP 465 SSL + SMTP 587 STARTTLS + IMAP 993 SSL + Alias Loop)</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>132455 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;smtp_465_self_uid&quot;: &quot;84&quot;,
+  &quot;smtp_587_alias_uid&quot;: &quot;85&quot;,
+  &quot;alias_to_primary_notice_id&quot;: &quot;evt_7d97055915ae4157db8c1d4c0208b3ea&quot;,
+  &quot;cumulative_stats_after_idle_poll&quot;: {
+    &quot;last_checked_at_ms&quot;: 1796871864261,
+    &quot;received&quot;: 86,
+    &quot;rejected&quot;: 21,
+    &quot;routed&quot;: 65
+  },
+  &quot;outbound_587_msg_id&quot;: &quot;&lt;mail.1796871774471106000@kernuq.local&gt;&quot;,
+  &quot;outbound_465_msg_id&quot;: &quot;&lt;mail.1796871747454359000@kernuq.local&gt;&quot;
+}</pre></td></tr><tr><td><code>EM-02</code></td><td>POP3 995 SSL Inbound Polling &amp; Bidirectional IMAP &lt;-&gt; POP3 Zero-Duplicate Deduplication</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>42918 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;pop3_notice_event_id&quot;: &quot;evt_b00a9bb48aec826c36cc9da48631f7ee&quot;,
+  &quot;pop3_poll_stats&quot;: {
+    &quot;received&quot;: 85,
+    &quot;routed&quot;: 65,
+    &quot;rejected&quot;: 20,
+    &quot;last_checked_at_ms&quot;: 1796871906735
+  },
+  &quot;em01_notice_count_after_pop3&quot;: 1,
+  &quot;em02_notice_count_after_imap_return&quot;: 1
+}</pre></td></tr><tr><td><code>EM-03</code></td><td>Real-Token Cortex Full Email + External Employee + Virtual Workstation + Formation HITL Launch</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>59086 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;cortex_completed_tools&quot;: 11,
+  &quot;cortex_failed_tools&quot;: 0,
+  &quot;external_employee_uri&quot;: &quot;human://group_hq/ext_auditor_lin&quot;,
+  &quot;virtual_workstation_id&quot;: &quot;wks_25423d049de6&quot;,
+  &quot;formation_run_id&quot;: &quot;frun_dd54b6bb4a10&quot;,
+  &quot;approval_event_id&quot;: &quot;evt_01a25dea30967b37&quot;,
+  &quot;qq_imap_hitl_uid&quot;: &quot;89&quot;,
+  &quot;sqlite_zero_secret_leak&quot;: true
+}</pre></td></tr><tr><td><code>EM-04</code></td><td>External Employee Real Email HITL Closed-Loop (Anti-Spoof + 2-Step Reconfirm + Daemon Restart + Approve &amp; Reject)</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>290822 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;spoof_rejected_count&quot;: 2,
+  &quot;approved_run_id&quot;: &quot;frun_dd54b6bb4a10&quot;,
+  &quot;approved_final_asset_id&quot;: &quot;ast_frun_dd54b6bb4a10&quot;,
+  &quot;reconfirm_email_uid&quot;: &quot;92&quot;,
+  &quot;rejected_run_id&quot;: &quot;frun_899c6ba114c4&quot;,
+  &quot;rejected_run_status&quot;: &quot;rejected&quot;
+}</pre></td></tr><tr><td><code>EM-05</code></td><td>Extended Email HITL (KindChoice + KindFormInput) &amp; MCP kernuq_channel / kernuq_formation Guards</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>213337 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;choice_form_run_id&quot;: &quot;frun_8f6afff40060&quot;,
+  &quot;choice_event_id&quot;: &quot;evt_01a25deebf9b775a&quot;,
+  &quot;form_event_id&quot;: &quot;evt_01a25df00a187ab2&quot;,
+  &quot;observer_send_denied&quot;: true,
+  &quot;mcp_operator_mail_uid&quot;: &quot;100&quot;
+}</pre></td></tr><tr><td><code>EM-06</code></td><td>Customer 360 CRM Bidirectional Email Attribution &amp; RFC 8058 One-Click List-Unsubscribe</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>80489 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;customer_uri&quot;: &quot;human://operating_users/cust_qq_464290a2&quot;,
+  &quot;crm_outbound_msg_id&quot;: &quot;&lt;cust_5e33b25c0d8c.1796872470472@kernuq.local&gt;&quot;,
+  &quot;inbound_attributed_to_customer_360&quot;: true,
+  &quot;zero_owner_notice_leak&quot;: true,
+  &quot;rfc8058_one_click_opt_out&quot;: true
+}</pre></td></tr><tr><td><code>EM-07</code></td><td>Dual-Shell Headless Playwright Visual Verification &amp; Flight Recorder Telemetry Audit</td><td style='color:#16a34a;font-weight:700'>PASS</td><td style='text-align:right;font-family:monospace'>11074 ms</td><td><pre style='margin:0;font-size:12px;white-space:pre-wrap'>{
+  &quot;page_errors&quot;: 0,
+  &quot;screenshots&quot;: [
+    &quot;01-classic-settings-channels.png&quot;,
+    &quot;02-classic-organization-external-seat.png&quot;,
+    &quot;03-classic-virtual-workstation.png&quot;,
+    &quot;04-classic-sessions-formation-runs.png&quot;,
+    &quot;05-webos-desktop-comms.png&quot;
+  ],
+  &quot;flight_recorder_span_counts&quot;: {
+    &quot;cortex_tool&quot;: 11,
+    &quot;cortex_turn&quot;: 1,
+    &quot;kcf_assembly&quot;: 1,
+    &quot;llm_step&quot;: 12
+  },
+  &quot;mailbox_status_rows&quot;: [
+    [
+      &quot;channel://email/workspace/group_hq&quot;,
+      16,
+      10,
+      6,
+      &quot;&quot;
+    ]
+  ]
+}</pre></td></tr></tbody></table>
+<h2>Dual-Shell Visual Snapshots</h2>
+<figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Classic Shell — 工作区通讯通道与 QQ 邮箱配置状态</figcaption><img src='screenshots/01-classic-settings-channels.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Classic Shell — 外部法务审核员（qa-alias@qq.example.com）联系席位</figcaption><img src='screenshots/02-classic-organization-external-seat.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Classic Shell — 外部员工专属 WASM-Linux 虚拟工位</figcaption><img src='screenshots/03-classic-virtual-workstation.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>Classic Shell — 业务编队 HITL 邮件审批完成与驳回运行记录</figcaption><img src='screenshots/04-classic-sessions-formation-runs.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure><figure style='margin:12px 0'><figcaption style='font-weight:600;margin-bottom:6px'>WebOS Desktop Shell — 双壳层通讯与系统设置视窗</figcaption><img src='screenshots/05-webos-desktop-comms.png' style='max-width:100%;border:1px solid #333;border-radius:8px'/></figure>
+</body></html>

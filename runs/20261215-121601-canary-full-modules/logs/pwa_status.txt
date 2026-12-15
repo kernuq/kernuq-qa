@@ -1,0 +1,10 @@
+$ kernuq pwa status
+Edition:        oss (multi-app=false, white-label=false)
+Listener/TLS:   http://127.0.0.1:7691 (auto_tls=off, lan_ca_ready=true)
+LAN Root CA:    Kernuq Internal Root CA (sha256=3aca3a22da3242701ce09ac96dad976b730c5a46209c2eaa905c9573dd318d61)
+PWA Surfaces:
+  - console          scope=/                name="Kernuq"
+  - portal           scope=/                name="Kernuq"
+  - site             scope=/                name="Kernuq"
+  - guest-desktop    scope=/                name="Kernuq"
+[exit=0]

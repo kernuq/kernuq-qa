@@ -1,0 +1,29 @@
+$ kernuq terminal --help
+kernuq terminal
+───────────────────────
+Workspace owners can prepare local or SSH tabs, manage their sessions and request AI command drafts. Only a signed-in human can connect, enter commands or read output. See kernuq manual terminal.
+
+Usage:
+  kernuq terminal <action> [flags]
+
+Subcommands:
+  list           List your terminal sessions and check local and SSH availability.
+  prepare        Prepare a tab for 90 seconds. For SSH supply both --host and --user. Connect from the console to start the session.
+  resize         Resize a terminal using its ID, columns and rows.
+  close          Close your pending or active terminal. This disconnects the session.
+  suggest        Preview a command request. Submit the identical request with --confirmation only after reviewing the destination and prompt.
+  result         Read an AI command draft using its original capability and task ID.
+  cancel         Cancel your command generation task.
+
+  Tip: run 'kernuq terminal [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq terminal list
+  kernuq terminal prepare --kind local
+[exit=0]

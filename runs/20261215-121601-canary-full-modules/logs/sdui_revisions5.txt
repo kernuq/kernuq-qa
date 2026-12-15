@@ -1,0 +1,34 @@
+$ kernuq sdui revisions ui://builtin/dashboard
+{
+  "revisions": [
+    {
+      "author_uri": "human://group_hq/usr_founder",
+      "change_reason": "Rollback ui://builtin/dashboard to rev 1",
+      "created_at_ms": 1797307949666,
+      "rev": 3,
+      "sha256_hash": "716223306acf663d8ef148983f0bfcb0ed474eb8fcfb5bd4a347ad83df44a38a",
+      "target_key": "ui://builtin/dashboard",
+      "target_kind": "view"
+    },
+    {
+      "author_uri": "human://group_hq/usr_founder",
+      "change_reason": "Surgical merge_props on #HostMetrics_CPUStat",
+      "created_at_ms": 1797307949516,
+      "rev": 2,
+      "sha256_hash": "474325457cd0afa4f095efd7421e0e81c874d477c94ce8ac87362438687e2772",
+      "target_key": "ui://builtin/dashboard",
+      "target_kind": "view"
+    },
+    {
+      "author_uri": "human://group_hq/usr_founder",
+      "change_reason": "Stagecraft merge_props #HostMetrics_CPUStat",
+      "created_at_ms": 1797307944503,
+      "rev": 1,
+      "sha256_hash": "716223306acf663d8ef148983f0bfcb0ed474eb8fcfb5bd4a347ad83df44a38a",
+      "target_key": "ui://builtin/dashboard",
+      "target_kind": "view"
+    }
+  ],
+  "target": "ui://builtin/dashboard"
+}
+[exit=0]

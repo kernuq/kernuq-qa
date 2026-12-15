@@ -1,0 +1,4 @@
+$ ../kq.sh git add .
+staged a.txt
+staged b.txt
+[exit=0]

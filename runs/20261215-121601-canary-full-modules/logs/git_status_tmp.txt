@@ -1,0 +1,3 @@
+$ kernuq git -C /workspace/kernuq/qa/_work status
+{"error":{"code":"ERR_NOT_FOUND","message":"[ERR_NOT_FOUND] not a git repository (or any parent): /workspace/kernuq/qa/_work"}}
+[exit=1]

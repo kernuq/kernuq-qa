@@ -1,0 +1,1 @@
+Stopped Kernuq instance: PID=177455  node=knq-qa-iso  listen=http://127.0.0.1:7691

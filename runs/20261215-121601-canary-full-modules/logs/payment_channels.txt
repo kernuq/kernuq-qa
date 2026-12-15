@@ -1,0 +1,4 @@
+$ kernuq payment channels
+Built-in Drivers (5): alipay, hmac_checkout, paypal, stripe, wechat_pay_v3
+No payment channels configured yet (use kernuq payment configure).
+[exit=0]

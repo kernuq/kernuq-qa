@@ -1,0 +1,3 @@
+$ kernuq formation runs
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] Formation URI is required"}}
+[exit=1]

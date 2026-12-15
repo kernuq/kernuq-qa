@@ -1,0 +1,11 @@
+$ kernuq foundry overview
+{
+  "benchmarks": [],
+  "campaigns": [],
+  "datasets": [],
+  "jobs": [],
+  "models": [],
+  "relay_trace_count": 0,
+  "tensor_endpoints": []
+}
+[exit=0]

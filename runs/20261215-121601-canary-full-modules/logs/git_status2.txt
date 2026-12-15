@@ -1,0 +1,5 @@
+$ ../kq.sh git status
+On branch main
+ M a.txt
+ ? b.txt
+[exit=0]

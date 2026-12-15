@@ -1,0 +1,6 @@
+$ kernuq relay status
+Kernuq Peer Borrow Relay Status
+  Self-Hosted Relay : (not configured)
+  Quick Tunnel      : auto (cloudflared=false)
+  Official Free Tier: enabled=true (https://kernuq.com, 25 MiB/session)
+[exit=0]

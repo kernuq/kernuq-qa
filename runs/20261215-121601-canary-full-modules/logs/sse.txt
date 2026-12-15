@@ -1,0 +1,6 @@
+event: connected
+data: {"ok":true}
+
+event: kernel.metrics.tick
+data: {"host_usage":{"cpu_usage_pct":22.72,"cpu_window_ms":1999,"load_avg_1m_5m_15m":[2.11,3.63,3.58],"memory":{"total_mib":16002,"used_mib":4129,"available_mib":11873,"used_pct":25.8},"data_volume":{"total_mib":127931,"used_mib":2491,"available_mib":118869,"used_pct":1.95}},"sampled_at_unix_ms":1797307970757,"uptime_ms":612069,"process_rss_bytes":327905280,"process_rss_mb":327.90528,"go_heap_alloc_bytes":136608472,"go_sys_bytes":507255176,"process_cpu_pct":0.17380535716883344,"goroutine_count":33,"active_in_process_agents":0,"active_subprocess_agents":0,"hibernated_agents":0,"registered_harnesses":4,"token_in_total":0,"token_out_total":0,"bus_backlog_depth":0,"unrouted_dropped_count":0}
+

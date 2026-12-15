@@ -1,0 +1,9 @@
+{
+  "dry_run": true,
+  "method": "formation.run",
+  "params": {
+    "prompt": "QA run",
+    "uri": "org://formation/ancient-mystery-drama",
+    "wait_seconds": 15
+  }
+}

@@ -1,0 +1,4 @@
+$ kernuq git status
+On branch main
+A  a.txt
+[exit=0]

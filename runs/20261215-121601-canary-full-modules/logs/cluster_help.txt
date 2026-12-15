@@ -1,0 +1,20 @@
+$ kernuq cluster --help
+kernuq cluster
+──────────────────────
+Inspect cluster worker nodes attached to the operations gateway, remotely deploy workers via vault://infra/ssh/* credentials, and dynamically adjust weights or drain traffic.
+
+Usage:
+  kernuq cluster <nodes|deploy|control> [flags]
+
+Subcommands:
+  nodes          List health and load metrics for all registered nodes in the operations cluster
+  deploy         Push and start the worker binary on remote servers over SSH/SFTP
+  control        Run activate | drain | weight | remove on a specific cluster node
+
+  Tip: run 'kernuq cluster [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq cluster nodes
+  kernuq cluster deploy --gateway https://hub.example.com --ssh vault://infra/ssh/prod-01 --dry-run
+  kernuq cluster control --node knq-worker-01 --action drain
+[exit=0]

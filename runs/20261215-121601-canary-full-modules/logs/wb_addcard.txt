@@ -1,0 +1,3 @@
+$ kernuq whiteboard add-card --id wb_64afa096a7cb --rev 1 --markdown ## Goals --card-title Goals --color teal
+{"card_count":1,"created_at_ms":1797307422957,"id":"wb_64afa096a7cb","rev":2,"title":"QA Board","updated_at_ms":1797307436131}
+[exit=0]

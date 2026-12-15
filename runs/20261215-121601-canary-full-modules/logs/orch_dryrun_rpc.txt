@@ -1,0 +1,67 @@
+# HTTP 200 18ms
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "orchestration_uri": "res://orchestration/builtin-work-default",
+  "output_text": "[Kernuq Lifeline Grid] Instance is online and healthy. To unlock full live reasoning: (1) start local Ollama on 127.0.0.1:11434, (2) configure a free-tier key (NVIDIA_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY / GROQ_API_KEY), or (3) connect to kernuq.com Credits.",
+  "tokens_in": 64,
+  "tokens_out": 96,
+  "steps": [
+   {
+    "node_id": "n_ingress",
+    "node_kind": "ingress",
+    "title": "智能导管入站",
+    "edge_kind": "primary",
+    "status": "completed",
+    "duration_ms": 0,
+    "summary": "received prompt (25 chars, 0 attachment(s))"
+   },
+   {
+    "node_id": "n_mm",
+    "node_kind": "multimodal_router",
+    "title": "多模态预处理器",
+    "edge_kind": "primary",
+    "status": "completed",
+    "duration_ms": 0,
+    "summary": "text-only input (multimodal bypass)"
+   },
+   {
+    "node_id": "n_router",
+    "node_kind": "intent_router",
+    "title": "意图分流与记忆编织",
+    "edge_kind": "primary",
+    "status": "completed",
+    "duration_ms": 0,
+    "summary": "routed intent -> chat"
+   },
+   {
+    "node_id": "n_work_agent",
+    "node_kind": "harness_agent",
+    "title": "工作台智能体转子",
+    "edge_kind": "primary",
+    "status": "completed",
+    "duration_ms": 1,
+    "summary": "executed via provider://llm/kernuq/lifeline"
+   },
+   {
+    "node_id": "n_coding_agent",
+    "node_kind": "harness_agent",
+    "title": "软件工程编程转子",
+    "edge_kind": "primary",
+    "status": "completed",
+    "duration_ms": 0,
+    "summary": "executed via provider://llm/kernuq/lifeline"
+   },
+   {
+    "node_id": "n_egress",
+    "node_kind": "egress",
+    "title": "门户流式响应与交付物",
+    "edge_kind": "primary",
+    "status": "completed",
+    "duration_ms": 0,
+    "summary": "delivered final output"
+   }
+  ]
+ }
+}

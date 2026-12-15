@@ -1,0 +1,1 @@
+{"asset_id":"dd259dd4-0cab-4796-b87e-777d24689302","bytes":26,"ok":true,"vfs_uri":"vfs://local/uploads/dd259dd4-0cab-4796-b87e-777d24689302/qa-note.txt"}

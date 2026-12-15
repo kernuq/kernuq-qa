@@ -1,0 +1,3 @@
+$ kernuq plan list
+No commercial plans configured.
+[exit=0]

@@ -1,0 +1,17 @@
+$ kernuq listen status
+Kernuq Instance Network Listener Status (node=knq-qa-iso, mode=enterprise/enterprise)
+  Process PID:    177455
+  TLS policy auto · active mode off
+  Active Listen:  http://127.0.0.1:7691  [Local Loopback Only (127.0.0.1 / reverse-proxy)]
+  Config Source:  cli_flag (explicit_cli_bind)
+  Policy Summary: 由命令行 --bind 参数指定仅监听本机回环（127.0.0.1:7691），外部电脑需通过反向代理访问或切换为 0.0.0.0。
+  Local Access:   Console http://127.0.0.1:7691/  |  Portal http://127.0.0.1:7691/portal.html
+  External Host IPs (2):
+    - 172.17.0.1         (LAN IP/docker0, direct access disabled in loopback mode)
+      Console: http://172.17.0.1:7691/
+      Portal:  http://172.17.0.1:7691/portal.html
+    - 172.30.0.2         (LAN IP/enp0s3, direct access disabled in loopback mode)
+      Console: http://172.30.0.2:7691/
+      Portal:  http://172.30.0.2:7691/portal.html
+  Quick Switch:   kernuq listen set --public  |  kernuq listen set --loopback  |  kernuq listen set --auto
+[exit=0]

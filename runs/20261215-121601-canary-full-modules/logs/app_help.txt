@@ -1,0 +1,47 @@
+$ kernuq app --help
+kernuq app
+──────────────────
+Manage applications, approvals, personal shortcuts and AI capability bindings. Pass RPC parameters as an object with --params or --file. For the JSON contracts run kernuq manual apps.
+
+Usage:
+  kernuq app <action> [--params <json> | --file <path|->] [flags] [app-id]
+
+Subcommands:
+  list           List visible applications, draft states, revision numbers and personal shortcuts.
+  prepare        Suggest an application ID, available runtimes, approved capabilities and importable files.
+  build          Create a draft from a build brief. Embedded scripts are the default. The whiteboard template needs no model.
+  artifact.export Freeze selected files or authorized assets and receive a temporary artifact_ref.
+  save           Import files, assets or an artifact_ref into a draft, or register an external app.
+  delivery.get   Look up the outcome of an earlier build or import using its request_id.
+  review.request Request an owner review of this exact application revision.
+  review.get     Read the review status. Include a file path to inspect its source without execution.
+  bind           As the owner, change capability bindings for an exact instance and revision. The new revision needs approval before it can run.
+  approve        Enable a reviewed revision as the workspace owner. A process runs with host privileges.
+  disable        Disable this revision and stop its managed process.
+  menu.save      Change personal shortcuts with expected_menu_rev. Use ids for ordering or an action with id and instance_ref.
+  delete         Delete an application and its private snapshots and documents.
+  ai_capability.list Discover reusable AI capabilities and available provider choices within your scope.
+  ai_capability.get Inspect an AI capability by URI and its visible dependencies.
+  ai_capability.save Create or update a capability policy using a spec object containing its operation, providers and limits.
+  ai_capability.delete Delete an unused AI capability by URI and revision.
+  status         List runtime status and listen ports of all registered managed applications
+  restart        Restart a specific application by ID: kernuq app restart [flags] [app-id]
+  start-all      Start all enabled and approved managed applications
+
+  Tip: run 'kernuq app [subcommand] --help' for subcommand flags.
+
+Flags:
+  --endpoint <rpc-url>  RPC endpoint of the target running instance (works with KERNUQ_API_TOKEN) [default: http://127.0.0.1:7680/rpc]
+  --socket <sock>       Local Unix socket path of the target running instance
+  --params <json>       RPC parameters as one JSON object. Do not combine with --file. [default: {}]
+  --file <path|->       Read a JSON parameters object from a file or use - for standard input.
+  --rev <revision>      Use the exact revision shown in the review. May also be set as rev in the JSON object.
+  --confirm             Confirm this action after checking the intended target. The daemon still checks permissions. [default: false]
+
+Examples:
+  kernuq app prepare
+  kernuq app build --file brief.json
+  kernuq app review.get --rev 1 ideas
+  kernuq app status
+  kernuq app restart crm-dashboard
+[exit=0]

@@ -1,0 +1,6 @@
+$ kernuq telemetry status
+Help Improve Kernuq telemetry: enabled (source=canary_default, channel=canary)
+  anon_id      : knq_anon_<redacted>
+  endpoint     : https://canary.kernuq.com/api/v1/telemetry/ingest
+  local_outbox : /workspace/kernuq/qa/_iso/home/.kernuq/logs/telemetry-outbox.jsonl (0 recorded batches)
+[exit=0]

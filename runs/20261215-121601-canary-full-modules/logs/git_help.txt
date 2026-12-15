@@ -1,0 +1,52 @@
+$ kernuq git --help
+kernuq git
+──────────────────
+Zero-dependency pure-Go Git microkernel engine (gitkern) built into all editions:
+  1) 100% byte-compatible with native .git/ in host directories (interoperates concurrently with native git CLI and IDEs without external git installed);
+  2) Native version control directly over vfs://local/*, vfs://asset/*, vfs://oss/* (S3/R2/COS Pack+CAS), and vfs://client/* via -C vfs://...;
+  3) Supports native Linked Worktrees plus sub-millisecond Zero-Checkout vfs://worktree/[id] COW isolation overlays with Scion Step-WAL time-travel rewind.
+
+Usage:
+  kernuq git [-C <dir|vfs://...>] <subcommand> [flags]
+
+Subcommands:
+  init           Initialize a Git repository in a host directory or any vfs:// resource directory
+  clone          Clone a remote repository over Smart-HTTP(S) or SSH into a host or vfs:// directory (supports --vault)
+  status         Show branch, HEAD OID, and staged or working-tree change status
+  diff           Compute Myers unified diffs with rename detection and Antique semantic risk grading
+  add            Stage files into the index (with built-in .gitignore matching and .env/.priv/KNQLIC1.* secret-leak guards)
+  commit         Record an atomic Git commit (supports -m / -a / --amend)
+  log            Show topological commit history
+  blame          Trace line-by-line commit authorship
+  branch         List, create, or delete branches (-a / -d / -D)
+  checkout       Switch branches or create and check out a new branch (-b)
+  merge          Perform a pure-Go ort-lite three-way merge (--no-ff / --ff-only / --squash / --check)
+  apply          Apply or preflight unified patches (--check / --3way / --cached)
+  fetch          Fetch remote packfiles and branch references
+  pull           Fetch and three-way merge a remote branch
+  push           Push branches to remote (protected branches and high-risk semantic changes trigger KIEP approval gates)
+  pr             Push a feature branch and open a Pull Request via GitHub/GitLab API in one step
+  auth           Manage dual-track Git credentials (device login | token | ssh-keygen | list | delete)
+  worktree       Manage isolated worktrees for parallel Agents (list|add|remove|merge-back|wal|rewind|prune)
+  repo           Manage registered vfs:// Git repository metadata (list|get|save|delete)
+
+  Tip: run 'kernuq git [subcommand] --help' for subcommand flags.
+
+Flags:
+  -C <path|vfs://...>     Target host directory or vfs:// resource URI (e.g. vfs://oss/code/app) [default: .]
+  --vault <vault://...>   Authenticate HTTPS tokens or SSH private keys using blind Vault credentials
+  --approval-event <id>   Founder KIEP approval event ID authorizing a protected-branch or high-risk push
+  --target <pid|node-id>  Target local daemon instance when accessing vfs:// repositories [default: (auto-matched)]
+  --endpoint <rpc-url>    Explicit daemon JSON-RPC URL
+  --socket <sock>         Explicit daemon Unix Domain Socket
+  --json                  Output structured JSON result [default: false]
+
+Examples:
+  kernuq git -C ./my-app init
+  kernuq git -C ./my-app add . && kernuq git -C ./my-app commit -m 'Initial commit'
+  kernuq git -C vfs://oss/prod-bucket/repo init
+  kernuq git clone https://github.com/org/repo.git vfs://oss/prod-bucket/repo --vault vault://secret/github_pat
+  kernuq git -C ./my-app worktree add -b feat/agent-a ../wt-agent-a
+  kernuq git -C vfs://oss/prod-bucket/repo worktree add --mode vfs_cow_overlay -b feat/fast wt_fast01
+  kernuq git worktree rewind wt_fast01 2
+[exit=0]

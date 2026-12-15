@@ -1,0 +1,22 @@
+$ kernuq plan save --help
+kernuq plan save
+────────────────────────
+Create or update a res://plan/[id] commercial plan
+
+Usage:
+  kernuq plan save [--file <plan.json>] [--id <id> --title <title>] [--dry-run] [--json]
+
+Flags:
+  --file <path>       JSON specification file conforming to specs/plan.schema.json
+  --id <id>           Plan slug ID
+  --title <title>     Plan display title
+  --kind <kind>       Plan kind: free_starter|subscription|credit_pack|payg_tier [default: subscription]
+  --price-minor <n>   Price in minor currency units [default: 0]
+  --currency <code>   3-letter ISO currency code (e.g. CNY, USD) [default: CNY]
+  --quota-uris <csv>  Associated res://quota/[id] URI list
+  --dry-run           Preview payload without saving the plan [default: false]
+  --json              Output JSON [default: false]
+
+Examples:
+  kernuq plan save --id starter --title "Free Starter" --kind free_starter --dry-run
+[exit=0]

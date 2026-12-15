@@ -1,0 +1,29 @@
+$ kernuq locale --help
+kernuq locale
+─────────────────────
+Workspace owners can adjust translation limits, generate and resume language packs, check progress and publish revisions.
+
+Usage:
+  kernuq locale <limits|set|reset|generate|progress> [flags]
+
+Subcommands:
+  limits         Show the running instance’s language pack limits.
+  set            Change only the limits specified by flags. Use locale reset to restore defaults.
+  reset          Restore all language pack limits to their built-in defaults.
+  generate       Generate or resume a language pack. Repeat the same command while pending is true. The completed pack is published automatically.
+  progress       Show translation progress for a language tag.
+
+  Tip: run 'kernuq locale [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --dry-run            Preview RPC request payload without calling the daemon [default: false]
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq locale limits --json
+  kernuq locale generate --tag es --name Español --max-batches 1
+  kernuq manual locales
+[exit=0]

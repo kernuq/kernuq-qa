@@ -1,0 +1,29 @@
+$ kernuq power --help
+kernuq power
+────────────────────
+Inspect zero-config Lifeline Grid readiness (local Ollama, free-tier API env vars, and trial gateway), and issue, inspect, or revoke cross-node token lending grants.
+
+Usage:
+  kernuq power <status|probe|config|presets|lend|preview|borrow|list|unborrow|bills|revoke> [flags]
+
+Subcommands:
+  status         Probe available local Lifeline Grid power tiers
+  probe          Probe live readiness across all 4 Lifeline power tiers
+  config         Update Lifeline privacy lock, failover, and economy routing policies
+  presets        List supported official free-tier and low-barrier LLM environment variable presets
+  lend           Mint a quota-capped knq-power://v1/... peer power voucher
+  preview        Inspect a knq-power://v1/... voucher without claiming it
+  borrow         Claim a knq-power://v1/... voucher and seal its token in Vault
+  list           List inbound borrowed channels and outbound lending grants
+  unborrow       Disconnect and remove a borrowed peer power channel
+  bills          Query cross-node compute lending statements and cumulative token consumption
+  revoke         Immediately revoke an issued compute lending grant_id
+
+  Tip: run 'kernuq power [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq power status
+  kernuq power lend --label "Colleague Onboarding" --quota 1000000 --days 7
+  kernuq power borrow knq-power://v1/...
+  kernuq power list --json
+[exit=0]

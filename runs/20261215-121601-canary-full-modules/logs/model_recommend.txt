@@ -1,0 +1,9 @@
+$ kernuq model recommend --task ocr
+Host Compute Tier: cpu_standard (linux/amd64, 15.6 GiB RAM, 0.0 GiB Effective VRAM, 116.1 GiB Free Disk)
+Advisory: CPU-only host with sufficient RAM for lightweight ONNX OCR (PP-OCRv6), ASR (SenseVoiceSmall), TTS (Kokoro-82M), and native binary parsers; bind cloud providers for heavy video or avatar generation.
+
+  - [ocr                ] pp-ocrv6-mobile            params=12M    disk=   31MB fit=optimal             (not-installed)
+  - [ocr                ] glm-ocr-1.3b               params=0.9B   disk= 1369MB fit=runnable            (not-installed)
+  - [ocr                ] ovis-ocr2-0.85b            params=0.85B  disk= 1649MB fit=runnable            (not-installed)
+  - [ocr                ] paddleocr-vl-1.6           params=0.9B   disk= 1842MB fit=runnable            (not-installed)
+[exit=0]

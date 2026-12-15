@@ -1,0 +1,6 @@
+$ kernuq things delete things://http/qa/dev-01
+{
+  "deleted": true,
+  "thing_uri": "things://http/qa/dev-01"
+}
+[exit=0]

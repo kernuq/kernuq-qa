@@ -1,0 +1,19 @@
+$ kernuq locale progress --help
+kernuq locale progress
+──────────────────────────────
+Show translation progress for a language tag.
+
+Usage:
+  kernuq locale progress --tag TAG [flags]
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --dry-run            Preview RPC request payload without calling the daemon [default: false]
+  --json               Output full results as structured JSON [default: false]
+  --tag <tag>          Required canonical language tag, such as es
+
+Examples:
+  kernuq locale progress --tag es --json
+[exit=0]

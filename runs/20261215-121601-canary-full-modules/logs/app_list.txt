@@ -1,0 +1,11 @@
+$ kernuq app list
+{
+  "available": [],
+  "can_create": true,
+  "can_manage": true,
+  "enterprise": [],
+  "menu_rev": 0,
+  "order": [],
+  "personal": []
+}
+[exit=0]

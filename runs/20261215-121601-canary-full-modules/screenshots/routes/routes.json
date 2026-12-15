@@ -1,0 +1,252 @@
+[
+ {
+  "route": "dashboard",
+  "hash": "#/dashboard",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 1728,
+  "text": "Overview App Window Full AI Lab RSS 301.81MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:07 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:07 Tuesday, December 15 KERNEL VITALS 0% CPU 302M RSS 40 Routines Up 5m 12s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent units",
+  "file": "shots/routes/01-dashboard.png"
+ },
+ {
+  "route": "analytics",
+  "hash": "#/analytics",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 2044,
+  "text": "Power & Usage App Window Full AI Lab RSS 301.85MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:07 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:07 Tuesday, December 15 KERNEL VITALS 0% CPU 302M RSS 40 Routines Up 5m 18s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent ",
+  "file": "shots/routes/02-analytics.png"
+ },
+ {
+  "route": "assets",
+  "hash": "#/assets",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 2564,
+  "text": "Assets App Window Full AI Lab RSS 302.01MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 302M RSS 40 Routines Up 5m 22s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent units a",
+  "file": "shots/routes/03-assets.png"
+ },
+ {
+  "route": "organization",
+  "hash": "#/organization",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 3450,
+  "text": "Organization and directory App Window Full AI Lab RSS 302.22MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 302M RSS 40 Routines Up 5m 28s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3",
+  "file": "shots/routes/04-organization.png"
+ },
+ {
+  "route": "settings",
+  "hash": "#/settings",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 14838,
+  "text": "Settings App Window Full AI Lab RSS 302.77MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 303M RSS 40 Routines Up 5m 34s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent units",
+  "file": "shots/routes/05-settings.png"
+ },
+ {
+  "route": "sessions",
+  "hash": "#/sessions",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 15631,
+  "text": "Business Lines App Window Full AI Lab RSS 309.57MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 310M RSS 40 Routines Up 5m 40s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent",
+  "file": "shots/routes/06-sessions.png"
+ },
+ {
+  "route": "agents",
+  "hash": "#/agents",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 17308,
+  "text": "Runtime Task Manager App Window Full AI Lab RSS 317.53MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 318M RSS 40 Routines Up 5m 46s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intel",
+  "file": "shots/routes/07-agents.png"
+ },
+ {
+  "route": "apps",
+  "hash": "#/apps",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 17605,
+  "text": "Apps App Window Full AI Lab RSS 318.48MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 318M RSS 40 Routines Up 5m 52s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent units and",
+  "file": "shots/routes/08-apps.png"
+ },
+ {
+  "route": "terminal",
+  "hash": "#/terminal",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 17761,
+  "text": "Terminal App Window Full AI Lab RSS 319MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 319M RSS 40 Routines Up 5m 58s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent units an",
+  "file": "shots/routes/09-terminal.png"
+ },
+ {
+  "route": "whiteboard",
+  "hash": "#/whiteboard",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 17961,
+  "text": "Whiteboard App Window Full AI Lab RSS 319.12MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 319M RSS 40 Routines Up 6m 04s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent uni",
+  "file": "shots/routes/10-whiteboard.png"
+ },
+ {
+  "route": "orchestrations",
+  "hash": "#/orchestrations",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 19692,
+  "text": "Orchestrations App Window Full AI Lab RSS 319.8MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 320M RSS 40 Routines Up 6m 08s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent ",
+  "file": "shots/routes/11-orchestrations.png"
+ },
+ {
+  "route": "capabilities",
+  "hash": "#/capabilities",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 27253,
+  "text": "Capabilities App Window Full AI Lab RSS 326.92MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 327M RSS 40 Routines Up 6m 14s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent u",
+  "file": "shots/routes/12-capabilities.png"
+ },
+ {
+  "route": "studio",
+  "hash": "#/studio",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 41999,
+  "text": "Builder Studio App Window Full AI Lab RSS 327.25MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:08 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:08 Tuesday, December 15 KERNEL VITALS 0% CPU 327M RSS 40 Routines Up 6m 20s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent",
+  "file": "shots/routes/13-studio.png"
+ },
+ {
+  "route": "operations",
+  "hash": "#/operations",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 43363,
+  "text": "Operations & Visitors App Window Full AI Lab RSS 327.27MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 327M RSS 40 Routines Up 6m 26s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 inte",
+  "file": "shots/routes/14-operations.png"
+ },
+ {
+  "route": "foundry",
+  "hash": "#/foundry",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 44240,
+  "text": "AI Foundry App Window Full AI Lab RSS 337.35MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 337M RSS 40 Routines Up 6m 32s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent uni",
+  "file": "shots/routes/15-foundry.png"
+ },
+ {
+  "route": "wasm",
+  "hash": "#/wasm",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 45020,
+  "text": "WASM Containers App Window Full AI Lab RSS 337.38MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 337M RSS 40 Routines Up 6m 38s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligen",
+  "file": "shots/routes/16-wasm.png"
+ },
+ {
+  "route": "cortex-debugger",
+  "hash": "#/cortex-debugger",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 45359,
+  "text": "Flight Debugger App Window Full AI Lab RSS 337.67MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 35 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 338M RSS 35 Routines Up 6m 44s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligen",
+  "file": "shots/routes/17-cortex-debugger.png"
+ },
+ {
+  "route": "sdui-studio",
+  "hash": "#/sdui-studio",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 60123,
+  "text": "Component Studio App Window Full AI Lab RSS 346.89MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 39 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 347M RSS 39 Routines Up 6m 50s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intellige",
+  "file": "shots/routes/18-sdui-studio.png"
+ },
+ {
+  "route": "customers",
+  "hash": "#/customers",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 60845,
+  "text": "Customers App Window Full AI Lab RSS 346.98MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 347M RSS 40 Routines Up 6m 56s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent unit",
+  "file": "shots/routes/19-customers.png"
+ },
+ {
+  "route": "offers",
+  "hash": "#/offers",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 61725,
+  "text": "Commerce & Media Shelf App Window Full AI Lab RSS 347.56MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 348M RSS 40 Routines Up 7m 02s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 int",
+  "file": "shots/routes/20-offers.png"
+ },
+ {
+  "route": "domains",
+  "hash": "#/domains",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 62412,
+  "text": "Domains App Window Full AI Lab RSS 360.38MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 360M RSS 40 Routines Up 7m 08s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent units ",
+  "file": "shots/routes/21-domains.png"
+ },
+ {
+  "route": "probe",
+  "hash": "#/probe",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 128769,
+  "text": "Instance Probe App Window Full AI Lab RSS 363.97MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 364M RSS 40 Routines Up 7m 14s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligent",
+  "file": "shots/routes/22-probe.png"
+ },
+ {
+  "route": "schedules",
+  "hash": "#/schedules",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 129098,
+  "text": "Scheduled tasks App Window Full AI Lab RSS 364.11MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:09 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:09 Tuesday, December 15 KERNEL VITALS 0% CPU 364M RSS 40 Routines Up 7m 20s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligen",
+  "file": "shots/routes/23-schedules.png"
+ },
+ {
+  "route": "scripts",
+  "hash": "#/scripts",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 129517,
+  "text": "Scripts & Ports App Window Full AI Lab RSS 364.29MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:10 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:10 Tuesday, December 15 KERNEL VITALS 0% CPU 364M RSS 40 Routines Up 7m 26s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has 3 intelligen",
+  "file": "shots/routes/24-scripts.png"
+ },
+ {
+  "route": "conduits",
+  "hash": "#/conduits",
+  "title": "Kernuq Console",
+  "errors": [],
+  "netfail": [],
+  "textlen": 130941,
+  "text": "Conduits & Token Governance App Window Full AI Lab RSS 363.57MB E CANARY Ready · Switch to 1.0.0-canary.20261215.18.gadc5e98 Tue, Dec 15 12:10 Blue 0% 40 G · 0 P Gold 0 tok/min CLOCK 12:10 Tuesday, December 15 KERNEL VITALS 0% CPU 364M RSS 40 Routines Up 7m 30s TOKEN FLOW 0 tok/min Power & Usage 0 tok in the last hour TO-DO All caught up Overview ui://builtin/dashboard Overview This workspace has ",
+  "file": "shots/routes/25-conduits.png"
+ }
+]

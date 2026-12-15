@@ -1,0 +1,3 @@
+$ ../kq.sh git checkout main
+Switched to main (9b6906be)
+[exit=0]

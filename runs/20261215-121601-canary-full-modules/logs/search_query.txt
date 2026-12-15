@@ -1,0 +1,28 @@
+$ kernuq search golang wazero --limit 5
+HyperSearch "golang wazero" — 5 result(s) in 625ms (engines=[wikipedia wikidata stackexchange hackernews duckduckgo_lite bing_rss mojeek])
+  [1] Show HN: WebAssembly System Interface (WASI) with Sockets for Go (score=0.515, via=[hackernews])
+      https://github.com/stealthrocket/wasi-go
+  [2] GitHub - golang/go: The Go programming language · GitHub (score=0.391, via=[bing_rss])
+      https://github.com/golang/go
+  [3] Introduction to Go Language - GeeksforGeeks (score=0.301, via=[bing_rss])
+      https://geeksforgeeks.org/go-language/go-programming-language-introduction
+  [4] Go (programming language) - Wikipedia (score=0.296, via=[bing_rss])
+      https://en.wikipedia.org/wiki/Go_%28programming_language%29
+  [5] Go Tutorial - GeeksforGeeks (score=0.289, via=[bing_rss])
+      https://geeksforgeeks.org/go-language/go
+
+[1] **Show HN: WebAssembly System Interface (WASI) with Sockets for Go** (https://github.com/stealthrocket/wasi-go)
+Hacker News (9 points, 0 comments) — Go v1.21, scheduled for release in August 2023, adds experimental support for the WebAssembly System Interface (WASI). It'll be possible to natively compile server-side WebAssembly applications with Go, making Go a first-class citizen along with C/C++, Rust and Zig. GOOS=wasip1 GOARCH=wasm go build ... WASI is still in preview and is missing some key features, e.g. the ability to create sockets. Some WebAssembly runtimes have taken the initiative to extend the WASI preview, enabling a wider range of applications to run as WebAssembly modules. Today, we're open sourcing our WASI library and sockets extension for the Wazero WebAssembly runtime ( https://wazero.io ). https://github.com/stealthrocket/wasi-go The WASI library includes a wasirun command that can be used to run server-side WebAssembly applications compiled with Go: ~ $ cat << EOF > hello.go package main import "fmt" func main() { fmt.Println("Hello, World!") } EOF ~ $ GOOS=wasip1 GOARCH=wasm gotip build -o hello.wasm hello.go ~ $ wasirun hello.wasm Hello, World! Non-blocking I/O and basic networking is also supported when compiling apps from Go, e.g. see https://gist.github.com/chriso/6c71e968ef1002981a6ff46ceaa39... . Until Go v1.21 is released in August, you can use gotip ( https://pkg.go.dev/golang.org/dl/gotip ) to try GOOS=wasip1 features. The provided sockets extension is compatible with the WasmEdge ( https://wasmedge.org ) runtime, allowing wasirun to run more complicated server-side applications compiled from C/C++/Rust/Zig for WasmEdge. We have many exciting use cases for WebAssembly and WASI planned and can't wait to share them with you.
+
+[2] **GitHub - golang/go: The Go programming language · GitHub** (https://github.com/golang/go)
+The Go programming language. Contribute to golang/go development by creating an account on GitHub.
+
+[3] **Introduction to Go Language - GeeksforGeeks** (https://geeksforgeeks.org/go-language/go-programming-language-introduction)
+Go, also known as Golang, is an open-source, statically typed programming language developed at Google and first released in 2009. It is designed for building efficient, reliable, and scalable applications. Go compiles source code into executable programs and supports multiple operating systems. It provides built-in concurrency support through goroutines and channels. Features of Go Go ...
+
+[4] **Go (programming language) - Wikipedia** (https://en.wikipedia.org/wiki/Go_%28programming_language%29)
+Go (often referred to as Golang) [15]: 2 is a high-level, general-purpose programming language that is statically typed and compiled. Originally designed in 2007 by Robert Griesemer, Rob Pike, and Ken Thompson, Go was publicly announced in November 2009, [16][4] and is developed by Google [5] and community contributors. Go has a simple syntax similar to C++, [17] as well as garbage collection ...
+
+[5] **Go Tutorial - GeeksforGeeks** (https://geeksforgeeks.org/go-language/go)
+Go (or Golang) is a modern programming language developed by Google, designed for building fast and reliable applications, especially in cloud, DevOps, and distributed systems. Nowadays, many big tech companies have also adopted and rely on it, including: Google uses for services behind YouTube and Google Cloud.
+[exit=0]

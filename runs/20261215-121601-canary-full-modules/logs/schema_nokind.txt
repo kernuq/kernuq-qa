@@ -1,0 +1,26 @@
+$ kernuq schema
+ai-capability
+annotation-campaign
+application
+benchmark
+compute
+conduit
+dataset
+domain
+eval-dataset
+event
+film-recipe
+formation
+harness
+hypertext-input
+model-artifact
+model-pool
+offer
+plan
+quota-policy
+resource-catalog
+sdui
+train-job
+ui-widget
+wasm-container
+[exit=0]

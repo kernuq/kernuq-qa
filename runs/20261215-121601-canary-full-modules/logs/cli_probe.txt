@@ -1,0 +1,5 @@
+$ kernuq probe
+Host: linux/amd64 (8 cores, 16002 MiB RAM, SIMD=AVX2/SSE4.2)
+Toolchains: bash, ffmpeg, gh, git (git version 2.47.3), go (go version go1.27.3 linux/amd64), node (v24.22.3), pnpm (10.34.6), python3 (Python 3.13.5)
+Process RSS: 46.14 MB (Goroutines: 1)
+[exit=0]

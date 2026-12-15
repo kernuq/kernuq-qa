@@ -1,0 +1,3 @@
+$ kernuq orchestration dry-run --help
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] unknown orchestration subcommand \"dry-run\" (run 'kernuq orchestration --help' for usage)"}}
+[exit=1]

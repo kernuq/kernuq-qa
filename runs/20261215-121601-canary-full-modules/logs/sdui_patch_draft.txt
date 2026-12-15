@@ -1,0 +1,3 @@
+$ kernuq sdui patch ui://builtin/dashboard --node HostMetrics_CPU --op merge_props --props {"unit":"%"}
+error: ERR_NOT_FOUND: [ERR_NOT_FOUND] 在视图 ui://builtin/dashboard 中未找到目标节点 #HostMetrics_CPU
+[exit=1]

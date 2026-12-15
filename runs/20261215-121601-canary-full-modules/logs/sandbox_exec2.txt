@@ -1,0 +1,3 @@
+$ kernuq sandbox exec -c echo "a,b\n1,2" | head -2
+a,b\n1,2
+[exit=0]

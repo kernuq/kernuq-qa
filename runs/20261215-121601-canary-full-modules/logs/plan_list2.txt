@@ -1,0 +1,3 @@
+$ kernuq plan list
+- res://plan/qa-starter  QA Starter  kind=free_starter  enabled=true
+[exit=0]

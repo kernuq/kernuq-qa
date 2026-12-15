@@ -1,0 +1,3 @@
+$ kernuq whiteboard get --id wb_64afa096a7cb
+{"card_count":1,"created_at_ms":1797307422957,"doc":{"cards":[{"color":"teal","h":220,"id":"c_237b2a5c4e","markdown":"## Goals","title":"Goals","w":320,"x":0,"y":0}],"edges":[],"version":1},"id":"wb_64afa096a7cb","rev":2,"title":"QA Board","updated_at_ms":1797307436131}
+[exit=0]

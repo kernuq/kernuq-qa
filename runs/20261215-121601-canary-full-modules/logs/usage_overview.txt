@@ -1,0 +1,3 @@
+$ kernuq usage
+2026-12-02 to 2026-12-16 (exclusive, UTC) · 0 attempts · 0 failed or retried · 0 pending across all dates
+[exit=0]

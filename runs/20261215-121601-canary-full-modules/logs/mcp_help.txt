@@ -1,0 +1,19 @@
+$ kernuq mcp-serve --help
+kernuq mcp-serve
+────────────────────────
+Expose profile-scoped Kernuq MCP tools over stdio, optionally bridging a running daemon's extended capabilities with atomic rollback by batch-id.
+
+Usage:
+  kernuq mcp-serve [flags]
+
+Flags:
+  --db <path>         Target SQLite database path [default: ~/.kernuq/data/kernuq.db]
+  --profile <role>    Choose observer, ui_co_designer, builder, operator or kernel_root (trusted workspace owner only) [default: builder]
+  --daemon <rpc-url>  Optional running daemon RPC URL for extension tools, including language packs
+  --socket <sock>     Optional running daemon Unix Socket
+  --batch-id <id>     Change batch ID for this session (used by audit.rollback_batch for atomic rollback) [default: mcp_batch_<ts>]
+
+Examples:
+  kernuq mcp-serve --profile builder
+  kernuq mcp-serve --db ~/.kernuq/data/kernuq.db --daemon http://127.0.0.1:7680/rpc
+[exit=0]

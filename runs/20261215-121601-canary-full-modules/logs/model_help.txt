@@ -1,0 +1,35 @@
+$ kernuq model --help
+kernuq model (aliases: models)
+──────────────────────────────────────
+Automatically evaluate model compatibility against host CPU/RAM/NVIDIA VRAM/Apple MPS/free disk space, supporting multi-mirror
+(HF-Mirror/HuggingFace/ModelScope) resumable downloads, SHA-256 verification, and model lifecycle management.
+
+Usage:
+  kernuq model <plan|prepare|jobs|cancel|recommend|list|engines|provision|install|start|stop|test|catalog|status|remove> [flags]
+
+Subcommands:
+  plan           Review a scoped model execution plan on a running instance.
+  prepare        Submit a reviewed plan and optionally wait for completion.
+  trial          Run an evaluation take on an explicitly prepared video worker.
+  jobs           List preparation jobs or inspect one receipt.
+  cancel         Request cancellation of a preparation job.
+  recommend      Recommend local specialized models tailored to host hardware specifications
+  list           List the full model catalog and local installation status
+  engines        Detect host runtime frameworks (Ollama, llama.cpp, sherpa-onnx, Piper, Docker)
+  provision      Provision a portable runtime framework when missing on host
+  install        Download with resume support, verify, and install a specified local model
+  start          Start a local model worker with Detect-First runtime reuse and whitelisted parameters
+  stop           Stop or detach a running local model worker and release VRAM
+  test           Run a quick inference verification against a local model
+  catalog        Inspect, hot-reload, or sync signed remote model and runtime catalogs
+  status         Inspect installation details and storage path for a single local model
+  remove         Uninstall a specified local model and reclaim disk space
+
+  Tip: run 'kernuq model [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq model engines
+  kernuq model recommend --task ocr --json
+  kernuq model start qwen2.5-vl-3b-instruct-q4 --auto-install
+  kernuq model test bge-small-zh-v1.5 --json
+[exit=0]

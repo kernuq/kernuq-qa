@@ -1,0 +1,29 @@
+$ kernuq downloads --help
+kernuq downloads
+────────────────────────
+Trusted workspace owners can use the built-in Go downloader for public HTTP(S) files and supported BitTorrent magnets. See kernuq manual downloads.
+
+Usage:
+  kernuq downloads <action> [flags]
+
+Subcommands:
+  start          Queue a background download and return its job ID. A queued job still needs to finish.
+  list           List your jobs. The magnet_available field reports whether this build includes magnet support.
+  get            Get progress and authenticated file links for a completed job.
+  cancel         Cancel a queued or running download.
+  retry          Retry an interrupted, failed or canceled job. Repeat the original URL when source_required is true.
+  read           Read a bounded page of untrusted UTF-8 text from a completed download.
+  delete         Permanently delete an inactive job and its files. Cancel active jobs first.
+
+  Tip: run 'kernuq downloads [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq downloads start --url https://example.org/ --filename example.html
+  kernuq downloads list
+[exit=0]

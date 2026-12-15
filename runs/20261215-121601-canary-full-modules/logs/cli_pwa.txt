@@ -1,0 +1,21 @@
+$ kernuq pwa --help
+kernuq pwa
+──────────────────
+Manage multi-scope Progressive Web Apps, export the internal LAN Root CA for mobile/MDM trust, and hot-enable single-port LAN HTTPS.
+
+Usage:
+  kernuq pwa <status|export-ca|enable-lan-https> [flags]
+
+Subcommands:
+  status         Show active PWA surface scopes, branding, and LAN TLS status
+  export-ca      Export the internal LAN Root CA certificate in PEM format
+  enable-lan-https Hot-enable Root-CA-signed LAN HTTPS on the primary listener
+
+  Tip: run 'kernuq pwa [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq pwa status
+  kernuq pwa status --json
+  kernuq pwa export-ca --out ./internal-root-ca.pem
+  kernuq pwa enable-lan-https
+[exit=0]

@@ -1,0 +1,3 @@
+$ kernuq payment orders
+No payment orders found.
+[exit=0]

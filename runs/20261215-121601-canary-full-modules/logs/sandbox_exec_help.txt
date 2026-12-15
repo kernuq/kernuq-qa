@@ -1,0 +1,15 @@
+$ kernuq sandbox exec --help
+kernuq sandbox exec
+───────────────────────────
+Execute POSIX pipeline commands inside the isolated /workspace and /home/agent/Downloads virtual Linux FHS.
+
+Usage:
+  kernuq sandbox exec -c '<command>' [--owner <uri>] [--json]
+
+Flags:
+  -c <cmd>            POSIX Linux command line to execute
+  --json              Output JSON [default: false]
+
+Examples:
+  kernuq sandbox exec -c 'uname -a && ls -la /workspace'
+[exit=0]

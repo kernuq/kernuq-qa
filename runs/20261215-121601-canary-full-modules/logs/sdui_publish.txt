@@ -1,0 +1,8 @@
+$ kernuq sdui drafts publish drf_da3f9716dfd
+{
+  "draft_id": "drf_da3f9716dfd",
+  "new_revision": 1,
+  "ok": true,
+  "uri": "ui://builtin/dashboard"
+}
+[exit=0]

@@ -1,0 +1,7 @@
+$ kernuq locale limits
+batch_bytes        12288
+batch_entries      40
+publish_bytes      4194304
+response_bytes     524288
+retries            2
+[exit=0]

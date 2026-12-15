@@ -1,0 +1,3 @@
+$ kernuq downloads start --url http://127.0.0.1:7691/healthz --filename healthz.json
+error: ERR_INVALID_ARGUMENT: [ERR_INVALID_ARGUMENT] 项目、命令、文件、公开链接或传输参数无效。分页读取仅支持有效的 UTF-8 文本。
+[exit=1]

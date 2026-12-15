@@ -1,0 +1,14 @@
+# HTTP 200 11ms
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "allow_registration": false,
+  "console_path": "/",
+  "mode": "enterprise",
+  "operating": false,
+  "portal_path": "/portal.html",
+  "site_title": "Kernuq AI Hub",
+  "staff_path": "/portal.html"
+ }
+}

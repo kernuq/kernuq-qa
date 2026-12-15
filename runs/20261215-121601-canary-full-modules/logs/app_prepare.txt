@@ -1,0 +1,51 @@
+$ kernuq app prepare --endpoint http://127.0.0.1:7691/rpc
+{
+  "assets": [
+    {
+      "asset_id": "dd259dd4-0cab-4796-b87e-777d24689302",
+      "bytes": 26,
+      "hint": "vfs://local/uploads/dd259dd4-0cab-4796-b87e-777d24689302/qa-note.txt",
+      "label": "qa-note.txt",
+      "sha256": "cd05fee4d8bab7d7ecccc595738f7fbaa00c4e445486ba4513f8eac3db2b1c80",
+      "uri": "vfs://local/uploads/dd259dd4-0cab-4796-b87e-777d24689302/qa-note.txt",
+      "value": "dd259dd4-0cab-4796-b87e-777d24689302"
+    }
+  ],
+  "capabilities": [],
+  "databases": [
+    {
+      "hint": "可使用个人应用文档保存状态",
+      "label": "无需数据库",
+      "value": "none"
+    }
+  ],
+  "embedded_available": true,
+  "entry": "index.html",
+  "id": "app-34adbf18-786",
+  "max_bundle_bytes": 268433389,
+  "max_file_bytes": 67108864,
+  "max_files": 1023,
+  "missing": [],
+  "port": 0,
+  "ready": true,
+  "runtime_kind": "embedded_script",
+  "runtimes": [
+    {
+      "hint": "由内置脚本提供网页，无需额外进程或端口",
+      "label": "内置脚本",
+      "value": "embedded_script"
+    },
+    {
+      "hint": "v24.22.3 · server.mjs",
+      "label": "node",
+      "value": "node"
+    },
+    {
+      "hint": "Python 3.13.5 · server.py",
+      "label": "python3",
+      "value": "python3"
+    }
+  ],
+  "title": ""
+}
+[exit=0]

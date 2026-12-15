@@ -1,0 +1,6 @@
+$ kernuq things rules
+{
+  "rules": [],
+  "total": 0
+}
+[exit=0]

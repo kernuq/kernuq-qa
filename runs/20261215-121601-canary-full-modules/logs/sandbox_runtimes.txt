@@ -1,0 +1,94 @@
+$ kernuq sandbox runtimes
+{
+  "catalog": {
+    "catalog_id": "kernuq.sandbox_runtimes",
+    "default_coding_tier": "wasm_posix",
+    "default_idle_timeout_sec": 300,
+    "default_workstation_mode": "auto_exoskeleton_first",
+    "description": "Declarative catalog of cross-platform WASM-POSIX Linux sandboxes and L3 Assistant VNC/Chrome micro-workstation runtimes.",
+    "runtimes": [
+      {
+        "artifact_kind": "wasi_module",
+        "capabilities": [
+          "posix_shell",
+          "ripgrep",
+          "jq",
+          "sed_awk",
+          "patch_diff",
+          "gitkern_bridge",
+          "cow_vfs"
+        ],
+        "cartridge_id": "io.kernuq.compute.linux-core",
+        "compressed_size_mb": 1.8,
+        "description": "Zero-emulation wasm32-wasip1 multi-call POSIX userland executed directly inside pure-Go wazero with synthetic Linux FHS (/workspace, /tmp, /home/agent/Downloads) and optional -tags embed_linux_core single-binary OFOC embedding.",
+        "filename": "linux-core.wasm",
+        "id": "linux_core_wasi",
+        "license": "Apache-2.0",
+        "min_ram_mb": 64,
+        "supports_ofoc_embed": true,
+        "tier": "wasm_posix",
+        "title": "WASM-POSIX Core Userland (Tier 1)"
+      },
+      {
+        "artifact_kind": "knq_cartridge",
+        "capabilities": [
+          "linux_kernel_syscalls",
+          "alpine_apk_elf",
+          "sparse_ext4_range"
+        ],
+        "cartridge_id": "io.kernuq.compute.linux-devbox",
+        "compressed_size_mb": 14,
+        "description": "Full Linux 7.x WASM kernel and 4KB sparse-paged Alpine developer image distributed strictly as an external mere-aggregation .knq cartridge.",
+        "filename": "linux-devbox.knq",
+        "id": "linux_devbox_unkernel",
+        "license": "Apache-2.0 AND MIT AND GPL-2.0-only",
+        "min_ram_mb": 256,
+        "supports_ofoc_embed": false,
+        "tier": "wasm_linux_vm",
+        "title": "WASM Linux 7.x Kernel \u0026 Alpine ext4 (Tier 2)"
+      },
+      {
+        "artifact_kind": "host_exoskeleton",
+        "capabilities": [
+          "vnc_rfb_stream",
+          "full_chromium_v8",
+          "axtree_semantic_fastpath",
+          "sandbox_socks5_loopback",
+          "scale_to_zero_freeze"
+        ],
+        "compressed_size_mb": 0,
+        "description": "Zero-download desktop workstation mode launching an isolated --headless=new host Chromium profile stitched to WASM Linux via shared /home/agent/Downloads, Ring-0 SOCKS5 loopback proxy, and pure-Go CDP-to-RFB VNC frame synthesis.",
+        "id": "exoskeleton_headless_chrome",
+        "license": "Apache-2.0",
+        "min_ram_mb": 512,
+        "supports_ofoc_embed": true,
+        "tier": "exoskeleton_headless",
+        "title": "Exoskeleton Isolated Chrome + Go CDP-to-RFB VNC (Mode 3B Default)"
+      },
+      {
+        "artifact_kind": "oci_image",
+        "capabilities": [
+          "vnc_rfb_stream",
+          "full_x11_window_manager",
+          "full_chromium_v8",
+          "axtree_semantic_fastpath",
+          "host_fonts_ro_mount",
+          "scale_to_zero_freeze"
+        ],
+        "compressed_size_mb": 168,
+        "description": "Ultra-minimal headless-server OCI micro-desktop combining Alpine 3.21, single-binary TigerVNC Xvnc over Unix socket, JWM, Chromium, and read-only host font mounting without Python websockify bloat.",
+        "filename": "ghcr.io/kernuq/alpine-chrome-micro:3.21",
+        "id": "alpine_xvnc_desktop",
+        "license": "Apache-2.0 AND MIT AND BSD-3-Clause AND GPL-2.0-only",
+        "min_ram_mb": 1024,
+        "supports_ofoc_embed": false,
+        "tier": "alpine_xvnc",
+        "title": "Alpine TigerVNC Xvnc + JWM + Chromium Micro-Desktop (Mode 3A Server)"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "embedded_ofoc_linux_core": true,
+  "host_exoskeleton_chrome_path": "/usr/bin/google-chrome"
+}
+[exit=0]

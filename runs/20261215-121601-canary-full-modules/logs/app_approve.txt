@@ -1,0 +1,5 @@
+$ kernuq app approve --endpoint http://127.0.0.1:7691/rpc --confirm --rev 1 qa-ideas
+{
+  "rev": 2
+}
+[exit=0]

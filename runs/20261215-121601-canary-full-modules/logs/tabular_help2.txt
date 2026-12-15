@@ -1,0 +1,18 @@
+$ kernuq tabular --help
+kernuq tabular (aliases: olap)
+──────────────────────────────────────
+Stream-parse large tabular files with bounded memory, profile column types, null rates, extrema, and means, and run strictly read-only guarded standard SQL analytical queries.
+
+Usage:
+  kernuq tabular <file.csv|file.xlsx|file.jsonl> [--sql "SELECT ..."] [--sheet <name>] [--json]
+
+Flags:
+  --sql <query>       Read-only SQL query statement (default table name: data) [default: (prints schema & column profile when empty)]
+  --sheet <name>      Worksheet name to read when loading an .xlsx workbook [default: (first worksheet)]
+  --table <name>      Table name mounted inside ephemeral in-memory SQLite [default: data]
+  --json              Output structured JSON [default: false]
+
+Examples:
+  kernuq tabular ./orders.xlsx
+  kernuq tabular ./ledger.csv --sql "SELECT region, COUNT(*), SUM(amount) FROM data GROUP BY region"
+[exit=0]

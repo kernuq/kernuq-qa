@@ -1,0 +1,9 @@
+$ ../kq.sh git diff
+diff --git a/a.txt b/a.txt
+index c37b73a..f88a5f3 100644
+--- a/a.txt
++++ b/a.txt
+@@ -1,1 +1,2 @@
+ hello qa
++second line
+[exit=0]

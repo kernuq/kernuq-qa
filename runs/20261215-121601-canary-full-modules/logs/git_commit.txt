@@ -1,0 +1,3 @@
+$ ../kq.sh git commit -m qa initial
+[9b6906be] qa initial
+[exit=0]

@@ -1,0 +1,117 @@
+$ kernuq offer get res://offer/drama-season-pass
+{
+  "audience": "operating_public",
+  "category_tags": [
+    "short-drama",
+    "mystery",
+    "season-pass"
+  ],
+  "commerce_mode": "self_hosted_checkout",
+  "cover_media_uris": [],
+  "description": "",
+  "discount_bps": 10000,
+  "entitled": false,
+  "fulfillment": {
+    "account_input_label": "",
+    "driver": "instant_vfs_entitlement",
+    "external_platform": "",
+    "media_parts": [
+      {
+        "duration_sec": 120,
+        "entitled": true,
+        "free_preview": true,
+        "index": 1,
+        "part_id": "ep-01",
+        "preview_excerpt": "",
+        "preview_url": "",
+        "stream_url": "/vfs/entitled/drama-season-pass/ep-01",
+        "title": "Episode 1: Lanterns on the Canal",
+        "unlock_credits_micro": 0,
+        "unlock_price_minor": 0,
+        "word_count": 0
+      },
+      {
+        "duration_sec": 150,
+        "entitled": false,
+        "free_preview": false,
+        "index": 2,
+        "part_id": "ep-02",
+        "preview_excerpt": "",
+        "preview_url": "",
+        "title": "Episode 2: The Sealed Ledger",
+        "unlock_credits_micro": 29000,
+        "unlock_price_minor": 290,
+        "word_count": 0
+      }
+    ],
+    "requires_shipping_address": false
+  },
+  "id": "drama-season-pass",
+  "media_subtype": "short_video",
+  "merchant_name": "",
+  "offer_kind": "media_asset",
+  "pricing": {
+    "access_model": "per_part",
+    "allow_credits_pay": true,
+    "base_price_minor": 990,
+    "credits_price_micro": 99000,
+    "currency": "CNY",
+    "original_price_minor": 990,
+    "skus": []
+  },
+  "raw_spec": {
+    "audience": "operating_public",
+    "category_tags": [
+      "short-drama",
+      "mystery",
+      "season-pass"
+    ],
+    "commerce_mode": "self_hosted_checkout",
+    "fulfillment": {
+      "driver": "instant_vfs_entitlement",
+      "media_parts": [
+        {
+          "content_vfs_uri": "vfs://local/drama/s01e01-preview.mp4",
+          "duration_sec": 120,
+          "free_preview": true,
+          "index": 1,
+          "part_id": "ep-01",
+          "title": "Episode 1: Lanterns on the Canal"
+        },
+        {
+          "content_vfs_uri": "vfs://local/drama/s01e02-uhd.mp4",
+          "duration_sec": 150,
+          "index": 2,
+          "part_id": "ep-02",
+          "title": "Episode 2: The Sealed Ledger",
+          "unlock_credits_micro": 29000,
+          "unlock_price_minor": 290
+        }
+      ]
+    },
+    "id": "drama-season-pass",
+    "media_subtype": "short_video",
+    "offer_kind": "media_asset",
+    "owner_unit_uri": "org://unit/group_hq/branch_sh",
+    "pricing": {
+      "access_model": "per_part",
+      "allow_credits_pay": true,
+      "base_price_minor": 990,
+      "credits_price_micro": 99000,
+      "currency": "CNY"
+    },
+    "rev": 1,
+    "status": "published",
+    "subtitle": "Free Episode 1 preview + server-gated UHD episodes unlocked via credits or fiat checkout",
+    "title": "Ancient Mystery Short-Drama Season 1 Unlock Pass",
+    "uri": "res://offer/drama-season-pass"
+  },
+  "rev": 1,
+  "sales_count": 0,
+  "specs_table": null,
+  "status": "published",
+  "subtitle": "Free Episode 1 preview + server-gated UHD episodes unlocked via credits or fiat checkout",
+  "title": "Ancient Mystery Short-Drama Season 1 Unlock Pass",
+  "uri": "res://offer/drama-season-pass"
+}
+[exit=0]

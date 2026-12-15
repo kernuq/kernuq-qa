@@ -1,0 +1,8 @@
+$ kernuq locale progress --tag es
+completed          0
+name               
+reused             0
+state              idle
+tag                es
+total              13239
+[exit=0]

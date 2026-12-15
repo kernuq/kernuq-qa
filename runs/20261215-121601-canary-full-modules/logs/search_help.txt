@@ -1,0 +1,30 @@
+$ kernuq search --help
+kernuq search (aliases: hypersearch)
+────────────────────────────────────────────
+Fan out concurrent queries across Tier A zero-auth official open APIs (GitHub/StackExchange/ArXiv/Wikipedia/package registries), Tier B privacy engines and external SearXNG nodes,
+and Tier C commercial providers (Bocha/Alibaba Cloud IQS/Tavily/Brave), applying weighted RRF + two-stage semantic reranking and optional DOM Readability extraction for high-signal results.
+
+Usage:
+  kernuq search <query> [--deep] [--category <general|code|academic|news|packages>] [--searxng-json] [--json]
+  kernuq search engines [--json]
+  kernuq search reader <url> [--max-tokens <n>] [--json]
+
+Subcommands:
+  engines        List all built-in and mounted federated search engine definitions and weights
+  reader         Fetch a single web page and distill into clean Markdown via pure-Go DOM Readability (preserving code blocks and tables)
+
+  Tip: run 'kernuq search [subcommand] --help' for subcommand flags.
+
+Flags:
+  --deep              Enable deep_extract mode: concurrently fetch Top-K pages and distill into clean Markdown with [1][2] citation anchors [default: false]
+  --category <cat>    Restrict search domain: general | code | academic | news | packages [default: (auto-detected)]
+  --limit <n>         Maximum number of deduplicated and reranked results to return [default: 8]
+  --searxng-json      Output in 100% SearXNG /search?format=json compatible format [default: false]
+  --json              Output full structured diagnostics and results as JSON [default: false]
+
+Examples:
+  kernuq search "golang wazero wasi"
+  kernuq search "!arxiv attention sink" --deep
+  kernuq search engines
+  kernuq search reader https://go.dev/doc/ --json
+[exit=0]

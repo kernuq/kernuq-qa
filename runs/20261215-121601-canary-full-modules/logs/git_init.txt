@@ -1,0 +1,3 @@
+$ kernuq git init
+Initialized empty Kernuq Git repository in /workspace/kernuq/qa/_work/gitrepo (branch: main)
+[exit=0]

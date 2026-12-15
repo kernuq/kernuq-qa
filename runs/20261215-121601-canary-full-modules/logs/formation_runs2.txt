@@ -1,0 +1,3 @@
+$ kernuq formation runs org://formation/ancient-mystery-drama
+[]
+[exit=0]

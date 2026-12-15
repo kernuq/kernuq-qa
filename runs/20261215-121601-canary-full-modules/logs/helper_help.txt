@@ -1,0 +1,29 @@
+$ kernuq helper --help
+kernuq helper (aliases: kernuq-helper)
+──────────────────────────────────────────────
+Runs on the user's local computer (127.0.0.1:17681) and pairs with the active browser workspace over Private Network Access loopback,
+unlocking native POSIX PTY / PowerShell terminals, local filesystem & Git workspace inspection, cloud-metadata-SSRF-guarded local network access, and desktop keyboard/mouse actuation with double-Esc spinal emergency stop.
+
+Usage:
+  kernuq helper [--origin <portal-origin>] [--token <pair-token>] [--port 17681] [--workspace-root <dir>] [--workdir <dir>] [--allow-shell] [--allow-fs] [--allow-net] [--once] [--check] [--json]
+
+Flags:
+  --origin <origins>      Comma-separated allowed browser Origin URLs (e.g. https://ai.example.com)
+  --token <pair-token>    Pairing token (auto-created in ~/.kernuq/helper_token when omitted) [default: auto (~/.kernuq/helper_token)]
+  --port <port>           Strict loopback listen port (127.0.0.1 only) [default: 17681]
+  --addr <host:port>      Optional explicit loopback listen address override
+  --workspace-root <dir>  Confine all local file, shell, and PTY operations inside this root directory
+  --workdir <dir>         Initial default working directory for shell and workspace inspection
+  --allow-shell           Enable native host shell and streaming PTY execution [default: true]
+  --allow-fs              Enable local filesystem read/write/grep/glob and Git workspace inspection [default: true]
+  --allow-net             Enable SSRF-guarded local/intranet HTTP and TCP proxy [default: true]
+  --allow-cidr <cidrs>    Comma-separated destination CIDR allowlist when --allow-net is enabled
+  --once                  Auto-exit after the first browser workspace session disconnects [default: false]
+  --check                 Check local OS accessibility permission and environment readiness and exit [default: false]
+  --json                  Output structured JSON status [default: false]
+
+Examples:
+  kernuq helper --origin https://ai.example.com --token khp_xxxxxxxxxxxx
+  kernuq helper --workspace-root ~/project
+  kernuq helper --check --json
+[exit=0]

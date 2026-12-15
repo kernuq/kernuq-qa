@@ -1,0 +1,3 @@
+$ kernuq whiteboard get wb_64afa096a7cb
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] Invalid operation or arguments. See kernuq manual whiteboard."}}
+[exit=1]

@@ -1,0 +1,6 @@
+$ kernuq sdui revisions ui://builtin/dashboard
+{
+  "revisions": [],
+  "target": "ui://builtin/dashboard"
+}
+[exit=0]

@@ -1,0 +1,3 @@
+$ kernuq shell run --command python3 --version
+{"duration_ms":1,"environment":"server_host","exit_code":0,"probe":"python3 -I -S -B --version","stdout":"Python 3.13.5\n","timed_out":false,"truncated":false}
+[exit=0]

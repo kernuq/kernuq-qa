@@ -1,0 +1,3 @@
+$ kernuq terminal list
+{"items":[{"cols":80,"created_at_ms":1797307457328,"id":"eace6889-f10c-443c-8d2e-35fa289518ed","kind":"local","rows":24,"state":"pending"}],"local":true,"max_sessions":8,"signed_in":false,"ssh":true}
+[exit=0]

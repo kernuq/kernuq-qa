@@ -1,0 +1,6 @@
+$ kernuq foundry model list
+{
+  "count": 0,
+  "items": []
+}
+[exit=0]

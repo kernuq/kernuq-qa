@@ -1,0 +1,30 @@
+$ kernuq offer --help
+kernuq offer (aliases: offers)
+──────────────────────────────────────
+Register and manage first-party multi-SKU physical goods, third-party API-fulfilled items, affiliate redirect products, CSP-sandboxed web mini-games, and consumable short-video/gallery/web-novel assets (res://offer/[id] / offer://[id]), inspect authoritative orders, and execute fulfillment.
+
+Usage:
+  kernuq offer <list|get|save|publish|delete|orders|fulfill> [flags]
+
+Subcommands:
+  list           List all products, web mini-games, and multimedia assets in the instance
+  get            Inspect full SKU specs, inventory, leaderboards, and unlock configuration for an offer
+  save           Create or update a product, mini-game, or multimedia offer (supports --file JSON or shorthand flags)
+  publish        Update offer publication status (published|draft|archived)
+  delete         Archive and delete a specified offer
+  orders         Query conversational commerce and digital content purchase orders
+  fulfill        Record carrier tracking for physical shipment or re-trigger third-party API fulfillment
+
+  Tip: run 'kernuq offer [subcommand] --help' for subcommand flags.
+
+Flags:
+  --json               Output structured JSON [default: false]
+  --target <pid|node>  Specify target local running instance
+
+Examples:
+  kernuq offer list
+  kernuq offer save --id neon-survivor --title "Neon Survivor" --kind web_minigame --mode free
+  kernuq offer save --file ./product-sku.json
+  kernuq offer orders --status paid
+  kernuq offer fulfill --order-id cord_123456 --tracking SF10086 --carrier SFExpress
+[exit=0]

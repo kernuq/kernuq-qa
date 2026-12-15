@@ -1,0 +1,2 @@
+{"delta":"OK"}
+{"result":{"intent_mode":"CHAT","reply_text":"OK","data_payload":{"model":"kilo-auto/free","personal_memory_status":"skipped","trace":{"root_trace_id":"trc_1a277e571f3_fbf92da4c471","batch_session_id":"batch_trc_1a277e571f3_fbf92da4c471","status":"completed","total_spans":3,"agent_runs":0,"mutation_count":0,"tool_calls":0,"error_count":0,"tokens_in":9815,"tokens_out":28,"cached_tokens":116,"reasoning_tokens":18,"wall_duration_ms":2207,"active_duration_ms":2207,"max_context_pct":7.509613037109375}},"seq":1}}

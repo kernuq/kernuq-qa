@@ -1,0 +1,28 @@
+$ kernuq sdui patch --help
+kernuq sdui patch
+─────────────────────────
+Apply an atomic 8-operator surgical AST patch to a single node inside an SDUI view (draft sandbox or live revision commit).
+
+Usage:
+  kernuq sdui patch <ui://...> --node <node-id> --op <op> [flags]
+
+Flags:
+  --node <id>            Target widgetNode ID inside the SDUI view
+  --op <op>              Surgical tree operator (replace_node|merge_props|insert_before|insert_after|append_child|remove_node|move_node|toggle_hidden) [default: merge_props]
+  --props <json>         Test props JSON injected into the rendered node
+  --node-json <json>     Replacement or newly inserted widgetNode JSON object
+  --title <str>          Node title injected during preview rendering
+  --parent <id>          Destination parent container node ID when reparenting via move_node
+  --index <int>          Target child insertion index (-1 appends to end) [default: -1]
+  --direction <up|down>  Intra-container move direction (up | down)
+  --hidden <bool>        Visibility flag when op is toggle_hidden (true | false)
+  --draft <id>           Existing Stagecraft draft ID (drf_...) to patch
+  --publish              Commit immediately as a new live revision instead of saving an isolated draft [default: false]
+  --expected-rev <int>   Optimistic concurrency expected view revision (0 disables check) [default: 0]
+  --reason <str>         Audit summary recorded when publishing a draft
+  --json                 Output JSON [default: false]
+
+Examples:
+  kernuq sdui patch ui://builtin/dashboard --node HostMetrics_CPU --op merge_props --props '{"unit":"%"}' --publish
+  kernuq sdui patch ui://biz/ops/board --node kpi_1 --op toggle_hidden --publish --json
+[exit=0]

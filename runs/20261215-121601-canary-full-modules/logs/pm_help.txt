@@ -1,0 +1,27 @@
+$ kernuq personal-memory --help
+kernuq personal-memory
+──────────────────────────────
+Review, edit or delete facts scoped to your verified identity. Learning and recall are on by default in private conversations.
+
+Usage:
+  kernuq personal-memory <action> [flags]
+
+Subcommands:
+  list           List your own facts and current memory setting.
+  configure      Enable or pause learning and recall. Pausing keeps existing records.
+  save           Add a fact or update it with its current ID and revision.
+  delete         Permanently remove one fact and its vector.
+  clear          Erase your profile and disable learning and recall.
+
+  Tip: run 'kernuq personal-memory [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq personal-memory list
+  kernuq personal-memory configure --enabled false
+[exit=0]

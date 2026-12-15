@@ -1,0 +1,32 @@
+$ kernuq runs --help
+kernuq runs
+───────────────────
+Inspect your runs, replay status events or control unfinished work. Tool approvals remain human decisions.
+
+Usage:
+  kernuq runs <action> [flags]
+
+Subcommands:
+  email          Check question notification and reply readiness without sending email.
+  start          Queue a new task with human review for actions.
+  list           List recent runs.
+  get            Read the current run state.
+  events         Replay status events after a cursor.
+  pause          Pause before the next operation.
+  resume         Continue from a safe checkpoint.
+  cancel         Stop work after recording current effects.
+  steer          Add current user directions.
+  archive        Remove a finished run from recent work.
+
+  Tip: run 'kernuq runs [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq runs email
+  kernuq runs start --text "$REQUEST" --client-request-id start-1
+[exit=0]

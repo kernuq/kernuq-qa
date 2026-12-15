@@ -1,0 +1,33 @@
+$ kernuq insights --help
+kernuq insights
+───────────────────────
+Inspect your suggestions and quiet hours. Email needs separate consent.
+
+Usage:
+  kernuq insights <action> [flags]
+
+Subcommands:
+  list           Show my advice and preferences.
+  enable         Enable in-app advice.
+  disable        Withdraw and stop in-app advice.
+  week           Pause notifications for seven days.
+  clear          Delete suggestion history and topic mutes.
+  email_off      Stop sending unanswered question reminders by email.
+  timezone       Set an IANA time zone for quiet hours.
+  dismiss        Dismiss for this week.
+  snooze         Defer to a later day.
+  mute           Suppress this topic.
+  accept         Mark as accepted without applying changes.
+
+  Tip: run 'kernuq insights [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq insights list
+  kernuq insights enable
+[exit=0]

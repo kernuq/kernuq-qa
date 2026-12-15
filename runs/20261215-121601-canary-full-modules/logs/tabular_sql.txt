@@ -1,0 +1,6 @@
+$ kernuq tabular sample.csv --sql SELECT region, COUNT(*) AS n, SUM(amount) AS total FROM data GROUP BY region ORDER BY region
+| region | n | total |
+| --- | --- | --- |
+| East | 2 | 15 |
+| West | 1 | 20 |
+[exit=0]

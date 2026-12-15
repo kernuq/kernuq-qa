@@ -1,0 +1,3 @@
+$ kernuq downloads start --url https://kernuq.com/ --filename kernuq.html
+{"bytes":0,"created_at_ms":1797307445608,"id":"deb601b58b8e6603cc65e46468e2db0c","kind":"http","max_bytes":8589934592,"retryable":false,"status":"queued","total_bytes":0,"updated_at_ms":1797307445608}
+[exit=0]

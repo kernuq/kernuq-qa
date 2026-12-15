@@ -1,0 +1,8 @@
+$ kernuq app review.request --endpoint http://127.0.0.1:7691/rpc --rev 1 qa-ideas
+{
+  "approval_event_id": "evt_01a277e77dfb77c5",
+  "id": "qa-ideas",
+  "rev": 1,
+  "review_state": "requested"
+}
+[exit=0]

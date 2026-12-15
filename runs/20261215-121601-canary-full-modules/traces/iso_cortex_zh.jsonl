@@ -1,0 +1,10 @@
+{"delta": "我是 Kernuq，一个"}
+{"delta": "运行"}
+{"delta": "在本机"}
+{"delta": "的 AI"}
+{"delta": " 操作"}
+{"delta": "系统助手，可以帮助"}
+{"delta": "你"}
+{"delta": "管理资源"}
+{"delta": "、团队、界面与运行时。"}
+{"result": {"intent_mode": "CHAT", "reply_text": "我是 Kernuq，一个运行在本机的 AI 操作系统助手，可以帮助你管理资源、团队、界面与运行时。", "data_payload": {"model": "kilo-auto/free", "personal_memory_status": "skipped", "trace": {"root_trace_id": "trc_1a277e589b6_f34cb7918113", "batch_session_id": "batch_trc_1a277e589b6_f34cb7918113", "status": "completed", "total_spans": 3, "agent_runs": 0, "mutation_count": 0, "tool_calls": 0, "error_count": 0, "tokens_in": 7486, "tokens_out": 78, "reasoning_tokens": 49, "wall_duration_ms": 2915, "active_duration_ms": 2915, "max_context_pct": 5.7708740234375}}, "seq": 2}}

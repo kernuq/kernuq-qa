@@ -1,0 +1,3 @@
+$ ../kq.sh git merge feature
+Merged feature -> 0c1a4cef
+[exit=0]

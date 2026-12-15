@@ -1,0 +1,8 @@
+$ kernuq computer-use ice-servers
+  - cloudflare_stun      [stun:stun.cloudflare.com:3478]
+  - google_stun          [stun:stun.l.google.com:19302]
+  - tencent_stun         [stun:stun.qq.com:3478]
+  - miwifi_stun          [stun:stun.miwifi.com:3478]
+  - nextcloud_stun       [stun:stun.nextcloud.com:443]
+  - kernuq_official_anycast_turn [turn:turn.kernuq.com:3478?transport=udp turn:turn.kernuq.com:3478?transport=tcp turns:turn.kernuq.com:443?transport=tcp]
+[exit=0]

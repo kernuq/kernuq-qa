@@ -1,0 +1,25 @@
+$ kernuq model engines
+  - kernuq_pure_go_bert    status=builtin_ready        origin=builtin        protocol=builtin_inprocess    
+  - ollama                 status=missing              origin=none           protocol=ollama_native        http://127.0.0.1:11434
+  - llama_cpp              status=missing              origin=none           protocol=openai_compat        
+  - whisper_cpp            status=missing              origin=none           protocol=openai_compat        
+  - audio_cpp              status=missing              origin=none           protocol=media_gen_http       
+  - piper                  status=missing              origin=none           protocol=sherpa_onnx_bridge   
+  - sherpa_onnx            status=missing              origin=none           protocol=sherpa_onnx_bridge   
+  - onnx_ocr               status=missing              origin=none           protocol=ocr_layout_http      
+  - sd_cpp                 status=missing              origin=none           protocol=media_gen_http       
+  - vllm_docker            status=missing              origin=none           protocol=openai_compat        vllm/vllm-openai:latest
+  - mineru_docker          status=missing              origin=none           protocol=ocr_layout_http      ghcr.io/opendatalab/mineru:latest
+  - diffusers_docker       status=missing              origin=none           protocol=media_gen_http       
+  - avatar_webrtc_docker   status=missing              origin=none           protocol=webrtc_avatar_bridge ghcr.io/lipku/livetalking:latest
+  - mlx_server             status=missing              origin=none           protocol=openai_compat        
+  - vllm                   status=missing              origin=none           protocol=openai_compat        
+  - speech_gen             status=missing              origin=none           protocol=media_gen_http       
+  - mflux_mlx              status=missing              origin=none           protocol=media_gen_http       
+  - diffusers              status=missing              origin=none           protocol=media_gen_http       
+  - sglang_diffusion       status=missing              origin=none           protocol=media_gen_http       
+  - vllm_omni              status=missing              origin=none           protocol=media_gen_http       
+  - comfyui                status=missing              origin=none           protocol=media_gen_http       
+  - mineru                 status=missing              origin=none           protocol=ocr_layout_http      
+  - avatar_webrtc          status=missing              origin=none           protocol=webrtc_avatar_bridge 
+[exit=0]

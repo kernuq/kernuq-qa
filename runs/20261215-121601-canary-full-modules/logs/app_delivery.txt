@@ -1,0 +1,18 @@
+$ kernuq app delivery.get --endpoint http://127.0.0.1:7691/rpc --params {"request_id":"qa-ideas-1"}
+{
+  "app_uri": "res://app/qa-ideas",
+  "content_digest": "214d31aa16cb3905f447dda7d08492aa58151ba7d016085c967e31a28cb2d463",
+  "delivery_origin": "template",
+  "enabled": false,
+  "id": "qa-ideas",
+  "instance_ref": "fe415c11aa74377757d33db6c9bbd1b98b5d79ee10629e1163837b04c7952f2a",
+  "next_action": "review",
+  "operation": "app.build",
+  "outcome": "saved",
+  "request_id": "qa-ideas-1",
+  "rev": 1,
+  "runtime_kind": "embedded_script",
+  "runtime_verified": false,
+  "source_digest": "876005652121d35c771f82be72d884c6ab4e123511715e43c290b0fbed359f99"
+}
+[exit=0]

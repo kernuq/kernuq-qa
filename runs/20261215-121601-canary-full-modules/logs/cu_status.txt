@@ -1,0 +1,103 @@
+$ kernuq computer-use status
+{
+  "ice_catalog": {
+    "catalog_id": "kernuq.webrtc_ice_servers",
+    "tier_0_local_direct": {
+      "enabled_by_default": true,
+      "id": "loopback_and_lan_direct",
+      "mdns_host_candidate": true,
+      "summary": "Zero-dependency local loopback and private LAN host candidate connectivity requiring no external STUN or TURN relay.",
+      "title": "Loopback \u0026 LAN Host Candidate Direct Path",
+      "transports": [
+        "host_udp",
+        "host_tcp",
+        "krbp_ws"
+      ]
+    },
+    "tier_1_free_public_stun": [
+      {
+        "enabled_by_default": true,
+        "id": "cloudflare_stun",
+        "region_hint": "global_anycast",
+        "summary": "Low-latency global anycast STUN endpoint operated by Cloudflare on UDP port 3478.",
+        "title": "Cloudflare Anycast Public STUN",
+        "urls": [
+          "stun:stun.cloudflare.com:3478"
+        ]
+      },
+      {
+        "enabled_by_default": true,
+        "id": "google_stun",
+        "region_hint": "global",
+        "summary": "High-availability public STUN endpoint operated by Google for WebRTC ICE NAT discovery.",
+        "title": "Google Public STUN",
+        "urls": [
+          "stun:stun.l.google.com:19302"
+        ]
+      },
+      {
+        "enabled_by_default": true,
+        "id": "tencent_stun",
+        "region_hint": "apac_cn",
+        "summary": "Low-latency domestic APAC and Mainland China STUN endpoint for fast residential NAT traversal.",
+        "title": "Tencent Public STUN",
+        "urls": [
+          "stun:stun.qq.com:3478"
+        ]
+      },
+      {
+        "enabled_by_default": true,
+        "id": "miwifi_stun",
+        "region_hint": "apac_cn",
+        "summary": "Secondary APAC and Mainland China public STUN endpoint for multi-ISP ICE candidate diversity.",
+        "title": "Xiaomi MiWiFi Public STUN",
+        "urls": [
+          "stun:stun.miwifi.com:3478"
+        ]
+      },
+      {
+        "enabled_by_default": true,
+        "id": "nextcloud_stun",
+        "region_hint": "global_port443",
+        "summary": "Public STUN endpoint listening on port 443 to traverse strict corporate firewalls blocking port 3478.",
+        "title": "Nextcloud Port-443 Public STUN",
+        "urls": [
+          "stun:stun.nextcloud.com:443"
+        ]
+      }
+    ],
+    "tier_2_custom_or_free_turn": [
+      {
+        "credential_env": "KERNUQ_TURN_CREDENTIAL",
+        "enabled_by_default": true,
+        "id": "custom_or_vault_turn",
+        "summary": "Declarative slot resolving operator-configured coturn, Cloudflare Realtime TURN, or Metered OpenRelay credentials from Vault or environment variables.",
+        "title": "Custom or Free Community TURN Slot",
+        "urls_env": "KERNUQ_TURN_URLS",
+        "username_env": "KERNUQ_TURN_USERNAME",
+        "vault_ref": "vault://net/turn/default"
+      }
+    ],
+    "tier_3_official_kernuq_turn": {
+      "credential_endpoint": "https://api.kernuq.com/v1/turn/credentials",
+      "enabled_by_default": true,
+      "env_key": "KERNUQ_CREDITS_TOKEN",
+      "fallback_urls": [
+        "turn:turn.kernuq.com:3478?transport=udp",
+        "turn:turn.kernuq.com:3478?transport=tcp",
+        "turns:turn.kernuq.com:443?transport=tcp"
+      ],
+      "id": "kernuq_official_anycast_turn",
+      "portal_base_url": "https://kernuq.com/c",
+      "signaling_endpoint": "https://api.kernuq.com/v1/computer-use/signal",
+      "summary": "Ephemeral short-lived Anycast UDP/TCP/TLS-443 TURN relay and blind E2EE signaling mailbox authenticated via Kernuq Credits token.",
+      "timeout_ms": 1000,
+      "title": "Kernuq Official Global Anycast TURN \u0026 Signaling Relay",
+      "vault_ref": "vault://secret/kernuq/credits_token"
+    },
+    "version": "1.0.0"
+  },
+  "krbp_sessions": [],
+  "leases": null
+}
+[exit=0]

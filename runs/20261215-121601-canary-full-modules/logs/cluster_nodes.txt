@@ -1,0 +1,3 @@
+$ kernuq cluster nodes
+[]
+[exit=0]

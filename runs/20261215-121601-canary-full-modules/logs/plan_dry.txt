@@ -1,0 +1,21 @@
+$ kernuq plan save --id qa-starter --title QA Starter --kind free_starter --dry-run
+{
+  "dry_run": true,
+  "method": "operating.plan.save",
+  "params": {
+    "spec": {
+      "billing_spec": {
+        "currency": "CNY",
+        "duration_days": 30,
+        "period_kind": "monthly",
+        "price_minor": 0
+      },
+      "enabled": true,
+      "id": "qa-starter",
+      "plan_kind": "free_starter",
+      "title": "QA Starter",
+      "uri": "res://plan/qa-starter"
+    }
+  }
+}
+[exit=0]

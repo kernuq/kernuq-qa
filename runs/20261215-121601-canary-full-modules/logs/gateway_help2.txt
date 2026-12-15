@@ -1,0 +1,23 @@
+$ kernuq gateway --help
+kernuq gateway (aliases: netgateway)
+────────────────────────────────────────────
+Provide a single-port adaptive SOCKS5 and HTTP CONNECT LAN shared proxy gateway, dynamic PAC routing script generation,
+and isolated-table Linux nftables transparent side-router NAT script export (restricted to private CIDR allowlists by default).
+
+Usage:
+  kernuq gateway <status|pac|nat-script|start|stop> [flags]
+
+Subcommands:
+  status         Inspect shared gateway status and upstream/downstream traffic statistics
+  pac            Generate a FindProxyForURL PAC script for automatic browser and mobile routing
+  nat-script     Generate a Linux nftables NAT script using an isolated table (table inet kernuq_nat)
+  start          Start the inbound shared proxy listener on a running instance
+  stop           Stop the inbound shared proxy listener on a running instance
+
+  Tip: run 'kernuq gateway [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq gateway pac --proxy 192.168.1.10:10808
+  kernuq gateway nat-script --wan eth0 --lan 192.168.10.0/24
+  kernuq gateway start --bind 0.0.0.0:10808
+[exit=0]

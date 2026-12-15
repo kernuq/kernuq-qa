@@ -1,0 +1,3 @@
+$ kernuq downloads list
+{"items":[{"bytes":0,"created_at_ms":1797307436253,"error_code":"blocked_address","failure_stage":"policy","id":"85c0d497cf02553c71c59a4a97beaf1d","kind":"http","max_bytes":8589934592,"retryable":false,"status":"failed","total_bytes":0,"updated_at_ms":1797307436255}],"magnet_available":true}
+[exit=0]

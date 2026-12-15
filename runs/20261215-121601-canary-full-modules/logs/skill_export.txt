@@ -1,0 +1,26 @@
+$ kernuq skill export
+---
+name: kernuq-operator
+description: Operate, inspect, evolve, and co-build Kernuq microkernel resources, Harnesses, Formations, protocol templates, model catalogs, and SDUI low-code views via Agent-First CLI or MCP Server.
+---
+
+# Kernuq Co-Builder Skill
+
+## Core Workflow
+1. Inspect live or offline architecture, modules, configurable parameters, protocol templates, model catalogs, read-only SQL schemas, and API contracts:
+   - `kernuq inspect --json` (sections: `architecture`, `modules`, `config`, `apis`, `ui`, `network`, `protocols`, `catalogs`, `sql`)
+   - `kernuq manual` and `kernuq manual <topic>` (`ui-custom`, `api-frontend`, `config-reference`, `network-listen`, `protocols-catalogs`, `payments`, `plans`, `customers`, `offers`)
+   - `kernuq schema <kind>` | `kernuq protocol list` | `kernuq catalog list` | `kernuq catalog local-models` | `kernuq payment channels`
+2. Control local instances, listen bindings, custom UI surfaces, protocol overrides, and model catalogs without restarting:
+   - `kernuq ps`, `kernuq logs`, `kernuq stop`
+   - `kernuq listen status` | `kernuq listen set --public|--loopback|--auto|<host:port>`
+   - `kernuq ui status` | `kernuq ui set none|builtin|<dir>|<http://upstream>`
+   - `kernuq protocol export --dir ./my-protocols` | `kernuq catalog local-models --task tts|stt|video_to_text|text_to_video`
+3. Always pre-validate declarative seed mutations with `--dry-run --json` before applying:
+   - `kernuq validate --config <file.yaml> --dry-run --json`
+4. Respect the Ring 0 Hard Guardrails:
+   - Never attempt to mutate `ui://rom/*` or replace read-only physical SQL DDL schemas (override `ui://builtin/*` with `fallback_rom_uri` instead).
+   - Never place plaintext passwords or private keys into prompts or schemas; reference `vault://` handles.
+   - Keep `connect_allowlist: []` on custom `sandboxed_esm_bundle` widgets unless explicitly requested.
+   - Tag cohesive multi-step changes with a single `batch_session_id` so the human operator can review or `audit.rollback_batch` atomically.
+[exit=0]

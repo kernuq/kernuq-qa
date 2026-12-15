@@ -1,0 +1,31 @@
+$ kernuq formation --help
+kernuq formation (aliases: formations)
+──────────────────────────────────────────────
+Manage and execute Formation collaboration topologies (micro_agent, human_seat HITL email/UI approval gates, and nested_formation pipelines).
+
+Usage:
+  kernuq formation [list|get|revisions|runs|deploy|run|status|delete] [flags]
+
+Subcommands:
+  list           List active Formation topologies in the workspace
+  get            Inspect a Formation topology specification by URI
+  runs           List visible workflow runs and their results.
+  revisions      List published revisions of a workflow.
+  deploy         Validate and deploy a Formation JSON specification
+  run            Execute a Formation pipeline and dispatch any human_seat HITL gates
+  status         Inspect the live or HITL-suspended status of a Formation run
+  delete         Delete a mutable Formation resource
+
+  Tip: run 'kernuq formation [subcommand] --help' for subcommand flags.
+
+Flags:
+  --dry-run           Validate or preview RPC payload without mutating daemon state [default: false]
+  --json              Format output as structured JSON [default: false]
+
+Examples:
+  kernuq formation list --json
+  kernuq formation get org://formation/contract-review --json
+  kernuq formation deploy --file ./formation.json --dry-run
+  kernuq formation run org://formation/contract-review --prompt 'Audit vendor MSA v2' --json
+  kernuq formation status ftask_abc123 --json
+[exit=0]

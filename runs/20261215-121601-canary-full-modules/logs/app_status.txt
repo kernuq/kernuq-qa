@@ -1,0 +1,77 @@
+$ kernuq app status --endpoint http://127.0.0.1:7691/rpc
+{
+  "available": [
+    {
+      "audience": "personal",
+      "can_launch": true,
+      "delivery_origin": "template",
+      "domains": [],
+      "enabled": true,
+      "id": "qa-ideas",
+      "instance_ref": "fe415c11aa74377757d33db6c9bbd1b98b5d79ee10629e1163837b04c7952f2a",
+      "mine": true,
+      "rev": 2,
+      "review_state": "approved",
+      "runtime_kind": "embedded_script",
+      "source": "generated",
+      "spec": {
+        "audience": "personal",
+        "author_uri": "human://group_hq/usr_founder",
+        "content_digest": "214d31aa16cb3905f447dda7d08492aa58151ba7d016085c967e31a28cb2d463",
+        "delivery_origin": "template",
+        "enabled": true,
+        "entry": "index.html",
+        "files": {
+          "board.css": {
+            "asset_id": "98608ed9-8c25-4e3a-bbde-ca9ef891db2b",
+            "bytes": 2949,
+            "mime_type": "text/css",
+            "sha256": "5f4bf9869ebcce9ee2833b1a23c75bf47a97916f3803a8b1436adc472128e597",
+            "uri": "vfs://app-assets/e118f2a7-9bf7-4734-ac1e-5b9ccccf2881/98608ed9-8c25-4e3a-bbde-ca9ef891db2b"
+          },
+          "board.js": {
+            "asset_id": "ee3e2e1b-9a0f-4c71-b1e8-6131b9d8b031",
+            "bytes": 20922,
+            "mime_type": "text/javascript",
+            "sha256": "8cff156bcc7eae048d57c0aee1589dc4d38634aae52c673ff715868fdb681c64",
+            "uri": "vfs://app-assets/e118f2a7-9bf7-4734-ac1e-5b9ccccf2881/ee3e2e1b-9a0f-4c71-b1e8-6131b9d8b031"
+          },
+          "index.html": {
+            "asset_id": "20567ea0-b297-474a-89ba-748b6140f0ff",
+            "bytes": 1702,
+            "mime_type": "text/html",
+            "sha256": "3b912320bd90c2a1372ef6bd5d9d4d83736d9cb1e1b21eee5920f4b744ede902",
+            "uri": "vfs://app-assets/e118f2a7-9bf7-4734-ac1e-5b9ccccf2881/20567ea0-b297-474a-89ba-748b6140f0ff"
+          },
+          "kernuq.js": {
+            "asset_id": "e2aab44c-d875-4a4e-97d8-cd1169c243bf",
+            "bytes": 2067,
+            "mime_type": "text/javascript",
+            "sha256": "369df382bfc12ddaa362a946935bff06a523cc49a8a8f38f239272cf6d21b16d",
+            "uri": "vfs://app-assets/e118f2a7-9bf7-4734-ac1e-5b9ccccf2881/e2aab44c-d875-4a4e-97d8-cd1169c243bf"
+          }
+        },
+        "handler_sha256": "136542effa9781a40df5eaee135540da22602cfb5dc7913ab4b46b2419452ffb",
+        "id": "qa-ideas",
+        "owner_unit_uri": "org://unit/group_hq",
+        "runtime_kind": "embedded_script",
+        "snapshot_id": "e118f2a7-9bf7-4734-ac1e-5b9ccccf2881",
+        "source": "generated",
+        "source_digest": "876005652121d35c771f82be72d884c6ab4e123511715e43c290b0fbed359f99",
+        "title": "QA Ideas"
+      },
+      "state": {
+        "status": "ready"
+      },
+      "title": "QA Ideas",
+      "uri": "res://app/qa-ideas"
+    }
+  ],
+  "can_create": true,
+  "can_manage": true,
+  "enterprise": [],
+  "menu_rev": 0,
+  "order": [],
+  "personal": []
+}
+[exit=0]

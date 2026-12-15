@@ -1,0 +1,7 @@
+$ kernuq sandbox list
+{
+  "embedded_ofoc_linux_core": true,
+  "host_chrome_available": true,
+  "items": []
+}
+[exit=0]

@@ -1,0 +1,17 @@
+$ kernuq insights list --help
+kernuq insights list
+────────────────────────────
+Show my advice and preferences.
+
+Usage:
+  kernuq insights list [flags]
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq insights list
+[exit=0]

@@ -1,0 +1,1 @@
+manifest HTTP 200 application/manifest+json; charset=utf-8

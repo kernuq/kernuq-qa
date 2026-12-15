@@ -1,0 +1,3 @@
+$ kernuq formation run <seed> --validate-only (live instance 7680, read-only validation)
+error: ERR_INVALID_ARGUMENT: [ERR_INVALID_ARGUMENT] 请确认 script_writer → storyboard_painters 的所有入边采用一致的汇总策略。
+[exit=1]

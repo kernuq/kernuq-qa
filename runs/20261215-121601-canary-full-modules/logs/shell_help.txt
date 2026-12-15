@@ -1,0 +1,31 @@
+$ kernuq shell --help
+kernuq shell
+────────────────────
+Trusted owners can inspect the server, run ephemeral commands and manage offline Linux projects and background builds. See kernuq manual shell.
+
+Usage:
+  kernuq shell <action> [flags]
+
+Subcommands:
+  inspect        Inspect server OS, architecture, GPU, tool versions and shell isolation availability.
+  run            Run an exact server probe or an offline command. Check environment, exit_code, timed_out and truncated in the JSON result.
+  create         Create an isolated offline project. Idle projects expire after seven days.
+  list           List your projects and build IDs.
+  update         Adjust an idle project's storage budget and renew its retention.
+  delete         Delete an idle project, its outputs and receipts.
+  build          Start an asynchronous offline build in your project. Check the job with get.
+  get            Check build progress, exit status and verified artifacts.
+  cancel         Cancel a pending or running build and retain the workspace.
+
+  Tip: run 'kernuq shell [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq shell inspect
+  kernuq shell run --command 'python3 --version'
+[exit=0]

@@ -1,0 +1,3 @@
+$ kernuq things register --help
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] flag: help requested (run 'kernuq things --help' for usage)"}}
+[exit=1]

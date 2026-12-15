@@ -1,0 +1,22 @@
+$ kernuq relay --help
+kernuq relay
+────────────────────
+Manage zero-knowledge E2EE WebSocket relays for Peer Borrow links (/c/lease_id#k=...). Serve a standalone relay with optional AutoTLS, deploy one to any remote SSH server in one command, or inspect and configure active relay tiers.
+
+Usage:
+  kernuq relay <serve|deploy|status|config> [flags]
+
+Subcommands:
+  serve          Run a standalone zero-knowledge E2EE relay daemon (supports --tls-domain AutoTLS and --auth-token)
+  deploy         Deploy a kernuq relay serve systemd daemon to any remote SSH server and auto-configure local Kernuq
+  status         Show active self-hosted relay, cloudflared quick tunnel, and official free-tier relay status
+  config         Persist self-hosted relay URL, auth token, quick tunnel mode, or official free-tier fallback
+
+  Tip: run 'kernuq relay [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq relay status
+  kernuq relay serve --tls-domain relay.example.com
+  kernuq relay deploy --ssh root@203.0.113.10 --domain relay.example.com
+  kernuq relay config --url https://relay.example.com --token knqrly_xxx
+[exit=0]

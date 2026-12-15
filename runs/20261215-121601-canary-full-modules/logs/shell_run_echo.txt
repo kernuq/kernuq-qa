@@ -1,0 +1,3 @@
+$ kernuq shell run --command "echo hello"
+{"duration_ms":65,"environment":"linux_sandbox","exit_code":0,"stdout":"hello\n","timed_out":false,"truncated":false,"writable":"$TMPDIR"}
+[exit=0]

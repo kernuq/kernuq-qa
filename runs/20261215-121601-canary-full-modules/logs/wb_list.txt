@@ -1,0 +1,3 @@
+$ kernuq whiteboard list
+{"items":[],"limit":200}
+[exit=0]

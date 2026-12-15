@@ -1,0 +1,3 @@
+$ kernuq offer list
+res://offer/drama-season-pass  media_asset     published   990 CNY  sales=0  Ancient Mystery Short-Drama Season 1 Unlock Pass
+[exit=0]

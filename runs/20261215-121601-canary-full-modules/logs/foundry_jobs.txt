@@ -1,0 +1,6 @@
+$ kernuq foundry job list
+{
+  "count": 0,
+  "items": []
+}
+[exit=0]

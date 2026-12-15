@@ -1,0 +1,842 @@
+{
+  "run_id": "20261215-121601-canary-full-modules",
+  "suite": "canary_full_modules_manual_qa",
+  "status": "PARTIAL",
+  "tested_version": "kernuq 1.0.0-canary.20261214.14.g7815c0a [canary] (KSP 1.0.0, linux/amd64, tier=std)",
+  "tested_at": "2026-12-15 12:01–12:20 (UTC+8)",
+  "environment": {
+    "os": "linux/amd64",
+    "isolated_instance": "127.0.0.1:7691 (独立 --db/--data-dir/HOME)",
+    "user_instance": "127.0.0.1:7680 (仅只读检查 + 1 轮免费模型冒烟，未改配置)"
+  },
+  "intelligence_provider": {
+    "isolated": "provider://llm/kilo/free (openai_compatible · kilo-auto/free · 免密钥免费网关)",
+    "live_smoke": "provider://llm/openrouter/nvidia/nemotron-3.5-lightning:free (免费模型)"
+  },
+  "modules_total": 46,
+  "status_counts": {
+    "PASS": 16,
+    "PARTIAL": 26,
+    "FAIL": 1,
+    "BLOCKED": 1,
+    "NOT_TESTED": 2
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "module": "network_listener",
+      "title": "自适应 HTTP/HTTPS 监听与外网 IP 发现",
+      "status": "PASS",
+      "depth": "只读检查",
+      "tested": "kernuq listen status；确认隔离实例仅监听 127.0.0.1:7691，列出本机/局域网访问地址",
+      "steps": "kernuq listen status",
+      "result": "输出与实际监听一致（loopback），退出码 0",
+      "issues": "",
+      "evidence": [
+        "logs/cli_listen.txt"
+      ]
+    },
+    {
+      "id": "M02",
+      "module": "ui_surface",
+      "title": "可插拔 Web UI 界面",
+      "status": "PASS",
+      "depth": "只读 + 页面加载",
+      "tested": "kernuq ui status；无头浏览器加载 / 、/_kernuq/console/、/portal.html、/staff",
+      "steps": "kernuq ui status；Chrome headless 经 CDP 打开各入口并截图",
+      "result": "ui status 为 builtin；四个入口均 HTTP 200 并正常渲染，无 JS 异常、无 4xx/5xx 资源请求",
+      "issues": "未测试 ui set 热切换（会改变界面模式，本轮未做）",
+      "evidence": [
+        "logs/cli_ui.txt",
+        "screenshots/13-portal-signin.png"
+      ]
+    },
+    {
+      "id": "M03",
+      "module": "sdui_engine",
+      "title": "SDUI 2.0 四层同构与 Stagecraft",
+      "status": "PASS",
+      "depth": "读写闭环",
+      "tested": "sdui nodes list（53 个节点）、sdui render site/hero、drafts、patch → 发布 → 回滚",
+      "steps": "1) sdui nodes list；2) sdui render site/hero --props；3) sdui patch ui://builtin/dashboard --node HostMetrics_CPUStat --op merge_props（生成草稿 drf_…）；4) sdui drafts publish；5) 再次 --publish 生成 rev 2；6) sdui rollback --rev 1",
+      "result": "草稿创建、发布成功；回滚生成 rev 3，其 sha256 与 rev 1 相同，回滚生效",
+      "issues": "帮助示例中的节点名 HostMetrics_CPU 在 dashboard 中不存在（实际为 HostMetrics_CPUStat），照抄示例会报 ERR_NOT_FOUND（文档/示例问题，轻微）",
+      "evidence": [
+        "logs/sdui_nodes.txt",
+        "logs/sdui_patch_draft2.txt",
+        "logs/sdui_publish.txt",
+        "logs/sdui_rollback.txt",
+        "logs/sdui_revisions5.txt"
+      ]
+    },
+    {
+      "id": "M04",
+      "module": "scheduler_loop",
+      "title": "MicroAgent 调度、L0–L3 Loop 与 Cortex 对话",
+      "status": "PARTIAL",
+      "depth": "真实免费模型对话",
+      "tested": "POST /cortex/stream：英文冒烟、中文问答、工具调用（切换浅色主题）并切回深色；agent.list",
+      "steps": "在隔离实例注册免密钥免费模型 provider://llm/kilo/free（kilo-auto/free）并设为默认；依次发送 4 轮对话；用无头浏览器核对 data-theme",
+      "result": "4 轮全部 completed，0 错误；中文提问得到中文回答；set_console_theme 调用成功，页面 data-theme 变为 light，重启后仍为 light，切回后为 dark。另在用户实例 7680 上用 OpenRouter 免费模型 nvidia/nemotron-3.5-lightning:free 做了 1 轮只读冒烟，回复 OK",
+      "issues": "未配置任何原生模型时，默认 provider 为 ACP Claude Code，其 command 是占位路径 /absolute/path/to/claude-agent-acp，对话直接报错 open /absolute/path/to/workspace: no such file or directory（错误信息不易理解）。L0–L3 多智能体并发编排未深入测试",
+      "evidence": [
+        "traces/iso_cortex_kilo_smoke.jsonl",
+        "traces/iso_cortex_zh.jsonl",
+        "traces/iso_cortex_theme.jsonl",
+        "traces/iso_cortex_theme_dark.jsonl",
+        "traces/iso_cortex_nomodel.jsonl",
+        "traces/live_cortex_smoke.jsonl",
+        "screenshots/10-theme-light-persisted-after-restart.png"
+      ]
+    },
+    {
+      "id": "M05",
+      "module": "formation_swarm",
+      "title": "分层编队与 L3 任务编排",
+      "status": "FAIL",
+      "depth": "校验 + 实际运行",
+      "tested": "formation list / get / runs；对内置种子编队 org://formation/ancient-mystery-drama 执行 --validate-only 与实际 run",
+      "steps": "formation list；formation get <uri>；formation run <uri> --validate-only；formation run <uri> --prompt ... --wait-seconds 60；formation runs <uri>",
+      "result": "list/get/runs 正常（runs 为空）。--validate-only 与实际 run 均失败，退出码 1：ERR_INVALID_ARGUMENT 请确认 script_writer → storyboard_painters 的所有入边采用一致的汇总策略。在用户实例 7680 上只读 --validate-only 得到同样错误",
+      "issues": "内置种子编队自身无法通过校验、无法运行（QA-BUG-01）。该编队 script_writer → storyboard_painters 只有一条入边且带 fan_in.strategy=barrier_all，错误原因需开发确认",
+      "evidence": [
+        "logs/formation_list.txt",
+        "logs/formation_validate.txt",
+        "logs/formation_run.txt",
+        "logs/formation_validate_live.txt",
+        "logs/formation_get.txt"
+      ]
+    },
+    {
+      "id": "M06",
+      "module": "communication_channels",
+      "title": "邮件/Webhook 通讯通道",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "channel list；channel status",
+      "steps": "channel list；channel status",
+      "result": "list 显示 channel://webhook/ingress/github（未启用、无密钥）；status 返回 ERR_NOT_FOUND 此工作区尚未启用邮件接收（退出码 1）",
+      "issues": "未配置邮箱，SMTP/IMAP/POP3 收发与邮件 HITL 未测（没有可用的测试邮箱凭据，且不应使用他人邮箱）",
+      "evidence": [
+        "logs/channel_list.txt",
+        "logs/channel_status.txt"
+      ]
+    },
+    {
+      "id": "M07",
+      "module": "storage_sqlite_vec",
+      "title": "SQLite WAL + sqlite-vec 存储与备份",
+      "status": "PARTIAL",
+      "depth": "只读 + 重启持久化",
+      "tested": "doctor、storage status、停止并重启隔离实例后检查数据",
+      "steps": "kernuq doctor；kernuq storage status；kernuq stop --pid；重新 serve；再查白板/记忆/套餐/应用/trace",
+      "result": "doctor HEALTHY；重启后白板、个人记忆、套餐、应用审批状态、Cortex trace、provider 配置全部保留",
+      "issues": "storage status 默认 --endpoint 为 http://127.0.0.1:7680/rpc，在 HOME 隔离、实例监听 7691 时返回的是 7680 实例的数据库路径；需显式 --endpoint 才指向目标实例（QA-BUG-03）。另外 storage status 显示 table_count=0，而该库实际有 226 张表，含义不明。备份 backup list 需要 --storage，未配置对象存储，备份/恢复未测",
+      "evidence": [
+        "logs/cli_doctor.txt",
+        "logs/cli_storage.txt",
+        "logs/persist_after_wb.txt",
+        "logs/persist_after_trace.txt",
+        "logs/cli_backup.txt"
+      ]
+    },
+    {
+      "id": "M08",
+      "module": "locales",
+      "title": "语言包",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "locale limits；locale progress --tag es；GET /locales、/locales/zh-CN、/locales/en",
+      "steps": "执行上述命令与 HTTP 请求",
+      "result": "limits 正常；es 进度 idle（total 13239）；/locales 列出 zh-CN 与 en，两个语言包 HTTP 200",
+      "issues": "locale progress --tag zh-CN 返回 Invalid language tag（手册说明内置 zh-CN/en 只读，行为可解释，但提示不清晰）。语言包生成需要翻译模型，未执行",
+      "evidence": [
+        "logs/locale_limits.txt",
+        "logs/locale_progress2.txt",
+        "logs/locale_zh.txt",
+        "logs/locales_http.txt"
+      ]
+    },
+    {
+      "id": "M09",
+      "module": "cortex_flight_recorder",
+      "title": "Cortex 飞行记录仪与调试",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "trace list；trace get <trace_id>；界面 #/cortex-debugger",
+      "steps": "对话后执行 trace list / trace get --json；浏览器打开 Flight Debugger",
+      "result": "trace 列表包含本轮 4 条对话；trace get 返回 spans（cortex_turn、kcf_assembly、llm_step、cortex_tool、creator_mutation）与 mutations；界面正常渲染，无轨迹时显示空状态",
+      "issues": "testbench、replay、diff、promote、断点 gates 未测（testbench 帮助注明即使 --dry-run 也可能计费，且需要更多场景设计）",
+      "evidence": [
+        "logs/trace_list.txt",
+        "logs/trace_theme.json",
+        "screenshots/04-console-flight-debugger.png"
+      ]
+    },
+    {
+      "id": "M10",
+      "module": "apps_scripts_ports",
+      "title": "托管应用、脚本与端口",
+      "status": "PARTIAL",
+      "depth": "读写闭环",
+      "tested": "app prepare / build（whiteboard 模板，无需模型）/ delivery.get / review.get / review.request / approve / status / list",
+      "steps": "按 kernuq manual apps 的示例流程创建 qa-ideas，提交审核并以 --confirm 批准",
+      "result": "草稿保存 → review_state requested → approved，enabled=true，can_launch=true",
+      "issues": "直接 GET /apps/qa-ideas/ 返回 404；手册说应用在控制台内的 frame 中启动，因此 404 可能是预期行为，但未能在界面中实际启动验证。脚本与端口（res://script、res://port）、域名绑定未测",
+      "evidence": [
+        "logs/app_build.txt",
+        "logs/app_review_req.txt",
+        "logs/app_approve.txt",
+        "logs/app_status.txt",
+        "logs/app_route.txt"
+      ]
+    },
+    {
+      "id": "M11",
+      "module": "payment_gateways_and_ledger",
+      "title": "支付网关与账本",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "payment channels；payment orders；RPC payment.channels.list",
+      "steps": "执行上述命令",
+      "result": "列出 5 个内置驱动 alipay、hmac_checkout、paypal、stripe、wechat_pay_v3；无已配置通道；无订单",
+      "issues": "配置支付通道需要真实商户密钥，未配置；下单/退款未测",
+      "evidence": [
+        "logs/payment_channels.txt",
+        "logs/payment_orders.txt"
+      ]
+    },
+    {
+      "id": "M12",
+      "module": "conversational_commerce_and_offers",
+      "title": "商品与媒体 Offer",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "offer list；offer get res://offer/drama-season-pass；界面 #/offers",
+      "steps": "执行上述命令",
+      "result": "列出 1 个种子 Offer（990 CNY，published），get 返回完整规格",
+      "issues": "新建/发布/下单/履约未测",
+      "evidence": [
+        "logs/offer_list.txt",
+        "logs/offer_get.txt"
+      ]
+    },
+    {
+      "id": "M13",
+      "module": "operating_cluster_tls",
+      "title": "对外运营模式、自动 TLS 与集群",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "cluster nodes；pwa status（TLS 状态）",
+      "steps": "执行上述命令",
+      "result": "cluster nodes 返回 []；pwa status 显示 auto_tls=off、lan_ca_ready=true",
+      "issues": "未启动 --operating 实例，运营模式、登录保护、集群部署未测",
+      "evidence": [
+        "logs/cluster_nodes.txt",
+        "logs/pwa_status.txt"
+      ]
+    },
+    {
+      "id": "M14",
+      "module": "mcp_acp_krbp",
+      "title": "MCP Server 与 ACP 桥接",
+      "status": "PARTIAL",
+      "depth": "协议握手",
+      "tested": "kernuq mcp-serve stdio：initialize + tools/list",
+      "steps": "通过管道发送 JSON-RPC 初始化与 tools/list",
+      "result": "initialize 返回 serverInfo kernuq-kernel-mcp 1.0.0，protocolVersion 2025-03-26；tools/list 返回 12 个工具",
+      "issues": "未实际调用 MCP 工具；ACP / KRBP 桥接未测",
+      "evidence": [
+        "logs/mcp_init.txt"
+      ]
+    },
+    {
+      "id": "M15",
+      "module": "protocol_templates",
+      "title": "协议模板库",
+      "status": "PASS",
+      "depth": "只读",
+      "tested": "protocol list",
+      "steps": "kernuq protocol list",
+      "result": "列出 envelopes=61、cortex_tools=102、manuals=39、scripts=4",
+      "issues": "",
+      "evidence": [
+        "logs/protocol.txt"
+      ]
+    },
+    {
+      "id": "M16",
+      "module": "shell",
+      "title": "服务器探测与隔离命令",
+      "status": "PASS",
+      "depth": "实际执行",
+      "tested": "shell inspect；shell run（python3 --version、echo hello）；shell list",
+      "steps": "执行上述命令",
+      "result": "inspect 正常；python3 --version 在 server_host 执行成功；echo hello 在 linux_sandbox 执行成功，输出 hello",
+      "issues": "离线项目 create/build 未测",
+      "evidence": [
+        "logs/shell_inspect.txt",
+        "logs/shell_run.txt",
+        "logs/shell_run_echo.txt",
+        "logs/shell_list.txt"
+      ]
+    },
+    {
+      "id": "M17",
+      "module": "terminal",
+      "title": "交互式终端标签页",
+      "status": "PARTIAL",
+      "depth": "CLI 准备 + 界面",
+      "tested": "terminal list；terminal prepare --kind local；界面 #/terminal",
+      "steps": "执行命令并截图",
+      "result": "prepare 创建 pending 状态的本地终端；list 显示该条目，signed_in=false；界面显示 Sign in to use Terminal",
+      "issues": "交互连接需要已登录用户通过 WebSocket，未登录，终端实际输入输出未测",
+      "evidence": [
+        "logs/terminal_prepare2.txt",
+        "logs/terminal_list3.txt",
+        "screenshots/03-console-terminal-signin-required.png"
+      ]
+    },
+    {
+      "id": "M18",
+      "module": "personal_memory",
+      "title": "个人记忆",
+      "status": "PASS",
+      "depth": "读写闭环",
+      "tested": "personal-memory save / list；重启后复查",
+      "steps": "保存 fact_key=qa_pref；list；重启实例后再 list",
+      "result": "保存成功并出现在列表；重启后仍存在，semantic_indexed 变为 true",
+      "issues": "编辑/删除/clear 未测；对话中的自动学习与召回未验证（本轮对话显示 personal_memory_status=skipped）",
+      "evidence": [
+        "logs/pm_save.txt",
+        "logs/pm_list2.txt",
+        "logs/persist_after_pm.txt"
+      ]
+    },
+    {
+      "id": "M19",
+      "module": "whiteboard",
+      "title": "白板",
+      "status": "PASS",
+      "depth": "读写闭环",
+      "tested": "whiteboard create / add-card / get / list；重启后复查",
+      "steps": "创建 QA Board，添加 Markdown 卡片，读取文档",
+      "result": "创建成功 rev 1，加卡片后 rev 2、card_count=1，get 返回卡片内容；重启后保留",
+      "issues": "AI 生成白板内容未测",
+      "evidence": [
+        "logs/wb_create.txt",
+        "logs/wb_addcard.txt",
+        "logs/wb_get2.txt",
+        "logs/persist_after_wb.txt"
+      ]
+    },
+    {
+      "id": "M20",
+      "module": "insights",
+      "title": "个人建议",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "insights list",
+      "steps": "kernuq insights list",
+      "result": "返回 enabled=false、items=[]",
+      "issues": "建议生成与控制操作未测",
+      "evidence": [
+        "logs/insights_list.txt"
+      ]
+    },
+    {
+      "id": "M21",
+      "module": "runs",
+      "title": "持续工作 Runs",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "runs list",
+      "steps": "kernuq runs list",
+      "result": "返回 items=[]",
+      "issues": "runs start 会调用模型执行任务，本轮未执行",
+      "evidence": [
+        "logs/runs_list.txt"
+      ]
+    },
+    {
+      "id": "M22",
+      "module": "downloads",
+      "title": "后台下载",
+      "status": "BLOCKED",
+      "depth": "实际下载尝试",
+      "tested": "downloads start 下载 https://example.org/、https://kernuq.com/、raw.githubusercontent.com 文件，以及本机 http 地址",
+      "steps": "downloads start --url ...；downloads list 查看状态",
+      "result": "三个公网 HTTPS 任务均进入队列后失败：status=failed，error_code=blocked_address，failure_stage=policy。本机 127.0.0.1 地址被直接拒绝（ERR_INVALID_ARGUMENT）",
+      "issues": "本机 DNS 将公网域名解析到 198.18.0.0/15（出口代理的 fake-ip 段），curl 可正常访问这些地址；下载器的 blocked_address 很可能是把该网段判为非公网地址，属于测试环境因素，未能完成成功下载的验证。需在普通网络环境下复测",
+      "evidence": [
+        "logs/dl_start.txt",
+        "logs/dl_list2.txt",
+        "logs/dl_kernuq.txt",
+        "logs/dl_github.txt",
+        "logs/dl_list3.txt",
+        "logs/dl_loopback.txt"
+      ]
+    },
+    {
+      "id": "M23",
+      "module": "usage_analytics",
+      "title": "Power & Usage 用量分析",
+      "status": "PASS",
+      "depth": "只读",
+      "tested": "kernuq usage；界面 #/analytics",
+      "steps": "执行命令并打开页面",
+      "result": "初始 0 attempts；对话后显示 10 attempts、0 failed，语言模型 6 次、输入 53518 / 输出 458 tokens；页面正常渲染",
+      "issues": "breakdown/export 等子操作未测",
+      "evidence": [
+        "logs/usage_overview.txt",
+        "screenshots/routes/02-analytics.png"
+      ]
+    },
+    {
+      "id": "M24",
+      "module": "lifeline_grid",
+      "title": "Lifeline Grid 与 Peer Power",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "power status / probe / presets / list",
+      "steps": "执行上述命令",
+      "result": "状态为 local_guidance_fallback 待命；列出 4 个免费额度预设；借出/借入均为 0",
+      "issues": "lend/borrow 凭证流程未测",
+      "evidence": [
+        "logs/power_status.txt",
+        "logs/power_probe.txt",
+        "logs/power_presets.txt",
+        "logs/power_list.txt"
+      ]
+    },
+    {
+      "id": "M25",
+      "module": "resource_catalogs",
+      "title": "资源与模型目录",
+      "status": "PASS",
+      "depth": "只读",
+      "tested": "catalog list",
+      "steps": "kernuq catalog list",
+      "result": "列出 15 个内置目录及条目数",
+      "issues": "",
+      "evidence": [
+        "logs/catalog.txt"
+      ]
+    },
+    {
+      "id": "M26",
+      "module": "sql_physical_schemas",
+      "title": "只读 SQL Schema 与 KSP Schema",
+      "status": "PASS",
+      "depth": "只读",
+      "tested": "kernuq schema；kernuq schema harness",
+      "steps": "执行命令",
+      "result": "列出 24 种 schema；harness schema 输出完整 JSON Schema",
+      "issues": "kernuq schema list 会把 list 当作 schema 名并报 unknown schema kind（用法是不带参数列出，非缺陷）",
+      "evidence": [
+        "logs/schema_nokind.txt",
+        "logs/schema_harness.txt"
+      ]
+    },
+    {
+      "id": "M27",
+      "module": "containers_ops_gateway",
+      "title": "WASM 微容器、Docker 与局域网网关",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "RPC wasm.list；gateway status；GET /net/proxy.pac",
+      "steps": "执行命令与请求",
+      "result": "wasm.list 为空并返回 1 个模板；gateway status 正常返回；proxy.pac HTTP 200",
+      "issues": "未创建/启动 WASM 容器，未启用网关",
+      "evidence": [
+        "logs/wasm_list.txt",
+        "logs/gateway_status.txt"
+      ]
+    },
+    {
+      "id": "M28",
+      "module": "wasm_linux_and_l3_vnc_workstations",
+      "title": "WASM-POSIX Linux 沙箱与 L3 VNC 工位",
+      "status": "PARTIAL",
+      "depth": "实际执行",
+      "tested": "sandbox runtimes / list；sandbox exec 执行 uname、ls、写文件并读取",
+      "steps": "sandbox exec -c '...'",
+      "result": "沙箱内 uname 显示 Linux kernuq-sandbox ... wasm32；写文件并读回 hi 成功",
+      "issues": "L3 VNC/Chrome 虚拟工位的 wake/freeze/VNC 未测",
+      "evidence": [
+        "logs/sandbox_runtimes.txt",
+        "logs/sandbox_list.txt",
+        "logs/sandbox_exec1.txt"
+      ]
+    },
+    {
+      "id": "M29",
+      "module": "local_ai_and_binary_parsers",
+      "title": "本地专用模型运行池与解析器",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "model engines；model list；model recommend --task ocr",
+      "steps": "执行命令",
+      "result": "仅内置 kernuq_pure_go_bert 为 builtin_ready，其余引擎 missing；recommend 给出适配主机的 OCR 模型建议",
+      "issues": "未下载任何本地模型，OCR/STT/TTS 推理未测",
+      "evidence": [
+        "logs/model_engines.txt",
+        "logs/model_list.txt",
+        "logs/model_recommend.txt"
+      ]
+    },
+    {
+      "id": "M30",
+      "module": "realtime_avatar_world_and_sip",
+      "title": "实时数字人、交互世界与 SIP",
+      "status": "NOT_TESTED",
+      "depth": "—",
+      "tested": "无",
+      "steps": "—",
+      "result": "未执行",
+      "issues": "依赖本地 avatar/媒体引擎（均 missing）或外部服务，本轮未覆盖",
+      "evidence": []
+    },
+    {
+      "id": "M31",
+      "module": "skill_internalizer",
+      "title": "SKILL.md 内化",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "skill export",
+      "steps": "kernuq skill export",
+      "result": "输出 kernuq-operator SKILL.md",
+      "issues": "internalize / search / acquire 未测",
+      "evidence": [
+        "logs/skill_export.txt"
+      ]
+    },
+    {
+      "id": "M32",
+      "module": "hypersearch_and_readability",
+      "title": "联邦搜索与正文提取",
+      "status": "PASS",
+      "depth": "实际联网",
+      "tested": "search engines；search \"golang wazero\"；search reader https://example.org/",
+      "steps": "执行命令",
+      "result": "列出搜索引擎；查询 625ms 返回 5 条结果；reader 正确提取 Example Domain 正文",
+      "issues": "结果与查询相关性一般（首条为 WASI 相关，其余多为 Go 语言泛结果），仅作观察",
+      "evidence": [
+        "logs/search_engines.txt",
+        "logs/search_query.txt",
+        "logs/search_reader.txt"
+      ]
+    },
+    {
+      "id": "M33",
+      "module": "security_guard_tabular_olap_and_semcache",
+      "title": "表格 SQL 分析等",
+      "status": "PASS",
+      "depth": "实际执行",
+      "tested": "tabular 分析 CSV；聚合 SQL；写操作拦截",
+      "steps": "对 3 行 CSV 执行 profile 与 GROUP BY；尝试 DELETE",
+      "result": "列类型识别正确；GROUP BY 结果 East=2/15、West=1/20 正确；DELETE 被拒绝（forbidden sql keyword）",
+      "issues": "PII 脱敏与语义缓存未单独测试",
+      "evidence": [
+        "logs/tabular_profile.txt",
+        "logs/tabular_sql.txt",
+        "logs/tabular_write_guard.txt"
+      ]
+    },
+    {
+      "id": "M34",
+      "module": "diarization_visual_pdf_and_ecosystem_life",
+      "title": "音频分离、视觉渲染、PDF 与日历",
+      "status": "NOT_TESTED",
+      "depth": "—",
+      "tested": "无",
+      "steps": "—",
+      "result": "未执行",
+      "issues": "本轮未覆盖",
+      "evidence": []
+    },
+    {
+      "id": "M35",
+      "module": "browser_computer_use",
+      "title": "浏览器 Computer Use 与 helper",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "computer-use status；computer-use ice-servers",
+      "steps": "执行命令",
+      "result": "status 正常返回；列出 5 个 STUN 与官方 TURN",
+      "issues": "未创建协助链接，未进行实际屏幕/浏览器控制",
+      "evidence": [
+        "logs/cu_status2.txt",
+        "logs/cu_ice.txt"
+      ]
+    },
+    {
+      "id": "M36",
+      "module": "customers",
+      "title": "客户 360 CRM",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "customer list；RPC customers.list；界面 #/customers",
+      "steps": "执行命令",
+      "result": "Total customers: 0，界面正常渲染",
+      "issues": "客户创建、标签、分群、邮件触达未测",
+      "evidence": [
+        "logs/customer_list.txt",
+        "screenshots/routes/19-customers.png"
+      ]
+    },
+    {
+      "id": "M37",
+      "module": "commercial_plans_and_relay",
+      "title": "商业套餐与 /v1 中继",
+      "status": "PARTIAL",
+      "depth": "读写闭环",
+      "tested": "plan save --dry-run / save / get / list；/v1/models、/v1/chat/completions、/v1/messages",
+      "steps": "创建免费套餐 qa-starter 并读取；不带凭据请求 /v1/*",
+      "result": "套餐 dry-run、保存、读取、列表均成功，重启后保留；/v1/* 三个端点未带凭据时均返回 401 authentication_error",
+      "issues": "带 API key 的 /v1 中继调用未测（需要创建访问令牌，本轮未创建）；兑换码未测",
+      "evidence": [
+        "logs/plan_dry.txt",
+        "logs/plan_save.txt",
+        "logs/plan_get.txt",
+        "logs/plan_list2.txt",
+        "logs/openai_models.txt",
+        "logs/openai_chat.txt",
+        "logs/anthropic_msg.txt"
+      ]
+    },
+    {
+      "id": "M38",
+      "module": "lifecycle_updates_and_telemetry",
+      "title": "签名自更新与遥测",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "upgrade --check；upgrade status；telemetry status / inspect",
+      "steps": "执行命令",
+      "result": "upgrade --check 提示可升级到 1.0.0-canary.20261215.18.gadc5e98；upgrade status 正常；隔离实例遥测默认开启（canary_default），outbox 记录 0 批",
+      "issues": "未执行升级（不改动安装）。用户实例的 telemetry 为关闭状态，而新建隔离实例按 canary 默认开启，提示新数据目录默认会上报匿名遥测（仅观察）",
+      "evidence": [
+        "logs/cli_upgrade.txt",
+        "logs/upgrade_status.txt",
+        "logs/telemetry_status.txt",
+        "logs/cli_telemetry.txt"
+      ]
+    },
+    {
+      "id": "M39",
+      "module": "builtin_gitkern",
+      "title": "内置纯 Go Git",
+      "status": "PASS",
+      "depth": "读写闭环",
+      "tested": "git init / add / commit / status / diff / branch / checkout / merge / log / worktree list；用系统 git fsck 与 log 交叉验证",
+      "steps": "在测试目录建仓并完成两次提交与一次分支合并",
+      "result": "全部成功；系统 git fsck 无错误，git log 与 kernuq 输出一致",
+      "issues": "clone/push/PR、vfs:// 仓库未测",
+      "evidence": [
+        "logs/git_init.txt",
+        "logs/git_commit.txt",
+        "logs/git_merge.txt",
+        "logs/git_native_fsck.txt",
+        "logs/git_native_log.txt"
+      ]
+    },
+    {
+      "id": "M40",
+      "module": "tri_modal_orchestration_and_workunits",
+      "title": "三模态编排与 WorkUnit",
+      "status": "PARTIAL",
+      "depth": "只读 + dry run",
+      "tested": "orchestration list / get；RPC orchestration.dry_run；workunits list",
+      "steps": "执行命令",
+      "result": "列出 4 个内置编排；dry_run 走完 DAG 步骤，但输出为 Lifeline 引导文案（未配置可用模型时的回退）",
+      "issues": "编排真实执行、分配与解析未测",
+      "evidence": [
+        "logs/orch_list_short.txt",
+        "logs/orch_get.txt",
+        "logs/orch_dryrun_rpc.txt",
+        "logs/workunits_list.txt"
+      ]
+    },
+    {
+      "id": "M41",
+      "module": "autonomous_ai_foundry_and_tensor_mesh",
+      "title": "AI Foundry 与张量端点",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "foundry overview / dataset / job / model / benchmark / annotation / tensor list；界面 #/foundry",
+      "steps": "执行命令",
+      "result": "各列表均为空，命令正常；界面正常渲染",
+      "issues": "标注、数据集、训练任务、基准未创建（部分需要 GPU 或模型）",
+      "evidence": [
+        "logs/foundry_overview.txt",
+        "logs/foundry_dataset.txt",
+        "logs/foundry_jobs.txt",
+        "screenshots/07-console-ai-foundry.png"
+      ]
+    },
+    {
+      "id": "M42",
+      "module": "compute_environments",
+      "title": "统一运行环境",
+      "status": "PARTIAL",
+      "depth": "只读",
+      "tested": "kernuq probe；RPC system.probe",
+      "steps": "执行命令",
+      "result": "正确识别 linux/amd64、8 核、工具链",
+      "issues": "compute:// 环境的创建与管理未单独测试",
+      "evidence": [
+        "logs/cli_probe.txt"
+      ]
+    },
+    {
+      "id": "M43",
+      "module": "things_devices",
+      "title": "things:// 设备影子（补充）",
+      "status": "PARTIAL",
+      "depth": "读写闭环",
+      "tested": "things register / get / delete / list / rules",
+      "steps": "注册指向 127.0.0.1:9（无服务）的 HTTP 设备，读取后删除",
+      "result": "注册、读取、删除成功，删除后列表为空",
+      "issues": "注册结果中 online=true，但端点 127.0.0.1:9 上没有服务，在线状态可能未实际探测（QA-OBS-02）。actuate 未测",
+      "evidence": [
+        "logs/things_reg.txt",
+        "logs/things_get.txt",
+        "logs/things_del.txt"
+      ]
+    },
+    {
+      "id": "M44",
+      "module": "console_ui_routes",
+      "title": "控制台界面各页面（补充）",
+      "status": "PASS",
+      "depth": "页面加载 + 截图",
+      "tested": "25 个控制台路由：dashboard、analytics、assets、organization、settings、sessions、agents、apps、terminal、whiteboard、orchestrations、capabilities、studio、operations、foundry、wasm、cortex-debugger、sdui-studio、customers、offers、domains、probe、schedules、scripts、conduits；390×844 移动端 dashboard/settings",
+      "steps": "Chrome headless 通过 CDP 逐个打开 #/<route>，收集 JS 异常、失败请求、页面文本并截图",
+      "result": "25 个路由全部渲染出对应页面标题，0 个 JS 异常，0 个 4xx/5xx 请求；移动端正常显示",
+      "issues": "仅验证页面加载与渲染，未在界面中逐项点击操作；WebOS 窗口会叠加保留先前打开的窗口",
+      "evidence": [
+        "screenshots/routes/routes.json"
+      ]
+    },
+    {
+      "id": "M45",
+      "module": "config_export_validate",
+      "title": "配置导出与校验（补充）",
+      "status": "PASS",
+      "depth": "只读",
+      "tested": "export 隔离实例数据库；validate --dry-run 导出结果",
+      "steps": "kernuq export --db ...；kernuq validate --config ...",
+      "result": "导出成功；校验通过（harnesses=4, formations=1, computes=3, catalog=4）",
+      "issues": "",
+      "evidence": [
+        "logs/export_check.txt",
+        "logs/validate_export.txt"
+      ]
+    },
+    {
+      "id": "M46",
+      "module": "vfs_assets",
+      "title": "VFS 上传与读取（补充）",
+      "status": "PASS",
+      "depth": "读写闭环",
+      "tested": "POST /vfs/upload；GET /vfs/raw；RPC vfs.preview；路径穿越尝试",
+      "steps": "上传 note.txt，再读取比对",
+      "result": "上传成功；raw 与 preview 返回内容与原文件一致；vfs://local/../../../../etc/passwd 返回 404",
+      "issues": "最初用 multipart 表单上传返回 文件名无效，按前端实现改为查询参数 filename + 原始字节后成功（属调用方式问题）",
+      "evidence": [
+        "logs/vfs_upload2.txt",
+        "logs/vfs_raw.txt"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "QA-BUG-01",
+      "severity": "高",
+      "module": "formation_swarm",
+      "title": "内置种子编队 org://formation/ancient-mystery-drama 无法通过校验，也无法运行",
+      "detail": "formation run <uri> --validate-only 与实际 run 都返回 ERR_INVALID_ARGUMENT：请确认 script_writer → storyboard_painters 的所有入边采用一致的汇总策略。隔离实例与用户实例 7680 结果相同。该编队中指向 storyboard_painters 的入边只有 script_writer 一条，且带 fan_in.strategy=barrier_all。",
+      "evidence": [
+        "logs/formation_validate.txt",
+        "logs/formation_run.txt",
+        "logs/formation_validate_live.txt"
+      ]
+    },
+    {
+      "id": "QA-BUG-02",
+      "severity": "中",
+      "module": "scheduler_loop",
+      "title": "未配置模型时默认 ACP provider 指向占位路径，对话报错信息难以理解",
+      "detail": "全新实例默认 provider 为 provider://acp/local/claude-code，其 command/workspace 为 /absolute/path/to/... 占位值。POST /cortex/stream 返回 open /absolute/path/to/workspace: no such file or directory，没有提示用户去配置模型。",
+      "evidence": [
+        "traces/iso_cortex_nomodel.jsonl"
+      ]
+    },
+    {
+      "id": "QA-BUG-03",
+      "severity": "中",
+      "module": "storage_sqlite_vec / apps",
+      "title": "部分 CLI 默认连接 127.0.0.1:7680，不跟随实例注册表或 HOME",
+      "detail": "storage status 的帮助写明默认 --endpoint http://127.0.0.1:7680/rpc；app 命令同样默认 7680。隔离实例监听 7691 且 HOME 不同，直接执行 storage status 得到的是 7680 实例的数据库路径。多实例或非默认端口时容易看错实例，建议与其他命令一样按本地实例注册表匹配，或在输出中标明目标实例。",
+      "evidence": [
+        "logs/cli_storage.txt",
+        "logs/app_help4.txt"
+      ]
+    },
+    {
+      "id": "QA-OBS-01",
+      "severity": "低",
+      "module": "sdui_engine",
+      "title": "sdui patch 帮助示例中的节点 HostMetrics_CPU 不存在",
+      "detail": "照抄示例报 ERR_NOT_FOUND；dashboard 中实际节点为 HostMetrics_CPUStat。",
+      "evidence": [
+        "logs/sdui_patch_draft.txt"
+      ]
+    },
+    {
+      "id": "QA-OBS-02",
+      "severity": "低",
+      "module": "things",
+      "title": "things register 对不可达端点返回 online=true",
+      "detail": "注册 endpoint http://127.0.0.1:9（无服务监听）后 online 为 true，在线状态可能没有实际探测。",
+      "evidence": [
+        "logs/things_reg.txt"
+      ]
+    },
+    {
+      "id": "QA-OBS-03",
+      "severity": "低",
+      "module": "CLI i18n",
+      "title": "英文 CLI 帮助下部分输出和错误信息为中文",
+      "detail": "例如 doctor 检查项、listen status 说明、formation 校验错误、downloads 参数错误均为中文，与英文帮助混用。",
+      "evidence": [
+        "logs/cli_doctor.txt",
+        "logs/formation_validate.txt"
+      ]
+    },
+    {
+      "id": "QA-OBS-04",
+      "severity": "低",
+      "module": "lifecycle_updates_and_telemetry",
+      "title": "新建数据目录的 canary 遥测默认开启",
+      "detail": "隔离实例 telemetry 显示 enabled (source=canary_default)；用户实例为关闭（env_disabled）。outbox 记录 0 批。仅观察。",
+      "evidence": [
+        "logs/telemetry_status.txt"
+      ]
+    },
+    {
+      "id": "QA-ENV-01",
+      "severity": "环境",
+      "module": "downloads",
+      "title": "下载任务全部以 blocked_address 失败",
+      "detail": "本机 DNS 将公网域名解析到 198.18.0.0/15（出口代理 fake-ip），curl 可访问；下载器判定为 blocked_address。判断为环境因素，需在普通网络复测。",
+      "evidence": [
+        "logs/dl_list3.txt"
+      ]
+    }
+  ],
+  "upload": {
+    "uploaded": false,
+    "reason": "按要求只写本机；SSH 访问 git@github.com 返回 Permission denied (publickey)"
+  }
+}

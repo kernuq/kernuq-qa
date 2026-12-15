@@ -1,0 +1,3 @@
+$ kernuq formation run org://formation/ancient-mystery-drama --prompt QA validation --validate-only --json
+error: ERR_INVALID_ARGUMENT: [ERR_INVALID_ARGUMENT] 请确认 script_writer → storyboard_painters 的所有入边采用一致的汇总策略。
+[exit=1]

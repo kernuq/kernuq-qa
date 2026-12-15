@@ -1,0 +1,6 @@
+$ kernuq things list
+{
+  "things": null,
+  "total": 0
+}
+[exit=0]

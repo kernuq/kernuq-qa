@@ -1,0 +1,8 @@
+$ kernuq sdui rollback ui://builtin/dashboard --rev 1
+{
+  "new_revision": 3,
+  "ok": true,
+  "restored_from_rev": 1,
+  "uri": "ui://builtin/dashboard"
+}
+[exit=0]

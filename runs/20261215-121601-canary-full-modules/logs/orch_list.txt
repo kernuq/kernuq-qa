@@ -1,0 +1,514 @@
+$ kernuq orchestration list
+{
+  "items": [
+    {
+      "builtin": true,
+      "desc_i18n_key": "orch.builtin.api_embed_sink.desc",
+      "description": "按模型 ID 路由的专有本地向量化（/v1/embeddings）API 编排，集成向量漂移旁路监控与语料沉淀。",
+      "edges": [
+        {
+          "edge_kind": "primary",
+          "from": "n_emb_in",
+          "id": "e1",
+          "to": "n_emb_model"
+        },
+        {
+          "edge_kind": "sidecar",
+          "from": "n_emb_in",
+          "id": "e2",
+          "label": "async telemetry",
+          "to": "n_emb_mon"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_emb_model",
+          "id": "e3",
+          "to": "n_emb_out"
+        }
+      ],
+      "enabled": true,
+      "exposed_model_id": "kernuq-embed-orchestrated",
+      "id": "builtin-api-embed-sink",
+      "kind": "api_service",
+      "nodes": [
+        {
+          "config": {
+            "exposed_model_id": "kernuq-embed-orchestrated",
+            "protocols": [
+              "openai"
+            ]
+          },
+          "id": "n_emb_in",
+          "kind": "ingress",
+          "title": "向量化 API 入站",
+          "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_in",
+          "x": 60,
+          "y": 160
+        },
+        {
+          "config": {
+            "modality_kind": "embedding",
+            "target_provider_uri": "provider://embedding/builtin/local-bge"
+          },
+          "id": "n_emb_model",
+          "kind": "direct_model",
+          "title": "本地向量化模型接口",
+          "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_model",
+          "x": 360,
+          "y": 160
+        },
+        {
+          "config": {
+            "stream_topic": "telemetry.api.embeddings"
+          },
+          "id": "n_emb_mon",
+          "kind": "sidecar_monitor",
+          "title": "向量漂移旁路监控",
+          "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_mon",
+          "x": 360,
+          "y": 40
+        },
+        {
+          "id": "n_emb_out",
+          "kind": "egress",
+          "title": "向量响应出站",
+          "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_out",
+          "x": 660,
+          "y": 160
+        }
+      ],
+      "owner_unit_uri": "org://unit/group_hq",
+      "rev": 1,
+      "title": "本地向量化与旁路语料沉淀 API",
+      "title_i18n_key": "orch.builtin.api_embed_sink.title",
+      "uri": "res://orchestration/builtin-api-embed-sink"
+    },
+    {
+      "builtin": true,
+      "desc_i18n_key": "orch.builtin.api_multimodal_upgrade.desc",
+      "description": "按模型 ID 路由的 OpenAI 与 Anthropic 双协议兼容 API 编排：将入站图像与音频转写为结构化文本供给纯文本推理模型，附带非阻塞旁路遥测、SFT 数据集采集与后置格式化。",
+      "edges": [
+        {
+          "edge_kind": "primary",
+          "from": "n_api_in",
+          "id": "e1",
+          "to": "n_mm_up"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_mm_up",
+          "id": "e2",
+          "to": "n_pre"
+        },
+        {
+          "edge_kind": "sidecar",
+          "from": "n_pre",
+          "id": "e3",
+          "label": "async tap",
+          "to": "n_sidecar_mon"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_pre",
+          "id": "e4",
+          "to": "n_llm"
+        },
+        {
+          "edge_kind": "sidecar",
+          "from": "n_llm",
+          "id": "e5",
+          "label": "save sample",
+          "to": "n_dataset"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_llm",
+          "id": "e6",
+          "to": "n_post"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_post",
+          "id": "e7",
+          "to": "n_api_out"
+        }
+      ],
+      "enabled": true,
+      "exposed_model_id": "kernuq-multimodal-orchestrated",
+      "id": "builtin-api-multimodal-upgrade",
+      "kind": "api_service",
+      "multimodal_policy": {
+        "audio": {
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "provider://aigc/auto/speech-stt"
+        },
+        "image": {
+          "instruction": "Convert attached images into structured scene descriptions and OCR tables.",
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "provider://aigc/auto/rerank-ocr"
+        },
+        "video": {
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "provider://llm/auto/multimodal-vision"
+        }
+      },
+      "nodes": [
+        {
+          "config": {
+            "exposed_model_id": "kernuq-multimodal-orchestrated",
+            "protocols": [
+              "openai",
+              "anthropic"
+            ]
+          },
+          "id": "n_api_in",
+          "kind": "ingress",
+          "title": "OpenAI 与 Anthropic 双协议入站",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_api_in",
+          "x": 50,
+          "y": 190
+        },
+        {
+          "config": {
+            "audio_mode": "dedicated_to_text",
+            "image_mode": "dedicated_to_text"
+          },
+          "id": "n_mm_up",
+          "kind": "multimodal_router",
+          "title": "视觉/音频转文本升维器",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_mm_up",
+          "x": 300,
+          "y": 190
+        },
+        {
+          "config": {
+            "prefix_instruction": "",
+            "transform_stage": "pre"
+          },
+          "id": "n_pre",
+          "kind": "script_transform",
+          "title": "转发前安全护栏与改写",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_pre",
+          "x": 540,
+          "y": 190
+        },
+        {
+          "config": {
+            "stream_topic": "telemetry.api.orchestrated"
+          },
+          "id": "n_sidecar_mon",
+          "kind": "sidecar_monitor",
+          "title": "旁路审计与遥测流",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_sidecar_mon",
+          "x": 540,
+          "y": 40
+        },
+        {
+          "config": {
+            "modality_kind": "llm",
+            "target_provider_uri": "provider://llm/auto/flagship-reasoning"
+          },
+          "id": "n_llm",
+          "kind": "direct_model",
+          "title": "核心推理大模型 / 本地模型",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_llm",
+          "x": 790,
+          "y": 190
+        },
+        {
+          "config": {
+            "dataset_uri": "vfs://datasets/api-sft-samples.jsonl"
+          },
+          "id": "n_dataset",
+          "kind": "dataset_sink",
+          "title": "研发微调数据集沉淀",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_dataset",
+          "x": 1030,
+          "y": 50
+        },
+        {
+          "config": {
+            "transform_stage": "post"
+          },
+          "id": "n_post",
+          "kind": "script_transform",
+          "title": "响应后置格式化",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_post",
+          "x": 1030,
+          "y": 190
+        },
+        {
+          "config": {
+            "stream_sse": true
+          },
+          "id": "n_api_out",
+          "kind": "egress",
+          "title": "双协议流式出站",
+          "title_i18n_key": "orch.builtin.api_multimodal_upgrade.node.n_api_out",
+          "x": 1270,
+          "y": 190
+        }
+      ],
+      "owner_unit_uri": "org://unit/group_hq",
+      "rev": 1,
+      "title": "多模态增强文本推理与研发数据集 API",
+      "title_i18n_key": "orch.builtin.api_multimodal_upgrade.title",
+      "uri": "res://orchestration/builtin-api-multimodal-upgrade"
+    },
+    {
+      "builtin": true,
+      "desc_i18n_key": "orch.builtin.assistant_default.desc",
+      "description": "常驻内存的 L3 个人数字助理出厂全局兜底编排，支持定时巡检、事件总线订阅、离线 IM 代管与主动消息触达。",
+      "edges": [
+        {
+          "edge_kind": "primary",
+          "from": "n_wake",
+          "id": "e1",
+          "to": "n_mem"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_mem",
+          "id": "e2",
+          "to": "n_assistant"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_assistant",
+          "id": "e3",
+          "to": "n_outreach"
+        }
+      ],
+      "enabled": true,
+      "id": "builtin-assistant-default",
+      "kind": "resident_assistant",
+      "multimodal_policy": {
+        "audio": {
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "provider://aigc/auto/speech-stt"
+        },
+        "image": {
+          "mode": "native_passthrough"
+        }
+      },
+      "nodes": [
+        {
+          "config": {
+            "patrol_cron": "0 9,14,18 * * *",
+            "proactive_outreach": true
+          },
+          "id": "n_wake",
+          "kind": "ingress",
+          "title": "定时巡检与事件唤醒",
+          "title_i18n_key": "orch.builtin.assistant_default.node.n_wake",
+          "x": 60,
+          "y": 170
+        },
+        {
+          "config": {
+            "inline_mode": "context_enrich",
+            "script_uri": "res://script/builtin-assistant-context"
+          },
+          "id": "n_mem",
+          "kind": "script_transform",
+          "title": "个人状态与待办比对",
+          "title_i18n_key": "orch.builtin.assistant_default.node.n_mem",
+          "x": 330,
+          "y": 170
+        },
+        {
+          "config": {
+            "harness_uri": "harness://builtin/assistant-harness",
+            "provider_uri": "provider://llm/auto/balanced-workhorse"
+          },
+          "id": "n_assistant",
+          "kind": "harness_agent",
+          "title": "常驻 L3 个人助理",
+          "title_i18n_key": "orch.builtin.assistant_default.node.n_assistant",
+          "x": 610,
+          "y": 170
+        },
+        {
+          "config": {
+            "channel": "portal_assistant_and_im"
+          },
+          "id": "n_outreach",
+          "kind": "egress",
+          "title": "主动消息与简报推送",
+          "title_i18n_key": "orch.builtin.assistant_default.node.n_outreach",
+          "x": 890,
+          "y": 170
+        }
+      ],
+      "owner_unit_uri": "org://unit/group_hq",
+      "resident_triggers": {
+        "event_topics": [
+          "task.completed",
+          "hitl.pending",
+          "im.mention"
+        ],
+        "im_takeover": true,
+        "patrol_cron": "0 9,14,18 * * *",
+        "proactive_outreach": true
+      },
+      "rev": 1,
+      "title": "常驻主动式个人数字助理编排",
+      "title_i18n_key": "orch.builtin.assistant_default.title",
+      "uri": "res://orchestration/builtin-assistant-default"
+    },
+    {
+      "builtin": true,
+      "conduit_uri": "res://conduit/builtin-default",
+      "desc_i18n_key": "orch.builtin.work_default.desc",
+      "description": "门户员工与客户对话任务的出厂全局兜底编排：经智能导管入站、多模态预处理、零 Token 意图分流后交由 L2/L3 转子执行。",
+      "edges": [
+        {
+          "edge_kind": "primary",
+          "from": "n_ingress",
+          "id": "e1",
+          "to": "n_mm"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_mm",
+          "id": "e2",
+          "to": "n_router"
+        },
+        {
+          "edge_kind": "branch",
+          "from": "n_router",
+          "id": "e3",
+          "label": "chat / task",
+          "to": "n_work_agent"
+        },
+        {
+          "edge_kind": "branch",
+          "from": "n_router",
+          "id": "e4",
+          "label": "coding",
+          "to": "n_coding_agent"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_work_agent",
+          "id": "e5",
+          "to": "n_egress"
+        },
+        {
+          "edge_kind": "primary",
+          "from": "n_coding_agent",
+          "id": "e6",
+          "to": "n_egress"
+        }
+      ],
+      "enabled": true,
+      "id": "builtin-work-default",
+      "kind": "work_conversation",
+      "multimodal_policy": {
+        "audio": {
+          "instruction": "Transcribe speech and speaker segments before main reasoning.",
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "provider://aigc/auto/speech-stt"
+        },
+        "document": {
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "tool://builtin/doc_parse"
+        },
+        "image": {
+          "instruction": "Extract OCR text and layout anchors while preserving native vision input when supported.",
+          "mode": "hybrid_enriched",
+          "preprocessor_uri": "provider://aigc/auto/rerank-ocr"
+        },
+        "video": {
+          "instruction": "Summarize keyframes and spoken dialogue into timestamped textual context.",
+          "mode": "dedicated_to_text",
+          "preprocessor_uri": "provider://llm/auto/multimodal-vision"
+        }
+      },
+      "nodes": [
+        {
+          "config": {
+            "conduit_uri": "res://conduit/builtin-default"
+          },
+          "id": "n_ingress",
+          "kind": "ingress",
+          "title": "智能导管入站",
+          "title_i18n_key": "orch.builtin.work_default.node.n_ingress",
+          "x": 60,
+          "y": 180
+        },
+        {
+          "config": {
+            "audio_mode": "dedicated_to_text",
+            "image_mode": "hybrid_enriched",
+            "video_mode": "dedicated_to_text"
+          },
+          "id": "n_mm",
+          "kind": "multimodal_router",
+          "title": "多模态预处理器",
+          "title_i18n_key": "orch.builtin.work_default.node.n_mm",
+          "x": 310,
+          "y": 180
+        },
+        {
+          "config": {
+            "inject_long_term_memory": true,
+            "routes": [
+              "chat",
+              "task",
+              "coding"
+            ]
+          },
+          "id": "n_router",
+          "kind": "intent_router",
+          "title": "意图分流与记忆编织",
+          "title_i18n_key": "orch.builtin.work_default.node.n_router",
+          "x": 560,
+          "y": 180
+        },
+        {
+          "config": {
+            "harness_uri": "harness://builtin/user-harness",
+            "provider_uri": "provider://llm/auto/balanced-workhorse"
+          },
+          "id": "n_work_agent",
+          "kind": "harness_agent",
+          "title": "工作台智能体转子",
+          "title_i18n_key": "orch.builtin.work_default.node.n_work_agent",
+          "x": 820,
+          "y": 110
+        },
+        {
+          "config": {
+            "harness_uri": "harness://builtin/coding-harness",
+            "provider_uri": "provider://llm/auto/coding"
+          },
+          "id": "n_coding_agent",
+          "kind": "harness_agent",
+          "title": "软件工程编程转子",
+          "title_i18n_key": "orch.builtin.work_default.node.n_coding_agent",
+          "x": 820,
+          "y": 260
+        },
+        {
+          "config": {
+            "emit_artifacts": true,
+            "emit_stagecraft": true
+          },
+          "id": "n_egress",
+          "kind": "egress",
+          "title": "门户流式响应与交付物",
+          "title_i18n_key": "orch.builtin.work_default.node.n_egress",
+          "x": 1090,
+          "y": 180
+        }
+      ],
+      "owner_unit_uri": "org://unit/group_hq",
+      "rev": 1,
+      "title": "通用工作对话全局兜底编排",
+      "title_i18n_key": "orch.builtin.work_default.title",
+      "uri": "res://orchestration/builtin-work-default"
+    }
+  ]
+}
+[exit=0]

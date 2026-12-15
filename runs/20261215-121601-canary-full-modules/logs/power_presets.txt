@@ -1,0 +1,6 @@
+$ kernuq power presets
+- nvidia_nim_free        NVIDIA_API_KEY     meta/llama-3.3-70b-instruct (https://build.nvidia.com)
+- google_ai_studio_free  GEMINI_API_KEY     gemini-3.5-flash-lite (https://aistudio.google.com/apikey)
+- openrouter_free        OPENROUTER_API_KEY meta-llama/llama-3.3-70b-instruct:free (https://openrouter.ai/keys)
+- groq_free              GROQ_API_KEY       llama-3.3-70b-versatile (https://console.groq.com/keys)
+[exit=0]

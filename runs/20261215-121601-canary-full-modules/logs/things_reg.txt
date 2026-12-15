@@ -1,0 +1,15 @@
+$ kernuq things register --uri things://http/qa/dev-01 --thing-endpoint http://127.0.0.1:9
+{
+  "driver": "http",
+  "endpoint": "http://127.0.0.1:9",
+  "last_actuated_ms": 0,
+  "model": {
+    "title": ""
+  },
+  "online": true,
+  "owner_unit_uri": "org://unit/group_hq",
+  "reported": {},
+  "thing_uri": "things://http/qa/dev-01",
+  "updated_at_ms": 1797307426928
+}
+[exit=0]

@@ -1,0 +1,21 @@
+$ kernuq skill --help
+kernuq skill (aliases: skills)
+──────────────────────────────────────
+Parse external Agent Skills (SKILL.md + references/ + scripts/), distill domain SOP knowledge, automatically map external CLI/Python invocations onto
+Kernuq native tool://builtin/* drivers and blind vault:// credential slots, and emit KSP Schema-validated harness:// resources.
+
+Usage:
+  kernuq skill <internalize|search|acquire|export> [flags]
+
+Subcommands:
+  internalize    Compile an external SKILL.md directory or file into a native KSP Harness (supports --save into a live instance)
+  search         Search matching skills across local directories, the official signed marketplace, and community SkillHub with tool compatibility scoring
+  acquire        Run static supply-chain toxicology scanning on an external SKILL.md package and compile it into a governed Harness
+  export         Export the standard kernuq-operator SKILL.md
+
+  Tip: run 'kernuq skill [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq skill internalize ./external-skill-dir --namespace manufacturing --out ./harness.json
+  kernuq skill internalize ./SKILL.md --save --json
+[exit=0]

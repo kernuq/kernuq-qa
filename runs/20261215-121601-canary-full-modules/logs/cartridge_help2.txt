@@ -1,0 +1,22 @@
+$ kernuq cartridge --help
+kernuq cartridge
+────────────────────────
+Manage portable .knq intelligence cartridges (packaging organization units, Harnesses, Formations, system prompts, Skills, and SDUI views).
+
+Usage:
+  kernuq cartridge <pack|inspect|verify|import> [flags]
+
+Subcommands:
+  pack           Pack and optionally sign a cartridge source directory into a .knq file
+  inspect        Inspect a .knq cartridge manifest header, payload size, and signature status without extracting to disk
+  verify         Unpack and verify Ed25519 signatures, JSON Schemas, and prompt contracts
+  import         Import a .knq cartridge into a target SQLite database and asset directory (supports --dry-run)
+
+  Tip: run 'kernuq cartridge [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq cartridge inspect ./office-suite.knq
+  kernuq cartridge verify ./office-suite.knq
+  kernuq cartridge import --dry-run --file ./office-suite.knq
+  kernuq cartridge import --file ./office-suite.knq
+[exit=0]

@@ -1,0 +1,3 @@
+$ kernuq whiteboard create --title QA Board
+{"card_count":0,"created_at_ms":1797307422957,"id":"wb_64afa096a7cb","rev":1,"title":"QA Board","updated_at_ms":1797307422957}
+[exit=0]

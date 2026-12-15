@@ -1,0 +1,3 @@
+$ kernuq git add .
+staged a.txt
+[exit=0]

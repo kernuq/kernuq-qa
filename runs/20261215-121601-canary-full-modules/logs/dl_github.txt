@@ -1,0 +1,3 @@
+$ kernuq downloads start --url https://raw.githubusercontent.com/kernuq/kernuq-qa/main/README.md --filename qa-readme.md
+{"bytes":0,"created_at_ms":1797307445669,"id":"2a95a3a216fb0e64c6c0668650b3c671","kind":"http","max_bytes":8589934592,"retryable":false,"status":"queued","total_bytes":0,"updated_at_ms":1797307445669}
+[exit=0]

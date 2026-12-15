@@ -1,0 +1,20 @@
+$ kernuq formation list
+[
+  {
+    "category": "formation",
+    "created_at_ms": 1797307358212,
+    "current_rev": 1,
+    "meta_schema_uri": "https://kernuq.io/specs/v1/formation.schema.json",
+    "mutable": true,
+    "origin": "seed",
+    "owner_unit_uri": "org://unit/group_hq/branch_sh",
+    "payload_json": "{\"business_line_uri\":\"org://biz/short-drama\",\"edges\":[{\"from\":\"chief_director\",\"kind\":\"delegate\",\"to\":\"script_writer\"},{\"fan_in\":{\"on_partial_failure\":\"escalate_supervisor\",\"strategy\":\"barrier_all\"},\"fan_out\":{\"branch_timeout_ms\":180000,\"max_branch_retries\":2,\"max_concurrency\":8,\"split_json_path\":\"$.scenes[*]\"},\"from\":\"script_writer\",\"kind\":\"pipe\",\"to\":\"storyboard_painters\"},{\"from\":\"storyboard_painters\",\"kind\":\"pipe\",\"to\":\"producer_final_review\"},{\"from\":\"producer_final_review\",\"kind\":\"pipe\",\"to\":\"chief_director\"}],\"entry_node_id\":\"chief_director\",\"mutable\":true,\"nodes\":[{\"carrier\":\"in_process\",\"harnesses\":[{\"role\":\"execute\",\"uri\":\"harness://drama/chief-director\"}],\"id\":\"chief_director\",\"lifecycle\":\"resident\",\"memory_policy\":{\"enable_reflection\":true,\"mode\":\"vector_long_term\"},\"node_kind\":\"micro_agent\",\"persona\":{\"job_title\":\"Short-Drama Chief Director\",\"mission\":\"Coordinate screenplay, storyboard continuity, and final cut quality, reporting to the human executive producer.\"},\"work_schedule\":{\"cron_end\":\"0 23 * * *\",\"cron_start\":\"0 9 * * *\",\"off_hours_policy\":\"hibernate_and_queue\",\"timezone\":\"Asia/Shanghai\"}},{\"carrier\":\"in_process\",\"harnesses\":[{\"role\":\"execute\",\"uri\":\"harness://drama/script-writer\"}],\"id\":\"script_writer\",\"lifecycle\":\"ephemeral\",\"node_kind\":\"micro_agent\"},{\"carrier\":\"in_process\",\"harnesses\":[{\"role\":\"execute\",\"uri\":\"harness://drama/storyboard-painter\"}],\"id\":\"storyboard_painters\",\"lifecycle\":\"ephemeral\",\"node_kind\":\"micro_agent\",\"pool_max_parallel\":8},{\"human_seat_spec\":{\"assignee_uri\":\"human://branch_sh/seat_producer_lin\",\"delivery_mode\":\"auto_presence\",\"interaction_kind\":\"approval\",\"timeout_sec\":7200},\"id\":\"producer_final_review\",\"node_kind\":\"human_seat\"}],\"owner_unit_uri\":\"org://unit/group_hq/branch_sh\",\"run_limits\":{\"max_tokens_per_run\":500000,\"max_total_steps\":160,\"max_wall_time_ms\":3600000},\"title\":\"Period Mystery Short-Drama Human-Agent Production Crew\",\"uri\":\"org://formation/ancient-mystery-drama\"}",
+    "scheme": "org",
+    "sha256_hash": "78830aaefacfaf49d9f133e8d9dfb66a40d20b9334f9afc2668db3454a1611fb",
+    "status": "active",
+    "title": "Period Mystery Short-Drama Human-Agent Production Crew",
+    "updated_at_ms": 1797307358212,
+    "uri": "org://formation/ancient-mystery-drama"
+  }
+]
+[exit=0]

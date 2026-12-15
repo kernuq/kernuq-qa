@@ -1,0 +1,3 @@
+$ kernuq validate --config /workspace/kernuq/qa/_work/export-iso2/kernuq-export.yaml --dry-run
+Configuration valid (harnesses=4, formations=1, computes=3, catalog=4)
+[exit=0]

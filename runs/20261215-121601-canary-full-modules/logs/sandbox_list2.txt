@@ -1,0 +1,31 @@
+$ kernuq sandbox list
+{
+  "embedded_ofoc_linux_core": true,
+  "host_chrome_available": true,
+  "items": [
+    {
+      "active_mode": "exoskeleton_headless",
+      "active_vnc_clients": 0,
+      "chrome_profile_dir": "/workspace/kernuq/qa/_iso/data/sandboxes/wks_062a53a6c278/chrome-profile",
+      "current_title": "",
+      "current_url": "about:blank",
+      "downloads_dir": "/workspace/kernuq/qa/_iso/data/sandboxes/wks_062a53a6c278/Downloads",
+      "human_yield_active": false,
+      "idle_timeout_sec": 300,
+      "keep_awake": false,
+      "last_active_at_ms": 1797307423198,
+      "lifecycle_state": "cold",
+      "org_unit_uri": "org://unit/group_hq",
+      "owner_actor_uri": "human://group_hq/usr_founder",
+      "preferred_mode": "auto_exoskeleton_first",
+      "title": "Assistant Workstation",
+      "updated_at_ms": 1797307423198,
+      "uploads_dir": "/workspace/kernuq/qa/_iso/data/sandboxes/wks_062a53a6c278/Uploads",
+      "viewport_height": 800,
+      "viewport_width": 1280,
+      "workspace_dir": "/workspace/kernuq/qa/_iso/home/.kernuq/workspaces/9a29dd570fd6",
+      "workstation_id": "wks_062a53a6c278"
+    }
+  ]
+}
+[exit=0]

@@ -1,0 +1,147 @@
+$ kernuq 
+  ╭───╮
+╭─╯ ◉ ╰─╮   KERNUQ v1.0.0-canary.20261214.14.g7815c0a · MicroAgent OS Kernel (KSP 1.0.0)
+│ ╲ │ ╱ │   ──────────────────────────────────────────────────────────
+╰─╮ ┴ ╭─╯   Single-Binary Multi-Agent OS Microkernel · SQLite+Vec · SDUI Workspace
+  ╰───╯
+
+Usage:
+  kernuq <command> [subcommand] [flags]
+
+Quick Start · Launch, Inspect & Stop Local Instances:
+  kernuq serve --ui                       Start kernel foreground with Web Console enabled (defaults to 0.0.0.0:7680)
+  kernuq serve --ui -d                    Start local background daemon instance (tracks PID and rotating logs)
+  kernuq serve --operating --ui           Start in public Operating Mode (defaults to 127.0.0.1:7680 behind reverse proxy)
+  kernuq serve --help                     Show all server startup flags (--bind, --db, --config, TLS, etc.)
+  kernuq listen status                    List all external IP endpoints and active listener status
+  kernuq listen set --loopback|--public   Hot-rebind listener scope with zero restart (127.0.0.1 ⇄ 0.0.0.0 or port)
+  kernuq ui set none|builtin|<dir>|<url>  Hot-switch UI surface mode live (headless / static dir / upstream proxy)
+  kernuq inspect --json                   Dump full kernel architecture, runtime modules, config parameters, and APIs
+  kernuq ps                               List all running local Kernuq instances (PID, port, mode, console URL)
+  kernuq logs -f                          Follow live logs of a local background daemon instance
+  kernuq stop                             Gracefully stop a running local instance (pass [pid|node-id] or --all)
+
+Instance & Lifecycle:
+  serve           Start a Kernuq microkernel service instance (foreground or -d/--daemon background mode)
+  ps              List all running Kernuq service instances on this host (aliases: instances, status)
+  stop            Gracefully stop one or all running local Kernuq service instances
+  logs            View or stream logs from a local background daemon instance
+  listen          Show external IP access URLs or hot-update a running instance's listen address with zero restart (status|set)
+  relay           Run, deploy over SSH, or configure a zero-knowledge Peer Borrow NAT-traversal relay (serve|deploy|status|config)
+  ui              Inspect or hot-switch the public UI surface of a running instance with zero restart (none|builtin|static-dir|upstream-proxy)
+  pwa             Inspect PWA scopes, export LAN Root CA, or enable LAN HTTPS
+  doctor          Run health checks on kernel storage, vector indexes, asset directories, and live instances
+  probe           Probe host OS architecture, available toolchains, and memory metrics
+
+Cartridges & Config:
+  cartridge       Pack, inspect, verify, and import portable .knq intelligence cartridges
+  validate        Validate kernuq.yaml, conf.d overlays, and seed resources against KSP schemas
+  import          Idempotently import seed resources from kernuq.yaml into SQLite
+  export          Export declarative resources from SQLite into a GitOps directory bundle
+
+Runtime & Infrastructure:
+  channel         Configure SMTP/IMAP/POP3 email and webhook channels, send mail, and poll inboxes
+  foundry         Autonomous AI Foundry: active-learning annotation, datasets, GPU jobs, models & headless tensor mesh
+  foundry overview Show full AI Foundry pipeline counts and active workloads
+  foundry annotation List or inspect active-learning data annotation campaigns
+  foundry dataset List or inspect provenance-locked training datasets
+  foundry job     List or inspect GPU training jobs and dead-man switch status
+  foundry model   List or inspect model artifacts and benchmark scorecards
+  foundry benchmark List or inspect frozen-holdout benchmark suites
+  foundry tensor  List headless KServe v2 / ONNX tensor endpoints
+  orchestration   Manage tri-modal MicroAgent orchestration DAGs and 5-tier assignments
+  orchestration list List built-in ROM and custom orchestration blueprints
+  orchestration get Inspect full DAG topology and multimodal policy of an orchestration
+  orchestration assign Bind an orchestration to a human, org unit, customer plan, or mode default
+  orchestration resolve Simulate 5-tier cascade resolution for a user, org unit, or plan
+  workunits       Monitor and intervene in live MicroAgents and Classic Compute Task goroutines
+  workunits list  List active MicroAgents, Classic Compute Tasks, and goroutine reconciliation
+  workunits inspect Inspect a specific execution unit and its runtime context
+  workunits control Apply an intervention action (pause | resume | cancel | restart | throttle | hibernate | wake)
+  workunits brake Circuit-break all execution units spawned by a lineage URI
+  sdui            Manage SDUI 2.0 4-layer node registry, isomorphic SSR preview, Stagecraft drafts, and rollbacks
+  sandbox         Manage cross-platform WASM-POSIX Linux coding sandboxes and L3 Assistant VNC/Chrome virtual workstations
+  sandbox list    List all persisted sandboxes and L3 assistant workstations
+  sandbox inspect Inspect details of a single sandbox and L3 assistant workstation
+  sandbox runtimes Inspect sandbox runtime catalog and host capability detection
+  sandbox exec    Execute commands inside the sandboxed WASM-POSIX Linux environment
+  sandbox wake    Wake an L3 Assistant virtual workstation
+  sandbox freeze  Freeze an L3 assistant workstation into zero-memory cold hibernation
+  sandbox keep-awake Toggle the always-awake keepalive state for an L3 assistant workstation
+  sandbox vnc     Issue a 60-second single-use VNC WebSocket ticket
+  sandbox resume  Hand control back to the L3 assistant after completing manual login or verification
+  sandbox reset   Reset isolated browser profile cache and login session state
+  git             Built-in zero-dependency pure-Go Git client for host directories, vfs:// repositories, and worktrees
+  power           Inspect Lifeline Grid compute probes, free-tier presets, and cross-node compute lending grants
+  cluster         Manage multi-node load-balanced cluster workers in public operations mode (nodes|deploy|control)
+  storage         Inspect kernel primary storage status or hot-switch storage engines (status|switch)
+  backup          Create, list, or restore end-to-end encrypted cloud backup archives (create|list|restore)
+  tabular         Stream 100K-to-1M+ row CSV / TSV / XLSX / JSONL files into ephemeral in-memory SQLite for exact SQL analytics
+  helper          Start the persistent loopback-only (127.0.0.1) kernuq-helper client for native local shell/PTY, filesystem, network, and desktop GUI bridging
+  computer-helper Start the Gear-3 loopback-only (127.0.0.1) native keyboard/mouse, PTY shell, and guarded network bridge
+  model           Evaluate host GPU/memory capacity and download or manage lightweight local AI models on demand (OCR/speech/avatar)
+  gateway         Manage LAN shared proxy gateway (SOCKS5 + HTTP CONNECT + PAC + Linux NAT)
+  upgrade         Check, pre-flight stage, atomically apply, or roll back signed Kernuq releases
+  locale          Generate language packs and manage translation limits
+  usage           Inspect scoped power and usage
+  telemetry       Inspect or toggle privacy-first anonymous improvement telemetry
+  offer           Manage unified commercial products, web mini-games, and multimedia offers (res://offer/*)
+  customer        Manage customer 360 CRM, segments, tags, credit grants, plans, and email outreach
+  customer list   List and search customers by segment, plan, risk level, or keyword
+  customer inspect Inspect a customer 360 profile or a specific facet
+  customer grant-credits Grant promo or paid credit batches to customers
+  customer set-plan Assign or change a customer's commercial subscription plan
+  customer mail   Send a direct email to a customer or launch a segment bulk email campaign
+  customer segment List, save, or delete dynamic customer segment rules
+  customer tags   Add or remove CRM tags on a customer
+  customer backfill Backfill and sync existing users into the customer CRM profile table
+  payment         Configure payment gateways, test Vault keys, and manage orders/refunds
+  payment channels List registered payment drivers and configured Vault credentials
+  payment get     Inspect redacted metadata, required fields, and webhook path of a channel
+  payment configure Seal or incrementally update a payment channel credential in Ring-0 Vault
+  payment probe   Validate sealed RSA/AES/HMAC keys and optionally ping upstream auth API
+  payment delete  Remove a payment channel Vault credential
+  payment orders  List recent payment orders
+  payment refund  Refund a settled PAID order to the original channel
+  plan            Manage commercial subscription plans (res://plan/*), redemption code batches, and client redemption
+  plan list       List all commercial plans in the instance
+  plan get        Inspect a single commercial plan specification
+  plan save       Create or update a res://plan/[id] commercial plan
+  plan delete     Delete a specified commercial plan
+  plan assign     Assign a commercial plan to a specified customer
+  plan redeem-generate Generate commercial plan or credit redemption codes in batch
+  plan redeem     Redeem a code through the portal endpoint using customer credentials
+  app             Create, import, review and manage applications
+  shell           Inspect the server and run isolated commands
+  downloads       Manage background downloads
+  terminal        Manage interactive terminal tabs
+  insights        Personal suggestions
+  runs            Continuous work
+  personal-memory Manage your private memory
+  whiteboard      Manage your whiteboards
+
+MCP, Schemas & Manual:
+  formation       List, inspect, deploy, run, and monitor multi-agent and human-seat Formations
+  inspect         Introspect kernel architecture layers, runtime modules, configurable parameters, and backend API contracts (live or offline)
+  protocol        Inspect, export, validate, or hot-switch the built-in English protocol template library (protocols/)
+  catalog         Inspect or export Lifeline free-tier presets, LLM capability tables, and local multimodal model catalogs (catalogs/)
+  mcp-serve       Run as a standard MCP stdio server (for Claude Code / Codex / Cursor)
+  agent-host      Start remote local-CLI agent reverse-bridge daemon (connects to primary /acp/reverse)
+  worker          Internal isolated subprocess carrier executor (spawned automatically by the kernel scheduler)
+  schema          List or print embedded formal KSP v1.0 JSON Schema definitions
+  manual          Read progressive KSP architecture manuals for engineers and AI Agents
+  skill-export    Export standard SKILL.md for Claude Code, Codex, and Antigravity integration
+  skill           Compile and internalize external SKILL.md domain skills into native Harnesses backed by Kernuq built-in tools
+  search          Pure-Go zero-dependency federated metasearch engine and DOM Readability web content distiller (SearXNG JSON compatible)
+  provider        Manage omni-modal provider hubs (Hub), smart routing gearboxes (Gearbox), and standalone model providers
+  things          Manage things:// digital-twin device shadows, 3-tier physical safety interlock actuation, and zero-token ReflexCEP spinal-reflex rules
+  computer-use    Create cross-network encrypted computer-assistance links (/c/(lease_id)) and manage browser_computer_use sessions and STUN/TURN servers
+  version         Print binary version, edition flavor, and KSP specification version
+  help            Show global command overview or detailed flag help for any subcommand
+  trace           Inspect Cortex end-to-end flight-recorder traces and 5D telemetry, run sandbox testbenches, control live breakpoints, replay forks, and promote patches
+
+Explore Submodule Flags & Examples:
+  kernuq <command> --help                 e.g. kernuq serve --help | kernuq stop --help
+  kernuq <command> <subcommand> --help    e.g. kernuq cartridge pack --help | kernuq cluster deploy --help
+  kernuq manual                           Read progressive KSP architecture manuals (topics: admin-crud, api-frontend, apps, channels, compute, config-reference, customers, downloads, formation, foundry, git, harness, infra, insights, locales, network-listen, offers, operating, payments, personal-memory, plans, protocols-catalogs, pwa, quickstart, runs, sandbox, scripts, sdui-authoring, sdui-lowcode, security-boundaries, shell, terminal, trace-debug, ui-custom, updates, uri-vfs, usage, whiteboard, widget-sandbox)
+[exit=0]

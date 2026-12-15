@@ -1,0 +1,2 @@
+{"delta": "OK"}
+{"result": {"intent_mode": "CHAT", "reply_text": "OK", "data_payload": {"model": "nvidia/nemotron-3.5-lightning:free", "personal_memory_status": "skipped", "trace": {"root_trace_id": "trc_1a277e54e28_caf28906aa39", "batch_session_id": "batch_trc_1a277e54e28_caf28906aa39", "status": "completed", "total_spans": 3, "agent_runs": 0, "mutation_count": 0, "tool_calls": 0, "error_count": 0, "tokens_in": 13252, "tokens_out": 64, "reasoning_tokens": 61, "wall_duration_ms": 1671, "active_duration_ms": 1671, "max_context_pct": 1.3316}}, "seq": 5}}

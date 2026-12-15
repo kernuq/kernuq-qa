@@ -1,0 +1,3 @@
+$ kernuq backup list
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] --storage \u003cvault://data/storage/id\u003e is required"}}
+[exit=1]

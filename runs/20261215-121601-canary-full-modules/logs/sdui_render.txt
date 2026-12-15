@@ -1,0 +1,8 @@
+$ kernuq sdui render site/hero --props {"title":"QA Test"}
+<section class="ks-hero" data-sdui-widget="site/hero" data-sdui-id="cli_preview" data-sdui-node-type="site/hero" data-sdui-layer="rom"><div class="ks-wrap ks-hero-grid"><div><h1>QA Test</h1><div class="ks-cta-row"><a class="ks-btn pri lg" href="/portal?tab=register">Sign up free<svg class="ks-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="ks-btn lg" href="#docs">View docs</a></div><div class="ks-endpoint"><span>Base URL</span><b>http://127.0.0.1:7680/v1</b><button class="ks-copy" type="button" data-copy="http://127.0.0.1:7680/v1">Copy</button></div></div><div class="ks-term"><div class="ks-term-h"><i></i><i></i><i></i><span>POST /v1/chat/completions</span></div><pre><span class="k">curl</span> http://127.0.0.1:7680/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer sk-knq-..."</span> \
+  -d <span class="s">'{"model": "kernuq-auto", "stream": true,</span>
+<span class="s">       "messages": [{"role": "user", "content": "Hello"}]}'</span></pre><pre class="ks-term-out"><span class="c"># 200 OK - text/event-stream</span>
+data: {"model": <span class="v">"kernuq-auto"</span>, "delta": "Ready."}
+data: <span class="k">[DONE]</span></pre></div></div></section>
+[exit=0]

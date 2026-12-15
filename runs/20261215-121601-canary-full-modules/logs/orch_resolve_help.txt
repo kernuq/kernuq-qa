@@ -1,0 +1,26 @@
+$ kernuq orchestration --help
+kernuq orchestration (aliases: orchestrations)
+──────────────────────────────────────────────────────
+List, inspect, dry-run, or assign Work Agent, Resident Assistant, and OpenAI/Anthropic API orchestrations.
+
+Usage:
+  kernuq orchestration <list|get|assign|resolve> [flags]
+
+Subcommands:
+  list           List built-in ROM and custom orchestration blueprints
+  get            Inspect full DAG topology and multimodal policy of an orchestration
+  assign         Bind an orchestration to a human, org unit, customer plan, or mode default
+  resolve        Simulate 5-tier cascade resolution for a user, org unit, or plan
+
+  Tip: run 'kernuq orchestration [subcommand] --help' for subcommand flags.
+
+Flags:
+  --kind <kind>       Filter by orchestration kind (work_conversation | resident_assistant | api_service)
+  --json              Format output as structured JSON [default: false]
+
+Examples:
+  kernuq orchestration list --json
+  kernuq orchestration get builtin-api-multimodal-bridge --json
+  kernuq orchestration assign res://orchestration/builtin-work-default --scope org_unit --to org://unit/group_hq
+  kernuq orchestration resolve --org org://unit/group_hq --json
+[exit=0]

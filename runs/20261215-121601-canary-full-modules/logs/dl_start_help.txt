@@ -1,0 +1,21 @@
+$ kernuq downloads start --help
+kernuq downloads start
+──────────────────────────────
+Queue a background download and return its job ID. A queued job still needs to finish.
+
+Usage:
+  kernuq downloads start --url <url> [flags]
+
+Flags:
+  --url <url>              Public HTTP(S) URL or supported btih magnet URI. Quote the entire value.
+  --filename <filename>    Optional file name for HTTP(S) only, without directories.
+  --max-bytes <max_bytes>  Per-job byte limit, at most 64 GiB. [default: 8589934592]
+  --sha256 <sha256>        Expected SHA-256 digest of a single file, in hexadecimal.
+  --target <pid|node>      Target running local daemon instance
+  --endpoint <url>         Explicit daemon RPC URL
+  --socket <path>          Explicit daemon Unix socket path
+  --json                   Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq downloads start --url https://example.org/ --filename example.html
+[exit=0]

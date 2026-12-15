@@ -1,0 +1,24 @@
+$ kernuq personal-memory save --help
+kernuq personal-memory save
+───────────────────────────────────
+Add a fact or update it with its current ID and revision.
+
+Usage:
+  kernuq personal-memory save --fact-key <fact_key> --value <value> [flags]
+
+Flags:
+  --id <id>                  Your fact ID from list.
+  --rev <rev>                Current revision from list.
+  --fact-key <fact_key>      Category using 1–48 letters, numbers, underscores or hyphens.
+  --value <value>            One fact of up to 240 characters. Exclude sensitive data.
+  --scope <scope>            Use personal or project. Defaults to personal.
+  --project-id <project_id>  Conversation reference for project scope.
+  --pinned <pinned>          Set true for fixed information. Defaults to false.
+  --target <pid|node>        Target running local daemon instance
+  --endpoint <url>           Explicit daemon RPC URL
+  --socket <path>            Explicit daemon Unix socket path
+  --json                     Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq personal-memory save --fact-key language --value English --pinned true
+[exit=0]

@@ -1,0 +1,27 @@
+$ kernuq whiteboard --help
+kernuq whiteboard
+─────────────────────────
+List, read and edit your own canvases of Markdown cards and connectors. AI generation runs through your conduit in the console.
+
+Usage:
+  kernuq whiteboard <action> [flags]
+
+Subcommands:
+  list           List your whiteboards with card counts and revisions.
+  get            Show one whiteboard including its document.
+  create         Create an empty whiteboard.
+  add-card       Append one Markdown card to a whiteboard.
+  delete         Permanently delete one whiteboard.
+
+  Tip: run 'kernuq whiteboard [subcommand] --help' for subcommand flags.
+
+Flags:
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq whiteboard list
+  kernuq whiteboard add-card --id "$BOARD_ID" --rev 1 --markdown "## Goals" --card-title "Goals" --color teal
+[exit=0]

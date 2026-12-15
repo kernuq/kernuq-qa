@@ -1,0 +1,5 @@
+$ kernuq sandbox exec -c uname -a && ls -la /workspace && echo hi > /workspace/qa.txt && cat /workspace/qa.txt
+Linux kernuq-sandbox 6.12.0-kernuq-wasm #1 SMP PREEMPT_DYNAMIC wasm32 GNU/Linux
+drwx------  1 agent agent     4096 Dec 15 04:03 skills
+hi
+[exit=0]

@@ -1,0 +1,3 @@
+$ kernuq locale progress --tag zh-CN
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] Invalid language tag"}}
+[exit=1]

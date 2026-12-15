@@ -1,0 +1,3 @@
+$ kernuq export --db /workspace/kernuq/qa/_iso/data/kernuq.db --dir /workspace/kernuq/qa/_work/export-iso
+Exported bundle to /workspace/kernuq/qa/_work/export-iso/kernuq-export.yaml
+[exit=0]

@@ -1,0 +1,56 @@
+$ kernuq sdui nodes list
+SDUI 2.0 Registered Nodes (53 total)
+  agent/kcf-block-inspector    [agent   | ROM   ] KCF Context Frame Inspector
+  agent/log-stream-terminal    [agent   | ROM   ] Live Execution Log Terminal
+  agent/omni-chat-box          [agent   | ROM   ] Embedded Cortex / Agent Composer
+  agent/remote-desktop-viewport [agent   | ROM   ] Sandbox & VNC Workstation Viewport
+  agent/session-live-inspector [agent   | ROM   ] MicroAgent Live Session Inspector
+  agent/trajectory-timeline-player [agent   | ROM   ] Session Trajectory Time-Travel Player
+  atomic/alert-banner          [atomic  | ROM   ] Status Alert Banner
+  atomic/badge                 [atomic  | ROM   ] Semantic Status Badge
+  atomic/empty-state           [atomic  | ROM   ] Actionable Empty State
+  atomic/markdown-viewer       [atomic  | ROM   ] Rich Markdown Document Card
+  atomic/progress-bar          [atomic  | ROM   ] Quota & Task Progress Meter
+  atomic/resource-chip         [atomic  | ROM   ] KSP URI Resource Capsule
+  atomic/stat-card             [atomic  | ROM   ] Telemetry Stat Card
+  custom/widget-mount          [custom  | ROM   ] Pluggable Multi-Runtime Widget Mount
+  data/asset-gallery           [data    | ROM   ] Multimodal Deliverable Gallery
+  data/asset-tree-explorer     [data    | ROM   ] VFS Asset Tree Explorer
+  data/data-table              [data    | ROM   ] Authoritative Data Table
+  data/mutation-audit-timeline [data    | ROM   ] Ring-0 Mutation Audit Timeline
+  data/org-tree-chart          [data    | ROM   ] Organization Hierarchy Tree
+  data/time-series-chart       [data    | ROM   ] Real-Time Telemetry Chart
+  data/topology-graph          [data    | ROM   ] Formation & Node Topology Graph
+  data/universal-file-viewer   [data    | ROM   ] Universal Office & Code Viewer
+  form/action-button           [form    | ROM   ] RPC Action Trigger Button
+  form/approval-card           [form    | ROM   ] KIEP Human-in-the-Loop Approval Card
+  form/choice-card             [form    | ROM   ] Structured Multi-Option Decision Card
+  form/commerce-product-card   [form    | ROM   ] Offer SKU Merchandising Card
+  form/file-dropzone           [form    | ROM   ] VFS Drag-and-Drop Uploader
+  form/filter-bar              [form    | ROM   ] Search & Chip Filter Toolbar
+  form/payment-card            [form    | ROM   ] Double-Entry Ledger Checkout Card
+  form/schema-form             [form    | ROM   ] Declarative JSON-Schema Form
+  layout/drawer                [layout  | ROM   ] Slide-Over Detail Drawer
+  layout/section-grid          [layout  | ROM   ] Responsive Section Grid Container
+  layout/tabs                  [layout  | ROM   ] Segmented Tabs Container
+  mobile/app-shell             [mobile  | ROM   ] Native Mobile PWA App Shell
+  mobile/bottom-sheet          [mobile  | ROM   ] Snap-Point Bottom Sheet
+  mobile/list-group            [mobile  | ROM   ] Inset Grouped Native List
+  mobile/nav-stack             [mobile  | ROM   ] Push/Pop Navigation Stack
+  mobile/screen-slot           [mobile  | ROM   ] Mobile screen
+  mobile/swipe-row             [mobile  | ROM   ] Touch Swipe Action Row
+  mobile/tab-scaffold          [mobile  | ROM   ] Native Bottom Tab Scaffold
+  site/api-docs                [site    | ROM   ] Developer API Quickstart
+  site/auth-card               [site    | ROM   ] Inline Portal Authentication Card
+  site/cta-band                [site    | ROM   ] Call-To-Action Band
+  site/faq                     [site    | ROM   ] Frequently Asked Questions
+  site/feature-grid            [site    | ROM   ] Feature Card Grid
+  site/footer                  [site    | ROM   ] Operating Site Footer
+  site/hero                    [site    | ROM   ] Marketing Hero Banner
+  site/layout                  [site    | ROM   ] Operating Site Section & Landing Container
+  site/model-matrix            [site    | ROM   ] Model & Pricing Matrix
+  site/navbar                  [site    | ROM   ] Operating Site Navigation Bar
+  site/pricing                 [site    | ROM   ] Commercial Pricing Plans
+  site/stats                   [site    | ROM   ] Metrics Strip
+  site/steps                   [site    | ROM   ] Onboarding Steps
+[exit=0]

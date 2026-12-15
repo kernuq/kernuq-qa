@@ -1,0 +1,23 @@
+$ kernuq usage --help
+kernuq usage
+────────────────────
+Inspect usage, export evidence and manage alerts, prices and saved views. Defaults to the local 14-day overview. Other operations return JSON.
+
+Usage:
+  kernuq usage [--op <operation>] [--params <json>] [--target <instance> | --endpoint <rpc-url> | --socket <path>] [--json]
+
+Flags:
+  --target <instance>   Target instance PID or node_id
+  --endpoint <rpc-url>  RPC endpoint of the target running instance (works with KERNUQ_API_TOKEN)
+  --socket <path>       Local Unix socket path of the target running instance
+  --op <operation>      Operation such as breakdown, events, power_ledger or export. See kernuq manual usage. [default: overview]
+  --params <json>       Operation parameters as a JSON object, for example days and dimension. [default: {}]
+  --json                Print the full hourly report as JSON [default: false]
+
+Examples:
+  kernuq usage
+  kernuq usage --json
+  kernuq usage --op breakdown --params '{"dimension":"model","days":7}'
+  kernuq usage --op power_ledger
+  kernuq usage --endpoint http://127.0.0.1:7680/rpc
+[exit=0]

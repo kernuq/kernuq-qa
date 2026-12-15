@@ -1,0 +1,4 @@
+$ git log --oneline --all
+0c1a4ce qa feature
+9b6906b qa initial
+[exit=0]

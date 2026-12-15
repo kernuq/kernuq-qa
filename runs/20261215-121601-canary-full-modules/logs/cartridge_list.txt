@@ -1,0 +1,3 @@
+$ kernuq cartridge list
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] unknown cartridge subcommand \"list\" (expected pack | inspect | verify | import; run 'kernuq cartridge --help')"}}
+[exit=1]

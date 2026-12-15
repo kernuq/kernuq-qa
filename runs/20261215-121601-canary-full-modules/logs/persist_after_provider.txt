@@ -1,0 +1,5 @@
+  provider://acp/local/claude-code        acp_stdio                 Claude Code             key=false  
+  provider://llm/anthropic/sonnet         anthropic_messages        claude-sonnet-4-5       key=false  https://api.anthropic.com
+  provider://llm/deepseek/reasoner        openai_compatible         deepseek-reasoner       key=false  https://api.deepseek.com/v1
+  provider://llm/google/gemini-flash      gemini_generate_content   gemini-2.5-flash        key=false  https://generativelanguage.googleapis.com/v1beta
+* provider://llm/kilo/free                openai_compatible         kilo-auto/free          key=false  https://api.kilo.ai/api/gateway

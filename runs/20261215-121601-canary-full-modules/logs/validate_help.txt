@@ -1,0 +1,17 @@
+$ kernuq validate --help
+kernuq validate
+───────────────────────
+Run full KSP JSON Schema dry-run validation on kernuq.yaml (or the embedded example config if omitted) and all seed_resources.
+
+Usage:
+  kernuq validate [flags]
+
+Flags:
+  --config <file>     Path to the kernuq.yaml file to validate [default: (built-in example config)]
+  --conf-dir <dir>    Optional overlaid conf.d directory path
+  --dry-run           Side-effect-free read-only validation [default: true]
+  --json              Output structured JSON result [default: false]
+
+Examples:
+  kernuq validate --config specs/kernuq.example.yaml --json
+[exit=0]

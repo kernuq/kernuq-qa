@@ -1,0 +1,3 @@
+$ kernuq skill list
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] unknown skill subcommand \"list\" (expected internalize | search | acquire | export)"}}
+[exit=1]

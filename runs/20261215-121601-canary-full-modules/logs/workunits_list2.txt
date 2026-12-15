@@ -1,0 +1,166 @@
+$ kernuq workunits list
+{
+  "items": [
+    {
+      "actor_uri": "agent://system/diagnostics",
+      "associated_resources": [
+        "res://schedule/diagnostic-retention"
+      ],
+      "compute_detail": {
+        "engine": "cron_scheduler",
+        "source_preview": "cron=0 3 * * * tz=UTC input=diagnostic-retention",
+        "target_uri": "res://schedule/diagnostic-retention"
+      },
+      "controllable": [
+        "pause",
+        "resume",
+        "cancel",
+        "restart"
+      ],
+      "id": "job:diagnostic-retention",
+      "memory_bytes": 131072,
+      "ops_count": 0,
+      "owner_unit_uri": "",
+      "rate_per_min": 0,
+      "resource_uri": "res://schedule/diagnostic-retention",
+      "started_at_ms": 1797307732583,
+      "state": "waiting_io",
+      "sub_kind": "cron_job",
+      "title": "Diagnostic retention",
+      "track": "classic_compute",
+      "uptime_ms": 180000
+    },
+    {
+      "controllable": [
+        "pause",
+        "cancel",
+        "throttle"
+      ],
+      "id": "wu_cpu_foundry_watchdog",
+      "memory_bytes": 262144,
+      "ops_count": 17,
+      "owner_unit_uri": "org://unit/group_hq",
+      "rate_per_min": 1.9426203281885637,
+      "resource_uri": "res://train-job/*",
+      "started_at_ms": 1797307387519,
+      "state": "running",
+      "sub_kind": "cron_job",
+      "title": "AI Foundry Dead-Man's Switch Watchdog",
+      "track": "classic_compute",
+      "uptime_ms": 525064
+    },
+    {
+      "associated_resources": [
+        "harness://drama/chief-director",
+        "provider://llm/anthropic/sonnet"
+      ],
+      "controllable": [
+        "pause",
+        "hibernate",
+        "kill",
+        "restart",
+        "steer"
+      ],
+      "harness_detail": {
+        "carrier": "in_process",
+        "harness_uri": "harness://drama/chief-director",
+        "lifecycle_mode": "resident",
+        "loop_level": "L3_LIFECYCLE",
+        "primary_provider": "provider://llm/anthropic/sonnet",
+        "rev": 1
+      },
+      "id": "ag:ag_chief_director",
+      "lineage_uri": "org://formation/ancient-mystery-drama",
+      "memory_bytes": 65536,
+      "ops_count": 0,
+      "owner_unit_uri": "org://unit/group_hq/branch_sh",
+      "rate_per_min": 0,
+      "resource_uri": "harness://drama/chief-director",
+      "started_at_ms": 1797307358755,
+      "state": "idle",
+      "sub_kind": "formation_agent",
+      "title": "Short-Drama Chief Director",
+      "track": "micro_agent",
+      "uptime_ms": 553828
+    },
+    {
+      "associated_resources": [
+        "harness://drama/script-writer",
+        "provider://llm/deepseek/reasoner"
+      ],
+      "controllable": [
+        "pause",
+        "hibernate",
+        "kill",
+        "restart",
+        "steer"
+      ],
+      "harness_detail": {
+        "carrier": "in_process",
+        "harness_uri": "harness://drama/script-writer",
+        "lifecycle_mode": "ephemeral",
+        "loop_level": "L2_STEERED",
+        "primary_provider": "provider://llm/deepseek/reasoner",
+        "rev": 1
+      },
+      "id": "ag:ag_script_writer",
+      "lineage_uri": "org://formation/ancient-mystery-drama",
+      "memory_bytes": 65536,
+      "ops_count": 0,
+      "owner_unit_uri": "org://unit/group_hq/branch_sh",
+      "rate_per_min": 0,
+      "resource_uri": "harness://drama/script-writer",
+      "started_at_ms": 1797307358755,
+      "state": "idle",
+      "sub_kind": "formation_agent",
+      "title": "script_writer",
+      "track": "micro_agent",
+      "uptime_ms": 553828
+    },
+    {
+      "associated_resources": [
+        "harness://drama/storyboard-painter",
+        "provider://llm/anthropic/sonnet"
+      ],
+      "controllable": [
+        "pause",
+        "hibernate",
+        "kill",
+        "restart",
+        "steer"
+      ],
+      "harness_detail": {
+        "carrier": "in_process",
+        "harness_uri": "harness://drama/storyboard-painter",
+        "lifecycle_mode": "ephemeral",
+        "loop_level": "L0_ONESHOT",
+        "primary_provider": "provider://llm/anthropic/sonnet",
+        "rev": 1
+      },
+      "id": "ag:ag_storyboard_painters",
+      "lineage_uri": "org://formation/ancient-mystery-drama",
+      "memory_bytes": 65536,
+      "ops_count": 0,
+      "owner_unit_uri": "org://unit/group_hq/branch_sh",
+      "rate_per_min": 0,
+      "resource_uri": "harness://drama/storyboard-painter",
+      "started_at_ms": 1797307358755,
+      "state": "idle",
+      "sub_kind": "formation_agent",
+      "title": "storyboard_painters",
+      "track": "micro_agent",
+      "uptime_ms": 553828
+    }
+  ],
+  "summary": {
+    "active_classic_tasks": 2,
+    "active_micro_agents": 0,
+    "attributed_memory_bytes": 589824,
+    "kernel_base_goroutines": 32,
+    "sampled_at_ms": 1797307912584,
+    "total_classic_tasks": 2,
+    "total_go_goroutines": 34,
+    "total_micro_agents": 3
+  }
+}
+[exit=0]

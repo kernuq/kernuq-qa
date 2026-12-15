@@ -1,0 +1,3 @@
+$ ../kq.sh git checkout feature
+Switched to feature (9b6906be)
+[exit=0]

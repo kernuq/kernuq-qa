@@ -1,0 +1,6 @@
+$ kernuq sdui drafts list
+{
+  "count": 0,
+  "drafts": null
+}
+[exit=0]

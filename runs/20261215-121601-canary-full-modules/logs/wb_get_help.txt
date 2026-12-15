@@ -1,0 +1,18 @@
+$ kernuq whiteboard get --help
+kernuq whiteboard get
+─────────────────────────────
+Show one whiteboard including its document.
+
+Usage:
+  kernuq whiteboard get --id <id> [flags]
+
+Flags:
+  --id <id>            Whiteboard ID from list.
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq whiteboard get --id "$BOARD_ID"
+[exit=0]

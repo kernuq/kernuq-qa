@@ -1,0 +1,4 @@
+$ ../kq.sh git log
+0c1a4cef Kernuq CLI <cli@kernuq.local> qa feature
+9b6906be Kernuq CLI <cli@kernuq.local> qa initial
+[exit=0]

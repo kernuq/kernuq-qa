@@ -1,0 +1,59 @@
+$ kernuq manual
+# Kernuq progressive operations manual (KSP v1.0)
+
+Kernuq is a single-binary microkernel OS for AI Rotors (Harness), MicroAgents, Human Seats, and Formations.
+
+## Available topics (`kernuq manual <topic>`)
+- admin-crud           : kernuq manual admin-crud
+- api-frontend         : kernuq manual api-frontend
+- apps                 : kernuq manual apps
+- channels             : kernuq manual channels
+- compute              : kernuq manual compute
+- config-reference     : kernuq manual config-reference
+- customers            : kernuq manual customers
+- downloads            : kernuq manual downloads
+- formation            : kernuq manual formation
+- foundry              : kernuq manual foundry
+- git                  : kernuq manual git
+- harness              : kernuq manual harness
+- infra                : kernuq manual infra
+- insights             : kernuq manual insights
+- locales              : kernuq manual locales
+- network-listen       : kernuq manual network-listen
+- offers               : kernuq manual offers
+- operating            : kernuq manual operating
+- payments             : kernuq manual payments
+- personal-memory      : kernuq manual personal-memory
+- plans                : kernuq manual plans
+- protocols-catalogs   : kernuq manual protocols-catalogs
+- pwa                  : kernuq manual pwa
+- quickstart           : kernuq manual quickstart
+- runs                 : kernuq manual runs
+- sandbox              : kernuq manual sandbox
+- scripts              : kernuq manual scripts
+- sdui-authoring       : kernuq manual sdui-authoring
+- sdui-lowcode         : kernuq manual sdui-lowcode
+- security-boundaries  : kernuq manual security-boundaries
+- shell                : kernuq manual shell
+- terminal             : kernuq manual terminal
+- trace-debug          : kernuq manual trace-debug
+- ui-custom            : kernuq manual ui-custom
+- updates              : kernuq manual updates
+- uri-vfs              : kernuq manual uri-vfs
+- usage                : kernuq manual usage
+- whiteboard           : kernuq manual whiteboard
+- widget-sandbox       : kernuq manual widget-sandbox
+
+## Inspection commands
+- `kernuq inspect [all|architecture|modules|config|apis|ui|network|protocols|catalogs|sql] --json`
+- `kernuq locale <limits|set|reset|generate|progress> [--json]`
+- `kernuq compute <list|add|test|rm|trust|policy> [--json]`
+- `kernuq sandbox <list|inspect|runtimes|exec|wake|freeze|keep-awake|vnc|resume|reset> [--json]`
+- `kernuq git <init|clone|status|diff|add|commit|log|branch|checkout|merge|apply|pull|push|worktree> [-C <path|vfs://...>]`
+- `kernuq listen <status|set>` | `kernuq ui <status|set>`
+- `kernuq protocol <list|get|export|validate>` | `kernuq catalog <list|local-models|export>`
+- `kernuq schema [harness|formation|compute|resource-catalog|event|hypertext-input|sdui|ui-widget|application]`
+- `kernuq skill-export [--dir <path>]`
+- Global flags: `--json` (machine output), `--dry-run` (validate & diff without DB writes)
+
+[exit=0]

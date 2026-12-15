@@ -1,0 +1,25 @@
+$ kernuq workunits --help
+kernuq workunits (aliases: workunit)
+────────────────────────────────────────────
+Reconcile Go runtime goroutines, inspect bound Harness/Script/WASM resources, and pause, resume, interrupt, or circuit-break units.
+
+Usage:
+  kernuq workunits <list|inspect|control|brake> [flags]
+
+Subcommands:
+  list           List active MicroAgents, Classic Compute Tasks, and goroutine reconciliation
+  inspect        Inspect a specific execution unit and its runtime context
+  control        Apply an intervention action (pause | resume | cancel | restart | throttle | hibernate | wake)
+  brake          Circuit-break all execution units spawned by a lineage URI
+
+  Tip: run 'kernuq workunits [subcommand] --help' for subcommand flags.
+
+Flags:
+  --json              Format output as structured JSON [default: false]
+
+Examples:
+  kernuq workunits list --json
+  kernuq workunits inspect <id> --json
+  kernuq workunits control <id> pause
+  kernuq workunits brake <lineage-key>
+[exit=0]

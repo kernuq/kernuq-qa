@@ -1,0 +1,3 @@
+$ ../kq.sh git branch feature
+Created branch feature at 9b6906be
+[exit=0]

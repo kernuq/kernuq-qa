@@ -1,0 +1,24 @@
+$ kernuq terminal prepare --help
+kernuq terminal prepare
+───────────────────────────────
+Prepare a tab for 90 seconds. For SSH supply both --host and --user. Connect from the console to start the session.
+
+Usage:
+  kernuq terminal prepare --kind <kind> [flags]
+
+Flags:
+  --kind <kind>        Target type, local or ssh.
+  --host <host>        SSH hostname or IP address, without a username or port.
+  --user <user>        Remote SSH account name.
+  --port <port>        SSH TCP port, 1–65535. [default: 22]
+  --cols <cols>        Terminal columns, 1–512. [default: 80]
+  --rows <rows>        Terminal rows, 1–256. [default: 24]
+  --target <pid|node>  Target running local daemon instance
+  --endpoint <url>     Explicit daemon RPC URL
+  --socket <path>      Explicit daemon Unix socket path
+  --json               Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq terminal prepare --kind local
+  kernuq terminal prepare --kind ssh --host example.org --user ops
+[exit=0]

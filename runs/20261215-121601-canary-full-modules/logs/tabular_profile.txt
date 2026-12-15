@@ -1,0 +1,5 @@
+$ kernuq tabular sample.csv
+Table "data": 3 row(s), 2 column(s)
+  - region                   (TEXT) nulls=0 distinct=2 min="East" max="West"
+  - amount                   (INTEGER) nulls=0 distinct=3 min="5" max="20"
+[exit=0]

@@ -1,0 +1,3 @@
+$ kernuq shell list
+{"items":[]}
+[exit=0]

@@ -1,0 +1,32 @@
+$ kernuq sdui --help
+kernuq sdui
+───────────────────
+SDUI 2.0 developer and coding-agent toolkit:
+  1) 4-Layer Resolution (High→Low): Layer-4 Host Dir (--sdui-nodes-dir) → Layer-3 VFS (vfs://local/ui-nodes/*) → Layer-2 SQLite/.knq → Layer-1 Embedded ROM;
+  2) Isomorphic Verification: single .node.html drives pure-Go SSR and React Virtual DOM identically;
+  3) UI DevOps Pipeline: manage Stagecraft drafts, inspect revisions, run instant rollbacks, and export bundles.
+
+Usage:
+  kernuq sdui <nodes|patch|validate|render|revisions|rollback|drafts|export> [flags]
+
+Subcommands:
+  nodes          List, inspect, or scaffold SDUI components (list | inspect | scaffold)
+  patch          Surgically patch a single node in an SDUI view (replace_node | merge_props | insert_before | insert_after | append_child | remove_node | move_node | toggle_hidden)
+  validate       Offline-validate .node.html templates, sdui.schema.json views, or ui-widget.schema.json specs
+  render         Render an SDUI node type or view JSON snapshot directly via Go SSR on the CLI
+  revisions      List immutable revision history for a view (ui://*) or custom widget/node
+  rollback       Roll back a view or custom widget to a target revision (--rev N)
+  drafts         List, publish, or discard isolated Stagecraft Design Mode drafts (list | publish | discard)
+  export         Export custom views, Layer-2 node templates, and widgets as a portable bundle
+
+  Tip: run 'kernuq sdui [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq sdui nodes list --json
+  kernuq sdui nodes inspect site/hero --source
+  kernuq sdui nodes scaffold biz/kpi-banner --kind template --dir ./my-nodes
+  kernuq sdui validate ./my-nodes/biz/kpi-banner.node.html
+  kernuq sdui render site/hero --props '{"title":"Hyperion AI"}'
+  kernuq sdui revisions ui://builtin/dashboard --json
+  kernuq sdui rollback ui://builtin/dashboard --rev 1
+[exit=0]

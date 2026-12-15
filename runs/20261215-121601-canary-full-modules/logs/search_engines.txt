@@ -1,0 +1,33 @@
+$ kernuq search engines
+  - [tier_a_open_api          ] wikipedia              default=true weight=1.15
+  - [tier_a_open_api          ] wikidata               default=true weight=1.00
+  - [tier_a_open_api          ] github_repos           default=true weight=1.30
+  - [tier_a_open_api          ] github_code            default=true weight=1.20
+  - [tier_a_open_api          ] stackexchange          default=true weight=1.25
+  - [tier_a_open_api          ] arxiv                  default=true weight=1.30
+  - [tier_a_open_api          ] crossref               default=true weight=1.15
+  - [tier_a_open_api          ] semantic_scholar       default=true weight=1.25
+  - [tier_a_open_api          ] pubmed                 default=true weight=1.20
+  - [tier_a_open_api          ] hackernews             default=true weight=1.10
+  - [tier_a_open_api          ] pkg_go_dev             default=true weight=1.25
+  - [tier_a_open_api          ] pypi                   default=true weight=1.20
+  - [tier_a_open_api          ] npm_registry           default=true weight=1.20
+  - [tier_a_open_api          ] crates_io              default=true weight=1.20
+  - [tier_a_open_api          ] open_product_facts     default=true weight=1.15
+  - [tier_a_open_api          ] shopify_federated      default=true weight=1.35
+  - [tier_b_web_and_federated ] duckduckgo_lite        default=true weight=1.15
+  - [tier_b_web_and_federated ] bing_rss               default=true weight=1.10
+  - [tier_b_web_and_federated ] mojeek                 default=true weight=0.95
+  - [tier_b_web_and_federated ] searxng_federated      default=true weight=1.35
+  - [tier_c_commercial_vault  ] tavily                 default=true weight=1.45
+  - [tier_c_commercial_vault  ] brave_search           default=true weight=1.40
+  - [tier_c_commercial_vault  ] exa                    default=true weight=1.40
+  - [tier_c_commercial_vault  ] serper                 default=true weight=1.45
+  - [tier_c_commercial_vault  ] bocha_ai               default=true weight=1.42
+  - [tier_c_commercial_vault  ] aliyun_iqs             default=true weight=1.40
+  - [tier_c_commercial_vault  ] serper_shopping        default=true weight=1.55
+  - [tier_c_commercial_vault  ] ebay_browse            default=true weight=1.45
+  - [tier_c_commercial_vault  ] jd_union_open          default=true weight=1.50
+  - [tier_c_commercial_vault  ] taobao_union_top       default=true weight=1.50
+  - [tier_c_commercial_vault  ] pdd_jinbao             default=true weight=1.48
+[exit=0]

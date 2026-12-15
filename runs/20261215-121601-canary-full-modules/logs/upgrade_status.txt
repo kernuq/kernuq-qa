@@ -1,0 +1,6 @@
+$ kernuq upgrade status
+Kernuq 1.0.0-canary.20261214.14.g7815c0a (channel=canary, tier=std, policy=stage)
+  manifest     : https://canary.kernuq.com/api/v1/releases/manifest.json
+  staged       : false ()
+  rollback     : false ()
+[exit=0]

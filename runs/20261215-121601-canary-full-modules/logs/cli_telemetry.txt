@@ -1,0 +1,48 @@
+$ kernuq telemetry inspect
+{
+  "status": {
+    "enabled": true,
+    "policy_source": "canary_default",
+    "channel": "canary",
+    "channel_default_on": true,
+    "explicit_set": false,
+    "anon_install_id": "knq_anon_<redacted>",
+    "endpoint": "https://canary.kernuq.com/api/v1/telemetry/ingest",
+    "config_path": "/workspace/kernuq/qa/_iso/home/.kernuq/telemetry.json",
+    "outbox_path": "/workspace/kernuq/qa/_iso/home/.kernuq/logs/telemetry-outbox.jsonl",
+    "recorded_batches": 0,
+    "privacy_guarantees": [
+      "Zero vault:// credentials, API keys, or environment variables",
+      "Zero user prompts, model responses, file paths, or business identifiers",
+      "Edge ingestion drops client IP addresses at ingress",
+      "100% of queued and transmitted JSON batches are locally readable via 'kernuq telemetry inspect'"
+    ]
+  },
+  "live_preview": {
+    "schema_version": "kernuq.telemetry.v1",
+    "batch_id": "batch_5c06a1ccf5cd0bb1cd589d7e",
+    "anon_install_id": "knq_anon_<redacted>",
+    "generated_at": "2026-12-15T04:03:06Z",
+    "delivery_state": "preview",
+    "endpoint": "https://canary.kernuq.com/api/v1/telemetry/ingest",
+    "build": {
+      "version": "1.0.0-canary.20261214.14.g7815c0a",
+      "channel": "canary",
+      "tier": "std",
+      "edition": "oss",
+      "os": "linux",
+      "arch": "amd64",
+      "git_commit": "7815c0a22d"
+    },
+    "host": {
+      "cpu_bucket": "4-8",
+      "gomaxprocs": 8
+    },
+    "metrics": {
+      "uptime_sec": 0,
+      "rpc_total": 0
+    }
+  },
+  "recent_batches": []
+}
+[exit=0]

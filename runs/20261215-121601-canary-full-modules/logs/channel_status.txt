@@ -1,0 +1,3 @@
+$ kernuq channel status
+error: ERR_NOT_FOUND: [ERR_NOT_FOUND] 此工作区尚未启用邮件接收
+[exit=1]

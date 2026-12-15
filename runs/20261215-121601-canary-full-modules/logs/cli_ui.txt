@@ -1,0 +1,9 @@
+$ kernuq ui status
+Kernuq Instance UI Surface Status (node=knq-qa-iso, mode=builtin)
+  Process PID:    177455
+  Summary:        内置官方控制台模式：直接提供编译内置的 Kernuq SDUI Web 控制台与员工工作台。
+  Config Source:  cli_flag
+  Primary Entry:  http://127.0.0.1:7691/
+  Core Endpoints: RPC=http://127.0.0.1:7691/rpc  |  SSE=http://127.0.0.1:7691/events/sse  |  Health=http://127.0.0.1:7691/healthz
+  Quick Examples: kernuq ui set none  |  kernuq ui set builtin  |  kernuq ui set ./dist  |  kernuq ui set http://127.0.0.1:5173
+[exit=0]

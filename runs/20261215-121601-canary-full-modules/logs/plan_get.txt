@@ -1,0 +1,17 @@
+$ kernuq plan get qa-starter
+{
+  "billing_spec": {
+    "currency": "CNY",
+    "duration_days": 30,
+    "period_kind": "monthly",
+    "price_minor": 0
+  },
+  "enabled": true,
+  "id": "qa-starter",
+  "owner_unit_uri": "org://unit/group_hq",
+  "plan_kind": "free_starter",
+  "rev": 1,
+  "title": "QA Starter",
+  "uri": "res://plan/qa-starter"
+}
+[exit=0]

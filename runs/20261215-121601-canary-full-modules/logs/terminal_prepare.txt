@@ -1,0 +1,3 @@
+$ kernuq terminal prepare
+{"error":{"code":"ERR_INVALID_ARGUMENT","message":"[ERR_INVALID_ARGUMENT] Invalid operation or arguments. See kernuq manual terminal."}}
+[exit=1]

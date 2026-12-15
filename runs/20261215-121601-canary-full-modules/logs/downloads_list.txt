@@ -1,0 +1,3 @@
+$ kernuq downloads list
+{"items":[],"magnet_available":true}
+[exit=0]

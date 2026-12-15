@@ -1,0 +1,31 @@
+$ kernuq channel --help
+kernuq channel (aliases: channels)
+──────────────────────────────────────────
+Manage workspace email (SMTP, IMAP, POP3) and webhook communication channels with Ring-0 Vault credential sealing, outbound delivery verification, and inbound mailbox polling.
+
+Usage:
+  kernuq channel [list|configure-email|test-email|send-email|poll|status|delete] [flags]
+
+Subcommands:
+  list           List configured workspace email and webhook channels
+  configure-email Save and seal workspace SMTP and optional IMAP/POP3 inbound settings
+  test-email     Send a verification test email through the workspace SMTP channel
+  send-email     Send a custom UTF-8 email through the workspace SMTP channel
+  poll           Poll the configured IMAP/POP3 inbox immediately and route KIEP replies or notices
+  status         Read cumulative inbound mailbox polling counters and health status
+  delete         Delete a workspace email or webhook channel and its sealed Vault secret
+
+  Tip: run 'kernuq channel [subcommand] --help' for subcommand flags.
+
+Flags:
+  --dry-run           Preview RPC payload without mutating daemon state [default: false]
+  --json              Format output as structured JSON [default: false]
+
+Examples:
+  kernuq channel list --json
+  kernuq channel configure-email --smtp smtp.example.com:465 --smtp-tls implicit --account ops@example.com --secret-env MAIL_APP_PASSWORD --inbound-proto imap --inbound imap.example.com:993
+  kernuq channel test-email --to reviewer@example.com --json
+  kernuq channel send-email --to reviewer@example.com --subject 'Audit Ready' --body 'Please review.' --json
+  kernuq channel poll --json
+  kernuq channel status --json
+[exit=0]

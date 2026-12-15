@@ -1,0 +1,17 @@
+$ kernuq schema --help
+kernuq schema
+─────────────────────
+List all embedded schema names when called without arguments, or print the exact formal JSON Schema document for a given name.
+
+Usage:
+  kernuq schema [--json]
+  kernuq schema <kind>
+
+Flags:
+  --json              Output schema names as a JSON array [default: false]
+
+Examples:
+  kernuq schema
+  kernuq schema harness
+  kernuq schema formation
+[exit=0]

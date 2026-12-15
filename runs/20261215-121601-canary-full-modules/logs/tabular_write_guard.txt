@@ -1,0 +1,3 @@
+$ kernuq tabular sample.csv --sql DELETE FROM data
+error: forbidden sql keyword "DELETE" in read-only sandbox
+[exit=1]

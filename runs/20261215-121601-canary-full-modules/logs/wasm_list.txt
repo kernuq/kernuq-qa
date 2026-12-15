@@ -1,0 +1,15 @@
+# HTTP 200 11ms
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "can_manage": true,
+  "items": [],
+  "templates": [
+   {
+    "id": "abi_v2_http_echo",
+    "title": "ABI v2 Dynamic Echo & WASI HTTP Micro-App"
+   }
+  ]
+ }
+}

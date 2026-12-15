@@ -1,0 +1,24 @@
+$ kernuq trace testbench --help
+kernuq trace testbench
+──────────────────────────────
+Run a Harness, Formation or Agent with per-request capture. Resume a breakpoint from another terminal with trace resume. Model usage may be billed even with --dry-run.
+
+Usage:
+  kernuq trace testbench --target-uri <uri> --input <prompt> [flags]
+
+Flags:
+  --target-uri <uri>       Harness, Formation, or Agent URI
+  --input <prompt>         Sample prompt sent to the testbench
+  --provider <uri>         Override the inference provider for this run
+  --dry-run                Mock external tools. Model requests can still be billed. [default: false]
+  --capture-level <level>  basic keeps metadata, full adds redacted content, detail adds stream timing [default: full]
+  --breakpoints <names>    Comma-separated gate names. Use all, before_llm, after_llm, after_memory, before_compaction, after_tool, before_external_tool, before_mutation, before_dispatch, on_handoff or on_error.
+  --target <pid|node>      Target running local daemon instance
+  --endpoint <url>         Explicit daemon RPC URL
+  --socket <path>          Explicit daemon Unix socket path
+  --json                   Output full results as structured JSON [default: false]
+
+Examples:
+  kernuq trace testbench --target-uri org://formation/team-demo --input "Analyze wireless earbud product selection" --dry-run
+  kernuq trace testbench --target-uri org://formation/team-demo --input demo --dry-run --capture-level detail --breakpoints before_llm,after_llm
+[exit=0]

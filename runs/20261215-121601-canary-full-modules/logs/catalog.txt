@@ -1,0 +1,18 @@
+$ kernuq catalog list
+Kernuq Resource & Model Catalogs (free_tiers=4, llm_rules=34, embeddings=16, local_specialized=101, binary_parsers=9, search_engines=31, ice_servers=7, oauth=5)
+  - lifeline_free_tiers.yaml         entries=4   source=embedded_default
+  - llm_capabilities.yaml            entries=34  source=embedded_default
+  - embedding_providers.yaml         entries=16  source=embedded_default
+  - model_taxonomies.yaml            entries=24  source=embedded_default
+  - model_runtimes.yaml              entries=23  source=embedded_default
+  - local_specialized_models.yaml    entries=101 source=embedded_default
+  - multimodal_cloud_models.yaml     entries=65  source=embedded_default
+  - oauth_presets.yaml               entries=5   source=embedded_default
+  - binary_parsers.yaml              entries=9   source=embedded_default
+  - search_engines.yaml              entries=34  source=embedded_default
+  - webrtc_ice_servers.yaml          entries=7   source=embedded_default
+  - capability_taxonomy.yaml         entries=22  source=embedded_default
+  - vendor_hubs.yaml                 entries=17  source=embedded_default
+  - sandbox_runtimes.yaml            entries=4   source=embedded_default
+  - builtin_harnesses.yaml           entries=24  source=embedded_default
+[exit=0]

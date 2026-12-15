@@ -1,0 +1,3 @@
+$ kernuq channel list
+- channel://webhook/ingress/github        proto=webhook  enabled=false  has_secret=false  account=<nil>
+[exit=0]

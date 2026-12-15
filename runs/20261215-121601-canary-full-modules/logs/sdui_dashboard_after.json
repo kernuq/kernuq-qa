@@ -1,0 +1,798 @@
+# HTTP 200 14ms
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": [
+  {
+   "fallback_rom_uri": "ui://rom/dashboard",
+   "nav_slot": {
+    "order": 10,
+    "shortcut": "Alt+1",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "dashboard_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "HostMetrics_HostProfile",
+          "props": {
+           "field": "os",
+           "foot": "Kernuq {version} · SQLite {sqlite}",
+           "label": "主机",
+           "unit": "{arch} · {num_cpu}C"
+          },
+          "widget": "RotorMetric"
+         },
+         {
+          "id": "HostMetrics_CPUStat",
+          "props": {
+           "decimals": 1,
+           "field": "process_cpu_pct",
+           "label": "CPU",
+           "meter": true,
+           "meterTitle": "Kernuq 进程占全部逻辑核的比例",
+           "unit": "%"
+          },
+          "widget": "RotorMetric"
+         },
+         {
+          "id": "HostMetrics_MemoryStat",
+          "props": {
+           "decimals": 2,
+           "field": "process_rss_mb",
+           "foot": "Go 堆 {heapMB} MB",
+           "label": "内存 RSS",
+           "unit": "MB"
+          },
+          "widget": "RotorMetric"
+         },
+         {
+          "id": "HostMetrics_UptimeStat",
+          "props": {
+           "connectionLight": true,
+           "field": "uptime",
+           "foot": "{connection}",
+           "label": "运行时间"
+          },
+          "widget": "RotorMetric"
+         }
+        ],
+        "id": "HostMetrics",
+        "props": {
+         "className": "grid cols-4",
+         "style": {
+          "marginBottom": 16
+         }
+        },
+        "widget": "RotorLayout"
+       },
+       {
+        "id": "dashboard_NetworkAccess",
+        "props": {
+         "component": "NetworkAccess"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "RuntimeMetrics_AgentStat",
+          "props": {
+           "field": "active_in_process_agents",
+           "foot": "Go 协程 {goroutine_count}",
+           "label": "运行中 · Goroutine",
+           "navigate": "agents",
+           "unit": "agents"
+          },
+          "widget": "RotorMetric"
+         },
+         {
+          "id": "RuntimeMetrics_ProcessStat",
+          "props": {
+           "field": "active_subprocess_agents",
+           "foot": "消息队列 {bus_backlog_depth}",
+           "label": "隔离子进程",
+           "navigate": "agents",
+           "unit": "proc"
+          },
+          "widget": "RotorMetric"
+         },
+         {
+          "id": "RuntimeMetrics_HibernationStat",
+          "props": {
+           "field": "hibernated_agents",
+           "foot": "SQLite 检查点",
+           "label": "休眠换出",
+           "muted": true,
+           "navigate": "agents",
+           "unit": "swap"
+          },
+          "widget": "RotorMetric"
+         },
+         {
+          "id": "RuntimeMetrics_HarnessStat",
+          "props": {
+           "field": "registeredHarnesses",
+           "foot": "挂载 {mountedAgents} 个实例",
+           "label": "已注册 Harness",
+           "navigate": "harnesses",
+           "unit": "rotors"
+          },
+          "widget": "RotorMetric"
+         }
+        ],
+        "id": "RuntimeMetrics",
+        "props": {
+         "className": "grid cols-4",
+         "style": {
+          "marginBottom": 16
+         }
+        },
+        "widget": "RotorLayout"
+       },
+       {
+        "children": [
+         {
+          "id": "ActivityPanels_TokenChart",
+          "props": {
+           "component": "TokenChart"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ActivityPanels_InboxSummary",
+          "props": {
+           "component": "InboxSummary"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "ActivityPanels",
+        "props": {
+         "className": "grid cols-21",
+         "style": {
+          "marginBottom": 16
+         }
+        },
+        "widget": "RotorLayout"
+       },
+       {
+        "children": [
+         {
+          "id": "BusinessPanels_FormationProgress",
+          "props": {
+           "component": "FormationProgress"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "BusinessPanels_AssetDistribution",
+          "props": {
+           "component": "AssetDistribution"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "BusinessPanels_RecentAssets",
+          "props": {
+           "component": "RecentAssets"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "BusinessPanels",
+        "props": {
+         "className": "grid cols-3w"
+        },
+        "widget": "RotorLayout"
+       }
+      ],
+      "id": "dashboard",
+      "props": {
+       "className": "view"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_dashboard",
+    "props": {
+     "component": "dashboard"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "总览",
+   "title_key": "sdui.screen.dashboard",
+   "uri": "ui://builtin/dashboard"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/assets",
+   "nav_slot": {
+    "order": 20,
+    "shortcut": "Alt+2",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "assets_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "AssetBrowser_AssetCategoryTree",
+          "props": {
+           "component": "AssetCategoryTree"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "AssetBrowser_AssetResults",
+          "props": {
+           "component": "AssetResults"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "AssetBrowser",
+        "props": {
+         "className": "split",
+         "stateClasses": [
+          "collapsed"
+         ]
+        },
+        "widget": "RotorLayout"
+       }
+      ],
+      "id": "assets",
+      "props": {
+       "className": "view"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_assets",
+    "props": {
+     "component": "assets"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "资产",
+   "title_key": "sdui.screen.assets",
+   "uri": "ui://builtin/assets"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/resources",
+   "nav_slot": {
+    "order": 30,
+    "shortcut": "Alt+3",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "resources_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "ResourceBrowser_ResourceCategoryTree",
+          "props": {
+           "component": "ResourceCategoryTree"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ResourceBrowser_ResourceResults",
+          "props": {
+           "component": "ResourceResults"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "ResourceBrowser",
+        "props": {
+         "className": "grid cols-side s248",
+         "style": {
+          "alignItems": "start"
+         }
+        },
+        "widget": "RotorLayout"
+       },
+       {
+        "id": "resources_ResourceForm",
+        "props": {
+         "component": "ResourceForm"
+        },
+        "widget": "RotorPart"
+       }
+      ],
+      "id": "resources",
+      "props": {
+       "className": "view"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_resources",
+    "props": {
+     "component": "resources"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "资源",
+   "title_key": "sdui.screen.resources",
+   "uri": "ui://builtin/resources"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/harnesses",
+   "nav_slot": {
+    "order": 40,
+    "shortcut": "Alt+4",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "harnesses_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "harnesses_HarnessCardGrid",
+        "props": {
+         "component": "HarnessCardGrid"
+        },
+        "widget": "RotorPart"
+       }
+      ],
+      "id": "harnesses",
+      "props": {
+       "className": "view hx-page"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_harnesses",
+    "props": {
+     "component": "harnesses"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "Harness 转子",
+   "title_key": "sdui.screen.harnesses",
+   "uri": "ui://builtin/harnesses"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/agents",
+   "nav_slot": {
+    "order": 50,
+    "shortcut": "Alt+5",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "agents_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "ProcessMetrics_AgentStat",
+          "props": {
+           "component": "AgentStat"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ProcessMetrics_ProcessStat",
+          "props": {
+           "component": "ProcessStat"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ProcessMetrics_HibernationStat",
+          "props": {
+           "component": "HibernationStat"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ProcessMetrics_TokenStat",
+          "props": {
+           "component": "TokenStat"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "ProcessMetrics",
+        "props": {
+         "className": "grid cols-4",
+         "style": {
+          "marginBottom": 16
+         }
+        },
+        "widget": "RotorLayout"
+       },
+       {
+        "children": [
+         {
+          "id": "ProcessManager_ProcessFilters",
+          "props": {
+           "component": "ProcessFilters"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ProcessManager_EmptyResults",
+          "props": {
+           "component": "EmptyResults"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "ProcessManager_ProcessContent",
+          "props": {
+           "component": "ProcessContent"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "ProcessManager",
+        "props": {
+         "className": "table-wrap"
+        },
+        "widget": "RotorLayout"
+       }
+      ],
+      "id": "agents",
+      "props": {
+       "className": "view"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_agents",
+    "props": {
+     "component": "agents"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "Agent 任务管理器",
+   "title_key": "sdui.screen.agents",
+   "uri": "ui://builtin/agents"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/sessions",
+   "nav_slot": {
+    "order": 60,
+    "shortcut": "Alt+6",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "sessions_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "sessions_DramaStudio",
+        "props": {
+         "component": "DramaStudio"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "TaskBrowser_TaskTree",
+          "props": {
+           "component": "TaskTree"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "TaskBrowser_SessionResults",
+          "props": {
+           "component": "SessionResults"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "TaskBrowser",
+        "props": {
+         "className": "split",
+         "stateClasses": [
+          "collapsed"
+         ]
+        },
+        "widget": "RotorLayout"
+       }
+      ],
+      "id": "sessions",
+      "props": {
+       "className": "view"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_sessions",
+    "props": {
+     "component": "sessions"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "任务与会话",
+   "title_key": "sdui.screen.sessions",
+   "uri": "ui://builtin/sessions"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/organization",
+   "nav_slot": {
+    "order": 70,
+    "shortcut": "Alt+7",
+    "show_in_sidebar": true
+   },
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "organization_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "children": [
+         {
+          "id": "DirectoryBrowser_OrganizationTree",
+          "props": {
+           "component": "OrganizationTree"
+          },
+          "widget": "RotorPart"
+         },
+         {
+          "id": "DirectoryBrowser_SeatDirectory",
+          "props": {
+           "component": "SeatDirectory"
+          },
+          "widget": "RotorPart"
+         }
+        ],
+        "id": "DirectoryBrowser",
+        "props": {
+         "className": "grid org-grid"
+        },
+        "widget": "RotorLayout"
+       },
+       {
+        "id": "organization_NodeMenu",
+        "props": {
+         "component": "NodeMenu"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "organization_SeatForm",
+        "props": {
+         "component": "SeatForm"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "organization_UnitForm",
+        "props": {
+         "component": "UnitForm"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "organization_MoveDialog",
+        "props": {
+         "component": "MoveDialog"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "organization_DeleteDialog",
+        "props": {
+         "component": "DeleteDialog"
+        },
+        "widget": "RotorPart"
+       }
+      ],
+      "id": "organization",
+      "props": {
+       "className": "view"
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_organization",
+    "props": {
+     "component": "organization"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "组织与通讯录",
+   "title_key": "sdui.screen.organization",
+   "uri": "ui://builtin/organization"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/settings",
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "id": "settings_PageHeader",
+        "props": {
+         "component": "PageHeader"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_SettingsTabs",
+        "props": {
+         "component": "SettingsTabs"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_ProviderSettings",
+        "props": {
+         "component": "ProviderSettings"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_NetworkSettings",
+        "props": {
+         "component": "NetworkSettings"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_ChannelSettings",
+        "props": {
+         "component": "ChannelSettings"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_GovernanceSettings",
+        "props": {
+         "component": "GovernanceSettings"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_InfraSettings",
+        "props": {
+         "component": "InfraSettings"
+        },
+        "widget": "RotorPart"
+       },
+       {
+        "id": "settings_PaymentSettings",
+        "props": {
+         "component": "PaymentSettings"
+        },
+        "widget": "RotorPart"
+       }
+      ],
+      "id": "settings",
+      "props": {
+       "className": "view",
+       "style": {
+        "maxWidth": 1100
+       }
+      },
+      "widget": "RotorLayout"
+     }
+    ],
+    "id": "screen_settings",
+    "props": {
+     "component": "settings"
+    },
+    "widget": "RotorScreen"
+   },
+   "title": "设置",
+   "title_key": "sdui.screen.settings",
+   "uri": "ui://builtin/settings"
+  },
+  {
+   "fallback_rom_uri": "ui://rom/omnibar",
+   "rev": 1,
+   "root": {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "id": "body",
+          "widget": "ChatMarkdown"
+         },
+         {
+          "id": "artifact",
+          "widget": "ArtifactMetaCard"
+         },
+         {
+          "id": "preview",
+          "widget": "ChatArtifactPreview"
+         }
+        ],
+        "id": "chat_cortex",
+        "props": {
+         "artifact_layout": "list",
+         "density": "comfortable",
+         "show_download": true,
+         "show_size": true,
+         "show_source": true
+        },
+        "widget": "ChatPresentation"
+       }
+      ],
+      "id": "Command",
+      "props": {
+       "component": "Command"
+      },
+      "widget": "RotorPart"
+     }
+    ],
+    "id": "omnibar",
+    "widget": "ConsoleShell"
+   },
+   "title": "Cortex",
+   "uri": "ui://builtin/omnibar"
+  }
+ ]
+}

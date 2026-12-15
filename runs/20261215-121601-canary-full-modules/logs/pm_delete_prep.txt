@@ -1,0 +1,3 @@
+$ kernuq personal-memory list
+{"enabled":true,"items":[{"confidence":1,"expires_at_ms":1805083423080,"fact_key":"qa_pref","id":"474160fb33b689039486d54a56329c28","indexed":true,"pinned":false,"rev":1,"scope":"personal","semantic_indexed":true,"source_kind":"manual","source_turn":"","support_count":1,"updated_at_ms":1797307423080,"value":"QA prefers concise answers"}],"semantic_ready":true}
+[exit=0]

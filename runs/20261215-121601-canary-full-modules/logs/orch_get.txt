@@ -1,0 +1,84 @@
+$ kernuq orchestration get builtin-api-embed-sink
+{
+  "builtin": true,
+  "desc_i18n_key": "orch.builtin.api_embed_sink.desc",
+  "description": "按模型 ID 路由的专有本地向量化（/v1/embeddings）API 编排，集成向量漂移旁路监控与语料沉淀。",
+  "edges": [
+    {
+      "edge_kind": "primary",
+      "from": "n_emb_in",
+      "id": "e1",
+      "to": "n_emb_model"
+    },
+    {
+      "edge_kind": "sidecar",
+      "from": "n_emb_in",
+      "id": "e2",
+      "label": "async telemetry",
+      "to": "n_emb_mon"
+    },
+    {
+      "edge_kind": "primary",
+      "from": "n_emb_model",
+      "id": "e3",
+      "to": "n_emb_out"
+    }
+  ],
+  "enabled": true,
+  "exposed_model_id": "kernuq-embed-orchestrated",
+  "id": "builtin-api-embed-sink",
+  "kind": "api_service",
+  "nodes": [
+    {
+      "config": {
+        "exposed_model_id": "kernuq-embed-orchestrated",
+        "protocols": [
+          "openai"
+        ]
+      },
+      "id": "n_emb_in",
+      "kind": "ingress",
+      "title": "向量化 API 入站",
+      "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_in",
+      "x": 60,
+      "y": 160
+    },
+    {
+      "config": {
+        "modality_kind": "embedding",
+        "target_provider_uri": "provider://embedding/builtin/local-bge"
+      },
+      "id": "n_emb_model",
+      "kind": "direct_model",
+      "title": "本地向量化模型接口",
+      "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_model",
+      "x": 360,
+      "y": 160
+    },
+    {
+      "config": {
+        "stream_topic": "telemetry.api.embeddings"
+      },
+      "id": "n_emb_mon",
+      "kind": "sidecar_monitor",
+      "title": "向量漂移旁路监控",
+      "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_mon",
+      "x": 360,
+      "y": 40
+    },
+    {
+      "id": "n_emb_out",
+      "kind": "egress",
+      "title": "向量响应出站",
+      "title_i18n_key": "orch.builtin.api_embed_sink.node.n_emb_out",
+      "x": 660,
+      "y": 160
+    }
+  ],
+  "owner_unit_uri": "org://unit/group_hq",
+  "rev": 1,
+  "title": "本地向量化与旁路语料沉淀 API",
+  "title_i18n_key": "orch.builtin.api_embed_sink.title",
+  "uri": "res://orchestration/builtin-api-embed-sink"
+}
+[exit=0]

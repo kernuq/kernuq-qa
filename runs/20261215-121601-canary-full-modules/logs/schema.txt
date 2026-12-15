@@ -1,0 +1,3 @@
+$ kernuq schema list
+{"error":{"code":"ERR_NOT_FOUND","message":"[ERR_NOT_FOUND] unknown schema kind \"list\""}}
+[exit=1]

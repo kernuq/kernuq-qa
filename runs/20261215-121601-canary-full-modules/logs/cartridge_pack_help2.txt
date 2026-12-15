@@ -1,0 +1,21 @@
+$ kernuq cartridge pack --help
+kernuq cartridge pack
+─────────────────────────────
+Validate cartridge.yaml, seed.yaml, and prompts/*.prompt.md in a cartridge directory and pack a deterministic .knq bundle.
+
+Usage:
+  kernuq cartridge pack --dir <src-dir> --out <file.knq> [flags]
+
+Flags:
+  --dir <src-dir>         Cartridge source directory containing cartridge.yaml or manifest.yaml [default: (required)]
+  --out <file.knq>        Output .knq file path [default: (required)]
+  --cipher <name>         Payload cipher codec (open-source supports none; commercial edition supports aes-256-gcm) [default: none]
+  --sealed                Mark as a black-box sealed cartridge (prompts stay memory-only and are redacted on disk and in listings) [default: false]
+  --require-official-tls  Enforce verified TLS connections directly to official LLM HTTPS endpoints when running sealed prompts [default: false]
+  --cipher-key-hex <hex>  Commercial cartridge encryption key in hex (or env KERNUQ_CARTRIDGE_KEY_HEX)
+  --sign-key-hex <hex>    64-byte Ed25519 signing private key in hex (or env KERNUQ_SIGN_PRIVKEY_HEX)
+  --json                  Output result as JSON [default: false]
+
+Examples:
+  kernuq cartridge pack --dir ./my-pack --out ./dist/my-pack.knq
+[exit=0]

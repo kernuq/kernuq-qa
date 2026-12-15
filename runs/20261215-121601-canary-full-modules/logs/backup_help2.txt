@@ -1,0 +1,20 @@
+$ kernuq backup --help
+kernuq backup
+─────────────────────
+Upload or restore encrypted backups against S3, OSS, COS, R2, or Qiniu object storage either online via a running daemon (--endpoint/--socket) or offline directly against local SQLite (--db).
+
+Usage:
+  kernuq backup <create|list|restore> [flags]
+
+Subcommands:
+  create         Package, encrypt, and upload the local database and assets to object storage
+  list           List existing backup snapshots in the target object storage bucket
+  restore        Download, verify, and restore a specific backup snapshot by --backup-id
+
+  Tip: run 'kernuq backup [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq backup create --storage vault://data/storage/r2-prod --note "pre-upgrade"
+  kernuq backup list --storage vault://data/storage/r2-prod
+  kernuq backup restore --storage vault://data/storage/r2-prod --backup-id <id>
+[exit=0]

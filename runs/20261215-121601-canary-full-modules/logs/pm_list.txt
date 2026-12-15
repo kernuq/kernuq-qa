@@ -1,0 +1,3 @@
+$ kernuq personal-memory list
+{"enabled":true,"items":[],"semantic_ready":true}
+[exit=0]

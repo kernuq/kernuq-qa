@@ -1,0 +1,22 @@
+$ kernuq storage status
+{
+  "asset_backend": {
+    "mode": "local",
+    "storage_uri": ""
+  },
+  "can_manage": true,
+  "coordinator": {
+    "mode": "memory"
+  },
+  "object_storages": [],
+  "redis_databases": [],
+  "sql_databases": [],
+  "storage": {
+    "last_sync_seq": 0,
+    "mode": "sqlite",
+    "sqlite_path": "/home/box/.kernuq/data/kernuq.db",
+    "synced_batches": 0,
+    "table_count": 0
+  }
+}
+[exit=0]

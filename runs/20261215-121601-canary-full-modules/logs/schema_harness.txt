@@ -1,0 +1,285 @@
+$ kernuq schema harness
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kernuq.io/specs/v1/harness.schema.json",
+  "title": "Kernuq Harness Schema",
+  "description": "Declarative orchestration specification for atomic Harness units, supporting cross-language runtime validation and LLM-driven self-evolution.",
+  "type": "object",
+  "required": ["uri", "title", "provider_binding", "io_contract", "loop_spec"],
+  "additionalProperties": false,
+  "properties": {
+    "uri": {
+      "type": "string",
+      "pattern": "^harness://[a-z0-9_-]+/[a-z0-9_.-]+$"
+    },
+    "owner_unit_uri": {
+      "type": "string",
+      "pattern": "^org://unit/.+$"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "description": {
+      "type": "string"
+    },
+    "mutable": {
+      "type": "boolean",
+      "default": true
+    },
+    "tool_mode": {
+      "type": "string",
+      "enum": ["baseline", "allowlist"],
+      "default": "baseline",
+      "description": "Controls default tool visibility: baseline mounts all RBAC-authorized session tools by default; allowlist mounts only capabilities[] unconditionally and keeps remaining authorized tools discoverable on demand via tool_search."
+    },
+    "provider_binding": {
+      "type": "object",
+      "required": ["primary_uri"],
+      "additionalProperties": false,
+      "properties": {
+        "primary_uri": {
+          "type": "string",
+          "pattern": "^provider://(llm|acp|aigc|media|world|avatar)/[a-zA-Z0-9_.:/-]+$"
+        },
+        "fallback_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^provider://(llm|acp|aigc|media|world|avatar)/[a-zA-Z0-9_.:/-]+$"
+          }
+        },
+        "model_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional declarative capability requirements evaluated by the Smart Model Gearbox when selecting or failing over across hub models.",
+          "properties": {
+            "tier": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "required_modalities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["text", "image", "audio", "video", "document", "mesh_3d", "action_control"]
+              }
+            },
+            "min_context_tokens": {
+              "type": "integer",
+              "minimum": 1024
+            },
+            "requires_tools": {
+              "type": "boolean"
+            },
+            "requires_reasoning": {
+              "type": "boolean"
+            },
+            "cost_preference": {
+              "type": "string",
+              "enum": ["free_first", "economy", "balanced", "quality_first"]
+            }
+          }
+        },
+        "acp_isolation_mode": {
+          "type": "string",
+          "enum": ["protocol_proxy_only", "run_inside_compute", "delegated_remote_all_in_one"],
+          "description": "When primary_uri is provider://acp/*: protocol_proxy_only proxies local tools; run_inside_compute executes inside the target compute sandbox; delegated_remote_all_in_one invokes a remote LAN/Internet Codex, Claude Code, or Workbuddy host as a black-box intelligence-plus-environment appliance (exchanging only prompts and input/output artifacts)."
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "reasoning_effort": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high"]
+        }
+      }
+    },
+    "compute_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["managed_substrate", "delegated_to_provider"],
+          "default": "managed_substrate",
+          "description": "managed_substrate binds execution to a kernel-managed compute_uri; delegated_to_provider delegates closed-loop execution to a remote autonomous ACP agent's own host environment without requiring a local Compute substrate."
+        },
+        "compute_uri": {
+          "type": "string",
+          "pattern": "^compute://(builtin|ssh|cloudflare|sandbox|browser|docker)/[a-zA-Z0-9_./-]+$",
+          "default": "compute://builtin/local-host"
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": ["ephemeral", "session_scoped", "agent_dedicated"],
+          "default": "session_scoped"
+        },
+        "auto_hydrate_vfs_uris": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^vfs://.+$" }
+        },
+        "auto_persist_on_sleep": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mode": { "const": "delegated_to_provider" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "not": { "required": ["compute_uri"] }
+          },
+          "else": {
+            "required": ["compute_uri"]
+          }
+        }
+      ]
+    },
+    "io_contract": {
+      "type": "object",
+      "required": ["output_mode"],
+      "additionalProperties": false,
+      "properties": {
+        "input_schema": { "type": "object" },
+        "output_mode": {
+          "type": "string",
+          "enum": ["text_stream", "structured_json", "asset_ref_stream"]
+        },
+        "output_schema": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "output_mode": { "const": "structured_json" } }, "required": ["output_mode"] },
+          "then": { "required": ["output_schema"] }
+        }
+      ]
+    },
+    "prompt_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "inline_markdown": { "type": "string" },
+          "vfs_ref": { "type": "string", "pattern": "^(vfs|tool)://.+$" }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool_uri"],
+        "additionalProperties": false,
+        "properties": {
+          "tool_uri": { "type": "string", "pattern": "^tool://[a-z0-9_-]+/.+$" },
+          "when_expr": { "type": "string" },
+          "concurrency_safe": { "type": "boolean", "default": false },
+          "idempotency_mode": {
+            "type": "string",
+            "enum": ["pure_read", "idempotent_key", "reconcile_on_crash"],
+            "default": "reconcile_on_crash"
+          },
+          "vault_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^vault://[a-z0-9_-]+/.+$" }
+          },
+          "require_hitl_approval": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "loop_spec": {
+      "type": "object",
+      "required": ["level"],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["L0_ONESHOT", "L1_STEP", "L2_STEERED", "L3_LIFECYCLE"]
+        },
+        "executor_mode": {
+          "type": "string",
+          "enum": ["native_tool_calls", "ptc_code_sandbox"],
+          "default": "native_tool_calls"
+        },
+        "max_steps": { "type": "integer", "minimum": 1, "maximum": 256, "default": 24 },
+        "max_tokens_budget": { "type": "integer", "minimum": 256, "default": 128000 },
+        "step_timeout_ms": { "type": "integer", "minimum": 1000, "default": 120000 },
+        "memory_namespace": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$",
+          "description": "Target sqlite-vec long-term memory partition namespace (defaults to workspace)."
+        },
+        "reflect_on_finish": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to distill reusable experience via loop.memory_reflector into sqlite-vec upon L3_LIFECYCLE turn completion."
+        }
+      }
+    },
+    "overlay_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional copy-on-write overlay merge rules when customizing a built-in Factory ROM Harness (harness://builtin/*).",
+      "properties": {
+        "base_rom_uri": {
+          "type": "string",
+          "pattern": "^harness://builtin/[a-z0-9_.-]+$"
+        },
+        "base_rom_sha": {
+          "type": "string"
+        },
+        "prompt_mode": {
+          "type": "string",
+          "enum": ["extension_append", "full_override"],
+          "default": "extension_append"
+        },
+        "disabled_rom_sections": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "append_prompt_sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "inline_markdown": { "type": "string" },
+              "vfs_ref": { "type": "string", "pattern": "^(vfs|tool)://.+$" }
+            }
+          }
+        },
+        "tools_mode": {
+          "type": "string",
+          "enum": ["delta_merge", "full_override"],
+          "default": "delta_merge"
+        },
+        "disabled_rom_tools": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^tool://[a-z0-9_-]+/.+$" }
+        }
+      }
+    }
+  }
+}
+[exit=0]

@@ -1,0 +1,31 @@
+$ kernuq things --help
+kernuq things (aliases: thing)
+──────────────────────────────────────
+Read, register, remove, and safely actuate things:// (HTTP/MQTT/Nano/Desktop/Browser) device shadows and ReflexCEP rules.
+
+Usage:
+  kernuq things <list|get|register|delete|actuate|rules> [flags]
+
+Subcommands:
+  list           List all digital-twin device shadows within visible scope
+  get            Read the latest shadow state and safety model of a device
+  register       Register or update a things:// device shadow
+  delete         Deregister and delete a things:// device shadow
+  actuate        Dispatch an actuation command to a device through the 3-tier physical safety interlock
+  rules          List active ReflexCEP spinal-reflex rules
+
+  Tip: run 'kernuq things [subcommand] --help' for subcommand flags.
+
+Flags:
+  --uri <thing-uri>       Device URI (e.g. things://http/office/hvac-01)
+  --thing-endpoint <url>  Device driver connection endpoint
+  --action <name>         Actuation action name
+  --params <json>         Action parameters or thing-model JSON payload [default: {}]
+  --json                  Output structured JSON [default: false]
+
+Examples:
+  kernuq things list
+  kernuq things register --uri things://http/office/hvac-01 --thing-endpoint http://192.168.1.50:8080
+  kernuq things get things://http/office/hvac-01
+  kernuq things delete things://http/office/hvac-01
+[exit=0]

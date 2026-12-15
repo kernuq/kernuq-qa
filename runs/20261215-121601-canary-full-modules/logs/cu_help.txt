@@ -1,0 +1,21 @@
+$ kernuq computer-use --help
+kernuq computer-use (aliases: computer_use)
+───────────────────────────────────────────────────
+Issue single-claim temporary computer-assistance links protected by zero-knowledge #k=AES256 keys (with NAT traversal via free STUN plus custom or official Anycast TURN),
+allowing any browser sharing its screen or folder to mount as a MicroAgent-controllable computer substrate.
+
+Usage:
+  kernuq computer-use <create-link|ice-servers|status> [flags]
+
+Subcommands:
+  create-link    Issue a single-claim temporary controlled-computer link (30-minute default TTL)
+  ice-servers    Inspect active 4-tier free STUN, custom TURN, and official Anycast TURN traversal settings
+  status         Query controlled-computer leases and connection status on the running instance
+
+  Tip: run 'kernuq computer-use [subcommand] --help' for subcommand flags.
+
+Examples:
+  kernuq computer-use create-link --label "Troubleshoot finance client"
+  kernuq computer-use ice-servers --json
+  kernuq computer-use status
+[exit=0]

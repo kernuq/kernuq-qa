@@ -1,0 +1,3 @@
+$ kernuq power list
+Inbound Borrows: 0 | Outbound Grants: 0 (active 0)
+[exit=0]

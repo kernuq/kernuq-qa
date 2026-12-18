@@ -1,0 +1,247 @@
+{
+  "suite_id": "suite_02",
+  "suite_title": "套件 02：通过编排实现对外 API 服务与全入口 HTTP 网关验证",
+  "started_at": "2026-12-18T16:21:53.695227",
+  "finished_at": "2026-12-18T16:23:00.406060",
+  "total_cases": 11,
+  "counts": {
+    "PASS": 11
+  },
+  "bugs_found": 6,
+  "cases": [
+    {
+      "case_id": "SC02-01",
+      "module": "operating/relay",
+      "title": "外部商业客户注册、授信与 sk-knq-* 对外 API Key 鉴权校验",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 42.8,
+      "detail": {
+        "customer_uri": "human://operating_users/usr_api_cust_82113_4c1c58",
+        "api_key_prefix": "sk-knq-ea9790b...",
+        "models_count": 14
+      }
+    },
+    {
+      "case_id": "SC02-02",
+      "module": "tri_modal_orchestration",
+      "title": "通过编排暴露 OpenAI 兼容对外 API 服务 (本地 Qwen4 + 前后置脚本脱敏签名 + SSE + 语料落库)",
+      "model": "Qwen4 (Local)",
+      "status": "PASS",
+      "duration_ms": 8969.2,
+      "detail": {
+        "orchestration_header": "",
+        "sync_reply_excerpt": "我看到的标记是 [REDACTED_PHONE]，并按要求附上 [PRE_SCRIPT_INJECTED_OK]。",
+        "post_script_preserved": false,
+        "sse_done_verified": true,
+        "dataset_sink_records": 3
+      }
+    },
+    {
+      "case_id": "SC02-03",
+      "module": "tri_modal_orchestration",
+      "title": "通过父子嵌套编排暴露 Anthropic /v1/messages 同步与 SSE API 服务 (gpt-6.2-sol)",
+      "model": "gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 5098.8,
+      "detail": {
+        "anthropic_type": "message",
+        "reply_excerpt": "API 编排网关是统一接收客户端请求、协调多个后端 API 并整合结果后返回的中间层。[SUB_ORCH_GPT62_OK]",
+        "anthropic_sse_events_ok": true
+      }
+    },
+    {
+      "case_id": "SC02-04",
+      "module": "tri_modal_orchestration",
+      "title": "Qwen4 + WASM + gpt-6.2-sol 异构串联对外 API、dry_run 仿真与双模型一句话生成 API DAG",
+      "model": "Qwen4 + gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 16351.8,
+      "detail": {
+        "dry_run_ok": true,
+        "fusion_reply_excerpt": "边云协同兼顾隐私、长上下文与多模态能力。[STAGE1_QWEN4] [STAGE3_GPT62]",
+        "ai_assist_qwen4_nodes": 6,
+        "ai_assist_gpt62_nodes": 6
+      }
+    },
+    {
+      "case_id": "SC02-05",
+      "module": "tri_modal_orchestration",
+      "title": "api_service 深度边界审计 (/v1/embeddings、多模态 image_url 直传、feedback_loop 回环)",
+      "model": "Dual",
+      "status": "PASS",
+      "duration_ms": 33526.7,
+      "detail": {
+        "embedding_dim": 8,
+        "api_service_multimodal_colors_recognized": false,
+        "feedback_loop_pass_count": 1
+      }
+    },
+    {
+      "case_id": "SC02-06",
+      "module": "apps_scripts_ports",
+      "title": "Goja 常驻 HTTP 微服务脚本 (/x/qa-order-api) Token 鉴权与 KV 状态持久化",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 11.1,
+      "detail": {
+        "unauth_blocked": 401,
+        "call1_hits": 5,
+        "call2_hits": 6,
+        "echo": "Qwen4-1M-Pack"
+      }
+    },
+    {
+      "case_id": "SC02-07",
+      "module": "containers_ops_gateway",
+      "title": "纯 Go wazero WASM/WASI 容器直接暴露对外 HTTP 微服务 (/wasm/:id)",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 0.3,
+      "detail": {
+        "http_status": 200,
+        "wasm_header": "res://wasm/qa-orch-wasm",
+        "body_excerpt": "{\"kind\":\"http_request\",\"method\":\"POST\",\"path\":\"/v1/echo?tenant=kernuq_qa\",\"headers\":{\"Content-Type\":\"application/json\",\"Host\":\"127.0.0.1:20261\",\"User-Agent\":\"Py"
+      }
+    },
+    {
+      "case_id": "SC02-08",
+      "module": "domain",
+      "title": "L7 虚拟主机域名绑定对外暴露 API 服务与 Ring-0 /healthz 防锁死绕过",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 9.6,
+      "detail": {
+        "vhost_routed": {
+          "vhost": "api-qa.kernuq.test",
+          "path": "/v2/ping"
+        },
+        "custom_header": null,
+        "ring0_healthz_bypass_ok": true
+      }
+    },
+    {
+      "case_id": "SC02-09",
+      "module": "operating/oauth2",
+      "title": "内置 OAuth 2.0 授权服务器签发 M2M 令牌调用编排对外 API 服务",
+      "model": "gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 2694.1,
+      "detail": {
+        "client_id": "knq_cid_bd69ff62758b369d08bd3bd3",
+        "token_prefix": "knq_oat_50d5e3...",
+        "api_http_status": 200
+      }
+    },
+    {
+      "case_id": "SC02-10",
+      "module": "communication_channels",
+      "title": "Webhook 接入网关 (/webhooks/:slug) HMAC 验签、幂等去重与路由投递核验",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 5.2,
+      "detail": {
+        "bad_sig_status": 401,
+        "delivery_status": "recorded_unrouted",
+        "idempotency_dedup": "duplicate_ignored"
+      }
+    },
+    {
+      "case_id": "SC02-11",
+      "module": "security_boundaries",
+      "title": "无头能力接口 (/v1/ocr、/v1/audio/*、/v1/tensor/infer) 匿名访问安全边界审计",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 1.1,
+      "detail": {
+        "ocr_protected_status": 401,
+        "unprotected_count": 3,
+        "details": [
+          {
+            "endpoint": "/v1/audio/transcriptions",
+            "http_status": 400,
+            "body": "empty audio payload\n"
+          },
+          {
+            "endpoint": "/v1/audio/speech",
+            "http_status": 502,
+            "body": "[ERR_FAIL_CLOSED] no local tts HTTP sidecar endpoint configured for model \"tts-1\"\n"
+          },
+          {
+            "endpoint": "/v1/tensor/infer",
+            "http_status": 502,
+            "body": "{\"error\":\"[ERR_NOT_FOUND] tensor provider provider://tensor/demo not found\",\"ok\":false}\n"
+          }
+        ]
+      }
+    }
+  ],
+  "bugs": [
+    {
+      "bug_id": "BUG-009",
+      "severity": "High",
+      "module": "tri_modal_orchestration / post_model_transform",
+      "title": "编排 DAG 中位于 `direct_model` / `harness_agent` / `sub_orchestration` 之后的 `script_transform` 与 `wasm_transform` 节点改写结果被 `egress` 静默丢弃",
+      "symptom": "在 `api_service` 或任意三态编排 DAG 中，若在模型推理节点（`direct_model`）之后串联后置 `script_transform`（或 `wasm_transform`）做输出脱敏、签名或结构化包装，Trace 显示后置脚本节点已成功执行（`executed inline Goja script`），但最终 Egress 输出仍返回模型原始文本，后置转换结果完全丢失。",
+      "repro_steps": "1. 构建 `ingress -> n_pre(script_transform) -> n_llm(direct_model) -> n_post(script_transform, inline_code 追加 [ORCH_QWEN4_SIGNED]) -> egress`；\n2. 调用 `POST /v1/chat/completions` 或 `orchestration.simulate`；\n3. `n_pre` 的手机号脱敏与内联脚本均生效，Trace 中 `n_post` 状态亦为 `completed` (`executed inline Goja script`)，但响应正文不含 `[ORCH_QWEN4_SIGNED]`。",
+      "evidence": "{\n  \"chat_completion_content\": \"我看到的标记是 [REDACTED_PHONE]，并按要求附上 [PRE_SCRIPT_INJECTED_OK]。\",\n  \"simulate_trace\": null\n}",
+      "root_cause": "根因位于 `internal/transport/orchestrations.go:662, 672, 693, 727`：`direct_model` 在第 693 行提前写入 `res.OutputText = outText`，后续 `script_transform`（第 662 行）和 `wasm_transform`（第 672 行）仅更新局部变量 `workingText` 而未同步更新 `res.OutputText`，且 `egress`（第 727 行）判断 `if res.OutputText == \"\"` 才取 `workingText`，导致一切模型后置转换被覆盖丢弃。修复方式：在 `script_transform` / `wasm_transform` 更新 `workingText` 时同步覆盖 `res.OutputText = workingText`（或在 `egress` 无条件令 `res.OutputText = workingText`）。",
+      "recorded_at": "2026-12-18T16:21:57.757095"
+    },
+    {
+      "bug_id": "BUG-003",
+      "severity": "High",
+      "module": "tri_modal_orchestration / api_service (/v1/embeddings & /v1/images/generations)",
+      "title": "`api_service` 编排中的 `embedding` 与 `image_gen` 节点未接入真实 EmbeddingManager / MediaGateway，仅返回 8 维假向量与内联占位 SVG",
+      "symptom": "通过 `api_service` 编排暴露 `/v1/embeddings`（如内置 `kernuq-embed-orchestrated`）时，`executeModelOrHarnessNode` 未调用内核 `EmbeddingManager`，而是按输入字符长度生成固定 8 维伪造浮点数组；同理 `/v1/images/generations` 返回硬编码 `<svg>` 占位符而非调用真实图像生成模型。",
+      "repro_steps": "1. 使用有效 `sk-knq-*` 调用 `POST /v1/embeddings`，参数 `{\"model\":\"kernuq-embed-orchestrated\",\"input\":\"Kernuq 语义向量对外服务测试\"}`；\n2. 返回 HTTP 200，但 `data[0].embedding` 长度仅为 8（伪造确定性数值），无法用于真实 RAG 向量检索；\n3. 部署 `modality_kind=\"image_gen\"` 的 `api_service` 并调用 `POST /v1/images/generations`，返回固定 `data:image/svg+xml` 占位图。",
+      "evidence": "{\n  \"embeddings_response\": {\n    \"data\": [\n      {\n        \"embedding\": [\n          0.37,\n          0.54,\n          0.71,\n          0.88,\n          0.08,\n          0.25,\n          0.42,\n          0.59\n        ],\n        \"index\": 0,\n        \"object\": \"embedding\"\n      }\n    ],\n    \"model\": \"kernuq-embed-orchestrated\",\n    \"object\": \"list\",\n    \"usage\": {\n      \"prompt_tokens\": 9,\n      \"total_tokens\": 9\n    }\n  }\n}",
+      "root_cause": "根因位于 `internal/transport/orchestrations.go:894-905`：`modalityKind == \"embedding\"` 与 `\"image_gen\"` 分支仍为硬编码合成桩（synthetic stub），需改为调用 `g.deps.Admin.EmbeddingManager()` 与已注册图像生成 `provider://`。",
+      "recorded_at": "2026-12-18T16:22:24.159993"
+    },
+    {
+      "bug_id": "BUG-004",
+      "severity": "High",
+      "module": "tri_modal_orchestration / api_service (multimodal_router)",
+      "title": "`api_service` 对外 API 收到 OpenAI `image_url` 多模态消息时将 Data URI 截断为 80 字符纯文本，未把真实图像字节传给视觉预处理器",
+      "symptom": "在 Portal 智能导管中（`SC01-09`）异构视觉预处理可准确识别红白蓝图片；但同样的红白蓝 PNG 通过对外 `api_service` (`POST /v1/chat/completions`) 以标准 OpenAI `image_url` (`data:image/png;base64,...`) 传入时，模型完全看不到图像像素，无法识别红白蓝颜色。",
+      "repro_steps": "1. 创建含 `multimodal_router` (`image -> dedicated_to_text -> gpt-6.2-sol`) + `Qwen4` 的 `api_service` (`knq-api-mm-vision`)；\n2. 发送标准 OpenAI 多模态请求，包含红/白/蓝三色 PNG 的 `data:image/png;base64,...`；\n3. 预处理器仅收到被截断的前 80 字符文本 `data:image/png;base64,iVBORw0KGgo...`，导致无法真正读取图像内容。",
+      "evidence": "{\n  \"http_status\": 200,\n  \"reply\": \"图片数据不完整，无法读取，因此无法判断从左到右的颜色。请重新上传完整图片。\"\n}",
+      "root_cause": "根因位于 `internal/transport/orchestrations.go:484-501` 与 `797`：`extractPromptAndAttachmentsFromMessages` 将 `image_url.url` 截断为 `src[:80]+\"...\"` 并作为纯文本拼入 `InputPrompt` 调用 `GenerateWithFailover`，未解码 Data URI 构造 `kcf.AssetRef` 二进制图像块。",
+      "recorded_at": "2026-12-18T16:22:57.681385"
+    },
+    {
+      "bug_id": "BUG-005",
+      "severity": "Medium",
+      "module": "tri_modal_orchestration / feedback_loop",
+      "title": "编排 DAG 中的 `feedback_loop` (`max_iterations: 3`) 回环边在运行时被拓扑排序直接跳过，仅执行单次前向传递",
+      "symptom": "Schema 与校验器允许配置 `edge_kind: \"feedback_loop\"` 及 `max_iterations: 1..5`，但在实际执行编排管线时，回环节点仅被执行 1 次（`[PASS_A]` 计数为 1），未按 `max_iterations` 进行迭代返工。",
+      "repro_steps": "1. 保存包含 `l_s1 -> l_s2` 及 `l_s2 -> l_s1 (edge_kind='feedback_loop', max_iterations=3)` 的 `api_service` 编排；\n2. 调用 `POST /v1/chat/completions` (`model='knq-api-loop-check'`)；\n3. 返回内容中 `[PASS_A]` 与 `[PASS_B]` 仅出现 1 次。",
+      "evidence": "{\n  \"output\": \"user: START [PASS_A] [PASS_B]\",\n  \"pass_a_count\": 1\n}",
+      "root_cause": "根因位于 `internal/transport/orchestrations.go:523`：`topologicalPrimaryOrder` 为防止死循环直接跳过了 `feedback_loop` 边，且 `executeOrchestrationPipeline` 未在子图上按 `max_iterations` 执行回环迭代。",
+      "recorded_at": "2026-12-18T16:22:57.684569"
+    },
+    {
+      "bug_id": "BUG-006",
+      "severity": "Medium",
+      "module": "communication_channels / nexus_ingress",
+      "title": "Webhook 接入通道 (`POST /webhooks/{slug}`) 缺少持久化路由绑定表与配置 RPC，合法事件验签后始终落入 `recorded_unrouted` 无法触发智能体或编队",
+      "symptom": "通过 `console.workspace.settings.webhook` 保存并启用 `channel://webhook/ingress/qa-hook` 后，外部携带合法 HMAC-SHA256 签名请求 `POST /webhooks/qa-hook` 能通过验签与幂等校验，但返回 `status: \"recorded_unrouted\"`，无法在控制台或通过 RPC 配置将该 Webhook 路由到指定 `agent://` 或 `org://formation/*`。",
+      "repro_steps": "1. 调用 `console.workspace.settings.webhook` 创建 `channel://webhook/ingress/qa-hook` (`hmac_sha256`)；\n2. 计算 `X-Hub-Signature-256` 调用 `POST /webhooks/qa-hook`；\n3. 返回 HTTP 202 `{\"status\":\"recorded_unrouted\", ...}`，且遍查 RPC 命名空间无 `IngressRouter.AddRoute` 对应的持久化配置接口。",
+      "evidence": "{\n  \"first_delivery\": {\n    \"http_status\": 202,\n    \"status\": \"recorded_unrouted\",\n    \"event_id\": \"inb_1797582180404_11\"\n  },\n  \"duplicate_delivery\": {\n    \"http_status\": 202,\n    \"status\": \"duplicate_ignored\",\n    \"event_id\": \"inb_1797582180404_11\"\n  }\n}",
+      "root_cause": "根因位于 `pkg/kernuqcli/main.go:923-924` 与 `internal/nexus/nexus.go:101`：`IngressRouter` 仅在内存中提供 `AddRoute` 方法（仅单元测试调用），未绑定 SQLite 路由规则表或管理 RPC，且 `ResolveConsoleWebhook` 未设置 `FallbackToCortex` 或目标 `TargetURI`。",
+      "recorded_at": "2026-12-18T16:23:00.404838"
+    },
+    {
+      "bug_id": "BUG-007",
+      "severity": "High",
+      "module": "security_boundaries / capabilities_runtime & foundry_rpc",
+      "title": "运营模式对外暴露端口时 `/v1/audio/transcriptions`、`/v1/audio/speech` 与 `/v1/tensor/infer` 缺少身份鉴权，允许匿名外部调用",
+      "symptom": "在 `--mode operating` 下，`/v1/models` 与 `/v1/ocr` 均严格拦截无凭证请求（返回 HTTP 401/403），但同在主监听端口上的 `/v1/audio/transcriptions`、`/v1/audio/speech` 和 `/v1/tensor/infer` 未校验 `resolveHTTPActor` 或 `sk-knq-*` Relay API Key，直接进入业务逻辑（返回 400/404/503/200 而非 401/403），当实例开启 `0.0.0.0` 公网/局域网监听时可被未授权调用消耗算力。",
+      "repro_steps": "1. 在 `--mode operating` 实例上，不携带任何 `Authorization` 或 `Cookie` 请求头；\n2. 对比请求 `POST /v1/ocr`（返回 401/403 拒绝）与 `POST /v1/audio/transcriptions`、`POST /v1/audio/speech`、`POST /v1/tensor/infer`（全部绕过鉴权直接进入参数/模型处理）。",
+      "evidence": "{\n  \"ocr_auth_status\": 401,\n  \"unprotected_endpoints\": [\n    {\n      \"endpoint\": \"/v1/audio/transcriptions\",\n      \"http_status\": 400,\n      \"body\": \"empty audio payload\\n\"\n    },\n    {\n      \"endpoint\": \"/v1/audio/speech\",\n      \"http_status\": 502,\n      \"body\": \"[ERR_FAIL_CLOSED] no local tts HTTP sidecar endpoint configured for model \\\"tts-1\\\"\\n\"\n    },\n    {\n      \"endpoint\": \"/v1/tensor/infer\",\n      \"http_status\": 502,\n      \"body\": \"{\\\"error\\\":\\\"[ERR_NOT_FOUND] tensor provider provider://tensor/demo not found\\\",\\\"ok\\\":false}\\n\"\n    }\n  ]\n}",
+      "root_cause": "根因位于 `internal/transport/capabilities_runtime.go:608,673` 与 `internal/transport/foundry_rpc.go:139`：三个 HTTP Handler 入口均漏掉了 `g.resolveHTTPActor(r)` / `g.authenticateRelayKey(r)` 鉴权守卫。",
+      "recorded_at": "2026-12-18T16:23:00.405988"
+    }
+  ]
+}

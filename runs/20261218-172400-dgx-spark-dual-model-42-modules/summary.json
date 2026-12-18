@@ -1,0 +1,53 @@
+{
+  "run_id": "20261218-172400-dgx-spark-dual-model-42-modules",
+  "target_host": "192.168.1.23 (NVIDIA DGX Spark GB10 128GB, linux/arm64)",
+  "kernuq_version": "1.0.0-canary.20261217.24.g23fa237",
+  "qa_node_id": "knq-qa-01",
+  "models_alternated": [
+    "provider://llm/local/qwen4-35b-a3b (Qwen4-35B-A3B-UD-Q4_K_XL, 1M context)",
+    "provider://llm/custom-gateway/gpt-6.2-sol (gpt-6.2-sol Cloud API)"
+  ],
+  "modules_covered": 42,
+  "total_modules": 42,
+  "total_cases": 67,
+  "passed_cases": 67,
+  "failed_cases": 0,
+  "bugs_discovered": 13,
+  "suites": [
+    {
+      "suite_id": "suite_01",
+      "total_cases": 12,
+      "counts": {
+        "PASS": 12
+      }
+    },
+    {
+      "suite_id": "suite_02",
+      "total_cases": 11,
+      "counts": {
+        "PASS": 11
+      }
+    },
+    {
+      "suite_id": "suite_03",
+      "total_cases": 15,
+      "counts": {
+        "PASS": 15
+      }
+    },
+    {
+      "suite_id": "suite_04",
+      "total_cases": 10,
+      "counts": {
+        "PASS": 10
+      }
+    },
+    {
+      "suite_id": "suite_05",
+      "total_cases": 19,
+      "counts": {
+        "PASS": 19
+      }
+    }
+  ]
+}

@@ -16,6 +16,8 @@
 | **五支柱长程智能体引擎**<br>对标 Claude 级多源长链路完钻与 KV-Cache 压缩实战 | [`runs/20261208-182652-long-horizon-claude-grade`](./runs/20261208-182652-long-horizon-claude-grade/) | 落地开放式软地平线与 `ProgressGuard` 振荡熔断、三层 KV-Cache 友好上下文引擎（`32 KiB` 首尾溢出 + `75%` 迟滞触发 + 五段式原子压缩）、`todo_write` 防早退完工门禁 + Rotor 清单进度看板、内存栈帧级 `delegate_subtask`（0 DB 污染 Context GC）及 Gearbox `FailoverChainProvider` 跨厂商粘性容灾；使用 `.env.local` 六类真实链路闭环修复 `BUG-036` ~ `BUG-047` | 长程场景 **6 / 6 PASS**<br>单轮最高 **66 次工具 10/10 完钻**<br>KV-Cache 命中率 **84.2%**<br>Coding Harness **5 / 5 单测 PASS** | **PASS**（主源 `403` 欠费秒级切换后备源） | [长程架构与验收报告](./LONG-HORIZON-AGENT-ARCHITECTURE-AND-QA-REPORT.md) · [report.html](./runs/20261208-182652-long-horizon-claude-grade/report.html) · [summary.json](./runs/20261208-182652-long-horizon-claude-grade/summary.json) · [总台账 (`BUG-001` ~ `BUG-047`)](./bugfix-ledger/README.md) |
 | **通讯通道基础设施与邮件 HITL**<br>真实 QQ 邮箱四协议矩阵 + 外部员工编队邮件审批闭环 | [`runs/20261210-110211-comms-email-channel-hitl`](./runs/20261210-110211-comms-email-channel-hitl/) | 独立隔离实例连接真实腾讯 QQ 邮箱（`qa-primary@qq.example.com` 与别名 `qa-alias@qq.example.com`，全覆盖 `SMTP 465 SSL`、`SMTP 587 STARTTLS`、`IMAP 993 SSL`、`POP3 995 SSL`）与真 Token `deepseek-chat`：验证双向收发闭环、`IMAP <-> POP3` 跨协议 Message-ID 零重复切换、Cortex 单轮 **11 步 0 报错**自动配邮 + 创建外部员工联系席位 + 虚拟工位 + 业务编队 HITL 启动、外部员工真实邮件回复（防伪拦截 / 预算变更 `AWAITING_RECONFIRM -> CONFIRM` 二次确认 / 驳回阻断 / `choice` 单选 / `form_input` 表单）、MCP 角色守卫及 Customer 360 双向邮件与 RFC 8058 一键退订；闭环修复 `BUG-048` ~ `BUG-053` | 通讯与 HITL 场景 **7 / 7 PASS**<br>Cortex 工具错误率 **0.0% (11/11)**<br>SQLite / 轨迹零密钥残留 **100% PASS** | **PASS**（`awaiting_hitl` 期间终止守护进程重启后收到外部邮件自动唤醒续跑产出 `ast_*`） | [通讯通道与邮件 HITL 实测报告](./COMMS-EMAIL-CHANNEL-AND-HITL-QA-REPORT.md) · [report.html](./runs/20261210-110211-comms-email-channel-hitl/report.html) · [summary.json](./runs/20261210-110211-comms-email-channel-hitl/summary.json) · [总台账 (`BUG-001` ~ `BUG-053`)](./bugfix-ledger/README.md) |
 
+| **DGX Spark 双模型交替全模块实测**<br>本地 `Qwen4-35B` 1M ⇄ 云端 `gpt-6.2-sol` 覆盖全部 42 子模块 | [`runs/20261218-172400-dgx-spark-dual-model-42-modules`](./runs/20261218-172400-dgx-spark-dual-model-42-modules/) | 在 `192.168.1.23`（DGX Spark 128G）隔离运营实例 `knq-qa-01` 上交替运行本地 1M `Qwen4` 与 `gpt-6.2-sol`，跑通五大套件 **67 个端到端场景**：**Suite 01** 智能导管 5 格式多模态/配额降级/异构视觉桥接/外部 SDK、**Suite 02** 编排暴露 OpenAI & Anthropic 对外 API/WASM/Goja 微服务/OAuth2/L7 域名、**Suite 03** 一句话建业务线 (`/new-team` & 自然语言投产)/四级组织树/三级 RBAC/全拓扑工作流 (`pipe`/`condition_expr`/菱形并发/`fan_out`/`delegate`/`return_to` + 魔法链接/`nested_formation`/进程重启恢复)、**Suite 04** 内置应用与五大工坊 + AI Foundry、**Suite 05** 剩余全部内核子模块；深度定位归档 `BUG-054` ~ `BUG-066`（对应批次 `BUG-001` ~ `BUG-013`） | 五大套件 **67 / 67 PASS (100%)**<br>内核子模块 **42 / 42 覆盖 (100%)**<br>协议手册 **39 / 39 校验**<br>新发现缺陷 **13 项** | **PASS**（`human_seat` 挂起期间真实重启 `knq-qa-01` 守护进程后签批唤醒续跑完结） | [全量 42 模块双模型总报告](./DGX-SPARK-DUAL-MODEL-FULL-42-MODULES-QA-REPORT.md) · [summary.json](./runs/20261218-172400-dgx-spark-dual-model-42-modules/summary.json) · [缺陷索引 (`BUG-001`~`013`)](./bugs/BUG_INDEX.md) · [总台账 (`BUG-054`~`066`)](./bugfix-ledger/README.md) |
+
 ## 2. 战役 7 视觉快照矩阵索引（`runs/20261207-043943-phase3/screenshots/`）
 
 1. `01-console-live-webos-dark.png` — Live Console · WebOS 桌面壳层（`1440×900` · Dark + Gemini VLM 审计通过）
@@ -68,4 +70,11 @@ go run ./e2e/cortex-selftest/cmd/selftest --repo . --qa-dir ../kernuq-qa --phase
 
 # 执行产物脱敏红线门禁校验
 node ../kernuq-qa/scripts/verify-qa-redaction.mjs
+
+# 在 DGX Spark (192.168.1.23) 隔离 QA 实例上复跑双模型交替全量 42 模块五大套件
+python3 -u ./scripts/suite_01_conduit_multimodal.py
+python3 -u ./scripts/suite_02_external_api_orchestration.py
+python3 -u ./scripts/suite_03_bizline_org_workflow.py
+python3 -u ./scripts/suite_04_builtin_apps_studios.py
+python3 -u ./scripts/suite_05_all_kernel_submodules.py
 ```

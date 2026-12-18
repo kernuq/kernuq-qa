@@ -1,0 +1,236 @@
+{
+  "suite_id": "suite_03",
+  "suite_title": "套件 03：一句话生成业务线、组织架构与复杂 Agent 工作流编排测试",
+  "started_at": "2026-12-18T16:56:40.468945",
+  "finished_at": "2026-12-18T16:57:47.860674",
+  "total_cases": 15,
+  "counts": {
+    "PASS": 15
+  },
+  "bugs_found": 1,
+  "cases": [
+    {
+      "case_id": "SC03-01",
+      "module": "cortex/bizline",
+      "title": "一句话生成业务线 (/new-team 命令 @ 本地 Qwen4 规划并原子实例化)",
+      "model": "Qwen4 (Local)",
+      "status": "PASS",
+      "duration_ms": 37463.2,
+      "detail": {
+        "plan_id": "4609661f-fa1c-433c-a796-67ac3b81f27b",
+        "team_name": "AI商业研报与竞品情报分析业务线",
+        "roles_synthesized": [
+          "情报搜集员（组长）",
+          "财务建模师",
+          "主编终审"
+        ],
+        "formation_uri": "org://formation/team-4609661f-fa1c-433c-a796-67ac3b81f27b",
+        "agents_minted": 3
+      }
+    },
+    {
+      "case_id": "SC03-02",
+      "module": "cortex/bizline",
+      "title": "纯自然语言一句话生成跨境客服业务线并直接投产跑通真实工单 (@ gpt-6.2-sol)",
+      "model": "gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 114414.9,
+      "detail": {
+        "formation_uri": "org://formation/team-dc903cec-332a-4dc0-b50c-9cec2269ab4a",
+        "agents": 4,
+        "task_uri": "org://task/formation/frun_f2233dc594d0",
+        "run_status": "completed",
+        "final_output_excerpt": "**可直接发送：**\n\n中文：很抱歉，订单#DE-9921清关延误5天。我们正积极跟进，并将在24小时内更新。清关完成后，您可选择退还运费或获10%优惠券。\n\nDeutsch: Es tut uns leid, dass sich die Zollabfertigung um 5 Tage verzögert. Wir"
+      }
+    },
+    {
+      "case_id": "SC03-03",
+      "module": "runs/cortex",
+      "title": "后台连续任务 (runs.start/events/get) 一句话驱动 Cortex 自动建部门",
+      "model": "Qwen4 (Local)",
+      "status": "PASS",
+      "duration_ms": 12851.2,
+      "detail": {
+        "run_id": "run_1d429de1-f9b7-4c9f-beea-02dd5877f6f5",
+        "status": "succeeded",
+        "events_count": 6,
+        "runs_listed": 5
+      }
+    },
+    {
+      "case_id": "SC03-04",
+      "module": "console.workload",
+      "title": "业务线向导模板实例化、SOP 阶段、审批尾节点自动装配与幂等去重校验",
+      "model": "Qwen4 ⇄ gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 16.6,
+      "detail": {
+        "formation_uri": "org://formation/team-7b468613-44a8-4ab1-a3ab-841b0f3d3c54",
+        "idempotent_dedup": true,
+        "node_kinds": [
+          "micro_agent",
+          "micro_agent",
+          "human_seat"
+        ]
+      }
+    },
+    {
+      "case_id": "SC03-05",
+      "module": "organization",
+      "title": "四级集团组织树、三类席位 (active/contact/agent)、原地转正与移动撤销 (undo)",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 149.3,
+      "detail": {
+        "hierarchy_levels": 4,
+        "contact_upgraded_and_logged_in": "human://group_hq/sub_fintech/dept_risk/ext_auditor_3996",
+        "agent_seat_mounted": true,
+        "move_and_undo_verified": true
+      }
+    },
+    {
+      "case_id": "SC03-06",
+      "module": "iam/rbac",
+      "title": "三级作用域 RBAC 跨子公司隔离、自定义角色授权即时吊销与跨租户 IDOR 拦截",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 102.6,
+      "detail": {
+        "own_subtree_allowed": true,
+        "sibling_company_blocked": true,
+        "global_role_escalation_blocked": true,
+        "custom_role_grant_and_revocation_ok": true,
+        "cross_tenant_session_idor_blocked": true
+      }
+    },
+    {
+      "case_id": "SC03-07",
+      "module": "formation_swarm",
+      "title": "异构双模型串行 pipe 工作流 (Stage1 本地 Qwen4 起草 -> Stage2 云端 gpt-6.2-sol 审计)",
+      "model": "Qwen4 -> gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 58486.5,
+      "detail": {
+        "task_uri": "org://task/formation/frun_085e211459e9",
+        "total_stages": 2,
+        "final_output_excerpt": "## Q4 边缘算力采购预算审计意见\n\n**审计结论：退回修订，暂不建议提交审批。**\n\n### 1. 金额口径存在矛盾\n\n草案列示：\n\n- CAPEX：¥1.44M\n- OPEX：¥520K/季度\n- 小计：¥1.96M\n- 应急金：8%，约 ¥157K\n- 标题总额：¥1.96M\n\n按列示金额计算：\n\n- 未含应急金的小计：¥1.44M + ¥520K "
+      }
+    },
+    {
+      "case_id": "SC03-08",
+      "module": "formation_swarm",
+      "title": "条件分支路由工作流 (condition_expr 按 JSON 字段动态分流至 gpt-6.2-sol 或 Qwen4)",
+      "model": "Qwen4 & gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 21295.9,
+      "detail": {
+        "high_route_hit": "BRANCH_HIGH_GPT62",
+        "low_route_hit": "BRANCH_LOW_QWEN4"
+      }
+    },
+    {
+      "case_id": "SC03-09",
+      "module": "formation_swarm",
+      "title": "静态菱形双模型并发分叉与 barrier_all 汇聚工作流 (Qwen4 || gpt-6.2-sol -> Qwen4)",
+      "model": "Qwen4 || gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 161431.3,
+      "detail": {
+        "task_uri": "org://task/formation/frun_6760b30b9b79",
+        "final_output_excerpt": "# 阶段 #4 · n_join ｜ 合流裁定（Diamond Join）\n\n> **裁定类型：有条件立项（Conditional Go-to-Pilot）**\n> 三路评审在两个**独立维度**（技术可行性、商业 ROI）上均未给出无条件通过，且**共享同一组前置阻塞项**。合流不等于折中，而是把分歧收敛为一组**可决策、可计量、可回退**的行动项。\n\n-"
+      }
+    },
+    {
+      "case_id": "SC03-10",
+      "module": "formation_swarm",
+      "title": "动态数组裂变并发工作流 (fan_out $.modules[*] 3路并发 -> fan_in barrier_all)",
+      "model": "Qwen4 -> gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 136938.0,
+      "detail": {
+        "task_uri": "org://task/formation/frun_d74029f6602b",
+        "status": "completed",
+        "final_output_excerpt": "# Stage #3：`n_reduce` 归约设计\n\n## 1. 上游分支汇总\n\n| 分支 | 核心职责 | 上游产物 | 关键约束 |\n|---|---|---|---|\n| 鉴权网关 | 令牌前置、请求身份与权限校验 | 已授权的执行上下文 | 归约任务开始前必须完成令牌校验 |\n| 计费账本 | 将原始账单条目映射为可聚合计量单元 | `vfs://"
+      }
+    },
+    {
+      "case_id": "SC03-11",
+      "module": "formation_swarm",
+      "title": "金字塔主从委派编排 (kind=delegate, gpt-6.2-sol 主管委派本地 Qwen4 专员)",
+      "model": "gpt-6.2-sol -> Qwen4",
+      "status": "PASS",
+      "duration_ms": 144424.8,
+      "detail": {
+        "task_uri": "org://task/formation/frun_f5b1bef45ced",
+        "status": "completed",
+        "final_output_excerpt": "[DELEGATE_SUB_OK 前置交付 — Stage #2 / n_sub]\n\n# 数据库压测方案（草案 v0.1）\n\n**状态声明**：本阶段仅提交方案与执行草案。**未启动任何压测**。数据库类型、目标环境、批准窗口确认前不执行。全部凭据以 `vault://` 句柄引用，消息与脚本中无明文密钥。\n\n---\n"
+      }
+    },
+    {
+      "case_id": "SC03-12",
+      "module": "formation_swarm/hitl",
+      "title": "human_seat 驳回打回重做闭环 (return_to) + Magic Link 免登签批放行",
+      "model": "Qwen4 -> HITL -> gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 46948.0,
+      "detail": {
+        "first_event_rejected": "evt_01a2885c15b578b0",
+        "second_event_magic_link_approved": "evt_01a2885c500778fc",
+        "final_output_excerpt": "## Kernuq v1.0 正式上线公告\n\n[REVISED_PASS_V2] Kernuq v1.0 正式上线：统一内核调度、VFS 全链路寻址与 vault:// 零明文密钥体系现已对所有组织席位开放。请各团队通过授权 API 完成接入与迁移，并将可执行清单以草案形式提交 Owner 审批。[PUBLISHED_LIVE]\n\n**发布状态**：已通过 "
+      }
+    },
+    {
+      "case_id": "SC03-13",
+      "module": "formation_swarm",
+      "title": "父子嵌套业务线 (nested_formation) 跨层执行与环形嵌套死循环拦截",
+      "model": "gpt-6.2-sol -> Qwen4",
+      "status": "PASS",
+      "duration_ms": 19472.4,
+      "detail": {
+        "nested_task_uri": "org://task/formation/frun_b5aa95f31533",
+        "final_output_excerpt": "[SUB_FORMATION_SEALED] 已完成子编队归档封包。",
+        "cycle_rejected": true
+      }
+    },
+    {
+      "case_id": "SC03-14",
+      "module": "formation_swarm",
+      "title": "对等黑板共识边 (kind=mesh) 部署 Schema 与运行期一致性核验",
+      "model": "Dual",
+      "status": "PASS",
+      "duration_ms": 6.5,
+      "detail": {
+        "deploy_accepted": true,
+        "run_rejected_as_expected": "[ERR_INVALID_ARGUMENT] 当前无法执行网状连接（n_a → n_b），请使用明确的有向连线。"
+      }
+    },
+    {
+      "case_id": "SC03-15",
+      "module": "formation_swarm/durability",
+      "title": "守护进程重启 (knq-qa-01) 后 HITL 审批断点持久化与跨进程唤醒恢复验证",
+      "model": "Qwen4 -> Restart -> gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 67391.4,
+      "detail": {
+        "old_socket": "/home/hxm/.kernuq/run/kernuq-3119592.sock",
+        "new_socket": "/home/hxm/.kernuq/run/kernuq-3120205.sock",
+        "event_id_approved_post_restart": "evt_01a2885e580170d7",
+        "final_status": "completed",
+        "final_output_excerpt": "[BEFORE_DAEMON_RESTART_77]\n\n# Stage #3 `n_post`：跨进程重启持久化审批测试\n\n## 当前结论\n\n**状态：READY_WITH_BLOCKER**\n\n- Stage #2 人工审批：**approved**\n- 审批人：`human://group_hq/usr_founder`\n- 审批意见：守护进程重启后恢复"
+      }
+    }
+  ],
+  "bugs": [
+    {
+      "bug_id": "BUG-008",
+      "severity": "Low",
+      "module": "formation_swarm / mesh_edge",
+      "title": "`formation.deploy` 允许保存 `kind: \"mesh\"` 黑板共识边，但 `formation.run` 运行期尚未接线直接拒绝执行",
+      "symptom": "`specs/formation.schema.json` 与 `formation.deploy` 均允许创建包含 `kind: \"mesh\"`（带 `topic` 与 `mesh_policy`）的编队且模块文档宣称“执行 pipe / delegate / mesh 多智能体超图”，但调用 `formation.run` 启动该编队时预检直接返回错误拒绝运行。",
+      "repro_steps": "1. 调用 `formation.deploy` 部署含 `edges: [{\"from\":\"n_a\",\"to\":\"n_b\",\"kind\":\"mesh\",\"topic\":\"架构选型共识辩论\"}]` 的合法编队（成功返回 `rev: 1`）；\n2. 调用 `formation.run` 运行该编队，直接报错无法启动。",
+      "evidence": "{\n  \"deploy_result\": {\n    \"committed\": true,\n    \"new_revision\": 1,\n    \"rev\": 1,\n    \"uri\": \"org://formation/qa-wf-mesh-debate\"\n  },\n  \"run_error\": {\n    \"code\": -32000,\n    \"ksp_code\": \"ERR_INVALID_ARGUMENT\",\n    \"message\": \"[ERR_INVALID_ARGUMENT] 当前无法执行网状连接（n_a → n_b），请使用明确的有向连线。\"\n  }\n}",
+      "root_cause": "根因位于 `internal/formation` 与 `formation.run` 预检器：虽然 `Coordinator.ExecuteMeshBlackboard` 已有底层实现，但 `formation.run` 阶段展平器仍将 `mesh` 边拦截未接入正式调度。",
+      "recorded_at": "2026-12-18T16:50:51.697055"
+    }
+  ]
+}

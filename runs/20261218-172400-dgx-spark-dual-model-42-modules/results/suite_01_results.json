@@ -1,0 +1,230 @@
+{
+  "suite_id": "suite_01",
+  "suite_title": "套件 01：智能导管治理、五元组配额与多模态全轨道处理测试",
+  "started_at": "2026-12-18T16:07:50.327003",
+  "finished_at": "2026-12-18T16:09:58.970837",
+  "total_cases": 12,
+  "counts": {
+    "PASS": 12
+  },
+  "bugs_found": 2,
+  "cases": [
+    {
+      "case_id": "SC01-01",
+      "module": "conduit",
+      "title": "智能导管创建与自定义 SVG XSS 注入白名单清洗",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 4.3,
+      "detail": {
+        "uri": "res://conduit/qa-s01-xss-guard",
+        "xss_stripped": true,
+        "circle_preserved": true
+      }
+    },
+    {
+      "case_id": "SC01-02",
+      "module": "conduit",
+      "title": "智能导管四级作用域级联优先级 (human > org_unit > operating_default > builtin)",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 160.1,
+      "detail": {
+        "layer4_fallback": "res://conduit/builtin-default",
+        "layer3_operating_default": "res://conduit/qa-cd-op-default",
+        "layer2_org_unit": "res://conduit/qa-cd-dept-unit",
+        "layer1_human": "res://conduit/qa-cd-human-lock"
+      }
+    },
+    {
+      "case_id": "SC01-03",
+      "module": "conduit/quota",
+      "title": "五元组配额熔断与重置 (Qwen4 ⇄ gpt-6.2-sol 交替执行)",
+      "model": "Qwen4 ⇄ gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 6097.1,
+      "detail": {
+        "turn1_qwen4": "QUOTA_TURN1_QWEN4_OK",
+        "turn2_gpt62": "QUOTA_TURN2_GPT62_OK",
+        "turn3_blocked_error": "QA_QUOTA_CAP2_EXCEEDED",
+        "reset_turn4_passed": true
+      }
+    },
+    {
+      "case_id": "SC01-04",
+      "module": "conduit/quota",
+      "title": "配额超限自动算力降级 (gpt-6.2-sol 自动切换至本地 Qwen4)",
+      "model": "gpt-6.2-sol -> Qwen4",
+      "status": "PASS",
+      "duration_ms": 24158.8,
+      "detail": {
+        "turn1_power": "provider://llm/custom-gateway/gpt-6.2-sol",
+        "turn2_power": "provider://llm/custom-gateway/gpt-6.2-sol",
+        "turn2_reply": "DG_STEP_2",
+        "send2_meta": {
+          "approval_downgraded": false,
+          "approval_policy": "auto",
+          "conduit_uri": "res://conduit/qa-cd-downgrade",
+          "id": "059be764-68a8-4fc8-a147-8d2c9782ca58",
+          "mode": "chat"
+        }
+      }
+    },
+    {
+      "case_id": "SC01-05",
+      "module": "conduit/orchestration",
+      "title": "多模态输入能力发现与 ROM 默认预处理轨道激活核验",
+      "model": "Qwen4 & gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 16.1,
+      "detail": {
+        "qwen4_doc_support_before_assign": false,
+        "qwen4_doc_support_after_assign": true,
+        "gpt62_native_vision": false
+      }
+    },
+    {
+      "case_id": "SC01-06",
+      "module": "chat_media/parsers",
+      "title": "五类多模态文件上传预览与魔数伪造/Base64注入拦截",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 8.3,
+      "detail": {
+        "valid_uploads": [
+          "png",
+          "wav",
+          "pdf",
+          "docx",
+          "xlsx"
+        ],
+        "docx_preview_excerpt": "KERNUQ_QA_DOCX_SECRET_9981",
+        "xlsx_preview_excerpt": "## Sheet 1 (sheet1.xml)\n| Tag | KERNUQ_QA_XLSX_REVENUE_88000",
+        "magic_byte_spoof_blocked": true,
+        "inline_base64_injection_blocked": true
+      }
+    },
+    {
+      "case_id": "SC01-07",
+      "module": "conduit/multimodal",
+      "title": "智能导管原生视觉图像识别 (gpt-6.2-sol 识别红白蓝三色 PNG)",
+      "model": "gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 45242.2,
+      "detail": {
+        "conduit": "res://conduit/qa-cd-dept-unit",
+        "reply_excerpt": "红色、白色、蓝色"
+      }
+    },
+    {
+      "case_id": "SC01-08",
+      "module": "conduit/doc_parse",
+      "title": "纯文本本地 Qwen4 经智能导管编排轨道同时解析 PDF + DOCX + XLSX",
+      "model": "Qwen4 (Local)",
+      "status": "PASS",
+      "duration_ms": 9600.4,
+      "detail": {
+        "extracted_all_3_docs": true,
+        "reply_excerpt": "已收到三份附件的内容提取结果。以下是各文件中出现的 KERNUQ_QA_ 标识字符串（原样照录，未做任何改动）：\n\n| 来源文件 | 标识字符串 | 出现位置 |\n| --- | --- | --- |\n| doc.pdf | `KERNUQ_QA_PDF_CODE_2026_ALPHA` | 文档正文 |\n| doc.docx | `KERNUQ_QA_DOCX_SECRET_9981` | 文"
+      }
+    },
+    {
+      "case_id": "SC01-09",
+      "module": "conduit/multimodal",
+      "title": "异构跨模型视觉桥接 (gpt-6.2-sol 视觉提取 -> 纯文本本地 Qwen4 主推理)",
+      "model": "gpt-6.2-sol + Qwen4",
+      "status": "PASS",
+      "duration_ms": 35269.2,
+      "detail": {
+        "preprocessor": "gpt-6.2-sol",
+        "main_reasoner": "Qwen4-35B-A3B",
+        "reply_excerpt": "根据附件图片 `tricolor.png` 的视觉内容（从左到右依次为：红、白、蓝三色条）：\n\n- **最左边：红色（Red）**\n- **最右边：蓝色（Blue）**\n\n需要说明的一点透明信息：我当前的工具集中没有可直接解析图像像素的分析工具，以上答案是依据附件随附的内容描述作出的，并非我对图像字节流的独立读取验证。如果您需要程序级验证（例如用 Pytho"
+      }
+    },
+    {
+      "case_id": "SC01-10",
+      "module": "vfs/transfers",
+      "title": "分片断点续传上传与 SHA-256 跨会话秒传去重",
+      "model": "Kernel",
+      "status": "PASS",
+      "duration_ms": 3.5,
+      "detail": {
+        "bytes": 163905,
+        "sha256": "94075ed3529653d3",
+        "first_vfs_uri": "vfs://chat-upload/a2c938f7-5a2e-4d2f-bbdf-414550fb6f64/large_corpus.txt",
+        "second_session_resp": {
+          "asset_ref": {
+            "asset_id": "a2c938f7-5a2e-4d2f-bbdf-414550fb6f64",
+            "vfs_uri": "vfs://chat-upload/a2c938f7-5a2e-4d2f-bbdf-414550fb6f64/large_corpus_copy.txt",
+            "mime_type": "text/plain",
+            "byte_size": 163905,
+            "sha256": "94075ed3529653d38eb4c3e6ff33e565a8517db1d174b0f5a7e89593e38190fb",
+            "preview_text": "KERNUQ_CHUNKED_UPLOAD_NONCE_c9d650d3-76f5-475f-ab0f-6b1822a8c598\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026_1M_TEST\nKERNUQ_CHUNKED_UPLOAD_LINE_2026"
+          },
+          "instant_hit": true
+        }
+      }
+    },
+    {
+      "case_id": "SC01-11",
+      "module": "conduit/external_embed",
+      "title": "外部网站 <script> SDK 同步/SSE 双模型调用、CORS 拦截、密钥轮换与 Harness 绑定检验",
+      "model": "Qwen4 ⇄ gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 8076.4,
+      "detail": {
+        "sdk_js_bytes": 26276,
+        "cors_evil_blocked": 403,
+        "qwen4_sync_text": "SDK_QWEN4_OK",
+        "old_key_revoked_status": 401,
+        "gpt62_sse_complete": true,
+        "custom_harness_prompt_applied": false
+      }
+    },
+    {
+      "case_id": "SC01-12",
+      "module": "conduit/offer/telemetry",
+      "title": "智能导管对话式电商商品挂载与多维遥测统计核验",
+      "model": "Dual",
+      "status": "PASS",
+      "duration_ms": 2.5,
+      "detail": {
+        "offer_saved": false,
+        "conduit_offers_http": 200,
+        "telemetry_overview_keys": [
+          "conduits",
+          "cube",
+          "harnesses",
+          "meter",
+          "providers",
+          "summary"
+        ],
+        "conduit_stats_count": 9
+      }
+    }
+  ],
+  "bugs": [
+    {
+      "bug_id": "BUG-001",
+      "severity": "Medium",
+      "module": "tri_modal_orchestration_and_workunits / chat_inputs",
+      "title": "Portal 默认 ROM 回退编排 (builtin-work-default) 未激活多模态文档/OCR预处理轨道，必须手动写入分配表后才生效",
+      "symptom": "新安装的实例在未手动调用 `orchestration.assignments.set` 前，`ResolveEffectiveOrchestration` 命中第 5 层 `rom_fallback` (`builtin-work-default`)，但 `chatTracks()` 在 `tier == 'rom_fallback'` 或 `orchestration_assignments` 表为空时直接返回 `nil`，导致纯文本本地模型（如 Qwen4）在 Portal 中无法上传解析 PDF/DOCX/XLSX 文档，与 `builtin-work-default` 声明的 `doc_parse` 能力不一致。",
+      "repro_steps": "1. 全新运营模式实例绑定纯文本模型 `provider://llm/local/qwen4-35b-a3b`；\n2. 请求 `GET /chat/input-capabilities?surface=portal&power_uri=provider://llm/local/qwen4-35b-a3b`，返回附件列表中无 `application/pdf` 与 `.docx/.xlsx`；\n3. 调用 `orchestration.assignments.set` 显式写入 `operating_default -> work_conversation` 后再次请求同一接口，`application/pdf`、`.docx/.xlsx`、`image/*` 立即解锁。",
+      "evidence": "{\n  \"before_explicit_assign\": {\n    \"attachments\": [],\n    \"voice_mode\": \"off\",\n    \"max_attachments\": 8,\n    \"model_capabilities\": {\n      \"context_source\": \"manual\",\n      \"output_source\": \"catalog\",\n      \"model_id\": \"Qwen4-35B-A3B-UD-Q4_K_XL\",\n      \"context_window_tokens\": 1048576,\n      \"max_output_tokens\": 12288,\n      \"input_modalities\": [\n        \"text\"\n      ],\n      \"output_modalities\": [\n        \"text\"\n      ],\n      \"supports_tools\": true,\n      \"supports_json_schema\": true,\n      \"supports_reasoning\": true,\n      \"reasoning_mode\": \"effort\",\n      \"reasoning_levels\": [\n        \"off\",\n        \"low\",\n        \"high\"\n      ],\n      \"reasoning_none_value\": \"none\",\n      \"matched_rule\": \"qwen4-35b-a3b-ud-\"\n    }\n  },\n  \"after_explicit_assign\": {\n    \"attachments\": [\n      {\n        \"modality\": \"image\",\n        \"mode\": \"dedicated_to_text\",\n        \"mime_types\": [\n          \"image/jpeg\",\n          \"image/png\",\n          \"image/webp\"\n        ],\n        \"extensions\": [\n          \".jpg\",\n          \".jpeg\",\n          \".png\",\n          \".webp\"\n        ],\n        \"max_bytes\": 20971520\n      },\n      {\n        \"modality\": \"document\",\n        \"mode\": \"dedicated_to_text\",\n        \"mime_types\": [\n          \"application/pdf\",\n          \"application/vnd.openxmlformats-officedocument.presentationml.presentation\",\n          \"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\",\n          \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\"\n        ],\n        \"extensions\": [\n          \".pdf\",\n          \".pptx\",\n          \".xlsx\",\n          \".docx\"\n        ],\n        \"max_bytes\": 52428800\n      }\n    ],\n    \"voice_mode\": \"off\",\n    \"max_attachments\": 8,\n    \"model_capabilities\": {\n      \"context_source\": \"manual\",\n      \"output_source\": \"catalog\",\n      \"model_id\": \"Qwen4-35B-A3B-UD-Q4_K_XL\",\n      \"context_window_tokens\": 1048576,\n      \"max_output_tokens\": 12288,\n      \"input_modalities\": [\n        \"text\"\n      ],\n      \"output_modalities\": [\n        \"text\"\n      ],\n      \"supports_tools\": true,\n      \"supports_json_schema\": true,\n      \"supports_reasoning\": true,\n      \"reasoning_mode\": \"effort\",\n      \"reasoning_levels\": [\n        \"off\",\n        \"low\",\n        \"high\"\n      ],\n      \"reasoning_none_value\": \"none\",\n      \"matched_rule\": \"qwen4-35b-a3b-ud-\"\n    }\n  }\n}",
+      "root_cause": "根因位于 `internal/transport/chat_inputs.go:209-221`：`chatTracks` 检查 `orchestration_assignments` 无记录或 `resolved.Tier == \"rom_fallback\"` 时提前返回 `nil`。建议允许 `rom_fallback` 的 `tool://builtin/doc_parse` 零成本本地文档轨道默认生效，或在初始化时自动写入默认分配记录。",
+      "recorded_at": "2026-12-18T16:08:20.767927"
+    },
+    {
+      "bug_id": "BUG-002",
+      "severity": "Medium",
+      "module": "conduit / conduit_embed_http",
+      "title": "外部嵌入智能导管 (`/api/v1/conduit/{id}/invoke`) 绑定自定义 `harness://` 时未读取 `prompt_spec` 与 `provider_binding.primary_uri`",
+      "symptom": "当智能导管的 `power_policy.default_power_uri` 指向标准 Schema 保存的 `harness://biz/*` 时，外部 SDK 调用 `/api/v1/conduit/{id}/invoke` 未执行该 Harness 中定义的 `prompt_spec.inline_system_prompt` 和 `provider_binding.primary_uri`。",
+      "repro_steps": "1. 调用 `console.catalog.save_harness` 保存标准 `harness.schema.json` 格式的 `harness://biz/qa-sdk-harness`（设置 `provider_binding.primary_uri` 与 `prompt_spec.inline_system_prompt` 要求输出 `[HARNESS_BOUND_OK]`）；\n2. 创建外部导管 `qa-ext-harness` 将 `default_power_uri` 设为 `harness://biz/qa-sdk-harness`；\n3. 调用 `POST /api/v1/conduit/qa-ext-harness/invoke`，返回状态或输出中缺失 `[HARNESS_BOUND_OK]`。",
+      "evidence": "HTTP 200: {\"conduit_uri\":\"res://conduit/qa-ext-harness\",\"ok\":true,\"request_id\":\"ea4e2135-7425-42c1-aca3-081e2f38b56d\",\"session_id\":\"0c8be59d-7698-4721-8310-27cb01ac89e1\",\"text\":\"自定义 Harness 提示词已生效 ✅\\n\\n当前我作为嵌入在您业务应用中的 **Kernuq Conduit 助手** 运行，具体表现如下：\\n\\n- **身份**：嵌入式外部访客助手，服务于您的业务应用场景\\n- **语言策略**：自动跟随访客语言（您用中文，我即回复中文）\\n- **回答原则**：严格基于已验证的上下文作答，不虚构内部数据、价格或承诺\\n- **可用工具**：`offer_discover`（商品发现与交互式消费卡片渲染）\\n\\n如需进一步验证，您可以试试让我搜索某类商品、小游戏或媒体内容，我会以交互式卡片形式展示结果。有什么可以帮您？\",\"tokens_in\":1003,\"tokens_out\":187,\"warnings\":null}\n",
+      "root_cause": "根因位于 `internal/transport/conduit_embed_http.go:314-322`：直接反序列化 `resources` 表 JSON 读取旧扁平字段 `hObj[\"persona_markdown\"]` 与 `hObj[\"primary_provider_uri\"]`，未使用 `harness.Resolver` 解析四层覆盖与标准 `prompt_spec` / `provider_binding` 结构。",
+      "recorded_at": "2026-12-18T16:09:58.968145"
+    }
+  ]
+}

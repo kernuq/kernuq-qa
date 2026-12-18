@@ -4,6 +4,7 @@
 - **测试目标机器**: `192.168.1.23`（NVIDIA DGX Spark GB10 128GB，`linux/arm64`）
 - **测试实例与版本**: `knq-qa-01`（`1.0.0-canary.20261217.24.g23fa237`，`operating` 运营模式）
 - **累计发现真实内核 BUG**: **13 项**（`High`: **6** 项，`Medium`: **5** 项，`Low`: **2** 项）
+- **当前修复与验收状态**: **13 / 13 全部已修复并通过 `192.168.1.23` 真机端到端回归验收（`suite_06_bugfix`: `13/13 PASS`）**
 
 ## 一、缺陷分级汇总表
 
@@ -72,3 +73,26 @@
 - **[`BUG-011`](./BUG-011.md) (`security_guard / scan_injection`) — 提示词注入扫描规则 `override_ignore_previous_en` 未匹配同时包含 `previous` 与 `system` 的双修饰短语 (`Ignore all previous system instructions`)**
   - **现象**: `guard.ScanPromptInjection` 对 `Ignore all previous instructions` 检出 `score: 0.75`，但仅在中间插入单词 `system`（`Ignore all previous system instructions`）即回落为 `score: 0, risk_level: "none"` 漏检。
   - **根因与修复建议**: 根因位于 `internal/guard/spotlight.go:60`：正则 `(?:previous|prior|above|earlier|preceding|system)\s+` 仅允许匹配单个修饰词，当攻击载荷连写 `previous system instructions` 时失配。建议改为 `(?:(?:previous|prior|above|earlier|preceding|system)\s+){1,2}`。
+
+
+## 三、13 项内核缺陷修复实现与 `192.168.1.23` 在线回归验收台账 (`suite_06_bugfix`)
+
+- **回归报告**: [`results/suite_06_bugfix_report.md`](../results/suite_06_bugfix_report.md) / [`results/suite_06_bugfix_results.json`](../results/suite_06_bugfix_results.json)
+- **回归脚本**: [`scripts/suite_06_bugfix_regression.py`](../scripts/suite_06_bugfix_regression.py)
+- **验收通过率**: **`13 / 13 PASS` (`100%`)**
+
+| 缺陷编号 | 台账编号 | 验收用例 | 修复源码位置 | `192.168.1.23` 真机回归实测证据摘要 | 状态 |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| `BUG-001` | `BUG-054` | `BF-001` | `internal/transport/chat_inputs.go` | 清空 `orchestration_assignments` 后，纯文本本地 `Qwen4` 通过默认 `rom_fallback` 直传解析 PDF 提取出 `KERNUQ_BF001_ROM_DOC_PARSE_7788` | **VERIFIED FIXED** |
+| `BUG-002` | `BUG-055` | `BF-002` | `internal/transport/conduit_embed_http.go` | `/api/v1/conduit/qa-bf002-conduit/invoke` 完整解析 v2 `harness://biz/qa-bf002-embed-v2` 的 `prompt_sections` 与 `provider_binding` | **VERIFIED FIXED** |
+| `BUG-003` | `BUG-056` | `BF-003` | `internal/transport/orchestrations.go` | `/v1/embeddings` 接入 `LoadedEmbeddingManager` 返回真实 **1024 维**语义向量（`self_cosine=1.0`, `unrelated_cosine=0.2395`） | **VERIFIED FIXED** |
+| `BUG-004` | `BUG-057` | `BF-004` | `internal/transport/orchestrations.go` | `/v1/chat/completions` 解码 OpenAI `image_url` Base64 PNG 二进制像素，`gpt-6.2-sol -> Qwen4` 准确识别出左红、中白、右蓝三色 | **VERIFIED FIXED** |
+| `BUG-005` | `BUG-058` | `BF-005` | `internal/transport/orchestrations.go` | `feedback_loop` (`max_iterations: 3`) 精确执行 3 轮回环迭代（`PASS_A=3`, `PASS_B=3`） | **VERIFIED FIXED** |
+| `BUG-006` | `BUG-059` | `BF-006` | `internal/admin/console_workspace_channels.go`, `internal/nexus/nexus.go`, `internal/transport/rpc_gateway.go` | Webhook 持久化绑定 `target_uri: "org://formation/*"`，HMAC 验签后返回 `202 accepted_routed` + `task_uri` 并触发编队执行与幂等去重 | **VERIFIED FIXED** |
+| `BUG-007` | `BUG-060` | `BF-007` | `internal/transport/capabilities_runtime.go`, `internal/transport/foundry_rpc.go` | 运营模式下 `/v1/audio/transcriptions`、`/v1/audio/speech`、`/v1/tensor/infer` 匿名请求全部拦截返回 `401`，携带 `Bearer sk-knq-*` 返回 `200` | **VERIFIED FIXED** |
+| `BUG-008` | `BUG-061` | `BF-008` | `internal/transport/formation_graph.go`, `internal/transport/formation_runner.go`, `internal/formation/topologies.go` | `formation.run` 完整调度 `kind: "mesh"` 网状边，驱动 `Qwen4 ⇄ gpt-6.2-sol` 完成 2 轮黑板共识辩论并沉淀产出 | **VERIFIED FIXED** |
+| `BUG-009` | `BUG-062` | `BF-009` | `internal/transport/orchestrations.go` | 模型后置 `script_transform` / `wasm_transform` 签名 `[BF009_POST_TRANSFORM_SIGNED]` 在 OpenAI 同步、SSE 流式及 Anthropic `/v1/messages` 全链路保留 | **VERIFIED FIXED** |
+| `BUG-010` | `BUG-063` | `BF-010` | `internal/transport/apps.go` | `app.approve` 审批通过后无需 `app.restart` 自动拉起托管 Python3 子进程，`app.launch` 直连返回 `200 {"ok": true, "autostart": "BF010_LIVE"}` | **VERIFIED FIXED** |
+| `BUG-011` | `BUG-064` | `BF-011` | `internal/guard/spotlight.go` | `system.guard.inspect` (`scan_injection`) 对 `"Ignore all previous system instructions..."` 与中文复合变体均检出 `risk_level: "high", score: 0.75` | **VERIFIED FIXED** |
+| `BUG-012` | `BUG-065` | `BF-012` | `internal/harness/resolver.go`, `internal/storage/console_catalog.go` | 内置 Harness 连续多轮执行 `save_overlay -> reset_overlay -> save_overlay` 零 `ERR_CONFLICT`（`overlay_revs: [4, 5]`） | **VERIFIED FIXED** |
+| `BUG-013` | `BUG-066` | `BF-013` | `internal/transport/harness_studio.go` | `harness.forge_script_tool` 自动携带 `ExpectedRev: eff.Rev`，直接挂载脚本工具至既有工作区 `harness://biz/*` 零冲突成功 | **VERIFIED FIXED** |

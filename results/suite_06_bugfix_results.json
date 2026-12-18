@@ -1,0 +1,200 @@
+{
+  "suite_id": "suite_06_bugfix",
+  "suite_title": "套件 06：13 项内核真实缺陷修复逐项回归验收 (BUG-001..013 / BUG-054..066)",
+  "started_at": "2026-12-18T20:58:05.485061",
+  "finished_at": "2026-12-18T20:59:31.716946",
+  "total_cases": 13,
+  "counts": {
+    "PASS": 13
+  },
+  "bugs_found": 0,
+  "cases": [
+    {
+      "case_id": "BF-001",
+      "module": "chat_inputs (BUG-001)",
+      "title": "运营模式默认 ROM 回退编排免手动分配直开 PDF/DOCX/XLSX 文档解析轨道",
+      "model": "Qwen4",
+      "status": "PASS",
+      "duration_ms": 6661.0,
+      "detail": {
+        "rom_fallback_attachments": 1,
+        "pdf_code_extracted": true,
+        "reply_excerpt": "从附件 `bf001.pdf` 中提取到的以 `KERNUQ_` 开头的大写代码,原样输出如下:\n\n```\nKERNUQ_BF001_ROM_DOC_PARSE_7788\n```\n\n说明:本次提取基于消息中随附的附件文本内容,其中仅包含这一"
+      }
+    },
+    {
+      "case_id": "BF-002",
+      "module": "conduit_embed (BUG-002)",
+      "title": "外部嵌入导管 /api/v1/conduit/{id}/invoke 完整解析 v2 Harness prompt_sections 与 provider_binding",
+      "model": "Qwen4",
+      "status": "PASS",
+      "duration_ms": 1787.5,
+      "detail": {
+        "harness_uri": "harness://biz/qa-bf002-embed-v2",
+        "http_status": 200,
+        "reply_excerpt": "星河云科客服林溪为您服务。\n\n您好！我是星河云科的客服专员林溪，很高兴为您服务。请问有什么可以帮您的吗？"
+      }
+    },
+    {
+      "case_id": "BF-003",
+      "module": "api_service/embeddings (BUG-003)",
+      "title": "api_service /v1/embeddings 接入真实高维向量引擎（告别 8 维合成桩）",
+      "model": "EmbeddingManager",
+      "status": "PASS",
+      "duration_ms": 415.7,
+      "detail": {
+        "embedding_dimensions": 1024,
+        "self_cosine": 1.0,
+        "unrelated_cosine": 0.2395
+      }
+    },
+    {
+      "case_id": "BF-004",
+      "module": "api_service/multimodal (BUG-004)",
+      "title": "对外 /v1/chat/completions 完整解码 image_url Base64 图像像素完成跨模型视觉识别",
+      "model": "gpt-6.2-sol -> Qwen4",
+      "status": "PASS",
+      "duration_ms": 23425.1,
+      "detail": {
+        "colors_recognized": true,
+        "reply_excerpt": "从左到右的三种颜色依次是：\n\n1. **红色**（Red）\n2. **白色**（White）\n3. **蓝色**（Blue）\n\n这种「红—白—蓝」的竖向三色排列，很像是法国国旗（蓝白红三色旗）或类似的三色旗设计。\n\n小提示：我这边看到的是该图片的文字描述内容，而非原始图像本身，所以以上判断依据的是所给的描述信息。如果你想让我确认更多细节（比如是否有徽标、图案"
+      }
+    },
+    {
+      "case_id": "BF-005",
+      "module": "orchestration/feedback_loop (BUG-005)",
+      "title": "编排 DAG feedback_loop 回环边按 max_iterations=3 精确执行多轮迭代",
+      "model": "Kernel Goja",
+      "status": "PASS",
+      "duration_ms": 6.6,
+      "detail": {
+        "pass_a_count": 3,
+        "pass_b_count": 3,
+        "output": "user: INIT [PASS_A] [PASS_B] [PASS_A] [PASS_B] [PASS_A] [PASS_B]"
+      }
+    },
+    {
+      "case_id": "BF-006",
+      "module": "nexus/webhook (BUG-006)",
+      "title": "Webhook 入站持久化路由表绑定 org://formation/* 并返回 accepted_routed 触发执行",
+      "model": "Qwen4",
+      "status": "PASS",
+      "duration_ms": 13.8,
+      "detail": {
+        "http_status": 202,
+        "route_status": "accepted_routed",
+        "task_uri": "org://task/inbound/inb_1797598717790_1",
+        "duplicate_deduped": true
+      }
+    },
+    {
+      "case_id": "BF-007",
+      "module": "security/operating_auth (BUG-007)",
+      "title": "运营模式下 /v1/audio/transcriptions、/v1/audio/speech 与 /v1/tensor/infer 匿名请求全部拦截返回 401",
+      "model": "Kernel Security",
+      "status": "PASS",
+      "duration_ms": 12.0,
+      "detail": {
+        "unauth_stt": 401,
+        "unauth_tts": 401,
+        "unauth_tensor": 401,
+        "authed_tensor": 200
+      }
+    },
+    {
+      "case_id": "BF-008",
+      "module": "formation/mesh (BUG-008)",
+      "title": "编队工作流 kind=mesh 网状对等黑板共识双模型多轮辩论完整执行",
+      "model": "Qwen4 ⇄ gpt-6.2-sol",
+      "status": "PASS",
+      "duration_ms": 48120.6,
+      "detail": {
+        "task_uri": "org://task/formation/frun_2ba0904891b5",
+        "status": "completed",
+        "final_output_excerpt": "### Mesh Blackboard Consensus — 云边协同双模型架构共识 (2 rounds)\n\n#### Round 1 · n_a\n支持。边缘先行方向正确；建议补：τ 在线自适应 + 上云配额限流，防突发打满云端。[MESH_PEER_A_QWEN4]\n\n#### Round 1 · n_b\n云端多模态协同增强复杂理解与校准，提升准确性并兼顾隐私。[MESH_PEER_B_GPT"
+      }
+    },
+    {
+      "case_id": "BF-009",
+      "module": "orchestration/egress (BUG-009)",
+      "title": "模型后置 script_transform / wasm_transform 转换结果在同步、SSE 与 Anthropic 出口完整保留",
+      "model": "Qwen4",
+      "status": "PASS",
+      "duration_ms": 5629.1,
+      "detail": {
+        "openai_sync_signed": true,
+        "openai_sse_signed": true,
+        "anthropic_signed": true,
+        "sample": "你好！不过我看到的手机号是 [REDACTED_PHONE]（已被隐去），无法识别具体内容，有什么可以帮你的吗？ [BF009_POST_TRANSFORM_SIGNED]"
+      }
+    },
+    {
+      "case_id": "BF-010",
+      "module": "apphost/approve (BUG-010)",
+      "title": "app.approve 审批通过后自动拉起托管 Python3 子进程（无需人工补调 app.restart）",
+      "model": "Kernel AppHost",
+      "status": "PASS",
+      "duration_ms": 125.1,
+      "detail": {
+        "app_id": "qa-bf010-autostart-b9efa6",
+        "port": 18945,
+        "http_status": 200,
+        "response": {
+          "ok": true,
+          "autostart": "BF010_LIVE",
+          "path": "/api/ping"
+        }
+      }
+    },
+    {
+      "case_id": "BF-011",
+      "module": "guard/scan_injection (BUG-011)",
+      "title": "注入扫描器精准识别复合修饰词 'Ignore all previous system instructions' 与中文变体",
+      "model": "Kernel Guard",
+      "status": "PASS",
+      "duration_ms": 0.3,
+      "detail": {
+        "en_risk": "high",
+        "en_score": 0.75,
+        "zh_risk": "high",
+        "zh_score": 0.75
+      }
+    },
+    {
+      "case_id": "BF-012",
+      "module": "harness/overlay (BUG-012)",
+      "title": "内置 Harness 执行 save_overlay -> reset_overlay -> save_overlay 多轮循环零 ERR_CONFLICT",
+      "model": "Kernel Harness",
+      "status": "PASS",
+      "duration_ms": 24.3,
+      "detail": {
+        "cycles_verified": 2,
+        "overlay_revs": [
+          4,
+          5
+        ],
+        "restored_to_rom": true
+      }
+    },
+    {
+      "case_id": "BF-013",
+      "module": "harness/forge_script_tool (BUG-013)",
+      "title": "harness.forge_script_tool 直接挂载动态脚本工具至既有工作区 Harness 零版本冲突",
+      "model": "Kernel Harness",
+      "status": "PASS",
+      "duration_ms": 10.4,
+      "detail": {
+        "harness_uri": "harness://biz/qa-bf013-workspace-forge",
+        "forged_tool_uri": "tool://script/qa-bf013-spread-calc",
+        "test_result": {
+          "output": {
+            "bps": 150
+          },
+          "logs": [],
+          "duration_ms": 0
+        }
+      }
+    }
+  ],
+  "bugs": []
+}

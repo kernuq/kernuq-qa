@@ -16,6 +16,7 @@ import http.client
 import json
 import os
 import socket
+import ssl
 import struct
 import time
 import traceback
@@ -155,8 +156,9 @@ class KernuqQAClient:
         if headers:
             hdrs.update(headers)
         req = urllib.request.Request(url, data=raw_body, headers=hdrs, method=method)
+        ssl_ctx = ssl._create_unverified_context() if url.startswith("https://") else None
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx) as r:
                 return r.status, dict(r.headers), r.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", errors="replace")
@@ -181,8 +183,9 @@ class KernuqQAClient:
         if headers:
             hdrs.update(headers)
         req = urllib.request.Request(url, data=raw_body, headers=hdrs, method=method)
+        ssl_ctx = ssl._create_unverified_context() if url.startswith("https://") else None
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx) as r:
                 return r.status, dict(r.headers), r.read()
         except urllib.error.HTTPError as e:
             return e.code, dict(e.headers), e.read()

@@ -1,0 +1,48 @@
+{
+  "suite_id": "suite_07_browser_cortex_qwen4_blackbox",
+  "suite_title": "基于真实浏览器的全模块黑盒功能测试与前端 UI 排版视觉审计（本地 Qwen4 驱动 Cortex 智能导管）",
+  "target_console_url": "http://192.168.1.23:20261/console",
+  "target_portal_url": "http://192.168.1.23:20261/portal",
+  "target_site_url": "http://192.168.1.23:20261/",
+  "node_id": "knq-qa-01",
+  "mode": "operating",
+  "primary_cortex_model": "provider://llm/local/qwen4-35b-a3b (Qwen4-35B-A3B-UD-Q4_K_XL, 1M context)",
+  "executed_at": "2026-12-19T00:26:19+08:00",
+  "total_cases": 22,
+  "counts": {
+    "PASS": 21,
+    "FAIL": 1
+  },
+  "functional_bugs_found": 12,
+  "ui_visual_optimizations_found": 18,
+  "evidence_screenshots": [
+    "artifacts/browser_blackbox/batch1_cortex_qwen4_geometry.png",
+    "artifacts/browser_blackbox/batch2_formation_replay_dock_overlap.png",
+    "artifacts/browser_blackbox/batch3_webos_desktop_telemetry.png",
+    "artifacts/browser_blackbox/batch4_portal_assistant_ke.png"
+  ],
+  "cases": [
+    {"case_id": "BB-01", "module": "introspection_dashboard", "status": "PASS", "model": "Qwen4", "summary": "Cortex 4次工具调用输出完整运行模式/节点/SQLite+sqlite-vec表格，总览页与桌面Token电流实时联动"},
+    {"case_id": "BB-02", "module": "llm_providers_embeddings", "status": "PASS", "model": "Qwen4", "summary": "确认本地Qwen4为当前主力模型，local-bge-small-zh激活；发现Qwen4调manage_model_pool易漏传model_id触发1次重试"},
+    {"case_id": "BB-03", "module": "vault_credentials", "status": "FAIL", "model": "Qwen4", "summary": "内联审批卡正确盲封密钥，但批准后Qwen4在vault://secret路径与credential_kind枚举间循环猜测6次未能完成seal落库"},
+    {"case_id": "BB-04", "module": "compute_things_local_models", "status": "PASS", "model": "Qwen4", "summary": "Cortex准确读取2个算力底座与4个在线Things设备；控制台缺少#/things独立GUI页面（自动跳回总览）"},
+    {"case_id": "BB-05", "module": "workunits_telemetry", "status": "PASS", "model": "Qwen4", "summary": "运行任务管理器（53单元）与算力电表（当天198.5万tok）随Cortex对话实时增长"},
+    {"case_id": "BB-06", "module": "classic_webos_dual_shell", "status": "PASS", "model": "UI/UX", "summary": "WebOS与经典壳双向无损切换、多窗口并排验证通过，定位Cortex三段容器不等宽与宽表格右侧裁切"},
+    {"case_id": "BB-07", "module": "organization_seats", "status": "PASS", "model": "Qwen4", "summary": "经1次内联审批创建浏览器黑盒测试部(bqa_dept)与员工席位前端质检员小陈(bqa_chen)，组织与通讯录实时刷新至13单元"},
+    {"case_id": "BB-08", "module": "rbac_access_control", "status": "PASS", "model": "Qwen4", "summary": "为bqa_chen授予本地Qwen4 level=use权限，成员与权限页资源授权计数0->1并可检索核验"},
+    {"case_id": "BB-09", "module": "formation_one_sentence_dag", "status": "PASS", "model": "Qwen4", "summary": "一句话创建并部署3节点电商售后退款智能审核线(org://formation/bqa-refund-flow)，可视化DAG画布与属性抽屉联动正常"},
+    {"case_id": "BB-10", "module": "formation_hitl_inbox_replay", "status": "PASS", "model": "Qwen4", "summary": "Cortex触发运行并在Stage2挂起审批，通过浏览器通知与待办填入批注点击批准执行后Stage3续跑完成并生成交付资产与9帧KCF轨迹"},
+    {"case_id": "BB-11", "module": "tri_modal_orchestration", "status": "PASS", "model": "Qwen4", "summary": "创建对外API编排bqa-api-guard(knq-bqa-guard)并在UI画布完成手机号脱敏沙盒试跑"},
+    {"case_id": "BB-12", "module": "smart_conduits", "status": "PASS", "model": "Qwen4", "summary": "创建bqa-smart-conduit绑定Qwen4并定制欢迎语，核验视觉皮肤、悬浮球、外部嵌入代码与实时预览"},
+    {"case_id": "BB-13", "module": "five_tuple_quotas", "status": "PASS", "model": "Qwen4", "summary": "创建滑动窗50次限流策略bqa-daily-quota并自纠挂载至bqa-smart-conduit（治理绑定显示已挂载1）"},
+    {"case_id": "BB-14", "module": "channels_webhook_email", "status": "PASS", "model": "Qwen4", "summary": "创建并启用bqa_alert_hook绑定target_uri至退款编队；发现前端Webhook编辑弹窗尚未暴露target_uri选择器"},
+    {"case_id": "BB-15", "module": "schedules_domains_ports", "status": "PASS", "model": "Qwen4", "summary": "创建每日09:00定时任务每日黑盒健康巡检，并核验域名绑定与5项端口资源视图"},
+    {"case_id": "BB-16", "module": "harness_studio_forge_tool", "status": "PASS", "model": "Qwen4", "summary": "创建工作区转子harness://biz/bqa-finance-harness@v2并锻造挂载JS工具tool://script/bqa-tax-calc"},
+    {"case_id": "BB-17", "module": "apps_whiteboard_scripts_wasm", "status": "PASS", "model": "Qwen4", "summary": "新建bqa-ping-api动态脚本，核验7个内置应用（含启动协作白板画布）与running态ABI v2 WASM容器"},
+    {"case_id": "BB-18", "module": "sdui_studio_prompts_catalogs", "status": "PASS", "model": "Qwen4", "summary": "Cortex读取全部视图与系统提示词/目录，核验组件工坊54类原子节点、.node.html熔炉IDE与版本回滚"},
+    {"case_id": "BB-19", "module": "vfs_assets_git_sandboxes", "status": "PASS", "model": "Qwen4", "summary": "写入hello.md并在资产与资源中心预览；发现Cortex输入框自动将未创建的vfs://路径转为@mention引用芯片导致提交前置报错"},
+    {"case_id": "BB-20", "module": "operating_plans_offers_customers", "status": "PASS", "model": "Qwen4", "summary": "新建免费套餐bqa-free-trial并在控制台运营页与/portal订阅页同步生效，核验4名客户与商品货架"},
+    {"case_id": "BB-21", "module": "ai_foundry_tensor_bench", "status": "PASS", "model": "Qwen4", "summary": "核验AI Foundry五大标签页并在UI测试台实测provider://tensor/qa-bf007-jepa在线KServe v2张量推理(1ms)"},
+    {"case_id": "BB-22", "module": "public_site_and_user_portal", "status": "PASS", "model": "Qwen4", "summary": "检视公开官网/、在/portal用锁定Qwen4完成对话问答，并审计常驻个人助理Ke、API密钥与门户双壳切换"}
+  ]
+}

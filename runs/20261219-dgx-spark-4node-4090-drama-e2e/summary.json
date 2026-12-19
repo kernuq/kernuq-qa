@@ -1,0 +1,107 @@
+{
+  "run_id": "20261219-dgx-spark-4node-4090-drama-e2e",
+  "date": "2026-12-19",
+  "base_branch": "dev-film",
+  "base_commit": "f15f14dc3f8e9e3ae7628f27acafa1e2cbc0184e",
+  "verified_branch": "fix/dev-film-drama-e2e",
+  "verified_commit": "fc228c1968d4d4700ad4ad386654477bcc380a62",
+  "fix_commits": [
+    {
+      "commit": "3c37b133db6a7889feeb4f6e3dde435a862539d6",
+      "bugs": ["BUG-056"],
+      "subject": "fix(probe,drama-local): honor reclaimable Linux page cache on unified CUDA hosts"
+    },
+    {
+      "commit": "e9ba920faf6570f2eafb94a04307067740065615",
+      "bugs": ["BUG-057", "BUG-058", "BUG-059"],
+      "subject": "fix(console,transport,cinema): resolve loopback drama shortcut, async formation run, and cinema overlay/title bugs"
+    },
+    {
+      "commit": "fc228c1968d4d4700ad4ad386654477bcc380a62",
+      "bugs": ["BUG-060", "BUG-059"],
+      "subject": "fix(console,cinema): add NLE inline timeline rename, wrap agents table, and hide bare historical failure notice"
+    }
+  ],
+  "deployed_binaries": {
+    "linux_arm64_sha256": "3d260340b1fafeac93b1289cae9ed3955273da2b3dc02f63381edbdd432d949b",
+    "linux_amd64_sha256": "cd4f02edea5c48686135f79d59a938861db47058ea9d6d041fb214f2d6c0f597"
+  },
+  "cluster_topology": {
+    "public_gateway": "https://198.20.153.249/ (HAProxy :443 unified selector + :20261-:20264)",
+    "nodes": [
+      {
+        "alias": "spark-a",
+        "hostname": "aitopatom-db04",
+        "lan_ip": "192.168.10.24",
+        "arch": "linux/arm64",
+        "accelerator": "NVIDIA GB10 (128GB UMA)",
+        "role": "Primary Master + Fleet Controller (:7443) + Local Qwen4 Brain + GB10 Multimodal Hub",
+        "services": ["kernuq-film (:21768)", "kernuq-film-dispatch-w30 (:21971)", "kernuq-brain-qwen4 (:18084)", "kernuq-local-diffusers (:17861)", "kernuq-4090-video-tunnel (:17865)", "kernuq-drama-hub (:17860)"]
+      },
+      {
+        "alias": "spark-b",
+        "hostname": "aitopatom-88b2",
+        "lan_ip": "192.168.10.26",
+        "arch": "linux/arm64",
+        "accelerator": "NVIDIA GB10 (128GB UMA)",
+        "role": "Enrolled mTLS Fleet Worker under Spark A + Standalone Local Qwen4 & Multimodal Stack"
+      },
+      {
+        "alias": "spark-c",
+        "hostname": "aitopatom-8b3a",
+        "lan_ip": "192.168.10.34",
+        "arch": "linux/arm64",
+        "accelerator": "NVIDIA GB10 (128GB UMA)",
+        "role": "Enrolled mTLS Fleet Worker under Spark A + Standalone Local Qwen4 & Multimodal Stack"
+      },
+      {
+        "alias": "spark-d",
+        "hostname": "aitopatom-8abc",
+        "lan_ip": "192.168.10.27",
+        "arch": "linux/arm64",
+        "accelerator": "NVIDIA GB10 (128GB UMA)",
+        "role": "Independent Parallel Short-Drama Master Node + Local Qwen4 & Multimodal Stack"
+      },
+      {
+        "alias": "render-4090",
+        "hostname": "hxm-AHX59",
+        "lan_ip": "192.168.10.31",
+        "arch": "linux/amd64",
+        "accelerator": "NVIDIA GeForce RTX 4090 (48GB VRAM)",
+        "role": "Dedicated Standalone Video & Native Audio Node (MiniMax-H3 ref2va/fl2va) + Enrolled mTLS Fleet Worker"
+      }
+    ]
+  },
+  "multimodal_models_verified": {
+    "llm_brain": "Qwen4-35B-A3B-UD-Q4_K_XL (1M context, CUDA GB10 llama-server)",
+    "text_to_image": "z-image-turbo-diffusers (GB10 CUDA, 576x1024 & 1024x576 PNG verified)",
+    "video_with_native_audio": "minimax-h3-ref2va & minimax-h3-fl2va (Standalone RTX 4090 48GB ComfyUI int8_convrot)",
+    "local_video_diffusers": "wan2.2-ti2v-5b & wan2.2-s2v-14b (GB10 Model Pool ready)",
+    "speech_tts_asr_align": "qwen3-tts-12hz-1.7b-customvoice (24kHz MP3/WAV verified), qwen3-asr-0.6b, qwen3-forcedaligner-0.6b",
+    "vision_vlm": "qwen3-vl-8b-instruct",
+    "embedding": "BAAI/bge-small-zh-v1.5"
+  },
+  "delivered_episode_evidence": {
+    "task_uri": "org://task/drama/54fb92c8-6086-44ee-8be3-5d90caa1573c",
+    "asset_id": "ast_7554b80d-1ede-5a02-a0d9-4b6b7d6a1ea8",
+    "vfs_uri": "vfs://asset/drama/54fb92c8-6086-44ee-8be3-5d90caa1573c/film.mp4",
+    "title": "EP01 · 不灭的灯焰 · 成片",
+    "resolution": "1080x1920",
+    "fps": 24,
+    "video_codec": "h264",
+    "audio_codec": "aac (48000 Hz, 2 channels)",
+    "duration_sec": 40.0,
+    "size_bytes": 37229696,
+    "total_episode_assets": 13,
+    "browser_playback_verified": true
+  },
+  "qa_rounds": {
+    "round_1_steps": 226,
+    "round_2_steps": 292,
+    "round_3_steps": 45,
+    "bugs_found": 5,
+    "bugs_fixed_and_regressed": 5,
+    "open_blocking_bugs": 0,
+    "overall_status": "PASS"
+  }
+}

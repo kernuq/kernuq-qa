@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Kernuq QA Report — 20261219-dgx-spark-4node-4090-drama-e2e</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0f1115; --card: #171a21; --line: #2a2f3a; --fg: #e8ecf2; --muted: #9aa4b2; --ok: #2ecc71; --accent: #ff7a45; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 32px; line-height: 1.6; }
+    h1, h2 { margin-top: 0; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(46, 204, 113, 0.16); color: var(--ok); font-weight: 600; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; font-size: 14px; }
+    th { background: #1e232d; }
+    code { background: #232834; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    img { max-width: 100%; border-radius: 8px; border: 1px solid var(--line); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>4× DGX Spark + RTX 4090 本地多模态短剧全链路黑盒测试报告 <span class="badge">ALL PASS</span></h1>
+  <p>批次：<code>20261219-dgx-spark-4node-4090-drama-e2e</code> · 分支：<code>fix/dev-film-drama-e2e</code> @ <code>fc228c1968</code>（基于 <code>dev-film</code> @ <code>f15f14dc3f</code>）</p>
+
+  <div class="grid">
+    <div class="card"><strong>集群节点</strong><br/>4× NVIDIA DGX Spark (GB10 128GB UMA, <code>arm64</code>) + 1× RTX 4090 (48GB VRAM, <code>amd64</code>) 全部在线</div>
+    <div class="card"><strong>组网拓扑</strong><br/>Spark A 一主三辅（纳管 <code>spark-b</code> / <code>spark-c</code> / <code>render-4090</code>）+ Spark D 独立并行双主</div>
+    <div class="card"><strong>全链路短剧成片</strong><br/><code>EP01 · 不灭的灯焰 · 成片</code> · <code>1080×1920</code> 24fps H.264 + 48kHz AAC · <code>40.000s</code>（37.23 MB）</div>
+    <div class="card"><strong>边测边修闭环</strong><br/>3 轮浏览器黑盒（共 563 步）· 检出并修复 5 项缺陷（<code>BUG-056</code>–<code>BUG-060</code>），遗留阻塞缺陷 0</div>
+  </div>
+
+  <h2>缺陷修复与回归矩阵</h2>
+  <table>
+    <thead><tr><th>编号</th><th>模块</th><th>修复提交</th><th>最终状态</th></tr></thead>
+    <tbody>
+      <tr><td><code>BUG-056</code></td><td>GB10 统一内存 Linux Page Cache 可用显存识别（Go Probe + Python 多模态工作进程）</td><td><code>3c37b13</code></td><td><span class="badge">PASS</span></td></tr>
+      <tr><td><code>BUG-057</code></td><td>本地回环直连控制台 Cortex 自然语言短剧编排 <code>humanShortcut</code> 与流式错误呈现</td><td><code>e9ba920</code></td><td><span class="badge">PASS</span></td></tr>
+      <tr><td><code>BUG-058</code></td><td>短剧业务线 <code>formation.run</code> 异步后台脱离推进与弹窗即时关闭</td><td><code>e9ba920</code></td><td><span class="badge">PASS</span></td></tr>
+      <tr><td><code>BUG-059</code></td><td>影视工作台时间轴标题保留与本地化、右边缘图钉夹紧、版本播放器层级、3D 安全框避让</td><td><code>e9ba920</code> / <code>fc228c1</code></td><td><span class="badge">PASS</span></td></tr>
+      <tr><td><code>BUG-060</code></td><td>RotorCut 时间轴内联标题重命名、<code>#/agents</code> 宽表滚动容器与冷加载裸失败提示过滤</td><td><code>fc228c1</code></td><td><span class="badge">PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>关键黄金截图证据</h2>
+  <div class="grid">
+    <div class="card"><strong>Spark A 一主三辅节点在线（<code>step_10.png</code>）</strong><img src="screenshots/step_10.png" alt="Fleet Nodes" /></div>
+    <div class="card"><strong>全链路本地多模态短剧成片回放（<code>step_226.png</code>）</strong><img src="screenshots/step_226.png" alt="Episode 1 Playback" /></div>
+    <div class="card"><strong>RotorCut 内联重命名与 r10 修订保留（<code>round3_rotorcut_title_preserved_r10_step_337.png</code>）</strong><img src="screenshots/round3_rotorcut_title_preserved_r10_step_337.png" alt="RotorCut r10" /></div>
+    <div class="card"><strong>Spark D 并行节点影视工作台（<code>round2_spark_d_final_step_292.png</code>）</strong><img src="screenshots/round2_spark_d_final_step_292.png" alt="Spark D Studio" /></div>
+  </div>
+</body>
+</html>

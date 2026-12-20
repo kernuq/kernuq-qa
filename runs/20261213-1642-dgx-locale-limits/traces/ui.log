@@ -1,0 +1,13 @@
+hardcoded display strings: 0
+✔ the UI sends one batch per RPC, keeps the current revision and recovers server progress after a failed batch (1.244667ms)
+✔ dynamic languages keep all executable samples from built-in English while translating other content (33.396541ms)
+ℹ tests 132
+ℹ suites 0
+ℹ pass 129
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 9354.628625
+✓ built in 1.31s
+[pack-console] Packed 25 files: 5809.2 KB -> 1583.4 KB 

@@ -1,0 +1,7 @@
+{
+  "flush_error": "Post \"http://127.0.0.1:28681/telemetry\": dial tcp 127.0.0.1:28681: connect: connection refused",
+  "states": [
+    "queued_offline",
+    "sent"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "turns": [
+    {
+      "seq": 1,
+      "accepted": 1797092174157,
+      "trace_id": "trc_1a26b0a693b_0202dc03be5a",
+      "cards": 0,
+      "sessions": 0
+    },
+    {
+      "seq": 2,
+      "accepted": 1797092213473,
+      "trace_id": "trc_1a26b0b02d7_1a9af82f3f41",
+      "cards": 1,
+      "sessions": 1
+    },
+    {
+      "seq": 3,
+      "accepted": 1797092777255,
+      "trace_id": "trc_1a26b139d19_5dd271263500",
+      "cards": 5,
+      "sessions": 5
+    }
+  ],
+  "last_episode_completed": 1797100370757
+}

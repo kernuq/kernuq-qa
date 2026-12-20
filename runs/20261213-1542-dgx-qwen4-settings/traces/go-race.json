@@ -1,0 +1,332 @@
+[
+  {
+    "Package": "github.com/kernuq/kernuq/internal/payment",
+    "Test": "TestPayPalDriverCheckoutWebhookAutoCaptureAndRefund",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestConsoleInfraEndToEndProbesSwitchingBackupAndDoctor",
+    "Action": "pass",
+    "Elapsed": 1.24
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestWorkspaceMailboxesPersistCredentialAndSettings",
+    "Action": "pass",
+    "Elapsed": 0.18
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/i18n",
+    "Test": "TestBackendLocaleResolutionAndCatalogParity",
+    "Action": "pass",
+    "Elapsed": 0.19
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/telemetry",
+    "Test": "TestCanaryDefaultEnabledAndStableDefaultDisabled",
+    "Action": "pass",
+    "Elapsed": 0.01
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/telemetry",
+    "Test": "TestSanitizationAndLocalOutboxInspection",
+    "Action": "pass",
+    "Elapsed": 0.01
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestWorkspaceMailboxSeedFallbackAndIsolation",
+    "Action": "pass",
+    "Elapsed": 0.12
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/diagnostics",
+    "Test": "TestGitHubIssueFallbackAndDeduplication",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/diagnostics",
+    "Test": "TestPRPublishesTestedFilesToContributionBranch",
+    "Action": "pass",
+    "Elapsed": 0.01
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestWorkspaceMailboxesRejectInvalidAndUnauthorizedSettings",
+    "Action": "pass",
+    "Elapsed": 0.1
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/payment",
+    "Test": "TestChannelConfigPartialMergeProbeEnableToggleAndScopeIsolation",
+    "Action": "pass",
+    "Elapsed": 0.59
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestConsoleWorkspaceProviderAndMagicLinkSurviveRestart",
+    "Action": "pass",
+    "Elapsed": 0.2
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/payment",
+    "Test": "TestPaymentDriversAlipayWeChatStripeIdempotentSingleWakeupAndActivePolling",
+    "Action": "pass",
+    "Elapsed": 0.34
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestLocalePackRevisionAndProfile",
+    "Action": "pass",
+    "Elapsed": 1.63
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/pkg/kernuqcli",
+    "Test": "TestUpgradeAndTelemetryCLIHelpAndCommands",
+    "Action": "pass",
+    "Elapsed": 0.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestAgentPublishesLanguageAndRegistersApplicationDraft",
+    "Action": "pass",
+    "Elapsed": 1.7
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailboxIMAPIncrementalFetch",
+    "Action": "pass",
+    "Elapsed": 0.07
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailboxPOP3UIDLAndSTLS",
+    "Action": "pass",
+    "Elapsed": 0.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailboxTLSFailClosedAndAuthRedaction",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailboxIMAPDeliveryCanRetry",
+    "Action": "pass",
+    "Elapsed": 0.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailboxIMAPVerifiesMissingFetchBeforeAdvancing",
+    "Action": "pass",
+    "Elapsed": 0.03
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailboxPOP3BatchLimitAndCache",
+    "Action": "pass",
+    "Elapsed": 0.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/drivers/builtin",
+    "Test": "TestMailSMTPReplyToAndTLS",
+    "Action": "pass",
+    "Elapsed": 0.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/netproxy",
+    "Test": "TestSharedGatewaySinglePortSOCKS5AndHTTPConnectWithAuth",
+    "Action": "pass",
+    "Elapsed": 0.03
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestGitDeviceFlowSSHKeygenDualTrackMatcherJITAuthAndPushPR",
+    "Action": "pass",
+    "Elapsed": 1.22
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/storage",
+    "Test": "TestM1VaultBlindInjectionTOTPRotation",
+    "Action": "pass",
+    "Elapsed": 0.16
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestGitSymmetricSurfacesVaultBlindAuthCortexRBACAndKIEPSemanticGate",
+    "Action": "pass",
+    "Elapsed": 1.54
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestLocaleBatchesCoverCatalogWithinLimit",
+    "Action": "pass",
+    "Elapsed": 0.1
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/updater",
+    "Test": "TestSignedManifestFallbackDownloadSlotBCanaryApplyAndRollback",
+    "Action": "pass",
+    "Elapsed": 0.11
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/updater",
+    "Test": "TestTamperedSignatureAndFailedSlotBCanaryBlocked",
+    "Action": "pass",
+    "Elapsed": 0.01
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestSQLiteVecLongTermMemoryLoopCortexAndConsoleEmbeddingRPC",
+    "Action": "pass",
+    "Elapsed": 1.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/updater",
+    "Test": "TestWatchdogAutoRollbackWhenNewDaemonUnhealthy",
+    "Action": "pass",
+    "Elapsed": 1.52
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/updater",
+    "Test": "TestNodeReleaseSignerScriptCryptographicInterop",
+    "Action": "pass",
+    "Elapsed": 0.16
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestPaymentChannelsFourSurfaceSymmetryRBACAndSecretRedaction",
+    "Action": "pass",
+    "Elapsed": 1.82
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestUpdateAndTelemetryFourSurfaceSymmetryAndRBAC",
+    "Action": "pass",
+    "Elapsed": 1.63
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/transport",
+    "Test": "TestVendorSupplyHubOnboardingSmartGearboxHeterogeneousTeamAndHiddenCloud",
+    "Action": "pass",
+    "Elapsed": 0.95
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/embedding",
+    "Test": "TestBuiltinCatalogFreeFirstAndRichMeta",
+    "Action": "pass",
+    "Elapsed": 0.16
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/embedding",
+    "Test": "TestIsometricDimensionAlignmentPreservesCosine",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/embedding",
+    "Test": "TestAsyncLocalDownloadTransformerInferenceAndCloudSwitchReindex",
+    "Action": "pass",
+    "Elapsed": 0.1
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/netproxy",
+    "Test": "TestHTTPClientEnvironmentProxyFallback",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/netproxy",
+    "Test": "TestSharedGatewayCIDRRejectionPACAndNFTablesNAT",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestACPStreamingAndHandshake",
+    "Action": "pass",
+    "Elapsed": 2.44
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestConsoleACPLocalProviderPersistsAndRequiresOwner",
+    "Action": "pass",
+    "Elapsed": 1.02
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestConsoleACPProbeFixture",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/admin",
+    "Test": "TestConsoleACPIncludesOnlyVisibleReverseNodes",
+    "Action": "pass",
+    "Elapsed": 0.08
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestACPErrorsAndCancellation",
+    "Action": "pass",
+    "Elapsed": 2.45
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestAnthropicThinkingBudgetAndThinkingBlock",
+    "Action": "pass",
+    "Elapsed": 0.17
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestGeminiProviderStreamingThinkingToolsAndRoleAlternation",
+    "Action": "pass",
+    "Elapsed": 0.07
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestCustomScriptProviderArbitraryVendorStreamingAndBlindKey",
+    "Action": "pass",
+    "Elapsed": 0.01
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestConsoleHTTPFailureDoesNotExposeBearer",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestConsoleChatAndProbeDoNotFollowGatewayRedirects",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestOpenAICompatibleNativeToolCallsAndOrphanFallback",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/provider",
+    "Test": "TestFailoverChainProviderRecoversFrom403QuotaExhaustion",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/coord",
+    "Test": "TestMemoryAndRedisCoordinatorHotSwitch",
+    "Action": "pass",
+    "Elapsed": 0
+  },
+  {
+    "Package": "github.com/kernuq/kernuq/internal/backup",
+    "Test": "TestEncryptedCloudBackupAndFullDisasterRecovery",
+    "Action": "pass",
+    "Elapsed": 0.27
+  }
+]

@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地短剧 | Cortex 五集交付复测</title><style>body{max-width:980px;margin:auto;padding:32px 5%;font:16px/1.7 system-ui;color:#212834}small{color:#097453}a{color:#144d7c}h1,h2{line-height:1.4}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{border-bottom:1px solid #ddd;text-align:left;padding:9px}img{width:100%;border-radius:8px}div{overflow:auto}</style></head><body>
+<small>2026-12-13　/　实机通过　/　隔离工作区</small><h1>Cortex 已在原对话逐集交付 5 部成片</h1>
+<p>00:26:17 派工，02:32:50 完成，耗时约 2 小时 7 分。全剧只提交了一次。每集 6 个独立 H3 镜头，5 集合计 300 秒。另有 10 秒试片，不计入正片。</p>
+<p>编剧 Qwen4-35B-A3B，分镜 Z-Image Turbo，配音 Piper 中文，视频与环境声 MiniMax H3 FL2VA，混音 FFmpeg。所有生成服务和成片存储都在本机。测试未访问收费推理服务。</p>
+<div><table><thead><tr><th>原对话卡片</th><th>片长</th><th>帧数</th><th>大小</th><th>SHA-256 前缀</th></tr></thead><tbody><tr><td>EP01 · 坠入二〇二六 · 成片.mp4</td><td>60 秒</td><td>1,440</td><td>24.5 MiB</td><td><code>8bbccc598e7027c4…</code></td></tr><tr><td>EP02 · 核心里的签名 · 成片.mp4</td><td>60 秒</td><td>1,440</td><td>20.7 MiB</td><td><code>582aae4db248d18c…</code></td></tr><tr><td>EP03 · 影子的笔迹 · 成片.mp4</td><td>60 秒</td><td>1,440</td><td>20.2 MiB</td><td><code>632eba2ccbadc92b…</code></td></tr><tr><td>EP04 · 迟滞锁的代价 · 成片.mp4</td><td>60 秒</td><td>1,440</td><td>21.7 MiB</td><td><code>2478696207a723e0…</code></td></tr><tr><td>EP05 · 最后一行代码 · 成片.mp4</td><td>60 秒</td><td>1,440</td><td>21.2 MiB</td><td><code>445a2ef6df51fb20…</code></td></tr></tbody></table></div>
+<h2>验证结论</h2><ul><li>生产版本 drama.4 完成全部 25 个阶段。升级测试实例至 drama.6 后仍有五张同序卡片，逐张播放成功，再次下载与旧文件逐字节相同。</li>
+<li>对所有 MP4 进行完整解码。每集均为 832 × 468、24 fps、H.264 与 AAC。逐秒抽样得到 300 个不同画面，30 个源片段摘要互异。</li>
+<li>实测 WebOS、Classic 窄屏、中英文、明暗两种主题、紧凑密度和减少动画。独立演示模式只产生有标识的分集文本报告。</li>
+<li>画面抽查显示跨镜头人物外形、场景与服饰会变化。为单一合成音色，未做逐句口型和剧情审核。未在加载模型期间断电测试，也未测试付费云服务。</li></ul>
+<p><a href="traces/acceptance.json">导出与校验值</a>　<a href="traces/after.json">重启后阶段</a>　<a href="traces/decode.json">解码及抽样</a>　<a href="traces/traces-redacted.json">会话轨迹</a></p><h2>重启后原会话</h2><img alt="Cortex 显示五集资产卡片" src="screenshots/restart.png"><h2>第五集播放</h2><img alt="第 5 集卡片视频预览" src="screenshots/ep5-player.png"></body></html>

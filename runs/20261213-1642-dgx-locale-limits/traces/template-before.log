@@ -1,0 +1,3 @@
+    dgx_test.go:49: manual fixture 11020 entries -> {Tag:es-MX Name:Español México Rev:1}
+    dgx_test.go:19: locale.generate: [ERR_INVALID_ARGUMENT] 语言包中 ui.script_workbench.code_sample 的文本或占位符无效。
+--- FAIL: TestDGXQwenBatch (291.16s)

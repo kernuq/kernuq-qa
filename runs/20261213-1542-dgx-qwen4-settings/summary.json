@@ -1,0 +1,30 @@
+{
+  "run_id": "20261213-1542-dgx-qwen4-settings",
+  "date": "2026-12-13",
+  "result": "partial",
+  "device": "DGX Spark / NVIDIA GB10 · Ubuntu linux/arm64",
+  "build": "1.0.0-dev.fc5b9a1.gb10.8",
+  "model": "Qwen4-35B-A3B-UD-Q4_K_XL",
+  "settings_tabs": 6,
+  "git_identity": true,
+  "source_changes": false,
+  "real_github_writes": 0,
+  "github": "8 synthetic events, isolated GitHub API fixture only",
+  "automated_locale": "页面复测已完成 11 / 60 批，确认多个批次缺键后主动停止，未生成 es。",
+  "issues": [
+    "自动生成整包失败",
+    "完整目录超过发布上限",
+    "自动生成缺键仍显示成功",
+    "只换 GitHub 凭据无法保存",
+    "自定义向量源的原生维度被改写",
+    "更新失败仍显示“已是最新”",
+    "匿名遥测未统计部分 RPC"
+  ],
+  "go_race_top_level_passed": 55,
+  "evidence_counts": {
+    "payment_and_git": 103,
+    "infrastructure": 47,
+    "channels_and_governance": 87,
+    "proxy": 26
+  }
+}

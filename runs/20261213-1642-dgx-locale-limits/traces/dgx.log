@@ -1,0 +1,48 @@
+=== RUN   TestDGXInterfaces
+    dgx_interfaces_test.go:30: cli limits {PublishBytes:4194304 ResponseBytes:524288 BatchBytes:12288 BatchEntries:40 Retries:2}
+    dgx_interfaces_test.go:30: cli set {PublishBytes:5234567 ResponseBytes:712345 BatchBytes:12288 BatchEntries:40 Retries:2}
+    dgx_interfaces_test.go:38: mcp kernel_root {"jsonrpc":"2.0","id":1,"result":{"content":[{"text":"{\"batch_bytes\":12288,\"batch_entries\":40,\"publish_bytes\":5234567,\"response_bytes\":812345,\"retries\":2}","type":"text"}]}}
+    dgx_interfaces_test.go:38: mcp builder {"jsonrpc":"2.0","id":1,"error":{"code":-32000,"message":"[ERR_PERMISSION_DENIED] 需要系统 Owner"}}
+    dgx_interfaces_test.go:30: cli limits {PublishBytes:5234567 ResponseBytes:812345 BatchBytes:12288 BatchEntries:40 Retries:2}
+    dgx_interfaces_test.go:45: cortex {PublishBytes:5234567 ResponseBytes:812345 BatchBytes:12288 BatchEntries:12 Retries:0} <nil>
+    dgx_interfaces_test.go:30: cli limits {PublishBytes:5234567 ResponseBytes:812345 BatchBytes:12288 BatchEntries:12 Retries:0}
+    dgx_interfaces_test.go:30: cli reset {PublishBytes:4194304 ResponseBytes:524288 BatchBytes:12288 BatchEntries:40 Retries:2}
+--- PASS: TestDGXInterfaces (0.98s)
+=== RUN   TestDGXQwenBatch
+    dgx_test.go:22: limits={"publish_bytes":4194304,"response_bytes":524288,"batch_bytes":12288,"batch_entries":40,"retries":2}
+    dgx_test.go:30: Cortex manage_locales -> Qwen4
+    dgx_test.go:34: progress={Locale:{Tag:es Name:Español Rev:0} State:paused Total:11045 Completed:40 Reused:0 Pending:true}
+    dgx_test.go:37: restored={"tag":"es","name":"","state":"paused","total":11045,"completed":40,"reused":40,"pending":true}
+    dgx_test.go:34: progress={Locale:{Tag:es Name:Español Rev:0} State:paused Total:11045 Completed:80 Reused:40 Pending:true}
+    dgx_test.go:37: restored={"tag":"es","name":"","state":"paused","total":11045,"completed":80,"reused":80,"pending":true}
+    dgx_test.go:49: manual fixture 11020 entries -> {Tag:es-MX Name:Español México Rev:1}
+    dgx_test.go:54: incremental progress={"tag":"es-MX","name":"Español México","rev":2,"state":"completed","total":11045,"completed":11045,"reused":11020}, bytes=764778
+    dgx_test.go:55: es-MX conduit.copy_script = Copiar con un toque el código de integración 【script】
+    dgx_test.go:55: es-MX account.welcome = Hola, {name}
+    dgx_test.go:55: es-MX nav.schedules = Tareas programadas
+    dgx_test.go:55: es-MX common.save = Guardar
+    dgx_test.go:55: es-MX crm.seg_high_burn = Alto consumo mayor al 80%
+    dgx_test.go:57: no change={"tag":"es-MX","name":"Español México","rev":2}
+--- PASS: TestDGXQwenBatch (33.64s)
+=== RUN   TestLocalePackRevisionAndProfile
+--- PASS: TestLocalePackRevisionAndProfile (0.41s)
+=== RUN   TestAgentPublishesLanguageAndRegistersApplicationDraft
+--- PASS: TestAgentPublishesLanguageAndRegistersApplicationDraft (1.32s)
+=== RUN   TestLocaleBatchesCoverCatalogWithinLimit
+--- PASS: TestLocaleBatchesCoverCatalogWithinLimit (0.02s)
+=== RUN   TestLocaleStrictJSON
+--- PASS: TestLocaleStrictJSON (0.00s)
+=== RUN   TestLocaleRetriesCheckpointAndIncremental
+--- PASS: TestLocaleRetriesCheckpointAndIncremental (1.71s)
+=== RUN   TestLocaleRejectsConcurrentDuplicateAndRetainsValidatedHalf
+--- PASS: TestLocaleRejectsConcurrentDuplicateAndRetainsValidatedHalf (0.31s)
+=== RUN   TestLocalePreservesPreCheckpointHumanEntry
+--- PASS: TestLocalePreservesPreCheckpointHumanEntry (0.36s)
+=== RUN   TestLocaleLimitsRPC
+--- PASS: TestLocaleLimitsRPC (0.34s)
+=== RUN   TestLocaleAgentTools
+--- PASS: TestLocaleAgentTools (0.32s)
+=== RUN   TestLocaleOfflineInspection
+--- PASS: TestLocaleOfflineInspection (0.04s)
+PASS
+ok  	github.com/kernuq/kernuq/internal/transport	39.523s

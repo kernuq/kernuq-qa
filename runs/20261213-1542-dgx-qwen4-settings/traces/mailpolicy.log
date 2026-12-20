@@ -1,0 +1,22 @@
+test fixture SMTP-IMAP PASS 
+test fixture identity PASS 
+self test before restart PASS captured 1 port 28701 
+key rotated for restart PASS {'key_version': 3, 'rotated_records': 6}
+select before restart PASS 
+persisted after restart PASS 
+smtp credential after restart PASS captured 1 port 28701 
+imap after restart PASS 
+status-restart-check-c4829f PASS {'received': 1, 'routed': 1, 'rejected': 0, 'last_checked_at_ms': 1797148066601} 1
+empty fixture PASS 
+set ui_only PASS 
+pending ui_only PASS 
+notification ui_only PASS {'web_ui': 'delivered'} captured emails 0
+set email_always PASS 
+pending email_always PASS 
+notification email_always PASS {'email': 'sent'} captured emails 1
+set ui_and_email PASS 
+pending ui_and_email PASS 
+notification ui_and_email PASS {'web_ui': 'delivered', 'email': 'sent'} captured emails 1
+fixture denial via email PASS rejected {'received': 2, 'routed': 2, 'rejected': 0, 'last_checked_at_ms': 1797148067031}
+remove SMTP PASS 
+summary 21 passed of 21

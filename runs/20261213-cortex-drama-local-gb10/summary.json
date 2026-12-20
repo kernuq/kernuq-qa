@@ -1,0 +1,24 @@
+{
+  "run_id": "20261213-cortex-drama-local-gb10",
+  "passed": true,
+  "system": "Ubuntu linux/arm64 · NVIDIA GB10",
+  "production_build": "1.0.0-dev.d046c86.drama.4",
+  "replay_build": "1.0.0-dev.d046c86.drama.6",
+  "scope": "private loopback test instance",
+  "drama_trace_id": "trc_1a26b139d19_5dd271263500",
+  "elapsed_s": 7593.502,
+  "episode_count": 5,
+  "total_bytes": 113576231,
+  "seconds": 300.0,
+  "frames": 7200,
+  "unique_shots": 30,
+  "unique_1fps_samples": 300,
+  "models": {
+    "script": "Qwen4-35B-A3B-UD-Q4_K_XL",
+    "image": "z-image-turbo",
+    "speech": "piper-tts-medium",
+    "video": "minimax-h3-fl2va"
+  },
+  "post_restart_verified": true,
+  "full_decode_verified": true
+}

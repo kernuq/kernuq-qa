@@ -1,0 +1,26 @@
+{
+  "seq": 3,
+  "trace_id": "trc_1a26b139d19_5dd271263500",
+  "episode": 3,
+  "task": "e26caf5a-1ed2-4c35-84ce-b01df07a2f7f",
+  "title": "EP03 · 影子的笔迹 · 成片.mp4",
+  "card_id": "ast_4895d102-7f12-53a8-a9ce-60f3859588ee",
+  "sha256": "632eba2ccbadc92ba31dfc585382a0338997cc01ecc525b937423714bec70285",
+  "mean_db": -18.8,
+  "shot_digests": [
+    "4b63fe8377a36d2c4fb731e42bd0b9cf572ddde880c7d93d50f30576e69d731a",
+    "a33f387c0bda569778293cbfef88cc94a340e4c0dd9f5bd5a51bdfe8dc6550d1",
+    "0f5aadac2ea876fd9bf2ce7f3d1400f4eec265773d71d8f8f5f76f2b12446abf",
+    "d73dba50ab718347038deecdbc30d0a7213fa2f7d776925fcd2d63b057f36575",
+    "4b0c50bf8abc2799ec005f7ff1c87f66b1f2acf06e860a0b7362a6091b956ec9",
+    "b75030712585869266d7e47788c7a3886d3b23744577bcf04a122ca00e2896c3"
+  ],
+  "file": "episode-03.mp4",
+  "bytes": 21167661,
+  "seconds": 60.0,
+  "video": "h264",
+  "audio": "aac",
+  "frames": 1440,
+  "width": 832,
+  "height": 468
+}

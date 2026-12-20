@@ -1,0 +1,17 @@
+required-secret PASS [ERR_INVALID_ARGUMENT] 启用通道前请配置凭据
+route-validation PASS [ERR_INVALID_ARGUMENT] Webhook 需要路由名称和签名或令牌认证
+HMAC-create PASS 
+missing-signature PASS 401 rejected_auth
+wrong-signature PASS 401 rejected_auth
+correct-signature PASS 202 recorded_unrouted
+idempotency PASS 202 duplicate_ignored
+keep-secret PASS 
+keep-secret-live PASS 202 recorded_unrouted
+change-auth-rotate PASS 
+old-bearer PASS 401 rejected_auth
+new-bearer PASS 202 recorded_unrouted
+export-redacted PASS 15656
+switch-off PASS 
+disabled-channel PASS 401 rejected_auth
+delete PASS 
+clean-settings PASS

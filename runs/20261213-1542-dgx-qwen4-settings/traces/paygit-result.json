@@ -1,0 +1,816 @@
+{
+  "target": "DGX isolated RPC",
+  "run": "qa8704c24269",
+  "at": "2026-12-13T15:44:54.614470+08:00",
+  "results": [
+    {
+      "case": "payment.drivers",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.list_initial",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.orders_list",
+      "method": "payment.orders.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.reconcile_missing",
+      "method": "payment.order.reconcile",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_NOT_FOUND",
+      "message": "[ERR_NOT_FOUND] payment order not found: fictional-qa8704c24269"
+    },
+    {
+      "case": "payment.refund_missing",
+      "method": "payment.order.refund",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_NOT_FOUND",
+      "message": "[ERR_NOT_FOUND] payment order not found: fictional-qa8704c24269"
+    },
+    {
+      "case": "payment.alipay.invalid",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] decode RSA private key: illegal base64 data at input byte 4"
+    },
+    {
+      "case": "payment.wechat_pay_v3.invalid",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] wechat_pay_v3 api_v3_key must be exactly 32 bytes"
+    },
+    {
+      "case": "payment.hmac_checkout.invalid",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] invalid checkout_api_url URL \"invalid\""
+    },
+    {
+      "case": "payment.stripe.create",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.get",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.in_list",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.crypto",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "stripe_secret_key_present",
+        "stripe_webhook_hmac_ok"
+      ]
+    },
+    {
+      "case": "payment.stripe.edit_title_keep_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.disable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.reenable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.clear_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.probe_incomplete",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 支付通道 stripe 缺少必填字段：stripe_secret_key"
+    },
+    {
+      "case": "payment.stripe.rotate_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.probe_after_rotation",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "stripe_secret_key_present",
+        "stripe_webhook_hmac_ok"
+      ]
+    },
+    {
+      "case": "payment.stripe.delete",
+      "method": "payment.channels.delete",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.absent",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.stripe.get_after_delete",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.create",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.get",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.in_list",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.crypto",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "paypal_client_credentials_present",
+        "paypal_webhook_id_present"
+      ]
+    },
+    {
+      "case": "payment.paypal.edit_title_keep_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.disable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.reenable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.clear_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.probe_incomplete",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 支付通道 paypal 缺少必填字段：paypal_client_secret"
+    },
+    {
+      "case": "payment.paypal.rotate_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.probe_after_rotation",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "paypal_client_credentials_present",
+        "paypal_webhook_id_present"
+      ]
+    },
+    {
+      "case": "payment.paypal.delete",
+      "method": "payment.channels.delete",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.absent",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.paypal.get_after_delete",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.create",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.get",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.in_list",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.crypto",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "checkout_endpoint_configured",
+        "hmac_sha256_webhook_ok"
+      ]
+    },
+    {
+      "case": "payment.hmac_checkout.edit_title_keep_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.disable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.reenable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.clear_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.rotate_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.probe_after_rotation",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "checkout_endpoint_configured",
+        "hmac_sha256_webhook_ok"
+      ]
+    },
+    {
+      "case": "payment.hmac_checkout.delete",
+      "method": "payment.channels.delete",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.absent",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.hmac_checkout.get_after_delete",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.create",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.get",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.in_list",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.crypto",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "rsa_private_key_ok (2048-bit)",
+        "alipay_public_key_ok (2048-bit)"
+      ]
+    },
+    {
+      "case": "payment.alipay.edit_title_keep_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.disable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.reenable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.clear_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.probe_incomplete",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 支付通道 alipay 缺少必填字段：private_key_pem"
+    },
+    {
+      "case": "payment.alipay.rotate_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.probe_after_rotation",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "rsa_private_key_ok (2048-bit)",
+        "alipay_public_key_ok (2048-bit)"
+      ]
+    },
+    {
+      "case": "payment.alipay.delete",
+      "method": "payment.channels.delete",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.absent",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.alipay.get_after_delete",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.create",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.get",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.in_list",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.crypto",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "merchant_rsa_key_ok (2048-bit)",
+        "api_v3_aead_aes256_gcm_ok",
+        "platform_public_key_ok (2048-bit)"
+      ]
+    },
+    {
+      "case": "payment.wechat_pay_v3.edit_title_keep_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.disable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.reenable",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.clear_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.probe_incomplete",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 支付通道 wechat_pay_v3 缺少必填字段：private_key_pem"
+    },
+    {
+      "case": "payment.wechat_pay_v3.rotate_secret",
+      "method": "payment.channels.save",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.probe_after_rotation",
+      "method": "payment.channels.probe",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true,
+      "mode": "crypto",
+      "checks": [
+        "merchant_rsa_key_ok (2048-bit)",
+        "api_v3_aead_aes256_gcm_ok",
+        "platform_public_key_ok (2048-bit)"
+      ]
+    },
+    {
+      "case": "payment.wechat_pay_v3.delete",
+      "method": "payment.channels.delete",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.absent",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.wechat_pay_v3.get_after_delete",
+      "method": "payment.channels.get",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "payment.cleanup",
+      "method": "payment.channels.list",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.no_token",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 缺少访问令牌 token"
+    },
+    {
+      "case": "git.invalid_device_provider",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 设备码授权仅支持 provider 为 github 或 gitlab"
+    },
+    {
+      "case": "git.invalid_device_session",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": true,
+      "secrets_absent": true,
+      "code": -32000,
+      "ksp_code": "ERR_NOT_FOUND",
+      "message": "[ERR_NOT_FOUND] 设备授权会话不存在或已过期"
+    },
+    {
+      "case": "git.personal.pat.create",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.pat.listed",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.pat.rotate",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.pat.updated_once",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.ssh.create_check_fingerprint",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.ssh.listed",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.pat.create",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.pat.listed",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.pat.rotate",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.pat.updated_once",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.ssh.create_check_fingerprint",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.ssh.listed",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.dual_scope",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.pat.delete",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.pat.absent",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.ssh.delete",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.personal.ssh.absent",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.pat.delete",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.pat.absent",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.ssh.delete",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.org_service.ssh.absent",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    },
+    {
+      "case": "git.cleanup",
+      "method": "system.git.manage",
+      "ok": true,
+      "negative": false,
+      "secrets_absent": true
+    }
+  ]
+}

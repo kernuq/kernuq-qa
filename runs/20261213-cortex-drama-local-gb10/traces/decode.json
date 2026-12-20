@@ -1,0 +1,71 @@
+{
+  "unique_shots": 30,
+  "unique_1fps_samples": 300,
+  "episodes": [
+    {
+      "episode": 1,
+      "unique_samples_each_10s": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "decode_passed": true,
+      "mean_audio_db": -19.3
+    },
+    {
+      "episode": 2,
+      "unique_samples_each_10s": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "decode_passed": true,
+      "mean_audio_db": -17.7
+    },
+    {
+      "episode": 3,
+      "unique_samples_each_10s": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "decode_passed": true,
+      "mean_audio_db": -18.8
+    },
+    {
+      "episode": 4,
+      "unique_samples_each_10s": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "decode_passed": true,
+      "mean_audio_db": -19.0
+    },
+    {
+      "episode": 5,
+      "unique_samples_each_10s": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "decode_passed": true,
+      "mean_audio_db": -17.7
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "results": [
+    {
+      "name": "fresh status",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "fresh doctor",
+      "ok": true,
+      "method": "doctor",
+      "ms": 2,
+      "health": {
+        "kernel_storage": "ok",
+        "schema_migrations": "ok",
+        "vault_keyring": "ok",
+        "sqlite_vec_memory": "ok",
+        "vfs_asset_backend": "ok",
+        "coordinator": "ok",
+        "embedding_provider": "ok"
+      },
+      "healthy": true
+    },
+    {
+      "name": "SQL missing",
+      "ok": true,
+      "method": "storage_switch",
+      "ms": 0,
+      "error": "[ERR_INVALID_ARGUMENT] 请选择外部 PostgreSQL / MySQL 数据源资源或提供连接 URL",
+      "code": "ERR_INVALID_ARGUMENT",
+      "negative": true
+    },
+    {
+      "name": "S3 missing",
+      "ok": true,
+      "method": "asset_switch",
+      "ms": 1,
+      "error": "[ERR_NOT_FOUND] resource \"vault://data/storage/missing\" not found",
+      "code": "ERR_NOT_FOUND",
+      "negative": true
+    },
+    {
+      "name": "Redis missing",
+      "ok": true,
+      "method": "coord_switch",
+      "ms": 1,
+      "error": "[ERR_NOT_FOUND] resource \"vault://data/nosql/missing\" not found",
+      "code": "ERR_NOT_FOUND",
+      "negative": true
+    },
+    {
+      "name": "negative checks preserve modes",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "save qa-s3",
+      "ok": true,
+      "method": "console.catalog.save",
+      "ms": 3
+    },
+    {
+      "name": "save qa-ext",
+      "ok": true,
+      "method": "console.catalog.save",
+      "ms": 3
+    },
+    {
+      "name": "save qa-redis",
+      "ok": true,
+      "method": "console.catalog.save",
+      "ms": 2
+    },
+    {
+      "name": "probe vault://data/db/qa-ext",
+      "ok": true,
+      "method": "console.catalog.probe",
+      "ms": 4
+    },
+    {
+      "name": "probe vault://data/storage/qa-s3",
+      "ok": true,
+      "method": "console.catalog.probe",
+      "ms": 5
+    },
+    {
+      "name": "probe vault://data/nosql/qa-redis",
+      "ok": true,
+      "method": "console.catalog.probe",
+      "ms": 3
+    },
+    {
+      "name": "check dropdowns",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "empty backup list",
+      "ok": true,
+      "method": "backup_list",
+      "ms": 3
+    },
+    {
+      "name": "cloud migration",
+      "ok": true,
+      "method": "asset_switch",
+      "ms": 4,
+      "mode": "cloud",
+      "migrated_files": 1
+    },
+    {
+      "name": "Redis switch",
+      "ok": true,
+      "method": "coord_switch",
+      "ms": 1,
+      "mode": "redis"
+    },
+    {
+      "name": "SQL switch",
+      "ok": true,
+      "method": "storage_switch",
+      "ms": 744,
+      "mode": "sqlite_remote",
+      "table_count": 167
+    },
+    {
+      "name": "external active",
+      "ok": true,
+      "method": "status",
+      "ms": 18,
+      "modes": [
+        "sqlite_remote",
+        "cloud",
+        "redis"
+      ],
+      "candidates": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "external doctor",
+      "ok": true,
+      "method": "doctor",
+      "ms": 25,
+      "health": {
+        "kernel_storage": "ok",
+        "schema_migrations": "ok",
+        "vault_keyring": "ok",
+        "sqlite_vec_memory": "ok",
+        "vfs_asset_backend": "ok",
+        "coordinator": "ok",
+        "embedding_provider": "ok",
+        "res:vault://data/db/qa-ext": "ok",
+        "res:vault://data/nosql/qa-redis": "ok",
+        "res:vault://data/storage/qa-s3": "ok"
+      },
+      "healthy": true
+    },
+    {
+      "name": "missing backup ID rejected",
+      "ok": true,
+      "method": "backup_restore",
+      "ms": 1,
+      "error": "[ERR_INVALID_ARGUMENT] 请选择要恢复的备份快照",
+      "code": "ERR_INVALID_ARGUMENT",
+      "negative": true
+    },
+    {
+      "name": "external snapshot",
+      "ok": true,
+      "method": "backup_create",
+      "ms": 33,
+      "source_db_mode": "sqlite_remote",
+      "size_bytes": 32862,
+      "vfs_file_count": 3
+    },
+    {
+      "name": "external header and marker absent",
+      "ok": true
+    },
+    {
+      "name": "external listed",
+      "ok": true,
+      "method": "backup_list",
+      "ms": 7
+    },
+    {
+      "name": "save after-external",
+      "ok": true,
+      "method": "console.catalog.save",
+      "ms": 8
+    },
+    {
+      "name": "external extra row visible",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite_remote",
+        "cloud",
+        "redis"
+      ],
+      "candidates": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "external reject corrupted archive",
+      "ok": true,
+      "method": "backup_restore",
+      "ms": 5,
+      "error": "[ERR_PERMISSION_DENIED] backup archive authentication or decryption failed: cipher: message authentication failed",
+      "code": "ERR_PERMISSION_DENIED",
+      "negative": true
+    },
+    {
+      "name": "external restore",
+      "ok": true,
+      "method": "backup_restore",
+      "ms": 40,
+      "restored_tables": 16,
+      "restored_rows": 105,
+      "restored_files": 3
+    },
+    {
+      "name": "external VFS restored",
+      "ok": true
+    },
+    {
+      "name": "external newer row reverted",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite_remote",
+        "cloud",
+        "redis"
+      ],
+      "candidates": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "external post restore doctor",
+      "ok": true,
+      "method": "doctor",
+      "ms": 26,
+      "health": {
+        "kernel_storage": "ok",
+        "schema_migrations": "ok",
+        "vault_keyring": "ok",
+        "sqlite_vec_memory": "ok",
+        "vfs_asset_backend": "ok",
+        "coordinator": "ok",
+        "embedding_provider": "ok",
+        "res:vault://data/db/qa-ext": "ok",
+        "res:vault://data/nosql/qa-redis": "ok",
+        "res:vault://data/storage/qa-s3": "ok"
+      },
+      "healthy": true
+    },
+    {
+      "name": "SQL back",
+      "ok": true,
+      "method": "storage_switch",
+      "ms": 2,
+      "mode": "sqlite",
+      "table_count": 0
+    },
+    {
+      "name": "Redis back",
+      "ok": true,
+      "method": "coord_switch",
+      "ms": 1,
+      "mode": "memory"
+    },
+    {
+      "name": "S3 back",
+      "ok": true,
+      "method": "asset_switch",
+      "ms": 1,
+      "mode": "local",
+      "migrated_files": 0
+    },
+    {
+      "name": "local status",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "local snapshot",
+      "ok": true,
+      "method": "backup_create",
+      "ms": 33,
+      "source_db_mode": "sqlite",
+      "size_bytes": 32824,
+      "vfs_file_count": 3
+    },
+    {
+      "name": "local header and marker absent",
+      "ok": true
+    },
+    {
+      "name": "local listed",
+      "ok": true,
+      "method": "backup_list",
+      "ms": 6
+    },
+    {
+      "name": "save after-local",
+      "ok": true,
+      "method": "console.catalog.save",
+      "ms": 3
+    },
+    {
+      "name": "local extra row visible",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "local reject corrupted archive",
+      "ok": true,
+      "method": "backup_restore",
+      "ms": 4,
+      "error": "[ERR_PERMISSION_DENIED] backup archive authentication or decryption failed: cipher: message authentication failed",
+      "code": "ERR_PERMISSION_DENIED",
+      "negative": true
+    },
+    {
+      "name": "local restore",
+      "ok": true,
+      "method": "backup_restore",
+      "ms": 39,
+      "restored_tables": 16,
+      "restored_rows": 105,
+      "restored_files": 3
+    },
+    {
+      "name": "local VFS restored",
+      "ok": true
+    },
+    {
+      "name": "local newer row reverted",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "local post restore doctor",
+      "ok": true,
+      "method": "doctor",
+      "ms": 16,
+      "health": {
+        "kernel_storage": "ok",
+        "schema_migrations": "ok",
+        "vault_keyring": "ok",
+        "sqlite_vec_memory": "ok",
+        "vfs_asset_backend": "ok",
+        "coordinator": "ok",
+        "embedding_provider": "ok",
+        "res:vault://data/db/qa-ext": "ok",
+        "res:vault://data/nosql/qa-redis": "ok",
+        "res:vault://data/storage/qa-s3": "ok"
+      },
+      "healthy": true
+    },
+    {
+      "name": "final status",
+      "ok": true,
+      "method": "status",
+      "ms": 1,
+      "modes": [
+        "sqlite",
+        "local",
+        "memory"
+      ],
+      "candidates": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "final doctor",
+      "ok": true,
+      "method": "doctor",
+      "ms": 17,
+      "health": {
+        "kernel_storage": "ok",
+        "schema_migrations": "ok",
+        "vault_keyring": "ok",
+        "sqlite_vec_memory": "ok",
+        "vfs_asset_backend": "ok",
+        "coordinator": "ok",
+        "embedding_provider": "ok",
+        "res:vault://data/db/qa-ext": "ok",
+        "res:vault://data/nosql/qa-redis": "ok",
+        "res:vault://data/storage/qa-s3": "ok"
+      },
+      "healthy": true
+    },
+    {
+      "name": "terminated",
+      "ok": true,
+      "returncode": 0
+    }
+  ],
+  "summary": {
+    "total": 47,
+    "ok_count": 47,
+    "protocol": {
+      "signed": 21,
+      "S3_HEAD": 6,
+      "RESP_PING": 6,
+      "RESP_INFO": 5,
+      "S3_GET": 10,
+      "S3_PUT": 5,
+      "RESP_SET": 2,
+      "RESP_GET": 2
+    }
+  },
+  "final_loopback_connect_ex": {
+    "28711": 111,
+    "28712": 111,
+    "28713": 111
+  }
+}

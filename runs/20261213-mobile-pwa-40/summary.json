@@ -1,0 +1,26 @@
+{
+  "run": "20261213-mobile-pwa-40",
+  "baseline": "dev@64d7632",
+  "branch": "codex/mobile-pwa",
+  "browser": "Chromium 139.0.7258.5",
+  "mobile": "Playwright touch + simulated standalone",
+  "matrix": 240,
+  "extra": 32,
+  "mobile_failures": 0,
+  "frontend": {
+    "pass": 157,
+    "skipped": 3
+  },
+  "go_race": {
+    "oss": 88,
+    "pro": 12
+  },
+  "bundle_bytes": 1732293,
+  "delta_bytes": 269,
+  "bundle_sha256": "ccbd8796b197952eb0679f5ba7dacf5ac0a009698523b19a532d9783a297a76f",
+  "limits": [
+    "No physical device installation",
+    "Demo approvals and Cortex only",
+    "No real payments"
+  ]
+}

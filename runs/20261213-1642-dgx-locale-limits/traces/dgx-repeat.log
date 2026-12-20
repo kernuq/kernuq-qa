@@ -1,0 +1,18 @@
+=== RUN   TestDGXQwenBatch
+    dgx_test.go:22: limits={"publish_bytes":4194304,"response_bytes":524288,"batch_bytes":12288,"batch_entries":40,"retries":2}
+    dgx_test.go:30: Cortex manage_locales -> Qwen4
+    dgx_test.go:34: progress={Locale:{Tag:es Name:Español Rev:0} State:paused Total:11045 Completed:40 Reused:0 Pending:true}
+    dgx_test.go:37: restored={"tag":"es","name":"","state":"paused","total":11045,"completed":40,"reused":40,"pending":true}
+    dgx_test.go:34: progress={Locale:{Tag:es Name:Español Rev:0} State:paused Total:11045 Completed:80 Reused:40 Pending:true}
+    dgx_test.go:37: restored={"tag":"es","name":"","state":"paused","total":11045,"completed":80,"reused":80,"pending":true}
+    dgx_test.go:49: manual fixture 11020 entries -> {Tag:es-MX Name:Español México Rev:1}
+    dgx_test.go:54: incremental progress={"tag":"es-MX","name":"Español México","rev":2,"state":"completed","total":11045,"completed":11045,"reused":11020}, bytes=764844
+    dgx_test.go:55: es-MX conduit.copy_script = Copiar con un clic el código de integración 【script】
+    dgx_test.go:55: es-MX account.welcome = Hola, {name}
+    dgx_test.go:55: es-MX nav.schedules = Tareas programadas
+    dgx_test.go:55: es-MX common.save = Guardar
+    dgx_test.go:55: es-MX crm.seg_high_burn = Alto consumo superior a 80%
+    dgx_test.go:57: no change={"tag":"es-MX","name":"Español México","rev":2}
+--- PASS: TestDGXQwenBatch (33.90s)
+PASS
+ok  	github.com/kernuq/kernuq/internal/transport	33.998s

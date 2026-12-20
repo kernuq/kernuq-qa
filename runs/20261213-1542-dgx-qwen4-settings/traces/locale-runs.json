@@ -1,0 +1,213 @@
+{
+  "batch_stats": [
+    {
+      "batch": 1,
+      "input_keys": 221,
+      "returned_keys": 221,
+      "seconds": 92.6,
+      "finish_stop": true,
+      "tokens": 5108
+    },
+    {
+      "batch": 2,
+      "input_keys": 176,
+      "returned_keys": 175,
+      "seconds": 62.9,
+      "finish_stop": true,
+      "tokens": 3355
+    },
+    {
+      "batch": 3,
+      "input_keys": 150,
+      "returned_keys": 150,
+      "seconds": 104.8,
+      "finish_stop": true,
+      "tokens": 5268
+    },
+    {
+      "batch": 4,
+      "input_keys": 153,
+      "returned_keys": 152,
+      "seconds": 63.4,
+      "finish_stop": true,
+      "tokens": 3373
+    },
+    {
+      "batch": 5,
+      "input_keys": 138,
+      "returned_keys": 138,
+      "seconds": 99.3,
+      "finish_stop": true,
+      "tokens": 5372
+    },
+    {
+      "batch": 6,
+      "input_keys": 153,
+      "returned_keys": 152,
+      "seconds": 65.1,
+      "finish_stop": true,
+      "tokens": 3480
+    },
+    {
+      "batch": 7,
+      "input_keys": 151,
+      "returned_keys": 149,
+      "seconds": 76.4,
+      "finish_stop": true,
+      "tokens": 4123
+    },
+    {
+      "batch": 8,
+      "input_keys": 132,
+      "returned_keys": 132,
+      "seconds": 101.0,
+      "finish_stop": true,
+      "tokens": 5461
+    },
+    {
+      "batch": 9,
+      "input_keys": 142,
+      "returned_keys": 142,
+      "seconds": 90.0,
+      "finish_stop": true,
+      "tokens": 4866
+    },
+    {
+      "batch": 10,
+      "input_keys": 149,
+      "returned_keys": 149,
+      "seconds": 96.8,
+      "finish_stop": true,
+      "tokens": 5258
+    },
+    {
+      "batch": 11,
+      "input_keys": 141,
+      "returned_keys": 141,
+      "seconds": 97.0,
+      "finish_stop": true,
+      "tokens": 5272
+    }
+  ],
+  "expected": [
+    221,
+    176,
+    150,
+    153,
+    138,
+    153,
+    151,
+    132,
+    142,
+    149,
+    141,
+    145,
+    134,
+    102,
+    149,
+    119,
+    133,
+    122,
+    141,
+    118,
+    112,
+    131,
+    130,
+    130,
+    223,
+    261,
+    250,
+    223,
+    163,
+    246,
+    251,
+    265,
+    227,
+    232,
+    202,
+    240,
+    241,
+    179,
+    202,
+    202,
+    185,
+    164,
+    146,
+    198,
+    221,
+    152,
+    163,
+    175,
+    201,
+    145,
+    154,
+    176,
+    193,
+    157,
+    191,
+    148,
+    203,
+    198,
+    217,
+    165
+  ],
+  "replay_keys": 10531,
+  "retry_status": "页面复测已完成 11 / 60 批，确认多个批次缺键后主动停止，未生成 es。",
+  "initial": {
+    "method": "locale.generate",
+    "seconds": 112.886,
+    "error": {
+      "code": -32000,
+      "ksp_code": "ERR_INVALID_ARGUMENT",
+      "message_key": "error.ERR_INVALID_ARGUMENT",
+      "message": "[ERR_INVALID_ARGUMENT] 供给源未返回语言包 JSON"
+    }
+  },
+  "replay": {
+    "full": {
+      "keys": 10531,
+      "bytes_utf8_compact": 729683,
+      "result": "language pack exceeds limit"
+    },
+    "incomplete": {
+      "tag": "es-AR",
+      "name": "缺键回放",
+      "rev": 1,
+      "messages": {
+        "common.save": "Guardar"
+      }
+    }
+  },
+  "readback": {
+    "listed": [
+      {
+        "tag": "zh-CN",
+        "name": "简体中文"
+      },
+      {
+        "tag": "en",
+        "name": "English"
+      },
+      {
+        "tag": "es-MX",
+        "name": "Español (México) QA",
+        "rev": 1
+      },
+      {
+        "tag": "fr-CA",
+        "name": "Français (Canada)",
+        "rev": 4
+      }
+    ],
+    "rollback": {
+      "tag": "fr-CA",
+      "name": "Français (Canada)",
+      "rev": 4,
+      "messages": {
+        "account.welcome": "Bonjour, {name}",
+        "common.save": "Enregistrer",
+        "nav.schedules": "Horaires"
+      }
+    }
+  }
+}

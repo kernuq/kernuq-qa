@@ -1,0 +1,26 @@
+{
+  "seq": 3,
+  "trace_id": "trc_1a26b139d19_5dd271263500",
+  "episode": 4,
+  "task": "3cbda3de-268c-4371-8349-449958e00ea4",
+  "title": "EP04 · 迟滞锁的代价 · 成片.mp4",
+  "card_id": "ast_46b4fc08-99c8-55b4-b3f7-71cd613c184a",
+  "sha256": "2478696207a723e0bb886d38a8a4a1e3d877779a20b1c44e970374043c8e247b",
+  "mean_db": -19.0,
+  "shot_digests": [
+    "b89690a077b044f7cfc8971bb49d18f2fada3a0f9006cd6a9ad3f01797a68e9b",
+    "dc961013b58232cf7443ccb58b06c8a9d6d880c9331c2eeff6ead71ba412bdb6",
+    "e2d1faf208c0d183e4ce10bc03fde0a379bfd17b67106a3055f2cc34240c5f12",
+    "e78f03ce33b2adbfd5dddfbf947fe1bec94b1bfb752d4374b81e165ed353c597",
+    "ab4ef620556adfc72affb48691f05da85371470824cb7b4fca26d582c9920644",
+    "adbf7ad27d59039dd9ec423e54c2857c44df1bb3e3a957c1283f7264d2c2abd0"
+  ],
+  "file": "episode-04.mp4",
+  "bytes": 22750630,
+  "seconds": 60.0,
+  "video": "h264",
+  "audio": "aac",
+  "frames": 1440,
+  "width": 832,
+  "height": 468
+}

@@ -1,0 +1,6 @@
+{"stage": "context", "fixture": "process-local TLS", "network": "loopback proxy, TCP Landlock, no UDP", "external_writes": false}
+{"stage": "seed", "synthetic_records": 8, "db_was_empty": true, "daemon_stopped": true}
+{"stage": "off", "history": [], "requests": 0}
+{"stage": "on", "history": {"uncertain": {"state": "reconcile_required", "receipt": ""}, "forbidden": {"state": "blocked", "receipt": ""}, "low": {"state": "blocked", "receipt": ""}, "restricted": {"state": "blocked", "receipt": ""}, "duplicate": {"state": "submitted", "receipt": "991201"}, "new": {"state": "submitted", "receipt": "991202"}}, "local_fixture_events": [{"type": "search", "name": "new", "auth": true}, {"type": "post", "name": "new", "auth": true, "redacted": true, "status": 201}, {"type": "search", "name": "duplicate", "auth": true}, {"type": "search", "name": "forbidden", "auth": true}, {"type": "post", "name": "forbidden", "auth": true, "redacted": true, "status": 403}, {"type": "search", "name": "uncertain", "auth": true}, {"type": "post", "name": "uncertain", "auth": true, "redacted": true, "status": 500}]}
+{"stage": "restart", "no_duplicate_requests": true, "retained_history": true, "final_mode": "off"}
+{"stage": "cleanup", "instance_stopped": true, "proxy_stopped": true, "ephemeral_home_removed": true}

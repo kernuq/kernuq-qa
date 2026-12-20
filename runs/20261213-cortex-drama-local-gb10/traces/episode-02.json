@@ -1,0 +1,26 @@
+{
+  "seq": 3,
+  "trace_id": "trc_1a26b139d19_5dd271263500",
+  "episode": 2,
+  "task": "b2ba6fe9-23c5-48b0-9572-40628e1e86d7",
+  "title": "EP02 · 核心里的签名 · 成片.mp4",
+  "card_id": "ast_5a331aa5-61a0-5350-881f-0d05e1a52347",
+  "sha256": "582aae4db248d18c37d98406bc9b2cfcc21b0601f4d87ec2b9b8962c5e3dd42c",
+  "mean_db": -17.7,
+  "shot_digests": [
+    "74f65b3afa5da935858fcba72354857ad6c3f7d291674e3b6b9ea16558aec759",
+    "89dd0de046df76ea81da79d58490bd6fd5f143c579d20469d5f897646f933210",
+    "826447662f7a4a4e407ca234357d83cfee7d0a279ed2cc70781271bb9c4c8d60",
+    "c1e81b7c34b7fd985afa071b4c0649988c02bc4f1d50c1e143841930fa4eeb8e",
+    "a595761afba4622aa772066812c936c2b5663a14f40f63b5db75c2d0f3aa0f06",
+    "f588a066fd8eec1ba2df205fae6799171e60d16fded8412ef089ea55001e8ddc"
+  ],
+  "file": "episode-02.mp4",
+  "bytes": 21723607,
+  "seconds": 60.0,
+  "video": "h264",
+  "audio": "aac",
+  "frames": 1440,
+  "width": 832,
+  "height": 468
+}

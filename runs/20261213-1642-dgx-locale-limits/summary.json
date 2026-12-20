@@ -1,0 +1,49 @@
+{
+  "run_id": "20261213-1642-dgx-locale-limits",
+  "baseline": "dev 54380d9",
+  "worktree_branch": "codex/locale-generation",
+  "device": "Ubuntu linux/arm64, DGX Spark GB10",
+  "local_model": "Qwen4-35B-A3B-UD-Q4_K_XL",
+  "result": "passed",
+  "real_model": {
+    "new_es": {
+      "first_batch": 40,
+      "after_resume": 80,
+      "new_pack_published": false
+    },
+    "incremental_es_MX": {
+      "fixture_entries": 11020,
+      "translated_entries": 17,
+      "builtin_examples": 8,
+      "published_keys": 11045,
+      "compact_bytes": 764778,
+      "revision": 2,
+      "no_change_revision": 2
+    },
+    "full_from_scratch": false,
+    "repeat": {
+      "total": 11045,
+      "bytes": 764844,
+      "final_revision": 2,
+      "duration_seconds": 33.9
+    },
+    "no_existing_daemon_replaced": true
+  },
+  "full_generation": "OpenAI-compatible local replay with normalized source messages",
+  "management": [
+    "CLI",
+    "MCP stdio kernel_root",
+    "Cortex manage_locales",
+    "builtin locale_manage"
+  ],
+  "unauthorized_writes_rejected": true,
+  "frontend": {
+    "passed": 129,
+    "failed": 0,
+    "skipped": 3,
+    "live_provider": "loopback fixture",
+    "demo": true
+  },
+  "dgx_test_count": 12,
+  "deployed": false
+}

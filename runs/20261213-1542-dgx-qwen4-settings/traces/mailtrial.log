@@ -1,0 +1,50 @@
+governance-default PASS {'approval_mode': '', 'reconfirm_email': True, 'max_fan_out': 32, 'max_spawn_depth': 5, 'default_ttl': 16, 'hitl_channels': ['ui://builtin/omnibar', 'channel://email/ops_admin']}
+governance-ui_only PASS 
+governance-email_always PASS 
+governance-ui_and_email PASS 
+governance-invalid PASS [ERR_INVALID_ARGUMENT] 无效审批通知方式
+governance-rejected-unchanged PASS 
+reject-missing-credential PASS [ERR_INVALID_ARGUMENT] 启用通道前请配置凭据
+reject-invalid-recipient PASS [ERR_INVALID_ARGUMENT] 请检查 SMTP 主机、端口、邮箱地址及加密方式
+reject-bad-TLS PASS [ERR_INVALID_ARGUMENT] 请检查 SMTP 主机、端口、邮箱地址及加密方式
+reject-invalid-interval PASS [ERR_INVALID_ARGUMENT] 收件轮询间隔须在 30 至 3600 秒之间
+reject-invalid-inbound-mode PASS [ERR_INVALID_ARGUMENT] 收件必须使用 TLS 或 STARTTLS
+smtp-only PASS 
+smtp-implicit PASS captured 1 port 28701 
+smtp-only-no-poll PASS [ERR_NOT_FOUND] 此工作区尚未启用邮件接收
+smtp-bad-login-config PASS 
+smtp-bad-login-denied PASS [ERR_INTERNAL] 发送测试邮件失败，请检查通道、凭据和网络
+smtp-starttls-config PASS 
+smtp-starttls PASS captured 1 port 28702 
+auto-config PASS 
+smtp-auto PASS captured 1 port 28702 
+smtp-send PASS 
+smtp-MIME-roundtrip PASS
+smtp-reject-invalid-recipient PASS [ERR_INVALID_ARGUMENT] 请提供有效的收件人邮箱地址与非空邮件主题
+imap-invalid-credential PASS 
+imap-invalid-poll PASS [ERR_FAIL_CLOSED] 检查收件箱失败，请核对连接、TLS 和邮箱凭据
+imap-report-connection-issue PASS {'received': 0, 'routed': 0, 'rejected': 0, 'last_checked_at_ms': 1797147989348, 'error': '检查收件箱失败，请核对连接、TLS 和邮箱凭据'}
+imap-separate-password PASS 
+status-IMAP-implicit-53be71 PASS {'received': 1, 'routed': 1, 'rejected': 0, 'last_checked_at_ms': 1797147990082} 1
+imap-manual PASS 
+mail-export PASS 
+vault-rotation PASS {'key_version': 2, 'rotated_records': 6}
+smtp-post-rotation PASS captured 1 port 28702 
+imap-starttls-enable PASS 
+imap-starttls-manual PASS 
+status-IMAP-STARTTLS-53be71 PASS {'received': 2, 'routed': 2, 'rejected': 0, 'last_checked_at_ms': 1797147990649} 1
+imap-same-message-count PASS 1
+pop3-reuse-smtp-credential PASS 
+pop3-implicit-poll PASS 
+status-POP3-implicit-53be71 PASS {'received': 3, 'routed': 3, 'rejected': 0, 'last_checked_at_ms': 1797147990874} 1
+pop3-stls-enable PASS 
+pop3-stls-poll PASS 
+status-POP3-STLS-53be71 PASS {'received': 4, 'routed': 4, 'rejected': 0, 'last_checked_at_ms': 1797147991144} 1
+pop3-repeat-poll PASS 
+cross-protocol-dedup PASS [1, 1, 1, 1]
+disable-inbox PASS 
+disabled-inbox-poll PASS [ERR_NOT_FOUND] 此工作区尚未启用邮件接收
+disable-channel PASS 
+disabled-channel-send PASS [ERR_INTERNAL] 发送测试邮件失败，请检查通道、凭据和网络
+delete-channel PASS 
+summary 49 passed of 49 auth-ports [28701, 28702, 28703, 28704, 28705, 28706]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernuq 语言包 · DGX 验收</title>
+<style>
+:root{color-scheme:light dark;--line:#8896a94d;--dim:#617081;--accent:#176e5b;--panel:#f4f7f9}
+body{font:16px/1.7 system-ui,sans-serif;max-width:960px;margin:auto;padding:4vw 6vw}h1{font-size:clamp(26px,4vw,40px);margin:.4em 0}h2{margin:1.9em 0 .5em;font-size:21px}p{margin:.6em 0}header{border-top:4px solid var(--accent);padding-top:22px}a,strong{color:var(--accent)}a{text-underline-offset:.23em}small,figcaption{color:var(--dim)}code,small{font:14px/1.6 ui-monospace,monospace}code{overflow-wrap:anywhere}td,th{border-bottom:1px solid var(--line);padding:.65em .7em;text-align:left;vertical-align:top}th{background:var(--panel)}table{width:100%;border-collapse:collapse}figure{margin:1.5rem 0}img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}figcaption{margin-top:6px}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}@media(prefers-color-scheme:dark){:root{--panel:#222c32;--dim:#aab9c5;--accent:#79cdb9}}
+</style>
+<header><small>KERNUQ / DGX SPARK · 2026-12-13 · dev 54380d9 · codex/locale-generation</small>
+<h1>语言包生成与容量限制复测</h1>
+<p>在独立测试实例中，CLI、MCP 和 Cortex 可共同管理五项参数。修改后无需重启，未提供的字段保留现值。普通成员及 MCP builder 无修改权限。</p></header>
+<h2>模型和发布验证</h2>
+<p>DGX Spark 使用本地 <code>Qwen4-35B-A3B-UD-Q4_K_XL</code>。模型实测与全目录回放分别记录。</p>
+<table><thead><tr><th>场景</th><th>结果与边界</th></tr></thead><tbody>
+<tr><td>新建西语包</td><td>通过 Cortex 工具生成首批 40 条，清空内存进度后用同一语言标签续跑，累计 80 条。已校验的断点存放在测试库。</td></tr>
+<tr><td>增量补译与发布</td><td>在另一个西语测试包预置 11,020 条合法基准文案。QWEN4 补译 17 条，系统复用 8 个内置代码示例。发布修订 r2，合计 <strong>11,045 条、764,778 字节</strong>。无变更时再次更新仍为 r2。未用 QWEN4 从零翻译全部 11,045 条。</td></tr>
+<tr><td>全目录回放</td><td>模拟供给源按原键返回规范化文案。将上限设回 512 KiB 时发布被拒绝，恢复 4 MiB 后复用断点成功，无需重复请求模型。此项检验流程和完整性，未评估整包西语译文质量。</td></tr>
+<tr><td>异常与权限</td><td>覆盖非法 JSON、漏键、额外键、重复键、占位符错误、请求取消、并发生成、非法配置、旧修订及旧库升级。</td></tr>
+</tbody></table>
+<p>最初把脚本模板交给模型时，<code>ui.script_workbench.code_sample</code> 的校验失败，见<a href="traces/template-before.log">原始错误</a>。直接复用内置示例后，同一组模型测试在 33.64 秒内通过。随后<a href="traces/dgx-repeat.log">独立重跑</a>也通过，用时 33.90 秒，发布 764,844 字节。临时目录已清理，原有服务保持运行。普通文案仍拒绝 ASCII 尖括号。</p>
+<h2>运行时配置</h2>
+<table><thead><tr><th>字段</th><th>默认值</th><th>生效时机</th></tr></thead><tbody>
+<tr><td><code>publish_bytes</code></td><td>4 MiB</td><td>写入修订前，按消息对象的 JSON 字节数判断</td></tr>
+<tr><td><code>response_bytes</code></td><td>512 KiB</td><td>下一次生成请求，每次模型回复独立计量</td></tr>
+<tr><td><code>batch_bytes</code></td><td>12 KiB</td><td>根据模型预算进一步缩小，单条超长时单独处理</td></tr>
+<tr><td><code>batch_entries</code></td><td>40</td><td>单批文案条数上限</td></tr>
+<tr><td><code>retries</code></td><td>2</td><td>无效回复额外重试次数，仍失败则拆分</td></tr>
+</tbody></table>
+<p>CLI 修改两项容量，MCP 单独修改回复限制，Cortex 调整条数并将重试设为 0，CLI 回读及重置均通过。详情见 <a href="traces/dgx.log">DGX 记录</a>。</p>
+<h2>界面验证</h2>
+<p>本机 Live 使用真实后端与模拟模型。界面截图取自开发中途 11,019 条目录版本。检查 Classic 和 WebOS、明暗主题、中英文、紧凑模式、减弱动效及窄屏。动态语言包中的 8 个代码示例使用内置英文模板，避免模型改写脚本语法。</p>
+<figure><img src="screenshots/live-running.png" alt="运行中的语言包更新及复用进度"><figcaption>Live · 续传时复用 10,278 条已保存文案。</figcaption></figure>
+<figure><img src="screenshots/live-released.png" alt="已发布语言包的当前修订"><figcaption>Live · 再次更新时沿用原修订。</figcaption></figure>
+<p>更多截图　<a href="screenshots/modal.png">创建对话框</a>　<a href="screenshots/demo-classic-450-paused.png">450px 窄屏</a>　<a href="screenshots/demo-webos-1360-paused.png">WebOS 窄窗</a></p>
+<h2>回归检查</h2>
+<p>Go 受影响的 9 个含测试包通过竞态检查，manual 包无测试。笔记、开源边界、双语文档校验及前端类型检查、国际化检查和构建通过。前端通过 129 项，失败 0 项，跳过 3 项。跳过项涉及 ACP 指派、DeepSeek 团队任务和短剧流程，依赖额外测试环境。构建保留 Vite 的大文件提醒。</p>
+<footer><a href="summary.json">测试摘要</a>　<a href="traces/race.log">Go 竞态测试</a>　<a href="traces/ui.log">前端检查</a>　<a href="traces/gates.log">仓库校验</a></footer>
+</html>

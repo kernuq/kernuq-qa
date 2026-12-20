@@ -1,0 +1,9 @@
+$ pnpm verify-agent-note-tree && pnpm verify-agent-note-format && pnpm verify-archived
+$ node .agents/skills/write-notes-like-deepseek/scripts/verify-agent-note-tree.ts
+ok: 110 note(s) tree and relative links verified
+$ node .agents/skills/write-notes-like-deepseek/scripts/verify-agent-note-format.ts
+ok: 110 note(s) verified
+$ node .agents/skills/write-notes-like-deepseek/scripts/verify-archived-agent-notes.ts
+ok: 0 archived note(s) verified, 0 seal(s) in manifest
+ok: OSS boundary gate verified (zero private imports, license tokens, or raw keys)
+ok: bilingual documentation parity verified (README.md <-> README.zh-CN.md)

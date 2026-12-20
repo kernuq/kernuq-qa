@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "method": "console.workspace.settings.get",
+      "code": "ok",
+      "requests": 3,
+      "measured_delta": 3,
+      "cumulative_error_histogram": {}
+    },
+    {
+      "method": "locale.generate",
+      "code": "ERR_INVALID_ARGUMENT",
+      "requests": 3,
+      "measured_delta": 0,
+      "cumulative_error_histogram": {}
+    },
+    {
+      "method": "diagnostics.report",
+      "code": "ok",
+      "requests": 3,
+      "measured_delta": 0,
+      "cumulative_error_histogram": {}
+    },
+    {
+      "method": "console.workspace.settings.network",
+      "code": "ERR_INVALID_ARGUMENT",
+      "requests": 3,
+      "measured_delta": 3,
+      "cumulative_error_histogram": {
+        "ERR_INVALID_ARGUMENT": 3
+      }
+    },
+    {
+      "method": "console.infra.backup_list",
+      "code": "ERR_NOT_FOUND",
+      "requests": 3,
+      "measured_delta": 3,
+      "cumulative_error_histogram": {
+        "ERR_INVALID_ARGUMENT": 3,
+        "ERR_NOT_FOUND": 3
+      }
+    },
+    {
+      "method": "payment.channels.list",
+      "code": "ok",
+      "requests": 3,
+      "measured_delta": 0,
+      "cumulative_error_histogram": {
+        "ERR_INVALID_ARGUMENT": 3,
+        "ERR_NOT_FOUND": 3
+      }
+    },
+    {
+      "method": "system.update.status",
+      "code": "ok",
+      "requests": 3,
+      "measured_delta": 0,
+      "cumulative_error_histogram": {
+        "ERR_INVALID_ARGUMENT": 3,
+        "ERR_NOT_FOUND": 3
+      }
+    }
+  ],
+  "sent": {
+    "uptime_sec": 339,
+    "rpc_total": 9,
+    "rpc_error_codes": {
+      "ERR_INVALID_ARGUMENT": 3,
+      "ERR_NOT_FOUND": 3
+    }
+  }
+}

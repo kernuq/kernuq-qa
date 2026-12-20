@@ -1,0 +1,222 @@
+{
+  "screenshots": [
+    {
+      "file": "i-assets.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "6cc0c636a6e46a90a541d3f2edcbbce47b6896b8eae15ddde438a2b82e1b4408"
+    },
+    {
+      "file": "i-asset-sheet.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "99aacad6ceac22a18957603026d49238d6d8610275e74ff15f224e705fd8a1f9"
+    },
+    {
+      "file": "i-apps.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "3e6987b7278e3937e808ab46dc0bf54e7f1901fbc78818874eee034b6d5b0a69"
+    },
+    {
+      "file": "i-orchestrations.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "0635adcc233e5ca9f992e68430d7e07917f3c021bd959b2fe014e8ed2e576e63"
+    },
+    {
+      "file": "i-capabilities.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "81fe397cf4296e31a5051d7cf233e80972e78da6f020b1bf11d07bcdf141367e"
+    },
+    {
+      "file": "i-studio.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "1e0ff8cc292d4040553e074edbf813e815f22c9c0116297bfe58cffdc601fb28"
+    },
+    {
+      "file": "i-organization.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "46ec899ecfaa677d5fd523b27189fac3c19b6d4fe3e92e6a3379374cb3e5c4ea"
+    },
+    {
+      "file": "i-operations.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "1f00ffaaf9a03fbb7ac7e101c8e576f9e68e3094eda3f5fe361911dd978e2a93"
+    },
+    {
+      "file": "i-customers.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "a79b59b7e09faf0145622bfbcf9636130f1addf64577cc44d91d71ba6de51bb9"
+    },
+    {
+      "file": "i-settings.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "f33cc35c0fa758f3c63ca67bb761926b65821588df735e8523079b83c45504f9"
+    },
+    {
+      "file": "i-access.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "db392a016f02901a3470091b2c226138528c0bb1b2763c074e5fe3bb102459c3"
+    },
+    {
+      "file": "i-preferences.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "ca88d9cc160193b0b1aabd37e7e1ed211201cc959cf222a93ba7f86783f70664"
+    },
+    {
+      "file": "i-detail.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "14211b62d10f42fb0b67b045333b1c3046f2ab5ddf56755b980f246f6688bd1d"
+    },
+    {
+      "file": "i-approval.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "b0005201767638378d6f87e5df54df78f774ac27187b76b08d14feec0c0cb8cb"
+    },
+    {
+      "file": "i-drawer.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "79ab9f9b687f4dad837d3c0418441827493468c2d38deb0d275500df4419a416"
+    },
+    {
+      "file": "i-approved.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "625064e01d1ef2539e8e76478c33d77a654ca9a56df2977f330a792d25f0c473"
+    },
+    {
+      "file": "i-reply.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "480e8f329cc325b198b2fb7a490e3d5463a048c02191702d162dc997aa2582db"
+    },
+    {
+      "file": "i-session.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "e5f28968000a3415ca997f2fd59994fad36c140d96a5f15ab46099637f0b21af"
+    },
+    {
+      "file": "i-context.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "3b62ccb2ea58a9e9561a5ce89dd1c477639dc13019dceaea52d8cd33bed393e6"
+    },
+    {
+      "file": "i-im.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "c8211ff096cb643d585cb146c700a0d1eb257a12488a24b303ffe8c816a1a211"
+    },
+    {
+      "file": "i-app.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "bdbdcea8cb1b0bc81c70d06c395a0a70ae0950c2bc67b0d4028b5ad240e16734"
+    },
+    {
+      "file": "i-resources.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "56e96bd37540c54b1c85913bdc0a9f29281944c2052098892fd8447bf56268ad"
+    },
+    {
+      "file": "i-more.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "220fa8c199649fc67256bceabf61eb552392ae7070f5cd7d23c836472e8f3de0"
+    },
+    {
+      "file": "i-env.png",
+      "width": 360,
+      "height": 800,
+      "sha256": "0ab542a2927d2188390906b0e007be14e904ebab7d162e904e2752553e56b5bd"
+    },
+    {
+      "file": "console-choose.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "08fc61cc806840c0d319ae79c4e550b17e1d063d0dd6f38f49929009fdca757b"
+    },
+    {
+      "file": "console-narrow.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "6dd3c028478314fe1e22e05672567200997b79e44f2b31ff7aa50f6b54da12af"
+    },
+    {
+      "file": "desk-console-1440.png",
+      "width": 1440,
+      "height": 960,
+      "sha256": "efa2a494e3c58a871dd0a465e2d8126eb4c3f6fbff875d45a631d1bf3382b2e6"
+    },
+    {
+      "file": "desk-console-1024.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "64367e79b7fa2b43338d14f4e1ed21e921f2ce2d81ea455f5a70d719cec5fdbc"
+    },
+    {
+      "file": "portal-choose.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "d97334a805705dd9ea4f23c6688e3a85b83c33f34417d07de866cab6ae573461"
+    },
+    {
+      "file": "portal-narrow.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "2b3fc66a71cdf6adbf22304d5a035ce34f045c4f6c31982010a94b23ffa224fd"
+    },
+    {
+      "file": "desk-portal-1440.png",
+      "width": 1440,
+      "height": 960,
+      "sha256": "4a548184d27d63fd11dadc74f515a9393917ef4bb38ea381c7e9bd37c14d1479"
+    },
+    {
+      "file": "desk-portal-1024.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "182f31aa960d8300f2eae70c7e6cd9fa684ac892e48d67499a83874506453e19"
+    }
+  ],
+  "deep_links": [
+    "assets → modules",
+    "session → home"
+  ],
+  "return_methods": [
+    "touchstart + touchend",
+    "browser history",
+    "back button"
+  ],
+  "classic_roundtrip": [
+    "console",
+    "portal"
+  ],
+  "avatar": "Live upload, display and reload",
+  "demo": [
+    "ten module routes",
+    "asset drawer",
+    "preferences",
+    "approval confirmation",
+    "Cortex draft retention and reply",
+    "employee session and context",
+    "IM",
+    "application",
+    "resources",
+    "environments"
+  ]
+}

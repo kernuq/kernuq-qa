@@ -1,0 +1,10 @@
+ok  	github.com/kernuq/kernuq/internal/i18n	6.735s
+ok  	github.com/kernuq/kernuq/internal/storage/sql	1.747s
+ok  	github.com/kernuq/kernuq/internal/storage	4.539s
+ok  	github.com/kernuq/kernuq/internal/transport	175.071s
+ok  	github.com/kernuq/kernuq/internal/drivers/builtin	19.318s
+ok  	github.com/kernuq/kernuq/internal/mcpserver	4.739s
+ok  	github.com/kernuq/kernuq/internal/protocols	3.546s
+ok  	github.com/kernuq/kernuq/internal/prompts	14.809s
+?   	github.com/kernuq/kernuq/internal/manual	[no test files]
+ok  	github.com/kernuq/kernuq/pkg/kernuqcli	27.950s

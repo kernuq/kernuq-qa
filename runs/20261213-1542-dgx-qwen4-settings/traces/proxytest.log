@@ -1,0 +1,27 @@
+initial-direct PASS [] ['direct'] 
+save-auth-proxy PASS True True []
+draft-provider PASS ['auth-ok', 'connect-loopback'] ['via-socks'] 
+persist-provider PASS
+stored-provider PASS ['auth-ok', 'connect-loopback'] ['via-socks'] 
+probe PASS ['auth-ok', 'connect-loopback'] ['via-socks'] 
+use-proxy-false PASS [] ['direct'] 
+localhost-bypass PASS [] ['direct'] 
+CIDR-save PASS True True ['127.0.0.0/8']
+CIDR-matches PASS [] ['direct'] 
+CIDR-unmatched+retain-secret PASS True True ['192.0.2.0/24']
+CIDR-unmatched PASS ['auth-ok', 'connect-loopback'] ['via-socks'] 
+saved-credential-after-restart PASS ['auth-ok', 'connect-loopback'] ['via-socks'] 
+SOCKS5-scheme PASS True True []
+SOCKS5-handshake PASS ['auth-ok', 'connect-loopback'] ['via-socks'] 
+bad-credential PASS True True []
+auth-failure-no-direct PASS ['auth-denied'] [] [ERR_INTERNAL] 无法读取远端模型目录，请检查地址、代理和凭据
+probe-failure-no-direct PASS ['auth-denied'] [] [ERR_INTERNAL] 供给源探测失败，请检查地址、代理和凭据: Get "http://127.0.0.1:28701/v1/models": [ERR_PERMISSION_DENIED] SOCKS5 proxy authentication failed
+unavailable-port PASS True True []
+unavailable-no-direct PASS [] [] [ERR_INTERNAL] 无法读取远端模型目录，请检查地址、代理和凭据
+disabled PASS False True []
+disabled-direct PASS [] ['direct'] 
+clear-credential PASS True False []
+anonymous-proxy PASS ['no-auth', 'connect-loopback'] ['via-socks'] 
+off-and-cleared PASS False False []
+off-direct PASS [] ['direct'] 
+summary 26 passed of 26 proxy handshakes 7 model requests 13

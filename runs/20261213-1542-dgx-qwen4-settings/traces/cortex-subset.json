@@ -1,0 +1,34 @@
+{
+  "trace_id": "trc_1a26e606a64_78281c0c9dc0",
+  "provider": "provider://llm/spark/Qwen4-35B-A3B-UD-Q4_K_XL",
+  "generated_by": "cortex/stream",
+  "published_by": "locale.publish",
+  "matched_message_count": 20,
+  "readback": {
+    "tag": "es-MX",
+    "name": "Español (México) QA",
+    "rev": 1,
+    "messages": {
+      "account.welcome": "Hola, {name}",
+      "common.cancel": "Cancelar",
+      "common.save": "Guardar",
+      "locale.label": "Etiqueta de idioma",
+      "locale.name": "Nombre para mostrar",
+      "locale.packs_title": "Paquetes de idiomas",
+      "nav.settings": "Configuración",
+      "sdui.screen.settings": "Configuración",
+      "settings.drivers": "Controladores y canales",
+      "settings.infra": "Almacenamiento e infraestructura",
+      "settings.intro": "Administra modelos, proxy de salida, canales y la configuración de gobernanza.",
+      "settings.network": "Red y proxy",
+      "settings.open_capabilities_models": "Ir a la base de capacidades · Cómputo de modelos",
+      "settings.payments": "Pagos y canales de cobro",
+      "settings.progressive_expert": "Parámetros avanzados del kernel y protocolos",
+      "settings.providers": "Fuentes de suministro inteligente",
+      "settings.providers_hub_banner": "El suministro de modelos y de cómputo multimodal se ha integrado en la «Base de capacidades», donde puedes administrar de forma unificada los hubs en la nube y los pools de modelos专有 locales.",
+      "settings.security": "Seguridad y gobernanza",
+      "ui.improve.title": "Ayuda a mejorar Kernuq",
+      "ui.update.telemetry_title": "Ayuda a mejorar Kernuq"
+    }
+  }
+}

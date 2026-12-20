@@ -1,0 +1,165 @@
+[
+ {
+  "name": "proxy rejects HTTP scheme",
+  "pass": true
+ },
+ {
+  "name": "proxy rejects missing port",
+  "pass": true
+ },
+ {
+  "name": "proxy rejects invalid port",
+  "pass": true
+ },
+ {
+  "name": "proxy rejects bad bypass",
+  "pass": true
+ },
+ {
+  "name": "proxy rejects password only",
+  "pass": true
+ },
+ {
+  "name": "SOCKS5h + auth",
+  "pass": true
+ },
+ {
+  "name": "bypass + username persisted",
+  "pass": true
+ },
+ {
+  "name": "provider via proxy enabled",
+  "pass": true
+ },
+ {
+  "name": "Qwen4 bypass via loopback",
+  "pass": true
+ },
+ {
+  "name": "remove proxy test provider",
+  "pass": true
+ },
+ {
+  "name": "SOCKS5 keep saved password",
+  "pass": true
+ },
+ {
+  "name": "YAML export omits proxy password",
+  "pass": true,
+  "detail": "15994"
+ },
+ {
+  "name": "clear proxy password",
+  "pass": true
+ },
+ {
+  "name": "proxy restore",
+  "pass": true
+ },
+ {
+  "name": "version and channel readable",
+  "pass": true,
+  "detail": "1.0.0-dev.fc5b9a1.gb10.8"
+ },
+ {
+  "name": "update policy stable manual",
+  "pass": true
+ },
+ {
+  "name": "update policy stable notify",
+  "pass": true
+ },
+ {
+  "name": "update policy stable stage",
+  "pass": true
+ },
+ {
+  "name": "update policy stable auto",
+  "pass": true
+ },
+ {
+  "name": "update policy canary manual",
+  "pass": true
+ },
+ {
+  "name": "update policy canary notify",
+  "pass": true
+ },
+ {
+  "name": "update policy canary stage",
+  "pass": true
+ },
+ {
+  "name": "update policy canary auto",
+  "pass": true
+ },
+ {
+  "name": "unknown update channel",
+  "pass": true
+ },
+ {
+  "name": "unknown update policy",
+  "pass": true
+ },
+ {
+  "name": "update policy restored",
+  "pass": true
+ },
+ {
+  "name": "unavailable update check",
+  "pass": true,
+  "detail": "Get \"https://api.kernuq.com/v1/releases/stable/manifest.json\": Forbidden"
+ },
+ {
+  "name": "unavailable update stage",
+  "pass": true,
+  "detail": "Get \"https://api.kernuq.com/v1/releases/stable/manifest.json\": Forbidden"
+ },
+ {
+  "name": "unavailable update apply",
+  "pass": true,
+  "detail": "Get \"https://api.kernuq.com/v1/releases/stable/manifest.json\": Forbidden"
+ },
+ {
+  "name": "unavailable update rollback",
+  "pass": true,
+  "detail": "no previous rollback slot is available on this host"
+ },
+ {
+  "name": "BGE weights loaded",
+  "pass": true
+ },
+ {
+  "name": "BGE real CPU embedding",
+  "pass": true,
+  "detail": "{'dimensions': 1024, 'latency_ms': 302, 'model': 'BAAI/bge-small-zh-v1.5', 'native_dims': 512, 'ok': True, 'uri': 'provider://embedding/builtin/local-bge-small-zh', 'using_fallback': False}"
+ },
+ {
+  "name": "embedding create + mask",
+  "pass": true
+ },
+ {
+  "name": "embedding manual",
+  "pass": true
+ },
+ {
+  "name": "embedding HTTP fixture",
+  "pass": true
+ },
+ {
+  "name": "embedding sync reindex",
+  "pass": true
+ },
+ {
+  "name": "embedding modify + clear key",
+  "pass": true
+ },
+ {
+  "name": "embedding auto",
+  "pass": true
+ },
+ {
+  "name": "embedding rejects nonlocal download",
+  "pass": true
+ }
+]

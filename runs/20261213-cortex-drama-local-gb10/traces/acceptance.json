@@ -1,0 +1,82 @@
+{
+  "seq": 3,
+  "episodes": 5,
+  "episode_seconds": 60,
+  "models": {
+    "image": "z-image-turbo",
+    "speech": "piper-tts-medium",
+    "video": "minimax-h3-fl2va"
+  },
+  "verified": [
+    {
+      "episode": 1,
+      "card_id": "ast_5b968472-5820-5f0d-ae05-5af0cbf3888f",
+      "name": "EP01 · 坠入二〇二六 · 成片.mp4",
+      "sha256": "8bbccc598e7027c4707689810721e05a48bb3e1e74e8bac1f161e06d77d46955",
+      "file": "episode-01.mp4",
+      "bytes": 25697915,
+      "seconds": 60.0,
+      "video": "h264",
+      "audio": "aac",
+      "frames": 1440,
+      "width": 832,
+      "height": 468
+    },
+    {
+      "episode": 2,
+      "card_id": "ast_5a331aa5-61a0-5350-881f-0d05e1a52347",
+      "name": "EP02 · 核心里的签名 · 成片.mp4",
+      "sha256": "582aae4db248d18c37d98406bc9b2cfcc21b0601f4d87ec2b9b8962c5e3dd42c",
+      "file": "episode-02.mp4",
+      "bytes": 21723607,
+      "seconds": 60.0,
+      "video": "h264",
+      "audio": "aac",
+      "frames": 1440,
+      "width": 832,
+      "height": 468
+    },
+    {
+      "episode": 3,
+      "card_id": "ast_4895d102-7f12-53a8-a9ce-60f3859588ee",
+      "name": "EP03 · 影子的笔迹 · 成片.mp4",
+      "sha256": "632eba2ccbadc92ba31dfc585382a0338997cc01ecc525b937423714bec70285",
+      "file": "episode-03.mp4",
+      "bytes": 21167661,
+      "seconds": 60.0,
+      "video": "h264",
+      "audio": "aac",
+      "frames": 1440,
+      "width": 832,
+      "height": 468
+    },
+    {
+      "episode": 4,
+      "card_id": "ast_46b4fc08-99c8-55b4-b3f7-71cd613c184a",
+      "name": "EP04 · 迟滞锁的代价 · 成片.mp4",
+      "sha256": "2478696207a723e0bb886d38a8a4a1e3d877779a20b1c44e970374043c8e247b",
+      "file": "episode-04.mp4",
+      "bytes": 22750630,
+      "seconds": 60.0,
+      "video": "h264",
+      "audio": "aac",
+      "frames": 1440,
+      "width": 832,
+      "height": 468
+    },
+    {
+      "episode": 5,
+      "card_id": "ast_6a1a08e2-e0e8-5c42-a2df-faaaf2f5beb7",
+      "name": "EP05 · 最后一行代码 · 成片.mp4",
+      "sha256": "445a2ef6df51fb20d998a1f85be877e98fb60a9dc1a67fdd72955644a88f3f7e",
+      "file": "episode-05.mp4",
+      "bytes": 22236418,
+      "seconds": 60.0,
+      "video": "h264",
+      "audio": "aac",
+      "frames": 1440,
+      "width": 832,
+      "height": 468
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+[
+ {
+  "name": "discover local models",
+  "pass": true
+ },
+ {
+  "name": "hub save and read back",
+  "pass": true
+ },
+ {
+  "name": "sync catalog",
+  "pass": true
+ },
+ {
+  "name": "manually add alias",
+  "pass": true
+ },
+ {
+  "name": "enable alias",
+  "pass": true
+ },
+ {
+  "name": "disable alias",
+  "pass": true
+ },
+ {
+  "name": "probe hub model",
+  "pass": true
+ },
+ {
+  "name": "route + fallback",
+  "pass": true
+ },
+ {
+  "name": "select Qwen4",
+  "pass": true
+ },
+ {
+  "name": "provider add/edit openai_compatible",
+  "pass": true
+ },
+ {
+  "name": "provider models",
+  "pass": true
+ },
+ {
+  "name": "provider connectivity",
+  "pass": true
+ },
+ {
+  "name": "provider add/edit openai_compatible",
+  "pass": true
+ },
+ {
+  "name": "delete provider://llm/custom/qa-qwen4-second",
+  "pass": true
+ },
+ {
+  "name": "provider add/edit acp_stdio",
+  "pass": true
+ },
+ {
+  "name": "ACP handshake",
+  "pass": true
+ },
+ {
+  "name": "delete provider://acp/local/qa-acp",
+  "pass": true
+ },
+ {
+  "name": "custom script new or existing",
+  "pass": true
+ },
+ {
+  "name": "custom script idempotence",
+  "pass": true
+ },
+ {
+  "name": "custom script invalid ID",
+  "pass": true
+ },
+ {
+  "name": "provider add/edit custom_script",
+  "pass": true
+ },
+ {
+  "name": "custom script probe",
+  "pass": true
+ },
+ {
+  "name": "delete provider://llm/custom/qa-script",
+  "pass": true
+ },
+ {
+  "name": "embedding dimension 512",
+  "pass": false,
+  "detail": "1024"
+ },
+ {
+  "name": "embedding dimension 768",
+  "pass": false,
+  "detail": "1024"
+ },
+ {
+  "name": "embedding dimension 1536",
+  "pass": true,
+  "detail": "1536"
+ },
+ {
+  "name": "delete custom embedding",
+  "pass": true
+ }
+]

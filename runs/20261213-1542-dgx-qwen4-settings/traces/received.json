@@ -1,0 +1,120 @@
+[
+  {
+    "schema_version": "kernuq.telemetry.v1",
+    "generated_at": "2026-12-13T07:43:57Z",
+    "delivery_state": "sent",
+    "build": {
+      "version": "1.0.0-dev.fc5b9a1.gb10.8",
+      "channel": "dev",
+      "tier": "std",
+      "edition": "oss",
+      "os": "linux",
+      "arch": "arm64",
+      "git_commit": "fc5b9a1d5fc165e46cc6b43d3de9eb36677a4c30+gb10.8"
+    },
+    "host": {
+      "cpu_bucket": "16+",
+      "gomaxprocs": 20
+    },
+    "metrics": {
+      "uptime_sec": 90,
+      "rpc_total": 0
+    }
+  },
+  {
+    "schema_version": "kernuq.telemetry.v1",
+    "generated_at": "2026-12-13T07:57:55Z",
+    "delivery_state": "sent",
+    "build": {
+      "version": "1.0.0-dev.fc5b9a1.gb10.8",
+      "channel": "dev",
+      "tier": "std",
+      "edition": "oss",
+      "os": "linux",
+      "arch": "arm64",
+      "git_commit": "fc5b9a1d5fc165e46cc6b43d3de9eb36677a4c30+gb10.8"
+    },
+    "host": {
+      "cpu_bucket": "16+",
+      "gomaxprocs": 20
+    },
+    "metrics": {
+      "uptime_sec": 927,
+      "rpc_total": 26
+    }
+  },
+  {
+    "schema_version": "kernuq.telemetry.v1",
+    "generated_at": "2026-12-13T07:58:01Z",
+    "delivery_state": "sent",
+    "build": {
+      "version": "1.0.0-dev.fc5b9a1.gb10.8",
+      "channel": "dev",
+      "tier": "std",
+      "edition": "oss",
+      "os": "linux",
+      "arch": "arm64",
+      "git_commit": "fc5b9a1d5fc165e46cc6b43d3de9eb36677a4c30+gb10.8"
+    },
+    "host": {
+      "cpu_bucket": "16+",
+      "gomaxprocs": 20
+    },
+    "metrics": {
+      "uptime_sec": 934,
+      "rpc_total": 0
+    }
+  },
+  {
+    "schema_version": "kernuq.telemetry.v1",
+    "generated_at": "2026-12-13T07:58:12Z",
+    "delivery_state": "sent",
+    "build": {
+      "version": "1.0.0-dev.fc5b9a1.gb10.8",
+      "channel": "dev",
+      "tier": "std",
+      "edition": "oss",
+      "os": "linux",
+      "arch": "arm64",
+      "git_commit": "fc5b9a1d5fc165e46cc6b43d3de9eb36677a4c30+gb10.8"
+    },
+    "host": {
+      "cpu_bucket": "16+",
+      "gomaxprocs": 20
+    },
+    "metrics": {
+      "uptime_sec": 945,
+      "rpc_total": 13,
+      "rpc_error_codes": {
+        "ERR_INVALID_ARGUMENT": 3,
+        "ERR_NOT_FOUND": 3
+      }
+    }
+  },
+  {
+    "schema_version": "kernuq.telemetry.v1",
+    "generated_at": "2026-12-13T07:58:29Z",
+    "delivery_state": "sent",
+    "build": {
+      "version": "1.0.0-dev.fc5b9a1.gb10.8",
+      "channel": "dev",
+      "tier": "std",
+      "edition": "oss",
+      "os": "linux",
+      "arch": "arm64",
+      "git_commit": "fc5b9a1d5fc165e46cc6b43d3de9eb36677a4c30+gb10.8"
+    },
+    "host": {
+      "cpu_bucket": "16+",
+      "gomaxprocs": 20
+    },
+    "metrics": {
+      "uptime_sec": 339,
+      "rpc_total": 9,
+      "rpc_error_codes": {
+        "ERR_INVALID_ARGUMENT": 3,
+        "ERR_NOT_FOUND": 3
+      }
+    }
+  }
+]

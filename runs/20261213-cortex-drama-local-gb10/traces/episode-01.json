@@ -1,0 +1,26 @@
+{
+  "seq": 3,
+  "trace_id": "trc_1a26b139d19_5dd271263500",
+  "episode": 1,
+  "task": "6dcdbae5-8c0b-496b-9ac3-c02527f2a897",
+  "title": "EP01 · 坠入二〇二六 · 成片.mp4",
+  "card_id": "ast_5b968472-5820-5f0d-ae05-5af0cbf3888f",
+  "sha256": "8bbccc598e7027c4707689810721e05a48bb3e1e74e8bac1f161e06d77d46955",
+  "mean_db": -19.3,
+  "shot_digests": [
+    "a0f46c4e83190bb9ced2d4d893cd9d9a3c19a1e8e2600689a60ac1f6326f7df6",
+    "f28a9bdbbfa32899defc7df2220d285132b243003d5cf08ff772903746d1ff9d",
+    "96fc6908724519bebb297c7057f147246ed82f06ff2753600374b1816a3c7d7f",
+    "0433ccaf13003ee5458aff1c52f4a1f0d443e83ee9c49f9ff0d5eea65079406e",
+    "dd69453fb845c2be465e863f5546a5f36b9509f211d73924dcb8b91777607722",
+    "dc886feecd0ac13cf131485a3431b3b33dbe2754ace036b89b61b4102176ab07"
+  ],
+  "file": "episode-01.mp4",
+  "bytes": 25697915,
+  "seconds": 60.0,
+  "video": "h264",
+  "audio": "aac",
+  "frames": 1440,
+  "width": 832,
+  "height": 468
+}

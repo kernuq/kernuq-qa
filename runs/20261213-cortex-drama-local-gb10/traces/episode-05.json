@@ -1,0 +1,26 @@
+{
+  "seq": 3,
+  "trace_id": "trc_1a26b139d19_5dd271263500",
+  "episode": 5,
+  "task": "b2ec3a59-dc68-4eef-b26d-bc5a5629fed6",
+  "title": "EP05 · 最后一行代码 · 成片.mp4",
+  "card_id": "ast_6a1a08e2-e0e8-5c42-a2df-faaaf2f5beb7",
+  "sha256": "445a2ef6df51fb20d998a1f85be877e98fb60a9dc1a67fdd72955644a88f3f7e",
+  "mean_db": -17.7,
+  "shot_digests": [
+    "88a71cf1bf5cfd7d4856893ee0f08b228f3941016c7735fbde8541ed5328a9e2",
+    "c938f1b82b70a89cb63625c1a98228548411e67f9e53f92590d19e8c6ad0a968",
+    "2806c6389ed4116245b65ccb0dfec3144e25f75f4f69ae4d57a14a0a95ba197c",
+    "c351f01c8650a218539d9621783dfeb7aeca17ca994f480d36944ec6a436c070",
+    "1e213ad7be58247ffd32aab652a97eeda7726f0362d1347e1a88e22fe2d5282c",
+    "42b2f7673cf39dbe888c8d827c8c4f4b2ce5eceec4e83f0d3d01e89059657e8b"
+  ],
+  "file": "episode-05.mp4",
+  "bytes": 22236418,
+  "seconds": 60.0,
+  "video": "h264",
+  "audio": "aac",
+  "frames": 1440,
+  "width": 832,
+  "height": 468
+}

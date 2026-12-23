@@ -1,0 +1,2 @@
+{"case": "source.intact", "ok": true, "objects": 5}
+{"case": "result.only", "ok": false, "unexpected": 4}

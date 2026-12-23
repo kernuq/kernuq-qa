@@ -1,0 +1,6 @@
+{"case": "oss.video.head", "ok": true, "size": 99124834, "objects": 1}
+{"case": "oss.video.range", "ok": true, "start": 0, "size": 32768, "http": 206}
+{"case": "oss.video.range", "ok": true, "start": 49562417, "size": 32768, "http": 206}
+{"case": "oss.video.range", "ok": true, "start": 99092066, "size": 32768, "http": 206}
+{"case": "oss.video.exact", "ok": true, "sha256": "f722cd247f4bdbd689b982737947d138ff86f86bc6d57b13fad72b2578375415", "size": 99124834}
+{"case": "oss.video.removed", "ok": true, "http": 404, "remaining": 0}

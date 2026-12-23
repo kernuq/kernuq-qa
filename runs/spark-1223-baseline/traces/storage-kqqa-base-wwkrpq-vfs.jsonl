@@ -1,0 +1,66 @@
+{"case": "qiniu.switch", "ok": true, "trace_id": "4a7ebc50-d2d4-4f7a-9139-16d9ed40d9db", "error": null}
+{"case": "qiniu.oss.target", "ok": false, "trace_id": "53175e86-67ab-42cf-bc5e-4454ce8375df", "error": null, "authority": "local"}
+{"case": "qiniu.oss.files", "ok": true, "trace_id": "8a22d28d-de15-47bc-b2cd-9aeac9a627e5", "error": null}
+{"case": "qiniu.oss.asset-index", "ok": true, "trace_id": "926a9779-55d8-4429-8a6d-c6367b78b119", "error": null}
+{"case": "qiniu.oss.lineage", "ok": true, "trace_id": "d2039b40-5163-4098-a907-b8bda24e92d9", "error": null}
+{"case": "qiniu.oss.actual.read", "ok": true, "trace_id": "9e3512df-5e66-4007-85c7-e29fe5a1b516", "error": null}
+{"case": "qiniu.oss.actual.raw", "ok": true, "trace_id": "30e983ad-7df9-4eec-be71-0d0df564b6b9", "http": 200}
+{"case": "qiniu.oss.actual.range", "ok": true, "trace_id": "ae169c39-f2d9-4274-af74-575625ec1aae", "http": 206}
+{"case": "qiniu.oss.requested.read", "ok": false, "trace_id": "82388982-b61c-451a-91ff-7eefc90027bf", "error": "ERR_NOT_FOUND"}
+{"case": "qiniu.oss.requested.raw", "ok": false, "trace_id": "8181c887-2292-4fe8-9ca1-131b604f2780", "http": 404}
+{"case": "qiniu.oss.requested.range", "ok": false, "trace_id": "385ae015-7773-47c2-9909-05d00b8f0217", "http": 404}
+{"case": "qiniu.oss.remove", "ok": true, "trace_id": "4e8f7871-cfd4-4011-ab07-94a5c4a02ebe", "error": null}
+{"case": "qiniu.oss.gone", "ok": true, "trace_id": "feb13a8f-2dde-410b-99b3-f88e6b565552", "http": 404}
+{"case": "qiniu.asset.target", "ok": false, "trace_id": "1c51c2d2-220e-49de-b255-9656e248e437", "error": null, "authority": "local"}
+{"case": "qiniu.asset.files", "ok": true, "trace_id": "3cfa148d-ae8f-466c-a915-b2f7b000b61d", "error": null}
+{"case": "qiniu.asset.asset-index", "ok": true, "trace_id": "252d15f8-aa9f-4396-9011-ab0f15c1957a", "error": null}
+{"case": "qiniu.asset.lineage", "ok": true, "trace_id": "1f7077fc-4942-4b6f-8295-a67162bad34a", "error": null}
+{"case": "qiniu.asset.actual.read", "ok": true, "trace_id": "fc1f647a-9050-49bf-bff5-ab450fca736d", "error": null}
+{"case": "qiniu.asset.actual.raw", "ok": true, "trace_id": "5039d0f8-9068-4140-b5fd-943a92091ae3", "http": 200}
+{"case": "qiniu.asset.actual.range", "ok": true, "trace_id": "d51fe8ff-e0cc-42ec-83c7-5151244555bd", "http": 206}
+{"case": "qiniu.asset.requested.read", "ok": false, "trace_id": "591a7f85-cf07-4400-b0e7-f64d714ec0a9", "error": "ERR_NOT_FOUND"}
+{"case": "qiniu.asset.requested.raw", "ok": false, "trace_id": "fb060e54-863a-4630-a952-77396f472a41", "http": 404}
+{"case": "qiniu.asset.requested.range", "ok": false, "trace_id": "316e805b-02f6-4b41-8f0f-12c7a746c2c1", "http": 404}
+{"case": "qiniu.asset.remove", "ok": true, "trace_id": "3e45614b-c5df-4aee-afba-ae48df596429", "error": null}
+{"case": "qiniu.asset.gone", "ok": true, "trace_id": "65e51f04-f075-4066-a2ae-b6053bf26106", "http": 404}
+{"case": "qiniu.local", "ok": true, "trace_id": "23ed3453-74ec-4dde-b700-5ad01698098a", "error": null}
+{"case": "oss.switch", "ok": false, "trace_id": "d1d7538a-c12c-4ec8-b1e6-cb0c84c2ac42", "error": "ERR_PERMISSION_DENIED"}
+{"case": "oss.oss.target", "ok": false, "trace_id": "06ed31e8-d6dc-44e8-9987-4795ea2fc0d3", "error": null, "authority": "local"}
+{"case": "oss.oss.files", "ok": true, "trace_id": "e38299b8-54cb-41f6-a46b-4a459aa7a58e", "error": null}
+{"case": "oss.oss.asset-index", "ok": true, "trace_id": "31262934-8378-4fff-98bf-430553c0e064", "error": null}
+{"case": "oss.oss.lineage", "ok": true, "trace_id": "3fe2a93c-2527-47e2-9337-76fd8a776eb0", "error": null}
+{"case": "oss.oss.actual.read", "ok": true, "trace_id": "3f9f7f62-5e7b-408f-8b56-1138d18bea87", "error": null}
+{"case": "oss.oss.actual.raw", "ok": true, "trace_id": "94140bc6-7336-40b4-b0e3-63b406983fb3", "http": 200}
+{"case": "oss.oss.actual.range", "ok": true, "trace_id": "15d65250-a0e1-4bec-92ca-40b581523a64", "http": 206}
+{"case": "oss.oss.requested.read", "ok": false, "trace_id": "1c383926-d5bc-47be-b0af-12238e351c37", "error": "ERR_NOT_FOUND"}
+{"case": "oss.oss.requested.raw", "ok": false, "trace_id": "67af6f02-df07-443e-8bd0-3d3d8afcddd2", "http": 404}
+{"case": "oss.oss.requested.range", "ok": false, "trace_id": "afa15e38-5860-4545-93dc-9ce367a05cc9", "http": 404}
+{"case": "oss.oss.remove", "ok": true, "trace_id": "b6d52ce3-2fd7-42a6-ab8e-3dc8da7ea093", "error": null}
+{"case": "oss.oss.gone", "ok": true, "trace_id": "ddaf4cd5-191c-4288-8230-01dbfc4cc46b", "http": 404}
+{"case": "oss.local", "ok": true, "trace_id": "8a3c90ca-11b0-4e71-8cb9-dfc68aaa5a1b", "error": null}
+{"case": "cos.switch", "ok": true, "trace_id": "9bdd1126-ed78-4168-9da1-f7d0542e6d50", "error": null}
+{"case": "cos.oss.target", "ok": false, "trace_id": "a73c6185-9eae-4687-b892-cebf4967fa32", "error": null, "authority": "local"}
+{"case": "cos.oss.files", "ok": true, "trace_id": "cf87e11b-cc3b-41de-8325-522cf45f09bb", "error": null}
+{"case": "cos.oss.asset-index", "ok": true, "trace_id": "ac0ef996-b57d-4eae-bb54-d4155a29db2e", "error": null}
+{"case": "cos.oss.lineage", "ok": true, "trace_id": "2beda5ff-1cee-4ab2-94cf-f1ce62035208", "error": null}
+{"case": "cos.oss.actual.read", "ok": true, "trace_id": "02b97b43-0f58-4610-82db-43b8b9ca5ecc", "error": null}
+{"case": "cos.oss.actual.raw", "ok": true, "trace_id": "06c30e1e-e81e-4386-98f2-5f75a82138c7", "http": 200}
+{"case": "cos.oss.actual.range", "ok": true, "trace_id": "6075471e-34b7-4fd9-95b9-95f8c6034cb6", "http": 206}
+{"case": "cos.oss.requested.read", "ok": false, "trace_id": "0f216ab9-43f7-4098-904c-ff1914d3afdb", "error": "ERR_NOT_FOUND"}
+{"case": "cos.oss.requested.raw", "ok": false, "trace_id": "cdadb299-b1f4-43c4-b2da-5f2dc3751cdf", "http": 404}
+{"case": "cos.oss.requested.range", "ok": false, "trace_id": "0026fa5b-8946-461e-bad8-cecb92bf8684", "http": 404}
+{"case": "cos.oss.remove", "ok": true, "trace_id": "6399c664-13a6-4a78-82c5-c7da8bf1017b", "error": null}
+{"case": "cos.oss.gone", "ok": true, "trace_id": "86f554c1-692a-4c3c-9cdf-f21a332f7cd6", "http": 404}
+{"case": "cos.asset.target", "ok": false, "trace_id": "fe4a9194-7c68-4949-8c8a-b7c353f2a9c1", "error": null, "authority": "local"}
+{"case": "cos.asset.files", "ok": true, "trace_id": "33d5d838-2575-4dce-b876-936fcd88aea6", "error": null}
+{"case": "cos.asset.asset-index", "ok": true, "trace_id": "43eb7a27-d18f-4634-bbaa-4b0c679315ca", "error": null}
+{"case": "cos.asset.lineage", "ok": true, "trace_id": "d87e0622-3d71-4525-b178-bbaa74328493", "error": null}
+{"case": "cos.asset.actual.read", "ok": true, "trace_id": "b265df80-64fb-481c-a158-6ada7b5528aa", "error": null}
+{"case": "cos.asset.actual.raw", "ok": true, "trace_id": "1af8f517-1b37-47d1-b8e3-631784da7f40", "http": 200}
+{"case": "cos.asset.actual.range", "ok": true, "trace_id": "f5b088ca-3c38-4076-9d38-c8edc2687b7e", "http": 206}
+{"case": "cos.asset.requested.read", "ok": false, "trace_id": "c78f1b76-54bf-4286-9bf3-65238a2c75e1", "error": "ERR_NOT_FOUND"}
+{"case": "cos.asset.requested.raw", "ok": false, "trace_id": "4e757579-6f6d-4af8-8b83-9525bdf91028", "http": 404}
+{"case": "cos.asset.requested.range", "ok": false, "trace_id": "6c2d4d36-02e9-4bb2-90c0-fff432bb39f5", "http": 404}
+{"case": "cos.asset.remove", "ok": true, "trace_id": "5384bcb0-a820-481e-92b0-43e950132cda", "error": null}
+{"case": "cos.asset.gone", "ok": true, "trace_id": "6f7540f4-e81e-4cfd-8b1a-c02f82b3b776", "http": 404}
+{"case": "cos.local", "ok": true, "trace_id": "3d2d7eee-4f0e-4d7b-ad5a-d10415c2e352", "error": null}

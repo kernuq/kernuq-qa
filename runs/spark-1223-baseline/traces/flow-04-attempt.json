@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-23T13:17:34.865Z",
+  "status": "INTERRUPTED",
+  "reason": "Test browser lost connection during the run. No effective override. Retrying independently.",
+  "run": "run_32bfe4eb-0368-4b49-8729-8775c5b566e3",
+  "root_trace_id": "trc_1a2a309b61a_a89a6d23a104",
+  "run_status": "failed",
+  "stop_reason": "execution_failed"
+}

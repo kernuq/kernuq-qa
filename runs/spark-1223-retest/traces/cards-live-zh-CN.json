@@ -1,0 +1,195 @@
+{
+  "at": "2026-12-23T13:34:51.495Z",
+  "mode": "live",
+  "locale": "zh-CN",
+  "checks": [
+    {
+      "name": "CARD-01",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a31d2537_d536b89dcbbc",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "wide",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 742,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-wide.png"
+    },
+    {
+      "name": "CARD-02",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a31d6cb0_6c069967e3ba",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "table",
+      "widgets": [
+        "DataTable",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-table.png"
+    },
+    {
+      "name": "filtered",
+      "widgets": [
+        "DataTable",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-filtered.png"
+    },
+    {
+      "name": "CARD-04",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a31e2039_328fff646580",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "CARD-07",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a31e4851_8416c0e89a07",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "automatic-selection",
+      "selected": true
+    },
+    {
+      "name": "automatic",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-automatic.png"
+    },
+    {
+      "name": "history",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-history.png"
+    },
+    {
+      "name": "narrow",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 366,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-narrow.png"
+    },
+    {
+      "name": "phone",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "zh-CN",
+      "shell": "classic",
+      "width": 390,
+      "cardWidth": 260,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-zh-CN-phone.png"
+    }
+  ],
+  "consoleErrors": 0,
+  "serverErrors": 0,
+  "rpcErrors": 0,
+  "prompt": {
+    "version": "1.10.0",
+    "source": "embedded_default",
+    "sha256": "c18fa1c0f8ff8da898a922dd547bb7baaee9276e8fcfb047b7410d031950bf93"
+  },
+  "status": "PASS",
+  "source": "Spark A, kq-card-test, clean database, builtin console",
+  "binary_sha256": "41ffecb1ef3143c437c70cb354f6b249dafaf7d9c85e8ec8b41eb90f86431892"
+}

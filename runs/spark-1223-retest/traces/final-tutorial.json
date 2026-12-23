@@ -1,0 +1,11 @@
+{
+  "key": "tutorial",
+  "at": "2026-12-23T14:05:04.107Z",
+  "model": "qwen4",
+  "ready": true,
+  "attachments": [],
+  "errors": [
+    "ERR_BUDGET_EXHAUSTED"
+  ],
+  "digest": "1312a7f23a40cc45921c390de9720589bc9672a1c997e6eb1aadba95abf9d2a1"
+}

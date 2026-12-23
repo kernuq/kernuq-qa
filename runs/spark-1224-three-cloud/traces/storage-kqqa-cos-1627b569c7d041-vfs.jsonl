@@ -1,0 +1,20 @@
+{"case": "cos.switch", "ok": true, "trace_id": "c775e715-70b7-4fac-bdf9-1432f40d063a", "error": null}
+{"case": "cos.oss.target", "ok": true, "trace_id": "4d332447-8a9c-4ee1-aa1c-77181268a708", "error": null, "authority": "oss"}
+{"case": "cos.oss.files", "ok": true, "trace_id": "5f655616-754b-4781-b0fc-e9b4c1dc8d41", "error": null}
+{"case": "cos.oss.asset-index", "ok": true, "trace_id": "f33d39fd-484d-4dd6-a5a9-756a2625ea14", "error": null}
+{"case": "cos.oss.lineage", "ok": true, "trace_id": "152089cc-b638-404b-a02f-b0e56ade5244", "error": null}
+{"case": "cos.oss.actual.read", "ok": true, "trace_id": "7e43aee7-8271-4b48-b430-22b5115e10d1", "error": null}
+{"case": "cos.oss.actual.raw", "ok": true, "trace_id": "e2f16438-61b4-459f-81fa-589b4b63ae0f", "http": 200}
+{"case": "cos.oss.actual.range", "ok": true, "trace_id": "3a1571ad-3886-4836-8f28-8b9500680572", "http": 206}
+{"case": "cos.oss.remove", "ok": true, "trace_id": "1687c4bf-58b0-4fe5-8d20-b94871e579b6", "error": null}
+{"case": "cos.oss.gone", "ok": true, "trace_id": "a3850122-6a14-494e-b278-c92c7a39f313", "http": 404}
+{"case": "cos.asset.target", "ok": true, "trace_id": "28f6c377-6f9d-4089-b926-1f810e9c9605", "error": null, "authority": "asset"}
+{"case": "cos.asset.files", "ok": true, "trace_id": "07492e2b-0aa0-4bd0-b63e-7eb803ff75c7", "error": null}
+{"case": "cos.asset.asset-index", "ok": true, "trace_id": "547a5297-cd7f-46b6-8c6f-27df4cd9774e", "error": null}
+{"case": "cos.asset.lineage", "ok": true, "trace_id": "c08e9afe-5d67-46bf-9280-4f121c3e8371", "error": null}
+{"case": "cos.asset.actual.read", "ok": true, "trace_id": "0ce4d099-2c72-4a0b-bda0-eb905181db56", "error": null}
+{"case": "cos.asset.actual.raw", "ok": true, "trace_id": "bba958de-e5dd-404c-953f-f429a12d9d3f", "http": 200}
+{"case": "cos.asset.actual.range", "ok": true, "trace_id": "9710169a-017e-4cd8-b836-b6a9778cb598", "http": 206}
+{"case": "cos.asset.remove", "ok": true, "trace_id": "ea4573cb-8d12-4405-8d6d-3e7e4b34883f", "error": null}
+{"case": "cos.asset.gone", "ok": true, "trace_id": "61dd7586-29f2-4bae-b3e5-57690419793f", "http": 404}
+{"case": "cos.local", "ok": true, "trace_id": "3b2cc627-3f9d-4d16-a109-ea7c8e9f8cf0", "error": null}

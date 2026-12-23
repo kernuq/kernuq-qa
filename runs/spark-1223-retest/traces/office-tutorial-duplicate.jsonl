@@ -1,0 +1,2 @@
+{"case": "O0", "seq": 31, "name": true, "bytes": 2779, "sha256": "947a13d94daf50870006d5e0e9be993f0ebd6792b5002bf6508184a331a8c2e7", "consistent": true, "preview": true, "valid_zip": true, "chars": 629, "content": false, "ok": false}
+{"case": "O0", "seq": 31, "name": true, "bytes": 7687, "sha256": "e5af6a75b2f362b18028e3684c905d364dc5ba0d86fb60b9913cbf0dd2d8e481", "consistent": true, "preview": true, "valid_zip": true, "chars": 3950, "content": true, "ok": true}

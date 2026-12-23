@@ -1,0 +1,4 @@
+{"case": "qn.binding.native-upload", "ok": true}
+{"case": "qn.binding.s3-exact", "ok": true}
+{"case": "qn.binding.native-delete-200", "ok": true}
+{"case": "qn.binding.s3-empty", "ok": true}

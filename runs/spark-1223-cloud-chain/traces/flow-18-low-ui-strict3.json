@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-23T16:03:27.952Z",
+  "status": "PASS",
+  "formation": "org://formation/kqf-my0bfgsc-branch",
+  "task": "org://task/formation/frun_1f28b917e4db",
+  "ui_text": "BLUE-my0bfgsc",
+  "stages": [
+    "原始用量 1,115 Tokens",
+    "1 · triage 已完成",
+    "2 · high 已跳过",
+    "3 · low 已完成"
+  ]
+}

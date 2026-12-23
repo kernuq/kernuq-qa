@@ -1,0 +1,6 @@
+{"case": "v4.list", "ok": false, "http": 403, "code": "AccessDenied", "ec": "0003-00000905", "request_id": "6B2BC8B022DB573232049A3A"}
+{"case": "v4.put", "ok": true}
+{"case": "v4.get", "ok": true}
+{"case": "v4.delete", "ok": false, "http": 403, "code": "AccessDenied", "ec": "0003-00000001", "request_id": "6B2BC8B022DB573232559A3A"}
+{"case": "v1.list", "ok": false, "http": 403, "code": "AccessDenied", "ec": "0003-00000905", "request_id": "6B2BC8B00E28CD3332A70953"}
+{"case": "v1.put", "ok": false, "http": 409, "code": "FileAlreadyExists", "ec": "0026-00000002", "request_id": "6B2BC8B00E28CD3332CD0953"}

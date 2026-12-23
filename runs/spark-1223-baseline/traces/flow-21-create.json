@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-23T13:17:12.200Z",
+  "status": "PASS",
+  "slug": "kqf-remind-my05pd76",
+  "job": {
+    "scope": "user",
+    "title": "kqf-remind-my05pd76",
+    "timezone": "Asia/Shanghai",
+    "once_at_ms": 1798031888586,
+    "input": "cortex://outreach/在 Cortex 中提醒我复查本次测试文件 kqf-remind-my05pd76。"
+  },
+  "id": "6c97fe0c-256b-4716-ad57-1568ef1af616"
+}

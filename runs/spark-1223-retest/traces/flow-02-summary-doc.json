@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-23T14:12:23.277Z",
+  "slug": "kqf-1223doc1",
+  "status": "PASS",
+  "source": "run_593e8cc1-1408-42a6-a977-ba807bd15f46",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "trace": "trc_1a2a33d4937_b79b3ff04d32",
+  "stage_status": "completed",
+  "run_status": "succeeded",
+  "task": "org://task/formation/frun_3a1119337f1d",
+  "contains_signature": true,
+  "contains_review": true,
+  "contains_task": true,
+  "reply": "tion/kqf-1223doc1`（rev 1），双节点串行，`audit --pipe--> verify`\n\n最终输出同时包含 `OK-KQF-1223DOC1`（上游签名保留）和 `REVIEWED`（复核签名），符合验收要求。未创建常驻团队、未外发，仅操作了上述三个指定测试资源。如需清理，可删除该 formation 及两个 harness；如需回退任何配置，随时告诉我。\n\n```kernuq-report\n{\"title\":\"kqf-1223doc1 独立验收\",\"metrics\":[{\"label\":\"任务状态\",\"value\":\"completed\"},{\"label\":\"阶段数\",\"value\":2},{\"label\":\"消耗 Token\",\"value\":31440}],\"table\":{\"title\":\"验收明细\",\"columns\":[\"项目\",\"结果\"],\"rows\":[[\"任务 ID\",\"frun_3a1119337f1d\"],[\"运行检查员\",\"kqf-1223doc1-audit（execute）\"],[\"复核员\",\"kqf-1223doc1-summary（verify）\"],[\"上游签名\",\"OK-KQF-1223DOC1 ✓\"],[\"复核签名\",\"REVIEWED ✓\"]]},\"notes\":[{\"title\":\"资源范围\",\"message\":\"仅创建 2 个 harness 与 1 个 formation，无其他配置变更。\"}]}\n```"
+}

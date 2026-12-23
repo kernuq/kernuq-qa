@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-23T15:56:51.980Z",
+  "status": "PASS",
+  "tools": [
+    "tool://builtin/kernel_introspect"
+  ],
+  "hash": "771546c3fa622221674ae3fa8891d3c4a4b5cd5c822b46f78f344a809afd83bf",
+  "rev": 1,
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl"
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-23T15:56:56.245Z",
+  "status": "PASS",
+  "method": "formation.deploy",
+  "code": "ERR_CONFLICT",
+  "reason": "formation.deploy [ERR_CONFLICT] 流程已更新或归档，请重新加载后再保存。"
+}

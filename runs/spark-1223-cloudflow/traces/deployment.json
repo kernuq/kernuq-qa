@@ -1,0 +1,63 @@
+{
+  "build": "6a0d1d2d+733ecf5c67",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "tree": "733ecf5c67404c279d95c6ed1f748810320df773",
+  "archive": "5b36975f375641dead1e5c678c764ebbe34cae87e79461e85cd7d1720fb6451b",
+  "fleet_backup": "kq-rollback-1223-fleet.EY3HO0",
+  "nodes": [
+    {
+      "node": "A",
+      "previous": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "snapshot": "kq-rollback-1223-A.2CIgBg",
+      "db_backup": true,
+      "version": "6a0d1d2d+733ecf5c67",
+      "current": "f9af818dd2aa9d17c14f5d865af39168863a8d29d3935f051cc28c092cc75263",
+      "deployed": "2026-12-23T23:16:59+08:00"
+    },
+    {
+      "node": "B",
+      "previous": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "snapshot": "kq-rollback-1223-B.EE2Lff",
+      "db_backup": true,
+      "version": "6a0d1d2d+733ecf5c67",
+      "current": "f9af818dd2aa9d17c14f5d865af39168863a8d29d3935f051cc28c092cc75263",
+      "deployed": "2026-12-23T23:17:23+08:00"
+    },
+    {
+      "node": "C",
+      "previous": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "snapshot": "kq-rollback-1223-C.mDuLrr",
+      "db_backup": true,
+      "version": "6a0d1d2d+733ecf5c67",
+      "current": "f9af818dd2aa9d17c14f5d865af39168863a8d29d3935f051cc28c092cc75263",
+      "deployed": "2026-12-23T23:17:28+08:00"
+    },
+    {
+      "node": "D",
+      "previous": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "snapshot": "kq-rollback-1223-D.QMormt",
+      "db_backup": true,
+      "version": "6a0d1d2d+733ecf5c67",
+      "current": "f9af818dd2aa9d17c14f5d865af39168863a8d29d3935f051cc28c092cc75263",
+      "deployed": "2026-12-23T23:17:35+08:00"
+    },
+    {
+      "node": "render",
+      "previous": "278dca389e262ead32e2304b5e6ef8961aedd3ab6353bb2f3d58c9abeea9e523",
+      "snapshot": "kq-rollback-1223-render.zCpgEs",
+      "db_backup": true,
+      "version": "6a0d1d2d+733ecf5c67",
+      "current": "9fd100ba8f7d36a0e9416c9cdb26039cb7bf5e64d91e8aad66d3438a217d758f",
+      "deployed": "2026-12-23T23:17:40+08:00"
+    },
+    {
+      "node": "dispatch",
+      "previous": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "snapshot": "kq-rollback-1223-dispatch.ctQ4kv",
+      "db_backup": true,
+      "version": "6a0d1d2d+733ecf5c67",
+      "current": "f9af818dd2aa9d17c14f5d865af39168863a8d29d3935f051cc28c092cc75263",
+      "deployed": "2026-12-23T23:17:47+08:00"
+    }
+  ]
+}

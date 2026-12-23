@@ -1,0 +1,14 @@
+.........................................
+----------------------------------------------------------------------
+Ran 41 tests in 0.412s
+
+OK
+✔ business prompt hides the invoice and preserves a failed model turn (8.425167ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.376542

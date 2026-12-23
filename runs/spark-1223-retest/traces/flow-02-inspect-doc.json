@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-23T14:12:23.276Z",
+  "slug": "kqf-1223doc1",
+  "status": "PASS",
+  "audit": {
+    "uri": "harness://biz/kqf-1223doc1-audit",
+    "rev": 1,
+    "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+    "prompt": [
+      "你是运行检查员。收到任务后必须调用 kernel_introspect 工具查询 architecture 部分，然后用一句话描述查询结果，并在句末附上签名 OK-KQF-1223DOC1。"
+    ],
+    "tools": [
+      "tool://builtin/kernel_introspect"
+    ]
+  },
+  "summary": {
+    "uri": "harness://biz/kqf-1223doc1-summary",
+    "rev": 1,
+    "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+    "prompt": [
+      "你是复核员。阅读上游检查员的输出，确认内容完整后保留上游签名（原样保留），并在你的回复最后附上 REVIEWED。"
+    ]
+  },
+  "formation": "org://formation/kqf-1223doc1",
+  "events": [
+    {
+      "id": "audit",
+      "events": [
+        "user_msg",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final",
+        "tool_call",
+        "tool_result",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final"
+      ],
+      "introspection": true
+    },
+    {
+      "id": "verify",
+      "events": [
+        "user_msg",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final",
+        "tool_call",
+        "tool_result",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final"
+      ],
+      "introspection": true
+    }
+  ],
+  "nodes": [
+    [
+      {
+        "role": "execute",
+        "uri": "harness://biz/kqf-1223doc1-audit"
+      }
+    ],
+    [
+      {
+        "role": "verify",
+        "uri": "harness://biz/kqf-1223doc1-summary"
+      }
+    ]
+  ],
+  "edges": [
+    {
+      "from": "audit",
+      "kind": "pipe",
+      "to": "verify"
+    }
+  ],
+  "task": "org://task/formation/frun_3a1119337f1d",
+  "status_of_task": "completed",
+  "final": "复核确认：已独立调用 `kernel_introspect(section=architecture)`，返回结果与上游描述一致——六域（Source/World/Rotor/Peer/Order/Form）、13 种 URI 方案、6 个 VFS 系统调用、L0–L3 四级循环及 Ring-0 红线均属实，内容完整无缺漏。\n\n一句话描述：Kernuq 实例（kq-flow-test）采用\"万物皆 URI\"范式，由六大架构域（Source/World/Rotor/Peer/Order/Form）、13 种正交 URI 方案、6 个 VFS 系统调用与 L0–L3 循环层级构成，并以 Ring-0 红线（vault 盲注入、ROM 不可变等）保障安全边界。\n\n上游签名原样保留：OK-KQF-1223DOC1\n\nREVIEWED"
+}

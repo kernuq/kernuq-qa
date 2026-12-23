@@ -1,0 +1,9 @@
+{"case": "r2.switch", "ok": true, "trace_id": "99f52f8c-64b3-4531-984d-78c91918f29f", "error": null}
+{"case": "r2.empty.upload", "ok": true, "trace_id": "326ac428-1e87-4b64-8bea-116d74f8ef16", "http": 200}
+{"case": "r2.binary.upload", "ok": true, "trace_id": "131fceff-8326-4a74-9fe3-07ebdcae710e", "http": 200}
+{"case": "r2.local", "ok": true, "trace_id": "90880112-6f20-4d9d-ade1-b75e401a6bbc", "error": null}
+{"case": "r2.suffix-after-switch", "ok": true, "trace_id": "37fac1b3-e37a-477d-be81-36537f7d6ea1", "http": 206}
+{"case": "r2.range-invalid", "ok": true, "trace_id": "02c4b923-d33e-4ec8-9246-ea605e8769e4", "http": 416}
+{"case": "r2.zip-after-switch", "ok": true, "trace_id": "7ce15c87-e4a8-4049-a352-fb220931b2ac", "http": 200}
+{"case": "r2.remove.0", "ok": true, "trace_id": "1ff36c97-035a-40b4-b4fa-ce46e8044508", "error": null}
+{"case": "r2.remove.1", "ok": true, "trace_id": "7af62509-fcf9-4059-874a-132d36d69557", "error": null}

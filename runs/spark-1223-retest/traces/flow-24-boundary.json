@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-23T13:42:03.341Z",
+  "slug": "kqf-status-my06kgh2",
+  "status": "PASS",
+  "denied": [
+    "ERR_PERMISSION_DENIED",
+    "ERR_PERMISSION_DENIED",
+    "ERR_NOT_FOUND",
+    "ERR_INVALID_ARGUMENT"
+  ]
+}

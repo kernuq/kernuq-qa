@@ -1,0 +1,20 @@
+{"case": "r2.switch", "ok": true, "trace_id": "ec74170b-d9c7-4abc-8697-cae76f1d4450", "error": null}
+{"case": "r2.oss.target", "ok": true, "trace_id": "d9eaa137-bfb1-4f9f-ba74-95baf7273837", "error": null, "authority": "oss"}
+{"case": "r2.oss.files", "ok": true, "trace_id": "e3567ea9-925f-4f3f-a12c-f94169396d5e", "error": null}
+{"case": "r2.oss.asset-index", "ok": true, "trace_id": "bb44ea77-af33-4bea-bd9a-1fe94e0530a8", "error": null}
+{"case": "r2.oss.lineage", "ok": true, "trace_id": "9576f560-d232-4dfb-9ab4-b6fb02251c11", "error": null}
+{"case": "r2.oss.actual.read", "ok": true, "trace_id": "87dd3c19-810a-4dae-9f8b-f141575cce49", "error": null}
+{"case": "r2.oss.actual.raw", "ok": true, "trace_id": "65d162e9-4123-4185-80fb-58a57ed3e81c", "http": 200}
+{"case": "r2.oss.actual.range", "ok": true, "trace_id": "70fa7c55-eed0-4c00-8558-fe6393825294", "http": 206}
+{"case": "r2.oss.remove", "ok": true, "trace_id": "e14c038a-f9fb-4269-9138-c9873f8b3f09", "error": null}
+{"case": "r2.oss.gone", "ok": true, "trace_id": "0f460df5-4ac2-4005-8f5d-37fa44aec348", "http": 404}
+{"case": "r2.asset.target", "ok": true, "trace_id": "5de65890-4e5b-4955-a64c-e817915690aa", "error": null, "authority": "asset"}
+{"case": "r2.asset.files", "ok": true, "trace_id": "722c8364-9760-47b8-8a48-53847372541c", "error": null}
+{"case": "r2.asset.asset-index", "ok": true, "trace_id": "d33740c1-753f-4db7-b6e9-3471cfb04704", "error": null}
+{"case": "r2.asset.lineage", "ok": true, "trace_id": "622e2c8e-3cc6-4bdf-9688-402e8101769c", "error": null}
+{"case": "r2.asset.actual.read", "ok": true, "trace_id": "681b0ddd-0f90-4788-9244-95cf709dae09", "error": null}
+{"case": "r2.asset.actual.raw", "ok": true, "trace_id": "81932f8a-9da4-45ba-a8d2-10ccc363f6a0", "http": 200}
+{"case": "r2.asset.actual.range", "ok": true, "trace_id": "d68a2df5-4e6d-4afb-bc4c-5714987c2029", "http": 206}
+{"case": "r2.asset.remove", "ok": true, "trace_id": "a43e5b7d-5327-4185-996e-47e7aa80c1c0", "error": null}
+{"case": "r2.asset.gone", "ok": true, "trace_id": "9cd19408-c060-4cea-b311-d66998734196", "http": 404}
+{"case": "r2.local", "ok": true, "trace_id": "e9042d70-e7f4-4592-a7f5-695c77c8dd56", "error": null}

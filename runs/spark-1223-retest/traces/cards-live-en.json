@@ -1,0 +1,206 @@
+{
+  "at": "2026-12-23T13:46:18.061Z",
+  "mode": "live",
+  "locale": "en",
+  "checks": [
+    {
+      "name": "CARD-01",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a3279d7e_c32487d3e79e",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "wide",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 742,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-wide.png"
+    },
+    {
+      "name": "CARD-02",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a327d3f9_96bbd4a78fce",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "table",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "DataTable",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-table.png"
+    },
+    {
+      "name": "filtered",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "DataTable",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-filtered.png"
+    },
+    {
+      "name": "CARD-04",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a3280301_a6fb13c17fbe",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "CARD-07",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a3282415_a5c11e44c0bd",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "automatic-selection",
+      "selected": true
+    },
+    {
+      "name": "automatic",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-automatic.png"
+    },
+    {
+      "name": "history",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-history.png"
+    },
+    {
+      "name": "narrow",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 366,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-narrow.png"
+    },
+    {
+      "name": "phone",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "en",
+      "shell": "classic",
+      "width": 390,
+      "cardWidth": 260,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-live-en-phone.png"
+    }
+  ],
+  "consoleErrors": 0,
+  "serverErrors": 0,
+  "rpcErrors": 0,
+  "prompt": {
+    "version": "1.10.0",
+    "source": "embedded_default",
+    "sha256": "c87a0188d3cbdab64d0898747de92270aa252457fcba1ebb677c8753b7269d64"
+  },
+  "status": "PASS",
+  "source": "Spark A, kq-card-test, fresh database, builtin console, English locale and Chinese inputs",
+  "binary_sha256": "9002942f576e364a639a04fe8a3180ed2a385a92c28fb4bd6cbab7010e05f402"
+}

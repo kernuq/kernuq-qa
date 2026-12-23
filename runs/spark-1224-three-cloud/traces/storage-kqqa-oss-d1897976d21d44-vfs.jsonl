@@ -1,0 +1,20 @@
+{"case": "oss.switch", "ok": true, "trace_id": "376dc20c-c967-45cc-ae88-793807630c82", "error": null}
+{"case": "oss.oss.target", "ok": true, "trace_id": "33a5bbca-da15-49f4-90cb-7b963572f792", "error": null, "authority": "oss"}
+{"case": "oss.oss.files", "ok": true, "trace_id": "d45f7699-d3c2-46c0-a616-f803b465c6e2", "error": null}
+{"case": "oss.oss.asset-index", "ok": true, "trace_id": "4fdf09b0-9d85-4540-9625-0a43ed8c306e", "error": null}
+{"case": "oss.oss.lineage", "ok": true, "trace_id": "ec61c8a1-5de9-404c-9cb9-15735ffe9d39", "error": null}
+{"case": "oss.oss.actual.read", "ok": true, "trace_id": "210f1296-72fb-4ce3-ba74-b153dc36c3ce", "error": null}
+{"case": "oss.oss.actual.raw", "ok": true, "trace_id": "2902ec70-5742-419a-a9d0-58c656e48742", "http": 200}
+{"case": "oss.oss.actual.range", "ok": true, "trace_id": "d895bee7-ce46-4475-af5f-3db584a91004", "http": 206}
+{"case": "oss.oss.remove", "ok": true, "trace_id": "b017e284-b35f-491a-ad5e-a75a70c8b7e0", "error": null}
+{"case": "oss.oss.gone", "ok": true, "trace_id": "a6369b13-0ca6-4fb5-a6e9-d862a53f0e10", "http": 404}
+{"case": "oss.asset.target", "ok": true, "trace_id": "7943704c-ce15-4a32-8e17-8386f1f9a954", "error": null, "authority": "asset"}
+{"case": "oss.asset.files", "ok": true, "trace_id": "c43a1353-e38a-4d83-8a73-f770cdd274af", "error": null}
+{"case": "oss.asset.asset-index", "ok": true, "trace_id": "590f4a83-8b0f-42ca-8880-6594c82d8669", "error": null}
+{"case": "oss.asset.lineage", "ok": true, "trace_id": "c29a1b8f-d043-482d-a125-8d39f75f01ea", "error": null}
+{"case": "oss.asset.actual.read", "ok": true, "trace_id": "9c527898-e52b-4fcb-a94f-41aac6e78af4", "error": null}
+{"case": "oss.asset.actual.raw", "ok": true, "trace_id": "cbc13ccc-660d-4905-861a-726227139af6", "http": 200}
+{"case": "oss.asset.actual.range", "ok": true, "trace_id": "bbbb0958-e721-4e26-b522-340edd686fff", "http": 206}
+{"case": "oss.asset.remove", "ok": true, "trace_id": "595ded24-40d3-46bd-a6ea-35298dd12607", "error": null}
+{"case": "oss.asset.gone", "ok": true, "trace_id": "4b848039-a8cb-4ab3-95a9-2254b2d5fb24", "http": 404}
+{"case": "oss.local", "ok": true, "trace_id": "7948b7f0-11c5-4432-b83c-92f7e7c0dd2a", "error": null}

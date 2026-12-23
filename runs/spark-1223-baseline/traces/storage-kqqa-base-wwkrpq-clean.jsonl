@@ -1,0 +1,4 @@
+{"case": "qiniu.unregister", "ok": true, "trace_id": "3afb31b5-1be2-4ef2-abd0-86e533501f43", "error": null}
+{"case": "oss.unregister", "ok": true, "trace_id": "de3b61c7-5de3-4745-9aa5-5beb4dd8a809", "error": null}
+{"case": "cos.unregister", "ok": true, "trace_id": "c8ba6073-9219-41b4-947b-685443bc9695", "error": null}
+{"case": "cleanup", "ok": true, "trace_id": "d6bb0ad2-648c-408b-bc63-b8879e789c4a"}

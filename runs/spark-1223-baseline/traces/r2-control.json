@@ -1,0 +1,1 @@
+{"case":"r2.wrangler.remote","location":"APAC","key":"qa/a/b.txt","put":true,"get":true,"cmp":true,"sha256":"1835c22f358d4aaaefe0dd73d8e7bb4524d7dd71ff0fb82e4b78e30fde9ae8d5","delete":true,"after_delete":"The specified key does not exist.","scope":"Wrangler remote only"}

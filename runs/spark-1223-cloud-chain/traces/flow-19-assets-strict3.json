@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-23T16:03:40.634Z",
+  "status": "PASS",
+  "backend": "local",
+  "items": [
+    {
+      "id": "15-pipe",
+      "ok": true,
+      "task": "org://task/formation/frun_7838db13cbaa",
+      "asset": "ast_frun_7838db13cbaa",
+      "storage_uri": "vfs://asset/formations/frun_7838db13cbaa.md",
+      "sha256": "8d53f4904b8514b0b26d9112622077cba22f27cefe6bd4a50a3c13d0da1da1d1",
+      "bytes": 203,
+      "checks": {
+        "http": true,
+        "size": true,
+        "sha256": true,
+        "read_match": true,
+        "exact_final": true,
+        "task": true,
+        "citations": true
+      },
+      "citations": [
+        {
+          "asset_locator": "stage:1:audit",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_7838db13cbaa/stage_1_audit.md",
+          "source_page_or_span": "org://task/formation/frun_7838db13cbaa/session/stage_1_audit",
+          "source_event_seq_id": 12
+        },
+        {
+          "asset_locator": "stage:2:review",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_7838db13cbaa/stage_2_review.md",
+          "source_page_or_span": "org://task/formation/frun_7838db13cbaa/session/stage_2_review",
+          "source_event_seq_id": 16
+        }
+      ]
+    },
+    {
+      "id": "17-high",
+      "ok": true,
+      "task": "org://task/formation/frun_3003275f2c02",
+      "asset": "ast_frun_3003275f2c02",
+      "storage_uri": "vfs://asset/formations/frun_3003275f2c02.md",
+      "sha256": "6c9cd6232c09848147280b8c361eb46497d182da5a51c9c5311f40f15112097c",
+      "bytes": 177,
+      "checks": {
+        "http": true,
+        "size": true,
+        "sha256": true,
+        "read_match": true,
+        "exact_final": true,
+        "task": true,
+        "citations": true
+      },
+      "citations": [
+        {
+          "asset_locator": "stage:1:triage",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_3003275f2c02/stage_1_triage.md",
+          "source_page_or_span": "org://task/formation/frun_3003275f2c02/session/stage_1_triage",
+          "source_event_seq_id": 20
+        },
+        {
+          "asset_locator": "stage:2:high",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_3003275f2c02/stage_2_high.md",
+          "source_page_or_span": "org://task/formation/frun_3003275f2c02/session/stage_2_high",
+          "source_event_seq_id": 24
+        }
+      ]
+    },
+    {
+      "id": "18-low",
+      "ok": true,
+      "task": "org://task/formation/frun_1f28b917e4db",
+      "asset": "ast_frun_1f28b917e4db",
+      "storage_uri": "vfs://asset/formations/frun_1f28b917e4db.md",
+      "sha256": "6ec9c99227cae625ef9db1d4b60b44129c806fc60eb6e815cca8416e9cebcddc",
+      "bytes": 190,
+      "checks": {
+        "http": true,
+        "size": true,
+        "sha256": true,
+        "read_match": true,
+        "exact_final": true,
+        "task": true,
+        "citations": true
+      },
+      "citations": [
+        {
+          "asset_locator": "stage:1:triage",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_1f28b917e4db/stage_1_triage.md",
+          "source_page_or_span": "org://task/formation/frun_1f28b917e4db/session/stage_1_triage",
+          "source_event_seq_id": 28
+        },
+        {
+          "asset_locator": "stage:3:low",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_1f28b917e4db/stage_3_low.md",
+          "source_page_or_span": "org://task/formation/frun_1f28b917e4db/session/stage_3_low",
+          "source_event_seq_id": 32
+        }
+      ]
+    },
+    {
+      "id": "19-join",
+      "ok": true,
+      "task": "org://task/formation/frun_717138d7e6d2",
+      "asset": "ast_frun_717138d7e6d2",
+      "storage_uri": "vfs://asset/formations/frun_717138d7e6d2.md",
+      "sha256": "03e4df9231ae6035f32897d44b9d40a99d3bfd7f8b7b84c16cc0c92db85101f4",
+      "bytes": 200,
+      "checks": {
+        "http": true,
+        "size": true,
+        "sha256": true,
+        "read_match": true,
+        "exact_final": true,
+        "task": true,
+        "citations": true
+      },
+      "citations": [
+        {
+          "asset_locator": "stage:1:triage",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_717138d7e6d2/stage_1_triage.md",
+          "source_page_or_span": "org://task/formation/frun_717138d7e6d2/session/stage_1_triage",
+          "source_event_seq_id": 36
+        },
+        {
+          "asset_locator": "stage:2:high",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_717138d7e6d2/stage_2_high.md",
+          "source_page_or_span": "org://task/formation/frun_717138d7e6d2/session/stage_2_high",
+          "source_event_seq_id": 44
+        },
+        {
+          "asset_locator": "stage:3:low",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_717138d7e6d2/stage_3_low.md",
+          "source_page_or_span": "org://task/formation/frun_717138d7e6d2/session/stage_3_low",
+          "source_event_seq_id": 42
+        },
+        {
+          "asset_locator": "stage:4:join",
+          "source_vfs_uri": "vfs://local/formation-runs/frun_717138d7e6d2/stage_4_join.md",
+          "source_page_or_span": "org://task/formation/frun_717138d7e6d2/session/stage_4_join",
+          "source_event_seq_id": 48
+        }
+      ]
+    }
+  ]
+}

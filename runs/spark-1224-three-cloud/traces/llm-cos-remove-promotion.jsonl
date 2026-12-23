@@ -1,0 +1,4 @@
+{"case": "promotion.card", "ok": true, "count": 1}
+{"case": "promotion.object", "ok": true, "asset": "289f3034-c501-44e7-89c9-5c80e287af5a", "bytes": 19}
+{"case": "promotion.tools", "ok": true, "trace": "trc_1a2a4e42e76_c2c940456365", "model": "qwen4-35b-a3b-ud-q4_k_xl", "errors": 0, "calls": [{"action": "write_text", "deliver": false, "asset": "289f3034-c501-44e7-89c9-5c80e287af5a", "attached": false, "recorded": null}, {"action": "read_text", "deliver": null, "asset": null, "attached": null, "recorded": null}, {"action": "write_text", "deliver": true, "asset": "289f3034-c501-44e7-89c9-5c80e287af5a", "attached": true, "recorded": true}]}
+{"case": "promotion.remove", "ok": true}

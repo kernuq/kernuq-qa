@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-23T13:23:47.560Z",
+  "mode": "demo",
+  "locale": "en",
+  "checks": [
+    {
+      "name": "wide",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-demo-en-wide.png"
+    },
+    {
+      "name": "history",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable"
+      ],
+      "theme": "light",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-demo-en-history.png"
+    },
+    {
+      "name": "narrow",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "en",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 366,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-demo-en-narrow.png"
+    },
+    {
+      "name": "phone",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "DataTable"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "en",
+      "shell": "classic",
+      "width": 390,
+      "cardWidth": 260,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-demo-en-phone.png"
+    }
+  ],
+  "consoleErrors": 0,
+  "serverErrors": 0,
+  "rpcErrors": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,20 @@
+{"case": "qns3.switch", "ok": true, "trace_id": "b025a875-c162-4bb6-b1f7-14c966c763b5", "error": null}
+{"case": "qns3.oss.target", "ok": true, "trace_id": "019259eb-eab7-4a93-a014-9f21d8bc307c", "error": null, "authority": "oss"}
+{"case": "qns3.oss.files", "ok": true, "trace_id": "61138f9e-1932-4280-9b7e-958171cac3d7", "error": null}
+{"case": "qns3.oss.asset-index", "ok": true, "trace_id": "d2c767da-19cd-439a-82e8-e17a6db7bdf8", "error": null}
+{"case": "qns3.oss.lineage", "ok": true, "trace_id": "875a5286-0279-4a21-860f-de5c3f647e83", "error": null}
+{"case": "qns3.oss.actual.read", "ok": true, "trace_id": "72dbdf02-a546-4182-ae11-15940843542b", "error": null}
+{"case": "qns3.oss.actual.raw", "ok": true, "trace_id": "90a600ac-54bd-47ff-883d-a7658b5450f9", "http": 200}
+{"case": "qns3.oss.actual.range", "ok": true, "trace_id": "e36fb183-1fe1-4500-a4ec-87dc15215629", "http": 206}
+{"case": "qns3.oss.remove", "ok": true, "trace_id": "78ea5ca3-c5bf-4c3c-a9fa-d5ebebe859a4", "error": null}
+{"case": "qns3.oss.gone", "ok": true, "trace_id": "71979251-5ffe-47e0-86fd-584c0ad492d4", "http": 404}
+{"case": "qns3.asset.target", "ok": true, "trace_id": "f0847b01-aeda-4ad0-b1d8-238517785efe", "error": null, "authority": "asset"}
+{"case": "qns3.asset.files", "ok": true, "trace_id": "be582273-4fcb-4b70-867e-fa5cfb45326b", "error": null}
+{"case": "qns3.asset.asset-index", "ok": true, "trace_id": "f2764d91-2756-4c49-bc71-220f2093f96d", "error": null}
+{"case": "qns3.asset.lineage", "ok": true, "trace_id": "bcf7d49d-84d1-423c-a696-e0ad38c85165", "error": null}
+{"case": "qns3.asset.actual.read", "ok": true, "trace_id": "23b2b406-1b13-4da7-b65b-5d5f7480c07a", "error": null}
+{"case": "qns3.asset.actual.raw", "ok": true, "trace_id": "7022bd64-5ec6-4d0e-a152-1885f28e6cac", "http": 200}
+{"case": "qns3.asset.actual.range", "ok": true, "trace_id": "32fceef1-1b5b-4999-b1fd-215372cb343d", "http": 206}
+{"case": "qns3.asset.remove", "ok": true, "trace_id": "9a10b92c-aa8a-417f-a313-6ba76e252de5", "error": null}
+{"case": "qns3.asset.gone", "ok": true, "trace_id": "3c21d07f-6fc6-4554-871e-b3d2e4ab6c5c", "http": 404}
+{"case": "qns3.local", "ok": true, "trace_id": "e231a93c-aba1-4777-9309-127aa3a78d6f", "error": null}

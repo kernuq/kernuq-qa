@@ -1,0 +1,11 @@
+{
+  "key": "excel",
+  "at": "2026-12-23T21:47:56.941Z",
+  "model": "qwen4",
+  "ready": true,
+  "attachments": [
+    "KQ1223-库存.xlsxapplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet · 1.9 KB · Kernuq"
+  ],
+  "errors": [],
+  "digest": "58911c6cc76d4f23230ff72bde62de35d0b128ab898e64c41dd516172e460d32"
+}

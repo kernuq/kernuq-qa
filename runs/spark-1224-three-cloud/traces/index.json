@@ -1,0 +1,327 @@
+{
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "tree": "ed11a97145d429ec6d03c6c95c98c5f828223d6b",
+  "build": "6a0d1d2d+ed11a97145",
+  "runs": [
+    {
+      "id": "kqqa-qns3-2cb0b161e5334c",
+      "store": "qns3",
+      "shell": "webos"
+    },
+    {
+      "id": "kqqa-qns3-57daa6af2ba146",
+      "store": "qns3",
+      "shell": "classic"
+    },
+    {
+      "id": "kqqa-oss-d1897976d21d44",
+      "store": "oss",
+      "shell": "webos"
+    },
+    {
+      "id": "kqqa-oss-740d94ec3f1e4c",
+      "store": "oss",
+      "shell": "classic"
+    },
+    {
+      "id": "kqqa-cos-1627b569c7d041",
+      "store": "cos",
+      "shell": "webos"
+    },
+    {
+      "id": "kqqa-cos-e020e899cdf94f",
+      "store": "cos",
+      "shell": "classic"
+    }
+  ],
+  "extra": [
+    {
+      "title": "两份 MP4 · 三家云 · 两种界面",
+      "detail": "12 组上传、播放、下载和删除全部通过。浏览器记录 228 项，独立 SDK 记录 72 项，保留 36 张视频截图。两份文件均为 H.264，分辨率 1920 × 1150。上传均返回 HTTP 200，浏览器调试接口未保留响应体，用唯一匹配的 founder 资产记录补取回执。文件摘要以实际下载及 SDK 读回为准。",
+      "evidence": [
+        "video-checks.jsonl",
+        "sample-demo.mp4.jsonl",
+        "sample-series.mp4.jsonl"
+      ],
+      "status": "PASS"
+    },
+    {
+      "title": "七牛云 S3 · WebOS · 长片",
+      "detail": "99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-qns3-b6aa83d4f09a31-series-webos-video.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-series-webos-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-qns3-b6aa83d4f09a31-series-webos-seek.png"
+    },
+    {
+      "title": "七牛云 S3 · Classic · 长片",
+      "detail": "99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-qns3-b6aa83d4f09a31-series-classic-video.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-series-classic-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-qns3-b6aa83d4f09a31-series-classic-seek.png"
+    },
+    {
+      "title": "七牛云 S3 · WebOS · 短片",
+      "detail": "5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.67 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-video.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-seek.png"
+    },
+    {
+      "title": "七牛云 S3 · Classic · 短片",
+      "detail": "5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.73 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-video.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-seek.png"
+    },
+    {
+      "title": "七牛云 S3 · 文本预览与清理",
+      "detail": "6 个长度共 19 项边界检查全部通过。0、19、59、4,096 和 524,288 字节可完整预览。524,289 字节只截断预览，原始下载完整。视频和文本共用的独立登记已注销，后端已恢复本地。",
+      "evidence": [
+        "storage-kqqa-qns3-b6aa83d4f09a31-prepare.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-preview.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-clean.jsonl",
+        "storage-kqqa-qns3-b6aa83d4f09a31-check.jsonl"
+      ],
+      "status": "PASS"
+    },
+    {
+      "title": "阿里云 OSS · WebOS · 长片",
+      "detail": "99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-oss-608fcd093d15c7-series-webos-video.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-series-webos-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-oss-608fcd093d15c7-series-webos-seek.png"
+    },
+    {
+      "title": "阿里云 OSS · Classic · 长片",
+      "detail": "99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-oss-608fcd093d15c7-series-classic-video.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-series-classic-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-oss-608fcd093d15c7-series-classic-seek.png"
+    },
+    {
+      "title": "阿里云 OSS · WebOS · 短片",
+      "detail": "5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.67 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-oss-608fcd093d15c7-demo-webos-video.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-demo-webos-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-oss-608fcd093d15c7-demo-webos-seek.png"
+    },
+    {
+      "title": "阿里云 OSS · Classic · 短片",
+      "detail": "5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.73 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-oss-608fcd093d15c7-demo-classic-video.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-demo-classic-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-oss-608fcd093d15c7-demo-classic-seek.png"
+    },
+    {
+      "title": "阿里云 OSS · 文本预览与清理",
+      "detail": "6 个长度共 19 项边界检查全部通过。0、19、59、4,096 和 524,288 字节可完整预览。524,289 字节只截断预览，原始下载完整。视频和文本共用的独立登记已注销，后端已恢复本地。",
+      "evidence": [
+        "storage-kqqa-oss-608fcd093d15c7-prepare.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-preview.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-clean.jsonl",
+        "storage-kqqa-oss-608fcd093d15c7-check.jsonl"
+      ],
+      "status": "PASS"
+    },
+    {
+      "title": "腾讯云 COS · WebOS · 长片",
+      "detail": "99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-cos-22a57f0da0a3c7-series-webos-video.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-series-webos-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-cos-22a57f0da0a3c7-series-webos-seek.png"
+    },
+    {
+      "title": "腾讯云 COS · Classic · 长片",
+      "detail": "99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-cos-22a57f0da0a3c7-series-classic-video.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-series-classic-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-cos-22a57f0da0a3c7-series-classic-seek.png"
+    },
+    {
+      "title": "腾讯云 COS · WebOS · 短片",
+      "detail": "5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.67 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-cos-22a57f0da0a3c7-demo-webos-video.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-demo-webos-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-cos-22a57f0da0a3c7-demo-webos-seek.png"
+    },
+    {
+      "title": "腾讯云 COS · Classic · 短片",
+      "detail": "5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.73 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。",
+      "evidence": [
+        "storage-kqqa-cos-22a57f0da0a3c7-demo-classic-video.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-demo-classic-sdk.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "storage-kqqa-cos-22a57f0da0a3c7-demo-classic-seek.png"
+    },
+    {
+      "title": "腾讯云 COS · 文本预览与清理",
+      "detail": "6 个长度共 19 项边界检查全部通过。0、19、59、4,096 和 524,288 字节可完整预览。524,289 字节只截断预览，原始下载完整。视频和文本共用的独立登记已注销，后端已恢复本地。",
+      "evidence": [
+        "storage-kqqa-cos-22a57f0da0a3c7-prepare.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-preview.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-clean.jsonl",
+        "storage-kqqa-cos-22a57f0da0a3c7-check.jsonl"
+      ],
+      "status": "PASS"
+    },
+    {
+      "title": "七牛云 S3 · Qwen4 实际交付",
+      "detail": "在空白工作区以 founder 身份提交五条自然语言请求。逐项比对真实工具轨迹、会话与资产 ID、云端对象、VFS 下载和附件正文。重新登录后，文本、DOCX、XLSX、PDF、PPTX 各保留一张卡片。另打开 Word、幻灯片和工作簿检查内容。",
+      "evidence": [
+        "llm-qns3-start.jsonl",
+        "llm-qns3-main-text.json",
+        "llm-qns3-main-word.json",
+        "llm-qns3-main-excel.json",
+        "llm-qns3-main-pdf.json",
+        "llm-qns3-main-slides.json",
+        "llm-qns3-compare.jsonl",
+        "llm-qns3-files.jsonl",
+        "llm-qns3-view-cloud-preview.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "llm-qns3-view-cards.png"
+    },
+    {
+      "title": "七牛云 S3 · 暂存、交付与切回本地",
+      "detail": "先写入不交付的文本，再读回并交付同一资产。仅新增一个对象和一张卡片。切回本地后，原有五个文件仍可按会话链接下载。逐个删除后链接均返回 404，云端前缀为空，资源登记已注销。",
+      "evidence": [
+        "llm-qns3-promote-promote.json",
+        "llm-qns3-promote.jsonl",
+        "llm-qns3-remove-promotion.jsonl",
+        "llm-qns3-fallback.jsonl",
+        "llm-qns3-fallback-files.jsonl",
+        "llm-qns3-delete.jsonl",
+        "llm-qns3-cleanup.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "llm-qns3-promote-promote.png"
+    },
+    {
+      "title": "阿里云 OSS · Qwen4 实际交付",
+      "detail": "在空白工作区以 founder 身份提交五条自然语言请求。逐项比对真实工具轨迹、会话与资产 ID、云端对象、VFS 下载和附件正文。重新登录后，文本、DOCX、XLSX、PDF、PPTX 各保留一张卡片。另打开 Word、幻灯片和工作簿检查内容。",
+      "evidence": [
+        "llm-oss-start.jsonl",
+        "llm-oss-main-text.json",
+        "llm-oss-main-word.json",
+        "llm-oss-main-excel.json",
+        "llm-oss-main-pdf.json",
+        "llm-oss-main-slides.json",
+        "llm-oss-compare.jsonl",
+        "llm-oss-files.jsonl",
+        "llm-oss-view-cloud-preview.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "llm-oss-view-cards.png"
+    },
+    {
+      "title": "阿里云 OSS · 暂存、交付与切回本地",
+      "detail": "先写入不交付的文本，再读回并交付同一资产。仅新增一个对象和一张卡片。切回本地后，原有五个文件仍可按会话链接下载。逐个删除后链接均返回 404，云端前缀为空，资源登记已注销。",
+      "evidence": [
+        "llm-oss-promote-promote.json",
+        "llm-oss-promote.jsonl",
+        "llm-oss-remove-promotion.jsonl",
+        "llm-oss-fallback.jsonl",
+        "llm-oss-fallback-files.jsonl",
+        "llm-oss-delete.jsonl",
+        "llm-oss-cleanup.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "llm-oss-promote-promote.png"
+    },
+    {
+      "title": "腾讯云 COS · Qwen4 实际交付",
+      "detail": "在空白工作区以 founder 身份提交五条自然语言请求。逐项比对真实工具轨迹、会话与资产 ID、云端对象、VFS 下载和附件正文。重新登录后，文本、DOCX、XLSX、PDF、PPTX 各保留一张卡片。另打开 Word、幻灯片和工作簿检查内容。",
+      "evidence": [
+        "llm-cos-start.jsonl",
+        "llm-cos-main-text.json",
+        "llm-cos-main-word.json",
+        "llm-cos-main-excel.json",
+        "llm-cos-main-pdf.json",
+        "llm-cos-main-slides.json",
+        "llm-cos-compare.jsonl",
+        "llm-cos-files.jsonl",
+        "llm-cos-view-cloud-preview.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "llm-cos-view-cards.png"
+    },
+    {
+      "title": "腾讯云 COS · 暂存、交付与切回本地",
+      "detail": "先写入不交付的文本，再读回并交付同一资产。仅新增一个对象和一张卡片。切回本地后，原有五个文件仍可按会话链接下载。逐个删除后链接均返回 404，云端前缀为空，资源登记已注销。",
+      "evidence": [
+        "llm-cos-promote-promote.json",
+        "llm-cos-promote.jsonl",
+        "llm-cos-remove-promotion.jsonl",
+        "llm-cos-fallback.jsonl",
+        "llm-cos-fallback-files.jsonl",
+        "llm-cos-delete.jsonl",
+        "llm-cos-cleanup.jsonl"
+      ],
+      "status": "PASS",
+      "photo": "llm-cos-promote-promote.png"
+    },
+    {
+      "title": "七牛 · 原生接口与 S3 同桶核对",
+      "detail": "原生上传的一次性随机内容通过区域 S3 接口逐字节读回。原生删除返回 200，S3 列举确认消失。另有 9 项原生接口检查，含首次写入、防覆盖和拒绝不支持的签名 PUT。完整生命周期走厂商 S3 域名。先前自定义域名的 TLS 证书不在本次修复范围内。",
+      "evidence": [
+        "qiniu-binding.jsonl",
+        "qiniu-native.jsonl"
+      ],
+      "status": "PASS"
+    },
+    {
+      "title": "构建和测试范围",
+      "detail": "实际测试位于 Spark A 的九个独立数据库与工作目录。对照部署版本、运行进程摘要和编译源码树。集群前后巡检均为六项健康，Spark B 的共享服务是另一份 dev 构建，未用于本批验收或覆盖。前端重建包字节一致，487 项通过，14 项按环境条件跳过。Vite 有 20 条 WebSocket 端口争用警告。媒体与文档预览单独运行 11 项全过。",
+      "evidence": [
+        "quality.jsonl",
+        "build-verification.jsonl",
+        "arm64-tools.jsonl",
+        "health-before.jsonl",
+        "health-after.jsonl"
+      ],
+      "status": "PASS"
+    },
+    {
+      "title": "隔离实例与资源清理",
+      "detail": "9 个实例均已核对实际运行文件的 SHA-256。注销资源并切回本地，确认没有运行中的任务后，逐一停止进程，移除本次临时目录并关闭对应转发。未改动共享实例的存储配置。",
+      "evidence": [
+        "isolated.jsonl"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-23T13:48:08.807Z",
+  "status": "PASS",
+  "slug": "kqf-trigger-my06scc9",
+  "source": "run_c1e9d47e-7a9b-4f7b-8706-38f8057a84de",
+  "initial": "queued",
+  "task": "succeeded",
+  "registered_while_active": true,
+  "displayed": 2,
+  "events": [
+    [
+      {
+        "id": "b4648162-7aee-441c-bee7-a0c61b52571c",
+        "state": "completed",
+        "output": "cortex:17",
+        "started_at_ms": 1798033649728,
+        "ended_at_ms": 1798033649735
+      }
+    ],
+    [
+      {
+        "id": "ea8c4a8f-7eaa-4ce9-a67d-d1c2e442661a",
+        "state": "completed",
+        "output": "cortex:19",
+        "started_at_ms": 1798033671728,
+        "ended_at_ms": 1798033671733
+      }
+    ]
+  ],
+  "notes": [
+    {
+      "at": 1798033649734,
+      "text": "限时检查 kqf-trigger-my06scc9 · 任务 run_c1e9d47e-7a9b-4f7b-8706-38f8057a84de 尚未结束，请查看进度或处理待答问题。",
+      "origin": {
+        "job_id": "5894c9bf-4cae-4a95-8f42-752d2c9aa5ef",
+        "source_run_id": "run_c1e9d47e-7a9b-4f7b-8706-38f8057a84de"
+      }
+    },
+    {
+      "at": 1798033671732,
+      "text": "完成后检查 kqf-trigger-my06scc9 · 任务 run_c1e9d47e-7a9b-4f7b-8706-38f8057a84de 已完成，可以查看结果。",
+      "origin": {
+        "job_id": "b3d0be0f-ae38-4497-a3c0-16ef912473cd",
+        "source_run_id": "run_c1e9d47e-7a9b-4f7b-8706-38f8057a84de"
+      }
+    }
+  ]
+}

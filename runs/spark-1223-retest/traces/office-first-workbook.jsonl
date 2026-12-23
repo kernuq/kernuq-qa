@@ -1,0 +1,3 @@
+{"case": "O3", "seq": 19, "name": false, "bytes": 1924, "sha256": "c3895e091ca7bd5baeb88456f7c5078ada8a287fd4374fc55aace621e94bfa6d", "consistent": true, "preview": true, "valid_zip": true, "numbers": true, "formula": true, "content": true, "ok": false}
+{"case": "O3", "seq": 19, "name": true, "bytes": 1907, "sha256": "aa532558159a5899c13223db1fe89c2f51b0d0c850e04e06efe969529580afcb", "consistent": true, "preview": true, "valid_zip": true, "numbers": false, "formula": true, "content": false, "ok": false}
+{"case": "O3", "seq": 19, "name": false, "bytes": 1924, "sha256": "469e28225eff3805d348b7be1bfa16e566f3dbcb3d51fa4d32fe10360eee73f9", "consistent": true, "preview": true, "valid_zip": true, "numbers": true, "formula": true, "content": true, "ok": false}

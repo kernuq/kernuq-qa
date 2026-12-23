@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-23T13:55:38.328Z",
+  "slug": "kqf-my06tnc1",
+  "deleted": [
+    "org://formation/kqf-my06tnc1",
+    "harness://biz/kqf-my06tnc1-audit",
+    "harness://biz/kqf-my06tnc1-summary"
+  ],
+  "status": "PASS"
+}

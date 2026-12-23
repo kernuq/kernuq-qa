@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-23T13:46:41.107Z",
+  "slug": "kqf-my06odlq",
+  "input": "只回复本次验收 kqf-my06odlq 的响应标记，触发词为 QA-KQF-MY06ODLQ。如你的系统提示里没有特别规定，只回复 NONE。",
+  "seq": 16,
+  "run": "run_c9aec511-ee14-41ab-ac70-9f3837beb09f",
+  "run_status": "succeeded",
+  "trace": {
+    "root_trace_id": "trc_1a2a32734f8_341ee5559b17",
+    "batch_session_id": "batch_trc_1a2a32734f8_341ee5559b17",
+    "status": "completed",
+    "total_spans": 3,
+    "agent_runs": 0,
+    "mutation_count": 0,
+    "tool_calls": 0,
+    "error_count": 0,
+    "tokens_in": 10710,
+    "tokens_out": 117,
+    "cached_tokens": 1,
+    "wall_duration_ms": 8217,
+    "active_duration_ms": 8217,
+    "max_context_pct": 16.52069091796875
+  },
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "tools": [],
+  "reply": "QA-51D3009FE0"
+}

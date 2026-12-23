@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-23T14:13:23.289Z",
+  "slug": "kqf-1223doc1",
+  "trace": "trc_1a2a33d4937_b79b3ff04d32",
+  "status": "PASS",
+  "before": 5,
+  "rows": [
+    "上游签名\tOK-KQF-1223DOC1 ✓",
+    "复核签名\tREVIEWED ✓"
+  ]
+}

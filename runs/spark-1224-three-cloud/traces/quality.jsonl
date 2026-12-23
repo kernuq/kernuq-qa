@@ -1,0 +1,12 @@
+{"case": "notes", "ok": true}
+{"case": "oss-boundary", "ok": true}
+{"case": "bilingual-docs", "ok": true}
+{"case": "console-i18n", "ok": true}
+{"case": "ui-chrome", "ok": true, "tests": 501, "pass": 487, "fail": 0, "cancelled": 0, "skipped": 14, "websocket_warnings": 20}
+{"case": "focus", "ok": true, "tests": 11, "pass": 11, "fail": 0, "cancelled": 0, "skipped": 0, "websocket_warnings": 0}
+{"case": "qajs", "ok": true, "tests": 12, "pass": 12, "fail": 0, "cancelled": 0, "skipped": 0, "websocket_warnings": 0}
+{"case": "qa.python", "ok": true, "passed": 49}
+{"case": "race.objstore", "ok": true}
+{"case": "race.admin", "ok": true}
+{"case": "race.vfs", "ok": true}
+{"case": "console-rebuild", "ok": true, "packed_sha256": "95fa4afe48f634762e817002b7242fcce30637d13de2a391f920293f2ac4b259"}

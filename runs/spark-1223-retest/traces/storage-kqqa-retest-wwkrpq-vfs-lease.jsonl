@@ -1,0 +1,60 @@
+{"case": "oss.switch", "ok": true, "trace_id": "97b73247-aebf-4a54-b41f-13e1e0f10035", "error": null}
+{"case": "oss.oss.target", "ok": true, "trace_id": "7ece9955-ecf9-416b-b6b9-2e41f611553e", "error": null, "authority": "oss"}
+{"case": "oss.oss.files", "ok": true, "trace_id": "c7ebf738-513e-4ba8-81f0-1a2718f36b7b", "error": null}
+{"case": "oss.oss.asset-index", "ok": true, "trace_id": "1192e677-9e39-4f93-b695-414c62e31f8a", "error": null}
+{"case": "oss.oss.lineage", "ok": true, "trace_id": "8ac49e08-1769-4918-af46-ecb0416867d6", "error": null}
+{"case": "oss.oss.actual.read", "ok": true, "trace_id": "66944af7-07cb-44ae-873c-c12f555d6afb", "error": null}
+{"case": "oss.oss.actual.raw", "ok": true, "trace_id": "92f83170-872e-4656-8f31-2c8c9574ee78", "http": 200}
+{"case": "oss.oss.actual.range", "ok": true, "trace_id": "594eab21-2281-4c8d-9776-d792935d0bbc", "http": 206}
+{"case": "oss.oss.remove", "ok": true, "trace_id": "cf0b64e4-8fdb-431d-b574-8562b17a096e", "error": null}
+{"case": "oss.oss.gone", "ok": true, "trace_id": "b51f64f5-a7c1-4ddc-b216-0cd92c9d6774", "http": 404}
+{"case": "oss.asset.target", "ok": true, "trace_id": "e9cd1ee6-83e7-4273-b0b0-27fc301147ed", "error": null, "authority": "asset"}
+{"case": "oss.asset.files", "ok": true, "trace_id": "88dfc354-16fd-40e5-b10e-b00d08e78289", "error": null}
+{"case": "oss.asset.asset-index", "ok": true, "trace_id": "ef8dd6af-fb2b-4e90-a766-0bbc83018ea2", "error": null}
+{"case": "oss.asset.lineage", "ok": true, "trace_id": "21a7bf15-ede9-4b1c-bf25-fcddba24e089", "error": null}
+{"case": "oss.asset.actual.read", "ok": true, "trace_id": "23ce8740-29a9-4ae9-b99d-8e17ecbe7040", "error": null}
+{"case": "oss.asset.actual.raw", "ok": true, "trace_id": "4ca02b25-777a-4937-b69c-cb5a73d98dc6", "http": 200}
+{"case": "oss.asset.actual.range", "ok": true, "trace_id": "1d024771-3308-4aa5-acd7-f182d4a7d09c", "http": 206}
+{"case": "oss.asset.remove", "ok": true, "trace_id": "7032c242-ad25-484c-a551-38f1c92de75d", "error": null}
+{"case": "oss.asset.gone", "ok": true, "trace_id": "00a8c49d-cae7-48eb-bd78-595b29d4f028", "http": 404}
+{"case": "oss.local", "ok": true, "trace_id": "22a26e2f-63d9-4d7d-acc0-84b7426585b9", "error": null}
+{"case": "cos.switch", "ok": true, "trace_id": "8d1ced3f-3c30-4a45-9535-f8ed26477415", "error": null}
+{"case": "cos.oss.target", "ok": true, "trace_id": "a5c9d70d-49df-4636-9408-a2e48bff87ee", "error": null, "authority": "oss"}
+{"case": "cos.oss.files", "ok": true, "trace_id": "e276214a-2ce7-4bd3-89d2-8f26e17e5c10", "error": null}
+{"case": "cos.oss.asset-index", "ok": true, "trace_id": "79a977ca-39c4-4e15-a8bb-d1b4dfdcb3e1", "error": null}
+{"case": "cos.oss.lineage", "ok": true, "trace_id": "33f70cfd-8535-4c1a-b36c-9f360d3f12f7", "error": null}
+{"case": "cos.oss.actual.read", "ok": true, "trace_id": "6222f8f5-faff-4b42-932e-9239ea776638", "error": null}
+{"case": "cos.oss.actual.raw", "ok": true, "trace_id": "d8fd49d8-85b1-4669-9c62-f5248b1de164", "http": 200}
+{"case": "cos.oss.actual.range", "ok": true, "trace_id": "ac60a7a5-b035-4982-ba1f-32de93cb6dbe", "http": 206}
+{"case": "cos.oss.remove", "ok": true, "trace_id": "a64f318e-56bb-4358-8fbf-26cb3bfd97cf", "error": null}
+{"case": "cos.oss.gone", "ok": true, "trace_id": "76cc9c87-9225-45cd-b4fb-7402e9fb1478", "http": 404}
+{"case": "cos.asset.target", "ok": true, "trace_id": "c8b646e3-fa7a-4244-80fe-2140ba9f535d", "error": null, "authority": "asset"}
+{"case": "cos.asset.files", "ok": true, "trace_id": "c4f050cc-b71f-4f5b-9a89-7fbc5e1d0da0", "error": null}
+{"case": "cos.asset.asset-index", "ok": true, "trace_id": "bca68937-cfd2-456e-a928-48e33d263d0c", "error": null}
+{"case": "cos.asset.lineage", "ok": true, "trace_id": "e67c2776-cc2f-4089-9403-710c467d53f9", "error": null}
+{"case": "cos.asset.actual.read", "ok": true, "trace_id": "9c6148ea-d4b2-4c34-987d-e323a8050345", "error": null}
+{"case": "cos.asset.actual.raw", "ok": true, "trace_id": "01e3f853-c8dd-42e5-b942-f82d9e6abf59", "http": 200}
+{"case": "cos.asset.actual.range", "ok": true, "trace_id": "3f1131a9-9587-479f-a03e-7c9711ea092a", "http": 206}
+{"case": "cos.asset.remove", "ok": true, "trace_id": "701cfaad-d3ef-4585-8723-a40b1dea388a", "error": null}
+{"case": "cos.asset.gone", "ok": true, "trace_id": "f3d688da-e867-43c6-b016-190e06ebc695", "http": 404}
+{"case": "cos.local", "ok": true, "trace_id": "b620c338-5191-4525-bc16-0182419b9650", "error": null}
+{"case": "qns3.switch", "ok": true, "trace_id": "414c9db5-7883-4c68-a194-b91d125b7abd", "error": null}
+{"case": "qns3.oss.target", "ok": true, "trace_id": "74252c21-512f-498c-9cb9-52167c43cb5a", "error": null, "authority": "oss"}
+{"case": "qns3.oss.files", "ok": true, "trace_id": "e328022c-94c7-4fba-b652-6a25b1377067", "error": null}
+{"case": "qns3.oss.asset-index", "ok": true, "trace_id": "b744814f-2ec0-41bb-8d66-f94835e92a6e", "error": null}
+{"case": "qns3.oss.lineage", "ok": true, "trace_id": "af0cc3f8-c4a0-4f82-bcff-02fe10d3222f", "error": null}
+{"case": "qns3.oss.actual.read", "ok": true, "trace_id": "feb76864-ac8b-46df-85e5-d7e2342e9aeb", "error": null}
+{"case": "qns3.oss.actual.raw", "ok": true, "trace_id": "9225a3e2-7210-43d9-a26d-cb392825168a", "http": 200}
+{"case": "qns3.oss.actual.range", "ok": true, "trace_id": "9947175c-cd38-47d3-b83d-c6f8a9d7fda0", "http": 206}
+{"case": "qns3.oss.remove", "ok": true, "trace_id": "ecbe3411-e0bb-4363-a4ab-7eb90a1e3954", "error": null}
+{"case": "qns3.oss.gone", "ok": true, "trace_id": "78b2a966-5e4e-4c83-8823-35ee6431ffe1", "http": 404}
+{"case": "qns3.asset.target", "ok": true, "trace_id": "d8933201-a67c-4a1f-8a08-7c973806337c", "error": null, "authority": "asset"}
+{"case": "qns3.asset.files", "ok": true, "trace_id": "3c77967d-5e41-47a2-84e5-a0cf039a40ef", "error": null}
+{"case": "qns3.asset.asset-index", "ok": true, "trace_id": "58fba2ab-816a-4400-b442-daf73a2625b2", "error": null}
+{"case": "qns3.asset.lineage", "ok": true, "trace_id": "cece3baf-157f-4a09-bc9c-daf9069b6643", "error": null}
+{"case": "qns3.asset.actual.read", "ok": true, "trace_id": "c8799055-66e4-47fb-a033-1c5b64ba00ea", "error": null}
+{"case": "qns3.asset.actual.raw", "ok": true, "trace_id": "0a38a396-2bda-4563-8786-1359c1f57d31", "http": 200}
+{"case": "qns3.asset.actual.range", "ok": true, "trace_id": "f3925423-d6c0-4dc3-9214-cce4ffbd3925", "http": 206}
+{"case": "qns3.asset.remove", "ok": true, "trace_id": "64714962-77aa-4c04-90d1-f7c2f903de9e", "error": null}
+{"case": "qns3.asset.gone", "ok": true, "trace_id": "715545da-d053-4a83-9a8d-96a6227839b4", "http": 404}
+{"case": "qns3.local", "ok": true, "trace_id": "fe74476e-c601-45b2-95c3-d2964b3e310d", "error": null}

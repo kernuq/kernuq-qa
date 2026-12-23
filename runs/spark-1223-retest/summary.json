@@ -1,0 +1,1477 @@
+{
+  "run_id": "spark-1223-retest",
+  "build": "6a0d1d2d+9a2f727dd3",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "status": "INCOMPLETE",
+  "phase": "集成与复测",
+  "groups": [
+    {
+      "title": "浏览器云文件",
+      "status": "PASS",
+      "detail": "21 / 21　三家云分别验证切换、上传、预览、下载、删除和失效访问。",
+      "evidence": [
+        "traces/storage-browser.jsonl",
+        "traces/storage-oss-browser.jsonl",
+        "traces/storage-qns3-browser.jsonl"
+      ],
+      "screenshot": "screenshots/storage-oss-opened.png"
+    },
+    {
+      "title": "云 VFS 与资产",
+      "status": "PASS",
+      "detail": "60 / 60　显式对象、默认上传、资产目录与血缘、全文、区间、删除和失效。",
+      "evidence": [
+        "traces/storage-kqqa-retest-wwkrpq-vfs-lease.jsonl"
+      ],
+      "screenshot": "screenshots/storage-qns3-uploaded.png"
+    },
+    {
+      "title": "边界与归档",
+      "status": "PASS",
+      "detail": "27 / 27　空对象、大文件、切回本地后尾区间 206、越界 416、ZIP 和清理。",
+      "evidence": [
+        "traces/storage-kqqa-retest-wwkrpq-archive.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "云驱动与内置工具",
+      "status": "PASS",
+      "detail": "126 / 126　覆盖读写、列举、临时签名、迁移、拒绝覆盖及清空指定前缀。",
+      "evidence": [
+        "traces/storage-kqqa-guard-final-driver.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "七牛原生路径",
+      "status": "PASS",
+      "detail": "9 / 9　写保护及清理。因自定义域名证书不匹配，全链路使用同桶 S3 端点。",
+      "evidence": [
+        "traces/storage-kqqa-guard-native-driver.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "Cortex 与云端附件",
+      "status": "PASS",
+      "detail": "321 / 321　真实工具分派与 HTTP 会话附件。包括四种 Office、跨用户隐藏、回切本地及删除后 404。此组不计为模型自主调用。",
+      "evidence": [
+        "traces/storage-kqqa-lease-final-cortex.jsonl"
+      ],
+      "screenshot": "screenshots/storage-opened.png"
+    },
+    {
+      "title": "三家云独立复跑",
+      "status": "PASS",
+      "detail": "577 / 577　Spark B，构建 551bb04a。104 项 HTTP、126 项驱动、321 项工具与附件、14 项浏览器及配套请求、12 项末次清理核对。后续版本还修订了会话和文档渲染，未变更存储驱动。",
+      "evidence": [
+        "traces/cloud-final-browser-check.jsonl",
+        "traces/cloud-final-browser.jsonl",
+        "traces/cloud-final-check.jsonl",
+        "traces/cloud-final-cortex.jsonl",
+        "traces/cloud-final-driver.jsonl",
+        "traces/cloud-final-http.jsonl"
+      ],
+      "screenshot": "screenshots/cloud-final-opened.png"
+    },
+    {
+      "title": "R2 兼容性",
+      "status": "CONTROL",
+      "detail": "本地校验标准、路径式、已带桶名前缀和区域寻址。首轮已完成 Wrangler 的实际远端读写删除。",
+      "evidence": [
+        "traces/storage-local-protocol-tests.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "Kernuq 直连 R2",
+      "status": "BLOCKED",
+      "detail": "尚缺测试桶的 S3 对象读写密钥。未将 Wrangler 或模拟端点计作实际 S3 签名通过。",
+      "evidence": [
+        "traces/storage-local-protocol-tests.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "首轮集成记录",
+      "status": "CONTROL",
+      "detail": "Word 大纲、表格错列和 PDF 命名问题均按失败保留。上传成功本身不能证明内容正确。",
+      "evidence": [
+        "traces/office-pass-1.json",
+        "traces/office-first-inspection.jsonl",
+        "traces/office-first-workbook.jsonl",
+        "traces/office-integrated-inspection.jsonl"
+      ],
+      "screenshot": "screenshots/office-excel.png"
+    },
+    {
+      "title": "真实附件",
+      "status": "PASS",
+      "detail": "7 / 7　下载后与资产 SHA-256 比对，OOXML 解包、表格数值与公式、幻灯片页数、PDF 正文及文件名复核。",
+      "evidence": [
+        "traces/office-final-files.jsonl"
+      ],
+      "screenshot": "screenshots/final-word.png"
+    },
+    {
+      "title": "创作与工具轨迹",
+      "status": "CONTROL",
+      "detail": "Spark A 主服务，founder，逐轮检查模型、实际工具、完成状态和附件。",
+      "evidence": [
+        "traces/office-final-traces.json",
+        "traces/office-layout-traces.json"
+      ],
+      "screenshot": "screenshots/layout-reload.png"
+    },
+    {
+      "title": "下载任务",
+      "status": "PASS",
+      "detail": "2 / 2　RFC 20 文本首行、18,504 字节、SHA-256 和授权下载链接。",
+      "evidence": [
+        "traces/office-download-verification.jsonl"
+      ],
+      "screenshot": "screenshots/final-download.png"
+    },
+    {
+      "title": "草稿清理",
+      "status": "PASS",
+      "detail": "9 / 9　只清理本次自建的错误或重复附件。核对摘要，保存删除后 HTTP 404。",
+      "evidence": [
+        "traces/office-cleanup.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "原文导出迭代",
+      "status": "CONTROL",
+      "detail": "旧版因短摘要未能找到原文。中间版本同时生成了上一条回复和点名的原文，前者仅匹配 1 行。已记录并清理错误副本。",
+      "evidence": [
+        "traces/office-second-traces.json",
+        "traces/office-second-inspection.jsonl",
+        "traces/office-tutorial-diff.jsonl",
+        "traces/office-tutorial-duplicate.jsonl"
+      ],
+      "screenshot": "screenshots/delivery-tutorial.png"
+    },
+    {
+      "title": "长文预览问题",
+      "status": "CONTROL",
+      "detail": "旧布局中三张表格都有内容，实际可见高度均为 0。",
+      "evidence": [
+        "traces/table-before-table.jsonl"
+      ],
+      "screenshot": "screenshots/layout-preview-tutorial.png"
+    },
+    {
+      "title": "长文预览回归",
+      "status": "PASS",
+      "detail": "2 / 2　同一远端附件，分别在 1480 和 390 像素屏宽下检查三张表格。",
+      "evidence": [
+        "traces/table-after-table.jsonl"
+      ],
+      "screenshot": "screenshots/table-after-table-390.png"
+    },
+    {
+      "title": "Word 版式与原文",
+      "status": "PASS",
+      "detail": "1 / 1　Word 原生表格，正文与引言完整，不重复显示文档标题。",
+      "evidence": [
+        "traces/office-layout-final.jsonl"
+      ],
+      "screenshot": "screenshots/table-after-table-1480.png"
+    },
+    {
+      "title": "原教程转 Word",
+      "status": "PASS",
+      "detail": "1 / 1　逐行对照私有原文。去除标点空白后核对有效行、章节和大纲样式。报告中仅含计数和摘要。",
+      "evidence": [
+        "traces/office-source-final.jsonl"
+      ],
+      "screenshot": "screenshots/layout-tutorial.png"
+    },
+    {
+      "title": "对话历史预览",
+      "status": "PASS",
+      "detail": "4 / 4　新浏览器上下文重新登录，点击 Word、幻灯片、表格和教程，检查弹窗中的业务内容。",
+      "evidence": [
+        "traces/history-preview.jsonl"
+      ],
+      "screenshot": "screenshots/history-preview-excel.png"
+    },
+    {
+      "title": "核心 Harness 自改进",
+      "status": "PASS",
+      "detail": "隔离账户，前后随机标记、实际修订号、单次生效、回滚后内容哈希。",
+      "evidence": [
+        "traces/flow-03-before-fresh.json",
+        "traces/flow-04-overlay-fresh.json",
+        "traces/flow-05-after-fresh.json",
+        "traces/flow-06-change-fresh.json",
+        "traces/flow-07-restore-fresh.json"
+      ],
+      "screenshot": "screenshots/flow-05-after-fresh.png"
+    },
+    {
+      "title": "MicroAgent 编排",
+      "status": "PASS",
+      "detail": "严格提示版。校验、版本冲突、悬空边拒绝、串联、工具、两类路由、汇合及清理。",
+      "evidence": [
+        "traces/flow-10-harness-strict.json",
+        "traces/flow-11-validate-strict.json",
+        "traces/flow-12-stale-strict.json",
+        "traces/flow-13-wrong-revision-strict.json",
+        "traces/flow-14-dangling-strict.json",
+        "traces/flow-15-pipe-strict.json",
+        "traces/flow-16-tool-strict.json",
+        "traces/flow-17-high-strict.json",
+        "traces/flow-18-low-strict.json",
+        "traces/flow-19-join-strict.json",
+        "traces/flow-20-cleanup-strict.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "Qwen4 输出差异",
+      "status": "OBSERVED",
+      "detail": "普通咨询能路由到正确组，但宽松提示下漏了签名。限定角色只输出签名后复跑通过。保留原始记录。",
+      "evidence": [
+        "traces/flow-18-low.json",
+        "traces/flow-18-low-strict.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "主动会话",
+      "status": "PASS",
+      "detail": "个人提醒实时送达，刷新无重复。仅允许本人订阅。覆盖任务进行中、提前完成、回复、取消和另一个身份拒绝。",
+      "evidence": [
+        "traces/flow-22-live.json",
+        "traces/flow-23-refresh.json",
+        "traces/flow-24-boundary.json",
+        "traces/flow-25-follow-up.json",
+        "traces/flow-26-reply.json",
+        "traces/flow-27-cancel-verify.json",
+        "traces/flow-28-watch.json",
+        "traces/flow-29-deadline.json"
+      ],
+      "screenshot": "screenshots/flow-22-live.png"
+    },
+    {
+      "title": "自然语言个人提醒",
+      "status": "PASS",
+      "detail": "Qwen4 一次调用原生提醒动作，核对目标、时间与正文。用立即执行入口检查送达。",
+      "evidence": [
+        "traces/flow-32-delivery-next.json"
+      ],
+      "screenshot": "screenshots/flow-32-delivery-next.png"
+    },
+    {
+      "title": "动态编排迭代",
+      "status": "CONTROL",
+      "detail": "中间构建误选常驻团队，已停止该次隔离测试。第一次 Sol 的两个阶段成功，但外层总结超预算。",
+      "evidence": [
+        "traces/flow-02-divergence-next.json",
+        "traces/flow-02-summary-next.json",
+        "traces/flow-02-stages-sol.json",
+        "traces/flow-01-create-sol.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "本地 Qwen4 自主编排",
+      "status": "PASS",
+      "detail": "按任务定义检查与复核两个 Harness。首次部署的参数校验失败后自行更正，检查员实际调用内核工具，复核员保留签名。图与两个角色均已清理。",
+      "evidence": [
+        "traces/flow-02-inspect-doc.json",
+        "traces/flow-02-scope-doc.json",
+        "traces/flow-02-summary-doc.json",
+        "traces/flow-02-cleanup-doc.json"
+      ],
+      "screenshot": "screenshots/flow-01-create-doc.png"
+    },
+    {
+      "title": "编排结果转为汇报卡片",
+      "status": "PASS",
+      "detail": "同一轮真实任务进入 SDUI，筛选后 5 行变为 2 行，保留两条签名。",
+      "evidence": [
+        "traces/flow-34-filter-doc.json"
+      ],
+      "screenshot": "screenshots/flow-33-report-doc.png"
+    },
+    {
+      "title": "GPT 6.2 Sol 规划与收尾",
+      "status": "PASS",
+      "detail": "Spark A 主服务，分别核对图、角色、实际执行结果以及最终消息。",
+      "evidence": [
+        "traces/flow-02-inspect-sol-doc.json",
+        "traces/flow-02-scope-sol-doc.json",
+        "traces/flow-02-summary-sol-doc.json",
+        "traces/flow-02-cleanup-sol-doc.json",
+        "traces/flow-02-provider-sol-doc.json"
+      ],
+      "screenshot": "screenshots/flow-01-create-sol-doc.png"
+    },
+    {
+      "title": "Linux 隔离终端",
+      "status": "PASS",
+      "detail": "11 / 11　4090 上复跑脚本审批、受限终端、中断、封装与隔离检查。外部 CLI 和其他平台专用用例按既有条件跳过。",
+      "evidence": [
+        "traces/codehelper-4090-retest.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "仓库门禁",
+      "status": "PASS",
+      "detail": "11 / 11　检查笔记、开源边界、双语、前端、Go 竞态与两种架构的启动健康状态。",
+      "evidence": [
+        "traces/quality-gates.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "SDUI · zh-CN",
+      "status": "PASS",
+      "detail": "Qwen4 自主选择卡片，筛选表格、刷新、短答、桌面与窄屏。含真实实例和演示数据。",
+      "evidence": [
+        "traces/cards-live-zh-CN.json",
+        "traces/cards-demo-zh-CN.json"
+      ],
+      "screenshot": "screenshots/cards-live-zh-CN-automatic.png"
+    },
+    {
+      "title": "SDUI · en",
+      "status": "PASS",
+      "detail": "Qwen4 自主选择卡片，筛选表格、刷新、短答、桌面与窄屏。含真实实例和演示数据。",
+      "evidence": [
+        "traces/cards-live-en.json",
+        "traces/cards-demo-en.json"
+      ],
+      "screenshot": "screenshots/cards-live-en-automatic.png"
+    },
+    {
+      "title": "条件跳过与警告",
+      "status": "OBSERVED",
+      "detail": "前端 501 项，487 通过、14 项跳过。transport 顶层 589 项，571 通过、18 项跳过。其余测试启动时有 WebSocket 端口争用警告。",
+      "evidence": [
+        "traces/conditional-skips.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "切换与回退记录",
+      "status": "CONTROL",
+      "detail": "对照两种架构构建、Git 源码树和部署前快照。每台主机保留最初版和上一个候选的本机备份。",
+      "evidence": [
+        "traces/deploy-index.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "集群运行状态",
+      "status": "PASS",
+      "detail": "6 / 6　Spark A–D、调度、4090 渲染。核对进程摘要、HTTP、SQLite 及新表。",
+      "evidence": [
+        "traces/cluster-health.jsonl"
+      ],
+      "screenshot": null
+    }
+  ],
+  "screenshots": 116,
+  "traces": 157,
+  "files": [
+    {
+      "path": "screenshots/cards-demo-en-context.png",
+      "sha256": "4bcd99563f0cd017fe2255a14da142fdaa3951e32f9ab9e896b443f9b0aa9ae5"
+    },
+    {
+      "path": "screenshots/cards-demo-en-history.png",
+      "sha256": "d5164d75034e4fc7cbe1dbcf7eda86e094d05dc94991438ee3cb935494988adb"
+    },
+    {
+      "path": "screenshots/cards-demo-en-narrow.png",
+      "sha256": "273a0d386304a6aa83f8c8435866ede2fbf68ad877b3a1fbbf26508475e1e17a"
+    },
+    {
+      "path": "screenshots/cards-demo-en-phone.png",
+      "sha256": "493efd7bb23ad59372312ed0994c59716fb8dc06188ae5eccb12dc09b84acea9"
+    },
+    {
+      "path": "screenshots/cards-demo-en-wide.png",
+      "sha256": "f0a67ca2ebb5e7bab2a29d1b37689afd3132673d6c2ec803b030885bdb8799a8"
+    },
+    {
+      "path": "screenshots/cards-demo-zh-CN-context.png",
+      "sha256": "f7b55b1a514d10dcb7bbf68022b3206450759ca7eddff8926ae3f1dd78c3b1a5"
+    },
+    {
+      "path": "screenshots/cards-demo-zh-CN-history.png",
+      "sha256": "b75c9616c9b5e0862b66cdcfeab5f6de52167e93d34b289fd429ec13ffdbf562"
+    },
+    {
+      "path": "screenshots/cards-demo-zh-CN-narrow.png",
+      "sha256": "ce668574061bcc22a2b4ca2903be04389d2ad3ca685f4813e9fbc5949c4351d1"
+    },
+    {
+      "path": "screenshots/cards-demo-zh-CN-phone.png",
+      "sha256": "4fc3c3e908c6d37a8b5a5956054059bd66c3ec205b2662239e795a4c919ef9f0"
+    },
+    {
+      "path": "screenshots/cards-demo-zh-CN-wide.png",
+      "sha256": "a8353bd8aafc2bfd4bd10028cc902c972f1b93ca1e5b1256b713ca39496107b5"
+    },
+    {
+      "path": "screenshots/cards-live-en-automatic.png",
+      "sha256": "4c6c8d9a9c6589190b3c6407323d2dcde692849c2602ad27d3bab9bbf565492d"
+    },
+    {
+      "path": "screenshots/cards-live-en-context.png",
+      "sha256": "1f56320f8e6b662d80cdc3615decd0268440f630c8de2034c149212856a166d6"
+    },
+    {
+      "path": "screenshots/cards-live-en-filtered.png",
+      "sha256": "de9d5b289ece13403a2f71de3f585d8cc219ce9a139d8d549b1e9cceb7393a93"
+    },
+    {
+      "path": "screenshots/cards-live-en-history.png",
+      "sha256": "3211007fb8025b747e44f597081364599ce502941e8f40e214095deb40c9936d"
+    },
+    {
+      "path": "screenshots/cards-live-en-narrow.png",
+      "sha256": "4f7a9f4d7f1a1f953f92f7085cf38cfdefa1fd6ee06d0c845f27d516fdd2fc3f"
+    },
+    {
+      "path": "screenshots/cards-live-en-phone.png",
+      "sha256": "41f3d94664e06d1fad70ae9b90a4729bf1119aa3e209732f832018da64ab1023"
+    },
+    {
+      "path": "screenshots/cards-live-en-table.png",
+      "sha256": "f68bc1c32edf2c280d7f84b12ad9fbbaef9bc5c46d789acd0458aa832aa14b6a"
+    },
+    {
+      "path": "screenshots/cards-live-en-wide.png",
+      "sha256": "9b96061c23742e7cdce5cb119293a5402c0230f531ff9987344419d299af7290"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-automatic.png",
+      "sha256": "150e6b485f0641e19258b1ec3a1d036672c0b088c6a1a5b2407aebe099b3022b"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-context.png",
+      "sha256": "33654b0afed1ea8c7ef5833776bf46a4a1969ecc3930f6759c2c3b198c5e54c7"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-filtered.png",
+      "sha256": "897c4a07885d18d42c8fae25ccbbfe349b94d6927b95c7e95c94effc16502119"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-history.png",
+      "sha256": "2351e3a39e2d87cef96a0d31c58ca421824f1b4ac7c3a964569590de87d7547d"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-narrow.png",
+      "sha256": "744c321167c898fcf44cd6c925f02a43ee7571db781af2ad1f9b0f19d4b5a8b9"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-phone.png",
+      "sha256": "796cbc174758ea0eed5d5cc61836fb425c7d32ff4fc2fed4a9a6be1ddc938985"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-table.png",
+      "sha256": "4d35dcac2b84ad8017e9c0c091ff93d99b8822d068bfa9651a6b10f41f21087e"
+    },
+    {
+      "path": "screenshots/cards-live-zh-CN-wide.png",
+      "sha256": "dbd4e97c9079c80d90041d167715ecbafa3e43f4a38f2ed92e0ee466be692e64"
+    },
+    {
+      "path": "screenshots/cards-preview-zh-CN-history.png",
+      "sha256": "f5051d120ce3cfabe8e279890523fb863a024bbea1c183d2d085204749270d44"
+    },
+    {
+      "path": "screenshots/cards-preview-zh-CN-narrow.png",
+      "sha256": "7ea5450774a7c8783c5da0a5663f58b5dde2a08ec9678124294258fa557af422"
+    },
+    {
+      "path": "screenshots/cards-preview-zh-CN-phone.png",
+      "sha256": "14639b1a44e8ef652e1e3b3aff35205bd1f9ad9b7b85403ff9edc87feb33157b"
+    },
+    {
+      "path": "screenshots/cards-preview-zh-CN-table.png",
+      "sha256": "a27888ca6dd75b0541afd3d200ac7f0c12d652d774f1a920dd45beacb7d55560"
+    },
+    {
+      "path": "screenshots/cards-preview-zh-CN-wide.png",
+      "sha256": "f6b2e60cd7bc812cdf0b68281775bedceec0cb7a90e25466a70911961a3580bf"
+    },
+    {
+      "path": "screenshots/cloud-final-confirm.png",
+      "sha256": "34c8c171dae5732ae118050c7edeaa2a09358ae902c05a5f557b108e7c8a6c27"
+    },
+    {
+      "path": "screenshots/cloud-final-cos.png",
+      "sha256": "de715c4672b86cce4c3b1ba76d2a96743b9938e2102e9e55ea0ad0184c64a0fd"
+    },
+    {
+      "path": "screenshots/cloud-final-deleted.png",
+      "sha256": "b235c616166699770cafed11d2d64bcdc4c71e85176ec6acf280d50ede638d9f"
+    },
+    {
+      "path": "screenshots/cloud-final-opened.png",
+      "sha256": "5fc9e9107c811ffb30d82cfab70301ce5e0386eba63ed7b03b0a74542f70c42b"
+    },
+    {
+      "path": "screenshots/cloud-final-uploaded.png",
+      "sha256": "1c4b6b98b62139e36ab10c42e0903215dbc82ee81cfd9f111cf3aaed2fa81046"
+    },
+    {
+      "path": "screenshots/delivery-excel.png",
+      "sha256": "455d09e4279573ec405b2534f04a77df7e968755719dd823d6cbdd6213bbc958"
+    },
+    {
+      "path": "screenshots/delivery-tutorial.png",
+      "sha256": "31070caf229ff47b8298fe7540d061fd8136def201e91b3b28dd86520b881597"
+    },
+    {
+      "path": "screenshots/final-download.png",
+      "sha256": "67a473eb176f0027aa06b89f71f695965802df7bd3e4ecf08f34e46ec4e5acf4"
+    },
+    {
+      "path": "screenshots/final-excel.png",
+      "sha256": "422e63159c0fb94f1848249711e40199cf1cd2670561c7c363f6bcdfcf36a0bf"
+    },
+    {
+      "path": "screenshots/final-pdf.png",
+      "sha256": "4aaaf242994dace569d75043922a5f09dc14470865494893d689416b5a55a0ac"
+    },
+    {
+      "path": "screenshots/final-reload.png",
+      "sha256": "9bdb87f27eeead104307197b44edf95915d44abc755c34d6b0af1b93e493638b"
+    },
+    {
+      "path": "screenshots/final-slides.png",
+      "sha256": "fb28a506d7b6620dc868e9a32fd6d0c53854050d6e80d61dd559f3d80b767242"
+    },
+    {
+      "path": "screenshots/final-tutorial.png",
+      "sha256": "5ad8c51442615814e0318f0e9872e4cbf44ca76201d9bb3c1f4908109c01a081"
+    },
+    {
+      "path": "screenshots/final-word.png",
+      "sha256": "bd3ef0cbbc06611afa42036a18c0f4acac4f167caa37631fc4c4592db8915188"
+    },
+    {
+      "path": "screenshots/flow-01-create-doc.png",
+      "sha256": "5ee76a456fa4b92abe288926b9f6476ebee0362ea4484d9832ed69091fbe602b"
+    },
+    {
+      "path": "screenshots/flow-01-create-next.png",
+      "sha256": "56a43dffc10ea8dd602db60b3ef1bcbb12bfc929a4beb8bc1ea2a40851e3aacc"
+    },
+    {
+      "path": "screenshots/flow-01-create-sol-doc.png",
+      "sha256": "d59cbd08a12e920a492b398cb1be490670a4c52b8f1d17a1135c66a258167399"
+    },
+    {
+      "path": "screenshots/flow-01-create-sol.png",
+      "sha256": "43015cceec9a5d0ef7ac7692fc8195132b06b58488e8ab86784b084490261b2e"
+    },
+    {
+      "path": "screenshots/flow-03-before-fresh.png",
+      "sha256": "24a5ce69352b2bb7ca80064ed023dda5a1068993187b4b32367b5dc8e513ffd6"
+    },
+    {
+      "path": "screenshots/flow-03-before.png",
+      "sha256": "95c9a4338610f0678f4685afeb11a8d34f08d8587aa1405d1f2d729dce8bc85f"
+    },
+    {
+      "path": "screenshots/flow-04-overlay-fresh.png",
+      "sha256": "f3859e5c7b14e50a293180de1c598c2413ea788faa28f87451eea95e1898e005"
+    },
+    {
+      "path": "screenshots/flow-04-overlay.png",
+      "sha256": "1ee47e91a5c09d7219e291984ff58655e7aaaf6143930e2e432e0d7e87d0b03b"
+    },
+    {
+      "path": "screenshots/flow-05-after-fresh.png",
+      "sha256": "83105f37efb8e880156a5c71b8119086361a1c7b54c0d7a206f930960a37e62e"
+    },
+    {
+      "path": "screenshots/flow-05-after.png",
+      "sha256": "84f8e937b98b5d23450eb8041a2189059a2669981591e166f832d7cae62dda8f"
+    },
+    {
+      "path": "screenshots/flow-21-create.png",
+      "sha256": "dfc31be3b6e95c1bcbd8e1857aaf67c97d63837e006ef0761149488b43534699"
+    },
+    {
+      "path": "screenshots/flow-22-live.png",
+      "sha256": "5a9b4e1f4a451ee2544a203a28ee66a5f17d3ad6fdd17ba4f70653658862eed6"
+    },
+    {
+      "path": "screenshots/flow-23-refresh.png",
+      "sha256": "fd7b5b658b9e7f5d155b500faa75c0f1814607f15097f56bd6ba415f15742cbb"
+    },
+    {
+      "path": "screenshots/flow-25-follow-up.png",
+      "sha256": "57fd2ba1db37227540082531834417800e54e2ba08098c29fddd4566ac91bc29"
+    },
+    {
+      "path": "screenshots/flow-26-reply.png",
+      "sha256": "620541318e03a756cd3e8b40128219fe2120fab5785e769a75b75e5875b30cb9"
+    },
+    {
+      "path": "screenshots/flow-28-watch.png",
+      "sha256": "86674dc56f2a6901b3acf9d9b8d4200d6252f1cd0a7b3cec24cca640daf3b6f5"
+    },
+    {
+      "path": "screenshots/flow-30-classic-1060-menu.png",
+      "sha256": "c6062e8749f0332332593f086f6933f8336de4743fafe8cdaa0f2cc7f3d123cb"
+    },
+    {
+      "path": "screenshots/flow-30-classic-1060.png",
+      "sha256": "c25762a144ed58defb421b8d6e5e5ee05c195ec61a06e1e397f8171df827c3e6"
+    },
+    {
+      "path": "screenshots/flow-30-classic-680-menu.png",
+      "sha256": "17254a063dad4bd3cfcbcf7fb188deb71af46836e564458dfa1754023c061c91"
+    },
+    {
+      "path": "screenshots/flow-30-classic-680.png",
+      "sha256": "160c33f9f68c8598f55201c08af2ebf87deb04160dd6fbf60f2eb85f7e2291ea"
+    },
+    {
+      "path": "screenshots/flow-30-webos-1536-menu.png",
+      "sha256": "0790715843e5219c1c115f3afbcad83891a0486f45f2924583da9bb7d37cdabc"
+    },
+    {
+      "path": "screenshots/flow-30-webos-1536.png",
+      "sha256": "0872a6be17ce672f9fc2fa8801fde6a7a515ed048c0f4e24512777e6ccfa8191"
+    },
+    {
+      "path": "screenshots/flow-31-schedule-next.png",
+      "sha256": "c8b0c454638d9f1fa37cc95bc38d2eb1dc74e69dc4d268af47386abdec6ffc29"
+    },
+    {
+      "path": "screenshots/flow-31-schedule.png",
+      "sha256": "77a48477ce07751512049fcbf22954490dec288e8e832f71f40aca0b5cad8192"
+    },
+    {
+      "path": "screenshots/flow-32-delivery-next.png",
+      "sha256": "5ab5ca204e862e40e686b215f4f6d2af178327139e43f80fddd0345db071a487"
+    },
+    {
+      "path": "screenshots/flow-32-delivery.png",
+      "sha256": "77a48477ce07751512049fcbf22954490dec288e8e832f71f40aca0b5cad8192"
+    },
+    {
+      "path": "screenshots/flow-33-report-doc.png",
+      "sha256": "7e9bbe9c44a82008e86a0c9454febf9d36c64ccede8bb7eac21eddf0480116c4"
+    },
+    {
+      "path": "screenshots/flow-34-filter-doc.png",
+      "sha256": "632f266536693c388656804eca3617ef3314ef345f4fd1ea4eb4c0e6f050a0df"
+    },
+    {
+      "path": "screenshots/history-preview-excel.png",
+      "sha256": "81cf04fa2558df0ea855958d101ea9a6fb40843346c2bf2253b9474a300a521a"
+    },
+    {
+      "path": "screenshots/history-preview-slides.png",
+      "sha256": "ffd67d45f130d0f9ef16259dc4cf416652186f7865c8229daf72602b8801841e"
+    },
+    {
+      "path": "screenshots/history-preview-tutorial.png",
+      "sha256": "3b32c6f5e78d681c16cb5b7287a79283cbea892e85f72d542c093209a8616334"
+    },
+    {
+      "path": "screenshots/history-preview-word.png",
+      "sha256": "fb4fad97db99d563d6943f7e572ba2e87ad8fa01b38f76b75e51b0ecda72358d"
+    },
+    {
+      "path": "screenshots/history-reload.png",
+      "sha256": "bef5a2819428fc18aa35b5be3a670b4af73866f459a1c3785cb34fcd2718abf2"
+    },
+    {
+      "path": "screenshots/layout-preview-excel.png",
+      "sha256": "30f49756b66ef5ff6358c91e81c75058e0f2e38c57857b4d9f5d4dd4914c8c48"
+    },
+    {
+      "path": "screenshots/layout-preview-slides.png",
+      "sha256": "1dbfd9e23ede30de3e33ab7a1fc0e4c3d037ba75c992328f7c0a4a90e2ecfb40"
+    },
+    {
+      "path": "screenshots/layout-preview-tutorial.png",
+      "sha256": "c18c2da03b0030b463ff1b6f56fced6b01ab3868abaddd7948954d60bc74173b"
+    },
+    {
+      "path": "screenshots/layout-preview-word.png",
+      "sha256": "0b62fbd817e1f650006a2b8af931f5820242386118120bc755c3c2ccfcd0df26"
+    },
+    {
+      "path": "screenshots/layout-reload.png",
+      "sha256": "1b7f0457070e109cc31959fae834246820f9afed6dfc88afbd704dcd60391433"
+    },
+    {
+      "path": "screenshots/layout-tutorial.png",
+      "sha256": "5de4d3968600d46bab8745e0fe3d677de112bf4222276f5a4f8f3917a005bad2"
+    },
+    {
+      "path": "screenshots/office-bad-read.png",
+      "sha256": "0cfc3ec175529eb439a4ba41ed8e110cd63b0eed4cc766e0a5d8be629bab311b"
+    },
+    {
+      "path": "screenshots/office-direct-confirm.png",
+      "sha256": "a5f3758c773ff2078b3631b37fab716cd0c7989fc8ae1933b6dd1511c7042931"
+    },
+    {
+      "path": "screenshots/office-download.png",
+      "sha256": "79eb23dd0b833c84346ebe2ddae291633d57280cb2c97ae966083a0b2cbb48c3"
+    },
+    {
+      "path": "screenshots/office-excel.png",
+      "sha256": "662a02ea033c746cba4b5e07e7c8d44a77461bab1c2246f8837b105bdc1996b6"
+    },
+    {
+      "path": "screenshots/office-lookup.png",
+      "sha256": "7da1106557c89d476e8ff853d69f04a3fc4153e293c7d23beb759503636d92e6"
+    },
+    {
+      "path": "screenshots/office-pdf.png",
+      "sha256": "9423767dcf6a6193870163b83706155c17a843f3d2a42b20b18ce3e7192a59fd"
+    },
+    {
+      "path": "screenshots/office-slides.png",
+      "sha256": "20323092a0181745c108880b9a2285ca849564b294abd11cc1468e283ea840d5"
+    },
+    {
+      "path": "screenshots/office-text.png",
+      "sha256": "251eef2d2f91abb4d04c1cb22fb24f86be2e844ff39d07db72f44dfd2f3c76a0"
+    },
+    {
+      "path": "screenshots/office-word.png",
+      "sha256": "f636b5f99c523c16996c344bf106eba28a7b2336e5d8c62ac2ee47600821765e"
+    },
+    {
+      "path": "screenshots/storage-confirm.png",
+      "sha256": "b880358929d2f205266147992d2b987ca5c42b8e74ed39256cd07b1b580028f0"
+    },
+    {
+      "path": "screenshots/storage-cos.png",
+      "sha256": "dc7a29c58adc8d7d4926fd77318d38fff04fa69dc8154e3b7eb7686df4c0884d"
+    },
+    {
+      "path": "screenshots/storage-deleted.png",
+      "sha256": "a09c1784fa6d6ee5f3e41b562adb17c84e0fe52ff00025f79a6a6e1482f511a6"
+    },
+    {
+      "path": "screenshots/storage-opened.png",
+      "sha256": "bb2a8de5f64c132b1390d9886625413718f04711af862598599a6b7fb5d2fcfa"
+    },
+    {
+      "path": "screenshots/storage-oss-confirm.png",
+      "sha256": "d19ad776416e09a5cab06f32749dc9e1812b94775bb985a4f557bd9cd2bc440d"
+    },
+    {
+      "path": "screenshots/storage-oss-deleted.png",
+      "sha256": "9d0956e160ebac6ef02c30785334f79505cd3af286cccbea81dfbb58ddcaf2ec"
+    },
+    {
+      "path": "screenshots/storage-oss-opened.png",
+      "sha256": "58a0ad104affac46121dfb3ec5f334c03f96709ff505b7cdf51e5eb2f8f62d5b"
+    },
+    {
+      "path": "screenshots/storage-oss-oss.png",
+      "sha256": "b66791b65d7e76f5c3e34704994906286f47ac993dbe39a5cfc4a8873e8c1149"
+    },
+    {
+      "path": "screenshots/storage-oss-uploaded.png",
+      "sha256": "4024142e1a967311974166b9bb8ad867dd652cb7c200d0e03b061231f16571f3"
+    },
+    {
+      "path": "screenshots/storage-qns3-confirm.png",
+      "sha256": "9d71fa232c2cadb850894b9ea472439fa0c54bea62fafeb0979306c9159f09cd"
+    },
+    {
+      "path": "screenshots/storage-qns3-deleted.png",
+      "sha256": "9d0956e160ebac6ef02c30785334f79505cd3af286cccbea81dfbb58ddcaf2ec"
+    },
+    {
+      "path": "screenshots/storage-qns3-opened.png",
+      "sha256": "e1d88932a7cbe9d13526fd68dd8f7c470b3302f9c39194ef12f09320be8877f6"
+    },
+    {
+      "path": "screenshots/storage-qns3-qns3.png",
+      "sha256": "4aa2cd92424f3bd588d20d1513a87b27865d451c3dbbe2ffec6b2b28f3fb82b4"
+    },
+    {
+      "path": "screenshots/storage-qns3-uploaded.png",
+      "sha256": "377ac0bfef308252753d99406de0b7e5965dcfbd6b93b37bb71c8e94b8a6ff97"
+    },
+    {
+      "path": "screenshots/storage-uploaded.png",
+      "sha256": "6be6808749e5581c788006d6046038e9af10ddfe1953c6d95493aaf0e3b3754e"
+    },
+    {
+      "path": "screenshots/table-after-reload.png",
+      "sha256": "fe322e14beb2455e0673b2912be78a4c59bedbec45bf40620e06ffa79dee3957"
+    },
+    {
+      "path": "screenshots/table-after-table-1480.png",
+      "sha256": "cdafe0cba0b5cb76066cf3603e0c12420d0ac4d9acb178084c9ec79af1c0b13a"
+    },
+    {
+      "path": "screenshots/table-after-table-390.png",
+      "sha256": "924a847a5388f54c9270d77b1f130b6210b5e916b38ec27f4fd61b1e86334290"
+    },
+    {
+      "path": "screenshots/table-before-table-1480.png",
+      "sha256": "cff7098941cee7c1649c4b1ee5f77e41cb3a1297644dfcb593f7ab506913d71c"
+    },
+    {
+      "path": "screenshots/table-before-table-390.png",
+      "sha256": "b394a0328038fef8eaf88da304a5de61652defd88d10a37a77f3c2e04e51155c"
+    },
+    {
+      "path": "screenshots/verified-excel.png",
+      "sha256": "0ef5eb9df9360f309b87f75dc7da32943f4abd245971d6c98088e6ae26f8dc8f"
+    },
+    {
+      "path": "screenshots/verified-reload.png",
+      "sha256": "c924b78b2de951985a9ca8e6ea3a912a4564f8999bf45d19ed55a76b0493abee"
+    },
+    {
+      "path": "screenshots/verified-tutorial.png",
+      "sha256": "2dcd470eb88b54b624547bb83e164c07920befb7e503c3e7558068e27a34aca7"
+    },
+    {
+      "path": "traces/cards-demo-en.json",
+      "sha256": "cca98a989acaad5fa29b441b8ecd7728c48bd48a3715cee34acf71161b068ccc"
+    },
+    {
+      "path": "traces/cards-demo-zh-CN.json",
+      "sha256": "eb68765cbf1e5a22f2f0b2059a89776495f0fdf8ae9d3ce2314f56ef82e98963"
+    },
+    {
+      "path": "traces/cards-live-en.json",
+      "sha256": "1049489ef5f1bd66076c3aa5d9749b12c5add4d35c9244d9ceac71748d3f25e3"
+    },
+    {
+      "path": "traces/cards-live-zh-CN.json",
+      "sha256": "03637d4c848f09ed5d9747bb4ca6477738ed58a687a47e8c90a16c0d79a5f5f0"
+    },
+    {
+      "path": "traces/cards-preview-zh-CN.json",
+      "sha256": "3f6024e022284cec2a4f424e0f25b7b9aec79b6157986b98108986c3021a50a5"
+    },
+    {
+      "path": "traces/cloud-final-browser-check.jsonl",
+      "sha256": "8e83ca6e5ae08246eb5737d4a8b3f2209d1a5f66cdec9cb1b1fbe6f6b35a8737"
+    },
+    {
+      "path": "traces/cloud-final-browser.jsonl",
+      "sha256": "08df350c8bde5c59e3684db5c22087a328145b9eea56e0fb9e5027bae16cd85d"
+    },
+    {
+      "path": "traces/cloud-final-check.jsonl",
+      "sha256": "85f405eef38b697bde269f42c37ed0af4f93fcdf58dd8337908a145a6aa3fe01"
+    },
+    {
+      "path": "traces/cloud-final-cortex.jsonl",
+      "sha256": "e2ad7447955ee06c7e18b9080772ca398c7f5c2c7f5d2995dc44358ac0f8f711"
+    },
+    {
+      "path": "traces/cloud-final-driver.jsonl",
+      "sha256": "fdf7181b7dd0d6dfddc1fe6480ad183d8be767cd912c221a10df439915654678"
+    },
+    {
+      "path": "traces/cloud-final-http.jsonl",
+      "sha256": "832e56f0878a563e0034dc08b13baa403ed81dbf332c2603905186ff5c4e2bf6"
+    },
+    {
+      "path": "traces/cluster-health-fix.jsonl",
+      "sha256": "108b6241142718b7dd5bf0caaa320b611e02a5a21c7a5a73282d887911c45e43"
+    },
+    {
+      "path": "traces/cluster-health-ready.jsonl",
+      "sha256": "17e555993ca03102760a793b554270a10f8e6accc93650c3f55dbd17661f4c99"
+    },
+    {
+      "path": "traces/cluster-health.jsonl",
+      "sha256": "ae453a6cfe23bb391a1c777b09d3999b39df36b0ed44289b742df422d9c2e4ae"
+    },
+    {
+      "path": "traces/codehelper-4090-diagnosis.jsonl",
+      "sha256": "a1db85cbf0e64c59f95652446bef2af2a774450802ef2b4f86f0f0bb78c13279"
+    },
+    {
+      "path": "traces/codehelper-4090-retest.jsonl",
+      "sha256": "d0e0b1f9c8b5f6a1bc357475bf9dda69ae7d18c7affeb914745826ab4d65a56b"
+    },
+    {
+      "path": "traces/conditional-skips.json",
+      "sha256": "6fd5e735ff147425fb9bc47344c7ec12eb59c4b32b5d1100c058161b9f7c7e56"
+    },
+    {
+      "path": "traces/delivery-excel.json",
+      "sha256": "709b8cb90daa989c3e4d9762e9434eb24d846a018a934945c9355e3274dbbbaa"
+    },
+    {
+      "path": "traces/delivery-tutorial.json",
+      "sha256": "06f4ed079972b13c6d68eb3eb782fb6802c4342a60e5b406337b05cd81733953"
+    },
+    {
+      "path": "traces/deploy-index.json",
+      "sha256": "4412982e2df66815d6cf8516370bc5a25b212129c374be7dd2dcfc0892e06045"
+    },
+    {
+      "path": "traces/final-download.json",
+      "sha256": "287a7046ddcaa9669a108b6c9bf4e96369b37df9522132bd9eb57e0b88fac470"
+    },
+    {
+      "path": "traces/final-excel.json",
+      "sha256": "0920e60d6935b2b2fcd8d04bc9c3a8a9546f01e95533db0286c65ee6e4a6d858"
+    },
+    {
+      "path": "traces/final-pdf.json",
+      "sha256": "965aea7de54818e58878b88cb740ccee0c9b6b0c9fe04f05b369f9908f14e771"
+    },
+    {
+      "path": "traces/final-slides.json",
+      "sha256": "de5bc4f86736e40af68cc0719ea5a0ba25fd4b41dfd95fd6f7064c11093633b1"
+    },
+    {
+      "path": "traces/final-tutorial.json",
+      "sha256": "162ccfe103b36e4680ee8c5edbefde4ba2bf654cc91d53bc99ff294b43c0997f"
+    },
+    {
+      "path": "traces/final-word.json",
+      "sha256": "abda44b2d21cdc5d9d1250963de8a40f90d55df8cdec65aacf7992197bcc239e"
+    },
+    {
+      "path": "traces/flow-01-create-doc.json",
+      "sha256": "2abf3ed91fbfad9d8b0a44c866304a711c83f322aa9abe5e624e7d69ff4cec7f"
+    },
+    {
+      "path": "traces/flow-01-create-next.json",
+      "sha256": "0354db513c636a0628a0dbc10e0e4eb53ecc4c23671fb67e316864885ad2cd42"
+    },
+    {
+      "path": "traces/flow-01-create-sol-doc.json",
+      "sha256": "396ab6586dbc3fd1c1614f4fcd8827e77855c1ee121bd668b3f282322dc4ae25"
+    },
+    {
+      "path": "traces/flow-01-create-sol.json",
+      "sha256": "896f499df95ab661d088e30c0efa97da49e8eb495758e81d54d3079756804939"
+    },
+    {
+      "path": "traces/flow-01-recovery.json",
+      "sha256": "140fee8cbeb1c542e2cc0c84413586b70c5277dcfff22ff1619a51d1bebb0377"
+    },
+    {
+      "path": "traces/flow-02-cleanup-doc.json",
+      "sha256": "69cfdbe317570417b48a456b24b748d3b0ca0560f17fcfb46bb3f9dbfff79b18"
+    },
+    {
+      "path": "traces/flow-02-cleanup-next.json",
+      "sha256": "0570fe24503b29545a4387fb8803a70926368ad4c6f8f74ad7b786fde9a0647f"
+    },
+    {
+      "path": "traces/flow-02-cleanup-sol-doc.json",
+      "sha256": "42dcb65f751f3824edf271af878df07f1af33306add46da31cab9f7f93905191"
+    },
+    {
+      "path": "traces/flow-02-cleanup-sol.json",
+      "sha256": "0101ac8951ca98aeee2a33d218f9d80f8e5bb4db46ca5a9ba2b794b8182158d0"
+    },
+    {
+      "path": "traces/flow-02-cleanup.json",
+      "sha256": "83227da124b51eeba5aba56f8bb35b74fa0245ba17665a0cb503dbc2a2b801c6"
+    },
+    {
+      "path": "traces/flow-02-contract-next.json",
+      "sha256": "b7d251bf568f0ca6c59cbeb3e9237e6d97282fbd3509d917b3f2b4d51a66c06a"
+    },
+    {
+      "path": "traces/flow-02-divergence-next.json",
+      "sha256": "b17d6ae0f9b708de921f9eab13998f8259312a0956547829a2ea914014924529"
+    },
+    {
+      "path": "traces/flow-02-inspect-doc.json",
+      "sha256": "c907a488508791fd27e5ef3e306d2e2f9b8cf57620969d550f839f83266613f5"
+    },
+    {
+      "path": "traces/flow-02-inspect-next.json",
+      "sha256": "a60f61355dda5fe1648155baaa84f57cade4606e8e4a30451dee7230193ce6fe"
+    },
+    {
+      "path": "traces/flow-02-inspect-sol-doc.json",
+      "sha256": "c573212c162e4b71b820367c79e43635d5f4f2b10d95b57643a3a53e5b1813f7"
+    },
+    {
+      "path": "traces/flow-02-inspect-sol.json",
+      "sha256": "b02fd5883084992063fe7b12e2efa7c08339a6a494cbfa03078118a49281901d"
+    },
+    {
+      "path": "traces/flow-02-inspect.json",
+      "sha256": "9859631c4a3916c43985dbd2b598d6d60c6dacec35fe00c434c7f027ffa5360e"
+    },
+    {
+      "path": "traces/flow-02-provider-sol-doc.json",
+      "sha256": "6c793f5c597fd7db0680252397d5840cf1b92642d1b24e9b5a03b5c01de4749c"
+    },
+    {
+      "path": "traces/flow-02-provider-sol.json",
+      "sha256": "51faf96f782ff9eb7168217bb49f350d7360895d33b502042d464f17a5d5bd24"
+    },
+    {
+      "path": "traces/flow-02-scope-doc.json",
+      "sha256": "17159aef7ebe6479119c2936b7cb96998281ad2467e8848f72a0bc06a3ef3d1a"
+    },
+    {
+      "path": "traces/flow-02-scope-sol-doc.json",
+      "sha256": "679c13eed0126d7a95d1d6173eabeeafabf65addf35a9023954f46e723334dd0"
+    },
+    {
+      "path": "traces/flow-02-stages-sol.json",
+      "sha256": "51623a73fef2a5dfa257aaa56096496cf1985e0e32b5b4d7b7dd6658398ca375"
+    },
+    {
+      "path": "traces/flow-02-summary-doc.json",
+      "sha256": "041293a02a13deddc3a4c0f6e2177d535e1e71c86305f719697e1af750b8bda2"
+    },
+    {
+      "path": "traces/flow-02-summary-next.json",
+      "sha256": "368a079f274c7d8a0e03555a705a78e87d0c937df29b83d1c35df73c3a2b291d"
+    },
+    {
+      "path": "traces/flow-02-summary-sol-doc.json",
+      "sha256": "e3a06a098d01a737158262d7b8e9e2cb1f326f8b654b513e02b00e33bb7de2dc"
+    },
+    {
+      "path": "traces/flow-03-before-fresh.json",
+      "sha256": "f4c205909a0771391079bbac2443520a6b71fbfa93b47bfa07d9c022e2f47e45"
+    },
+    {
+      "path": "traces/flow-03-before.json",
+      "sha256": "24c527ae8546b9677288ea82d4b8c7222006cf15f5912168d98bf2fdf05e3fd5"
+    },
+    {
+      "path": "traces/flow-04-overlay-fresh.json",
+      "sha256": "4bda1e2422afd65153c698136f20782496bc0a155f542d3fb9a665390f5f2bec"
+    },
+    {
+      "path": "traces/flow-04-overlay.json",
+      "sha256": "648c942ddd78b603165123645534cdab6df4a578369512baa6f5ad25959f27ca"
+    },
+    {
+      "path": "traces/flow-05-after-fresh.json",
+      "sha256": "6b715c334a19ec6d729dd9411486c89d5c6f8c8cf4df007a53825532877df89c"
+    },
+    {
+      "path": "traces/flow-05-after.json",
+      "sha256": "7669d5490d1a1fd78e401d022b3a41ca0a42057981793c34351f999212982a85"
+    },
+    {
+      "path": "traces/flow-06-change-fresh.json",
+      "sha256": "5184850af305fb326b2d36605c0484e2654bc32be0aa50c42d31aa86d8666275"
+    },
+    {
+      "path": "traces/flow-06-change.json",
+      "sha256": "30c0bf7998f3707afc046d495536876a622559d3d6edb4d756fa69ebbe6e78dd"
+    },
+    {
+      "path": "traces/flow-07-restore-fresh.json",
+      "sha256": "2dcd37c1290a82bde274c82cf076690437cf3c54879e7b07db4a1bb69bb2ba7a"
+    },
+    {
+      "path": "traces/flow-07-restore.json",
+      "sha256": "1b43dc1720c311fca2fc90c7a1953cd8c843ee0dc11c31071683975b98d26d5b"
+    },
+    {
+      "path": "traces/flow-10-harness-strict.json",
+      "sha256": "b3501a7b1803d4dc04229c8b7fcebf65196348a4086e04ce969fd44965bd8e05"
+    },
+    {
+      "path": "traces/flow-10-harness.json",
+      "sha256": "63a936c52efacc894728897001b4f728d6ae3b59320079e2b45fdf6476a4a7ba"
+    },
+    {
+      "path": "traces/flow-11-validate-strict.json",
+      "sha256": "9c3be09dfc8c31b5876b346899b378d0809792f9c9b195ad656dddb4f458438a"
+    },
+    {
+      "path": "traces/flow-11-validate.json",
+      "sha256": "56cb8fc6a5a5abf89ba09cd5a0a2fda6e6c0073c1905173b992d6733d9eadfeb"
+    },
+    {
+      "path": "traces/flow-12-stale-strict.json",
+      "sha256": "e696cf62e8bee3f163b27ee636e4462fa1ce35d83831a61eef8750d8f202e2b3"
+    },
+    {
+      "path": "traces/flow-12-stale.json",
+      "sha256": "398071f2dc8f2cdb1e10f1b4eece7c79ec15b1a80142ba6dda8ab55d0cbae78f"
+    },
+    {
+      "path": "traces/flow-13-wrong-revision-strict.json",
+      "sha256": "11f57e64c038e7a5ac02b5af79cc37a7f97c928dfbef739c6525838eca24ea4a"
+    },
+    {
+      "path": "traces/flow-13-wrong-revision.json",
+      "sha256": "1c70d96e02f219742d40dcd428ba8ffacc1a6dd3d3b69014105b012c32c6855a"
+    },
+    {
+      "path": "traces/flow-14-dangling-strict.json",
+      "sha256": "b86a411b180fe41858bd4b4c3446ca5780daf29aa79744add9c508adb0baf7c8"
+    },
+    {
+      "path": "traces/flow-14-dangling.json",
+      "sha256": "9f3d298096511fea51fa42f52f6aa40336044a280bf401a7e92847623f687cd4"
+    },
+    {
+      "path": "traces/flow-15-pipe-strict.json",
+      "sha256": "9ea1897e243004123d4e6fd9b052cfbf11d384556630a654447c0abd8de9c3a2"
+    },
+    {
+      "path": "traces/flow-15-pipe.json",
+      "sha256": "d8715c9279cd46863894dc8d9082d4189c0f986e23abb4ee214f78141119c57f"
+    },
+    {
+      "path": "traces/flow-16-tool-strict.json",
+      "sha256": "2540e16c54091ef71add42d0ce9b5bec85da92f140e9252023c8701daf88c92e"
+    },
+    {
+      "path": "traces/flow-16-tool.json",
+      "sha256": "135e10fa7ab79c336e7de9da1bec88917b962d0e06d0def91fb10465f32de9ac"
+    },
+    {
+      "path": "traces/flow-17-high-strict.json",
+      "sha256": "33060ae08a36d204cba558d007cff11629d74257e50dc4b667722c1e383d84e6"
+    },
+    {
+      "path": "traces/flow-17-high.json",
+      "sha256": "1011ad5931826de9b1f1bc198a41056e26d4c3149e50fae1e2bd8fe67d4b769e"
+    },
+    {
+      "path": "traces/flow-18-low-strict.json",
+      "sha256": "88caace62ef9ebb12670263fe42dec210b223d342ad24d5dcb07d423fec086c4"
+    },
+    {
+      "path": "traces/flow-18-low.json",
+      "sha256": "411601027c651e12cf8238c3021515aff050385df323f76a6b19109dc9652ff5"
+    },
+    {
+      "path": "traces/flow-19-join-strict.json",
+      "sha256": "055c81a30ae58a57accb0cc380eb9f34d68c6d64e0062176241ab91f3d75d141"
+    },
+    {
+      "path": "traces/flow-19-join.json",
+      "sha256": "3980e1bb52d09ddfc83a43179414aa456182407072098024d581d5f090de1215"
+    },
+    {
+      "path": "traces/flow-20-cleanup-strict.json",
+      "sha256": "fa0d16e736bb6fd56a1862cccd5768ab1bf83fe16d5cbc80f5b806947fefc22a"
+    },
+    {
+      "path": "traces/flow-20-cleanup.json",
+      "sha256": "9e6aa3bd159ecbfd56d2cf9d6401b9182d70c257b4cdfc73d4c95002af76598d"
+    },
+    {
+      "path": "traces/flow-21-create.json",
+      "sha256": "c61ece96c4ba583d4bd5d15b7b6e6a904fd5df71892f70f1b90bca4bfe8fb4d7"
+    },
+    {
+      "path": "traces/flow-22-live.json",
+      "sha256": "7e87d2ff679b088bd9e6f9a60a109040d4bc82894bc3eecae7d9303c6567e374"
+    },
+    {
+      "path": "traces/flow-23-refresh.json",
+      "sha256": "964361372989f25a1d3053e52f664b4a2e6b60dac9311c3e7a8ba6c203e2b53f"
+    },
+    {
+      "path": "traces/flow-24-boundary.json",
+      "sha256": "53b37c3546f2d16e2cd3a17f92ddc021009d8c7310c7bc82571256eb466d86fb"
+    },
+    {
+      "path": "traces/flow-25-follow-up.json",
+      "sha256": "de618e1c72423db6d6cec76f6f3b867a80fe4d293913278bd9786d2c56a095d8"
+    },
+    {
+      "path": "traces/flow-26-reply.json",
+      "sha256": "f464e239d98a29e57d5ad971248e8a28a21a728fa04cfb447546c7b091c6e14a"
+    },
+    {
+      "path": "traces/flow-27-cancel-verify.json",
+      "sha256": "b39732a1e7f7bcd3c0619a7be773a9c9608846cd4e78e293a497ddcacbc14fbf"
+    },
+    {
+      "path": "traces/flow-27-cancel.json",
+      "sha256": "a2b426894273bcbe593e4529c7f31d3476f3c386140fc8be8a9a5979362f5521"
+    },
+    {
+      "path": "traces/flow-28-watch.json",
+      "sha256": "3281c1b99b36eec19504ab35fba9aadd09034838517f0daa9ce0fce5f3a95463"
+    },
+    {
+      "path": "traces/flow-29-deadline.json",
+      "sha256": "970e97025a3122cb149334486d030fef97a87b087c9dcdfdb9a5a1383e2af06d"
+    },
+    {
+      "path": "traces/flow-30-classic-1060-menu.json",
+      "sha256": "15048b0041111bfa524e00967d8b10251634fc52756e5210fe4e7293377f8031"
+    },
+    {
+      "path": "traces/flow-30-classic-1060.json",
+      "sha256": "496e1348a2b95b0af74db248fa807c5e041501e7f10327bc445e3525a8a71661"
+    },
+    {
+      "path": "traces/flow-30-classic-680-menu.json",
+      "sha256": "1693a66675c99b8c170e04bd1ef486ec7f436e391431bdb699636a2a0fb8985f"
+    },
+    {
+      "path": "traces/flow-30-classic-680.json",
+      "sha256": "7e621014f158f134a7e101e51b687e44dae0f11cb9b1003f03f1cb6743378a6b"
+    },
+    {
+      "path": "traces/flow-30-webos-1536-menu.json",
+      "sha256": "f6f6cb053edce6aa9cdcd8adae3520473214d9d7dd82a80efb82ed540f1bf76e"
+    },
+    {
+      "path": "traces/flow-30-webos-1536.json",
+      "sha256": "684028b76648e773bc04d6114e9907cf47a22c320d8c8496b6ccec9c5656f6e7"
+    },
+    {
+      "path": "traces/flow-31-schedule-next.json",
+      "sha256": "ef28bfb034cb602b90e496a464a2bba11298609ca711d7aece4e1a200f10cb9c"
+    },
+    {
+      "path": "traces/flow-31-schedule.json",
+      "sha256": "22019c27de5dbd9d8bb73650d5c765c91e3d7a224810e0c314f06773e8bf9d75"
+    },
+    {
+      "path": "traces/flow-32-delivery-next.json",
+      "sha256": "82773bca13b823a7c483d69d04f7d4cef11d02779d37595feeb5a99dabbf64c8"
+    },
+    {
+      "path": "traces/flow-32-delivery.json",
+      "sha256": "7bf36f68901fcb273b2123ec8c07f148c1e1dd5724c537406d745a873d603fef"
+    },
+    {
+      "path": "traces/flow-32-misroute.json",
+      "sha256": "88857e9629040f311113e551c03da3f07314c3f6889e674b6b26b4f8b560f90d"
+    },
+    {
+      "path": "traces/flow-34-filter-doc.json",
+      "sha256": "784e85d039ccc24789681634fc471acab86ea62d46885cfbc86bb5f20fb32788"
+    },
+    {
+      "path": "traces/flow-35-isolation.json",
+      "sha256": "2f4ba3d6c2d21af8d9b2e7e246ad1e8e890350f0ef279e4dcaaa64af8fdb0480"
+    },
+    {
+      "path": "traces/history-preview.jsonl",
+      "sha256": "9a18c9e74aad9f9064d77ed3d7d3ef417ff402fd13b0776c582823856cf6faf8"
+    },
+    {
+      "path": "traces/layout-preview.jsonl",
+      "sha256": "9a18c9e74aad9f9064d77ed3d7d3ef417ff402fd13b0776c582823856cf6faf8"
+    },
+    {
+      "path": "traces/layout-tutorial.json",
+      "sha256": "eddb9a8ec7f6b18bd0076af231ff14e993cce39f0ba6de92c480883c92b31f07"
+    },
+    {
+      "path": "traces/office-cleanup.jsonl",
+      "sha256": "128b3c6c6e849e7048117bd98872f047e697db5e4da692176b2e093bf340741b"
+    },
+    {
+      "path": "traces/office-download-verification.jsonl",
+      "sha256": "0f2fc6d726810431945bd1b217f19ea835bdff4642cb4c6c9ee3c87abf6df5ed"
+    },
+    {
+      "path": "traces/office-download.json",
+      "sha256": "cfc656b54a5e54fe8f79bd8b3280da4b9bf8a645346a063c990a833abf67fa14"
+    },
+    {
+      "path": "traces/office-excel.json",
+      "sha256": "0cf427ae503fea25b1badfae222853fa672821ab336000b07e259497d4e0cd53"
+    },
+    {
+      "path": "traces/office-final-files.jsonl",
+      "sha256": "112ffacfbf361f27e1f64caae3014e0e73f36b1fe5c01c261e757ab28a38895a"
+    },
+    {
+      "path": "traces/office-final-traces.json",
+      "sha256": "d408fc9920b30d075c5fbdd303a2e5ffdbdb8afb7a9bdf5855ac260ffe2308d3"
+    },
+    {
+      "path": "traces/office-first-inspection.jsonl",
+      "sha256": "3d77ae2e8bb4737578ce4675575f31c14be19f07ce78a9c6801e98b22c89575d"
+    },
+    {
+      "path": "traces/office-first-workbook.jsonl",
+      "sha256": "af1004ab36454d84d34c22e7fdf192ea557615d54b8005c70c757a2793df745c"
+    },
+    {
+      "path": "traces/office-integrated-inspection.jsonl",
+      "sha256": "6dd3e84dffab90247ae0ad6d60a7731153487e98ef912546c6aa3fe7b8e9d6d8"
+    },
+    {
+      "path": "traces/office-layout-final.jsonl",
+      "sha256": "241e144b91d4b20b9a79af18f0c1e253db57034d3f2a34487f7e3cecf89f5362"
+    },
+    {
+      "path": "traces/office-layout-traces.json",
+      "sha256": "da3d7b8851bea2cb878287daa2cf486c8f0bcb161a3a93152b3c4832f91e84e4"
+    },
+    {
+      "path": "traces/office-lookup.json",
+      "sha256": "c2ec79f76b921c1b4e3a629126bdb599d1645cbd812693c80033ea204879e9ef"
+    },
+    {
+      "path": "traces/office-pass-1.json",
+      "sha256": "d3047f2fce1e017530bf7d9eba6b0689b4bf535e21ce60420001238d98bd791a"
+    },
+    {
+      "path": "traces/office-pdf.json",
+      "sha256": "2988c99a809a5e92fb3143182f6abd27614a798e5620b4eff05e002483e4b6c5"
+    },
+    {
+      "path": "traces/office-second-inspection.jsonl",
+      "sha256": "9d857ae06626389c5db8fb6f430161043747d1b7c103f9593b630ffc4d9d5337"
+    },
+    {
+      "path": "traces/office-second-traces.json",
+      "sha256": "2626a56698b27a77c576181079ccba4f0e7ca0cb822fec8fdb20b2e4fff2fa81"
+    },
+    {
+      "path": "traces/office-slides.json",
+      "sha256": "e5342ffa40acf6d0625ba70e08554b75d7e9003ad634530b71373c76de82e9e3"
+    },
+    {
+      "path": "traces/office-source-final.jsonl",
+      "sha256": "c885cf5ba1a93bbe86514f8b6dacdd2c02dff5fa24637f129d07211f01adbc7f"
+    },
+    {
+      "path": "traces/office-source-ready.jsonl",
+      "sha256": "c22d4b3276844b5fc48219e8d343552c1907a3f6ea0586f1f61a9454d60ee537"
+    },
+    {
+      "path": "traces/office-text.json",
+      "sha256": "756f8ee66a2ea8f78a5a38d3c248ba2f3e75d67fd433609d66a3c5814e3c255b"
+    },
+    {
+      "path": "traces/office-tutorial-diff.jsonl",
+      "sha256": "f8a8a76faad3eb0ad017d6048e2d588edbeeeb4581ae2788cdc7b9e8fcc39e57"
+    },
+    {
+      "path": "traces/office-tutorial-duplicate.jsonl",
+      "sha256": "f5e2d3fb849592430c3a7d0c802459626e6f30cdd8357988dd43b045bd0f0c1c"
+    },
+    {
+      "path": "traces/office-word.json",
+      "sha256": "0441c79d3feae4b076fc664f9546cf26c67308acba7d1336d3f31ec135898860"
+    },
+    {
+      "path": "traces/office-workbook-tutorial-ready.jsonl",
+      "sha256": "f1db811d1243c4c6c9848077872d35863f255193cb33bf163894ba26c6490f40"
+    },
+    {
+      "path": "traces/quality-gates.jsonl",
+      "sha256": "74716905d1693af5ca6dbed9c2564978e373272472ea32727a2ba5ac133216a7"
+    },
+    {
+      "path": "traces/storage-browser.jsonl",
+      "sha256": "7a52c1d1cc9263c2e7f0e04744c80523d19ee4056db20b1aa3bbb1bd8839984d"
+    },
+    {
+      "path": "traces/storage-kqqa-candidate-wwkrpq-cortex.jsonl",
+      "sha256": "8738c81398f49971d7f3413b9dda3c08539f47900710232c4aa429856c0b4f9d"
+    },
+    {
+      "path": "traces/storage-kqqa-candidate-wwkrpq-driver.jsonl",
+      "sha256": "26434a6e419ef3be7d33ccf89983acbe0d1587498e749cf532ab35577b354c65"
+    },
+    {
+      "path": "traces/storage-kqqa-cortex-final-cortex.jsonl",
+      "sha256": "2a702143b6fe8bc6baadb465aea6e9cd19e757b6a636f825061f2cf138edf218"
+    },
+    {
+      "path": "traces/storage-kqqa-guard-final-driver.jsonl",
+      "sha256": "4b3a373b0dd81a44d41de82225c3a30b0043de8fe3dc490a085808db8ac7d5b8"
+    },
+    {
+      "path": "traces/storage-kqqa-guard-native-driver.jsonl",
+      "sha256": "9213fa9067312c7b841eeadf4cd8278804be08c6f962ab900c75c895a732675d"
+    },
+    {
+      "path": "traces/storage-kqqa-guard-pre-driver.jsonl",
+      "sha256": "86670e5f86de4f4a3d2657ca5479018f3464d7234b44894d980352f14082ecc8"
+    },
+    {
+      "path": "traces/storage-kqqa-lease-final-cortex.jsonl",
+      "sha256": "1341ec13d2b963628e76c58a5ad9d7a515f024193e3bac28f204530adb7081be"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-archive.jsonl",
+      "sha256": "a0b8cb4c8dd79fe1df64dee281c5ecc1285876d1d2c7e5c24d527711ed97effe"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-clean-after-archive.jsonl",
+      "sha256": "421fc3bb25e7feb7a14bcce817f05e2bd24c038632d52a2eaf67987a3659a48a"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-clean-before-lease.jsonl",
+      "sha256": "384e3d5341e3b81158959c4b2bd78a5ebf319c8f6886599f7fb5f1401ca8511b"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-clean-buckets.jsonl",
+      "sha256": "07e5beb3c42bc17e9156dfe0904e6c9fd47cddcfc1b812145476bf91ab29edec"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-clean.jsonl",
+      "sha256": "3d48319a1f1f69fcbf0fecaa9d4c2ac0a10e98489e0c2f65f6810ff2bf99fd64"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-prepare.jsonl",
+      "sha256": "6e4660fda38cfbc11e17fd7b9389d5ef03f99e8d7fa29da4e0bed38be58ae6ad"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-vfs-lease.jsonl",
+      "sha256": "0ca87930d7c2dfbb4d537fbc6e627598d9f6edf0c1165e0b0c6cd5d0af3a95e5"
+    },
+    {
+      "path": "traces/storage-kqqa-retest-wwkrpq-vfs.jsonl",
+      "sha256": "397ced7030a6d590dcbf9d2222536286480c164f88a538f109ab9e59063ba6e3"
+    },
+    {
+      "path": "traces/storage-local-protocol-tests.jsonl",
+      "sha256": "a7b2eb7d082324ac5c48ed3a4f9a0db2e433770a681afce683b67cd4b5aa6e2e"
+    },
+    {
+      "path": "traces/storage-oss-browser.jsonl",
+      "sha256": "7fb856130f6e4f1182302ac40376afe22e41cdd3d99d67c5200fb0bfb6fd9a8e"
+    },
+    {
+      "path": "traces/storage-qns3-browser.jsonl",
+      "sha256": "ea6bd5a67a2c668fddcfbf02debb91a011d9a831353be75153ba8480124ef667"
+    },
+    {
+      "path": "traces/table-after-table.jsonl",
+      "sha256": "e9e43069c9cec75d4fce44db0d0e771c1ff48fd17cfde9c56f4114e78c5bbb64"
+    },
+    {
+      "path": "traces/table-before-table.jsonl",
+      "sha256": "ebf8fc2612fff69c6b0ceb29d4415e541462a3f725bf948b213938cf1e473e36"
+    },
+    {
+      "path": "traces/verified-excel.json",
+      "sha256": "69b955b669db8edb43ef8b6796d2dfd24433d955857510d7cc744f183e02ff49"
+    },
+    {
+      "path": "traces/verified-tutorial.json",
+      "sha256": "b9d23a2d06e9f0a495b5f94309440769c13c8625554766f5063c5526df8ea40b"
+    }
+  ]
+}

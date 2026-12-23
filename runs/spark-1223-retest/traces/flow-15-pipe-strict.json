@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-23T13:40:13.629Z",
+  "status": "PASS",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_46d5a4a05879",
+  "run_status": "completed",
+  "tokens": 16941,
+  "asset": "ast_frun_46d5a4a05879",
+  "final": "AUD-my06irm7 REVIEWED",
+  "stages": [
+    {
+      "node_id": "audit",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my06irm7-audit",
+      "session_uri": "org://task/formation/frun_46d5a4a05879/session/stage_1_audit",
+      "output": " 盲注入，无明文读取 API\n- 沙箱 ESM 组件默认 `connect_allowlist: []`\n- 破坏性/特权外部变更需 HITL 审批或 group_owner 授权\n\n**VFS 系统调用**：Stat / OpenRead / OpenWrite / Invoke / Watch / Control\n\n**审计判定**：架构层次清晰、安全边界完整，无异常项 → 建议复核员签收通过，转入 Stage #2 review。"
+    },
+    {
+      "node_id": "review",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my06irm7-review",
+      "session_uri": "org://task/formation/frun_46d5a4a05879/session/stage_2_review",
+      "output": "AUD-my06irm7 REVIEWED"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"case": "founder.manage", "ok": true, "trace_id": "d42a266c-a950-4046-803d-2d514202ecda"}
+{"case": "oss.register", "ok": true, "trace_id": "026c03bf-8426-4e78-8bf5-e2ee8bce97e2", "error": null}
+{"case": "oss.probe", "ok": true, "trace_id": "9ff7fafa-258f-4ffb-8f24-2cb8a554e11e", "latency_ms": 38, "error": null}
+{"case": "oss.sealed", "ok": true, "trace_id": "a944ca9c-4f8a-4f58-87be-9ccb562f0a38", "error": null}
+{"case": "oss.backup-list", "ok": true, "trace_id": "629eb50c-dbb6-41ba-b442-d82de9c65d6c", "error": null}

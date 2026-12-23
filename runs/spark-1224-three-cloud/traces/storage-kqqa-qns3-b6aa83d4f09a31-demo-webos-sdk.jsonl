@@ -1,0 +1,6 @@
+{"case": "qns3.video.head", "ok": true, "size": 5942134, "objects": 1}
+{"case": "qns3.video.range", "ok": true, "start": 0, "size": 32768, "http": 206}
+{"case": "qns3.video.range", "ok": true, "start": 2971067, "size": 32768, "http": 206}
+{"case": "qns3.video.range", "ok": true, "start": 5909366, "size": 32768, "http": 206}
+{"case": "qns3.video.exact", "ok": true, "sha256": "c28ee7dd194144e5787cff8363fc7de3ef87e42de984e21245ce98c4e7e14384", "size": 5942134}
+{"case": "qns3.video.removed", "ok": true, "http": 404, "remaining": 0}

@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-23T14:20:25.832Z",
+  "status": "PASS",
+  "node": "kq-flow-test",
+  "scope": "isolated",
+  "stopped": true,
+  "workspace_removed": true,
+  "main_service": "active",
+  "scope_note": "Only the disposable workspace was removed. It included the unintended graph from the prior local model run."
+}

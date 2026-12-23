@@ -1,0 +1,45 @@
+{"case": "isolated.node", "ok": true}
+{"case": "visible.nonempty", "ok": true}
+{"case": "vfs.list.all", "ok": true, "count": 5}
+{"case": "vfs.list.directory.slash", "ok": true, "directory": 1, "expected": 5, "count": 5}
+{"case": "vfs.list.directory.no_slash", "ok": true, "directory": 1, "expected": 5, "count": 5}
+{"case": "vfs.list.directory.slash", "ok": true, "directory": 2, "expected": 2, "count": 2}
+{"case": "vfs.list.directory.no_slash", "ok": true, "directory": 2, "expected": 2, "count": 2}
+{"case": "vfs.list.directory.slash", "ok": true, "directory": 3, "expected": 3, "count": 3}
+{"case": "vfs.list.directory.no_slash", "ok": true, "directory": 3, "expected": 3, "count": 3}
+{"case": "vfs.list.directory.slash", "ok": true, "directory": 4, "expected": 1, "count": 1}
+{"case": "vfs.list.directory.no_slash", "ok": true, "directory": 4, "expected": 1, "count": 1}
+{"case": "vfs.list.directory.slash", "ok": true, "directory": 5, "expected": 1, "count": 1}
+{"case": "vfs.list.directory.no_slash", "ok": true, "directory": 5, "expected": 1, "count": 1}
+{"case": "vfs.list.directory.slash", "ok": true, "directory": 6, "expected": 1, "count": 1}
+{"case": "vfs.list.directory.no_slash", "ok": true, "directory": 6, "expected": 1, "count": 1}
+{"case": "vfs.list.oss.incoming", "ok": true}
+{"case": "vfs.list.oss.incoming.no_slash", "ok": true}
+{"case": "vfs.list.oss.unused", "ok": true}
+{"case": "vfs.list.invalid.vault", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "vfs.list.invalid.traversal", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "vfs.list.invalid.encoded", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "vfs.list.invalid.empty", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "vfs.list.invalid.null", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "console.catalog.files.all", "ok": true, "count": 5}
+{"case": "console.catalog.files.directory.slash", "ok": true, "directory": 1, "expected": 5, "count": 5}
+{"case": "console.catalog.files.directory.no_slash", "ok": true, "directory": 1, "expected": 5, "count": 5}
+{"case": "console.catalog.files.directory.slash", "ok": true, "directory": 2, "expected": 2, "count": 2}
+{"case": "console.catalog.files.directory.no_slash", "ok": true, "directory": 2, "expected": 2, "count": 2}
+{"case": "console.catalog.files.directory.slash", "ok": true, "directory": 3, "expected": 3, "count": 3}
+{"case": "console.catalog.files.directory.no_slash", "ok": true, "directory": 3, "expected": 3, "count": 3}
+{"case": "console.catalog.files.directory.slash", "ok": true, "directory": 4, "expected": 1, "count": 1}
+{"case": "console.catalog.files.directory.no_slash", "ok": true, "directory": 4, "expected": 1, "count": 1}
+{"case": "console.catalog.files.directory.slash", "ok": true, "directory": 5, "expected": 1, "count": 1}
+{"case": "console.catalog.files.directory.no_slash", "ok": true, "directory": 5, "expected": 1, "count": 1}
+{"case": "console.catalog.files.directory.slash", "ok": true, "directory": 6, "expected": 1, "count": 1}
+{"case": "console.catalog.files.directory.no_slash", "ok": true, "directory": 6, "expected": 1, "count": 1}
+{"case": "console.catalog.files.oss.incoming", "ok": true}
+{"case": "console.catalog.files.oss.incoming.no_slash", "ok": true}
+{"case": "console.catalog.files.oss.unused", "ok": true}
+{"case": "console.catalog.files.invalid.vault", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "console.catalog.files.invalid.traversal", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "console.catalog.files.invalid.encoded", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "console.catalog.files.invalid.empty", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "console.catalog.files.invalid.null", "ok": true, "expected": "ERR_INVALID_ARGUMENT"}
+{"case": "complete", "ok": true, "methods": 2, "directories": 6, "assets": 5, "scope_sha256": "ec4d14df1ad0fa3f325f827bb8ab847a07140e4558d38714d27db1c572885d87", "source_sha256": "536a578fd705b41335b38fc53b9f5c8213199be7d01ae0e2bec73c2196d35631"}

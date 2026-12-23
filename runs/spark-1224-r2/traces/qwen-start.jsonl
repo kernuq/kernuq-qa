@@ -1,0 +1,5 @@
+{"case": "qwen4", "ok": true}
+{"case": "r2.empty.start", "ok": true}
+{"case": "r2.register", "ok": true}
+{"case": "r2.probe", "ok": true}
+{"case": "switch.cloud", "ok": true}

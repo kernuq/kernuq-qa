@@ -1,0 +1,25 @@
+{
+  "case": "CARD-01",
+  "status": "FAIL",
+  "source": "Spark A, isolated instance, Playwright, POST /cortex/stream",
+  "base": "6a0d1d2d",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "run": {
+    "run_id": "run_7deebea1-66aa-4e8b-a7fc-7e7991c1f7d3",
+    "trace_id": "trc_1a2a30306a1_ab7651caf861",
+    "status": "succeeded",
+    "conversation_seq": 1,
+    "updated_at_ms": 1798031226876,
+    "input_preview": "只使用以下给定样本，生成一张嵌在本条最终回复里的 SDUI 汇报卡片，标题「归档巡检」，显示计数、成功率、异常原因和建议。样本总数 12，其中通过 9，失败 3，失败原因均为网络超时。只做回复，不调用工具、不生成应用或文件、不修改任何配置。"
+  },
+  "tools": [],
+  "dom": {
+    "body": "📋 归档巡检\n\n指标\t数值\n样本总数\t12\n通过\t9\n失败\t3\n成功率\t75.0%（9/12）\n\n异常原因\n\n3 例失败均为 网络超时（唯一失败原因，无其他异常类型）\n\n建议\n\n检查归档目标服务的网络连通性与超时阈值设置，确认是否存在带宽瓶颈或链路抖动。\n对超时失败的 3 个样本安排重试，并在重试窗口内观察是否恢复。\n若超时持续出现，考虑适当调大客户端超时时间或改用分段/断点续传方式提交归档。\n\n说明：本卡片仅基于您提供的样本数据生成，未调用任何工具、未修改任何配置。如需将此巡检结果做成常驻的 SDUI 视图或应用，随时告诉我。",
+    "widgets": [
+      "ChatPresentation",
+      "ChatMarkdown"
+    ]
+  },
+  "finding": "计算结果正确，只有普通 Markdown 表格，未产生独立的汇报组件。",
+  "screenshot": "../screenshots/cards-qwen4.png"
+}

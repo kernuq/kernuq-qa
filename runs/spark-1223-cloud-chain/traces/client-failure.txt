@@ -1,0 +1,5 @@
+--- FAIL: TestBrowserComputerUseToolCompactSchemaAndFullLifecycle (5.01s)
+    computer_use_tools_test.go:326: fs_list failed: [ERR_FAIL_CLOSED] client browser vfs.stat timed out: context deadline exceeded
+    computer_use_tools_test.go:326: fs_list failed: [ERR_FAIL_CLOSED] client browser vfs.stat timed out: context deadline exceeded
+--- FAIL: TestBrowserComputerUseToolCompactSchemaAndFullLifecycle (5.02s)
+30 repeats, pass 29 fail 1

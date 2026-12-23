@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-23T13:58:33.226Z",
+  "slug": "kqf-my06wrdg",
+  "status": "PASS",
+  "deleted": [
+    "harness://biz/kqf-my06wrdg-audit",
+    "harness://biz/kqf-my06wrdg-summary"
+  ]
+}

@@ -1,0 +1,4 @@
+{"case":"resource.tree.sealed","ok":true,"trace_id":"7765c62b-12e9-4932-8bfd-e64fad5368b9","providers":["qiniu","oss","cos"],"supersedes":"resource.list invalid test method in three initial sealed checks"}
+{"case":"oss.probe-after-grant","ok":true,"trace_id":"5be35908-bc5c-4b9c-99d3-d643dec3ac02"}
+{"case":"restore-local","ok":true,"trace_id":"6d0ddbee-1204-411d-a862-00c14edb883b"}
+{"case":"qiniu.cdn.certificate","ok":false,"tls_verification":"x509","certificate_common_name":"www.cloudcdn.site","alias_test":"storage-kqqa-base-alias-driver.jsonl"}

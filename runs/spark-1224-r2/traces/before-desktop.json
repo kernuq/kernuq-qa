@@ -1,0 +1,1015 @@
+{
+  "build": "6a0d1d2d+4ed338dd24",
+  "run": "kqqa-r2-ab61c28c62f045",
+  "shell": "webos",
+  "error": "TimeoutError",
+  "expected": "UTF-8 text in preview",
+  "result": [
+    {
+      "case": "r2.switch",
+      "ok": true,
+      "trace_id": "a8437503-3857-4754-8703-c3726d7cffc6",
+      "error": null
+    },
+    {
+      "case": "r2.empty.upload",
+      "ok": true,
+      "trace_id": "80443d33-2987-4586-a82f-ac5b512c0390",
+      "http": 200
+    },
+    {
+      "case": "r2.binary.upload",
+      "ok": true,
+      "trace_id": "9c40834d-fa34-49d3-bd70-5774b17ca906",
+      "http": 200
+    },
+    {
+      "case": "r2.local",
+      "ok": true,
+      "trace_id": "85190be6-5c78-4bce-9d25-8f482ed7a023",
+      "error": null
+    },
+    {
+      "case": "r2.suffix-after-switch",
+      "ok": true,
+      "trace_id": "c9b99daa-3583-475f-8490-84c3d4365972",
+      "http": 206
+    },
+    {
+      "case": "r2.range-invalid",
+      "ok": true,
+      "trace_id": "c12e744e-0796-4bc2-9a42-b72ef42557c9",
+      "http": 416
+    },
+    {
+      "case": "r2.zip-after-switch",
+      "ok": true,
+      "trace_id": "88d345f4-563a-49db-8c46-2d467124bacc",
+      "http": 200
+    },
+    {
+      "case": "r2.remove.0",
+      "ok": true,
+      "trace_id": "6c1dcd22-372a-4648-a7bd-05e044165912",
+      "error": null
+    },
+    {
+      "case": "r2.remove.1",
+      "ok": true,
+      "trace_id": "9738d89a-886e-4ae4-be06-c7132a74436a",
+      "error": null
+    },
+    {
+      "case": "ui.r2.backend",
+      "ok": true,
+      "trace_id": "0f1bb27d-cb15-409e-a68f-60c572ea39ba",
+      "mode": "cloud",
+      "storage_uri": "vault://data/storage/kqqa-r2-ab61c28c62f045-r2"
+    },
+    {
+      "case": "ui.r2.upload-cloud",
+      "ok": true,
+      "trace_id": "3ef133d8-6c1f-4b52-bed3-9e67c1fc62c2",
+      "http": 200,
+      "actual": "vfs://asset/uploads/5e813830-be24-4036-8197-503d8876fd6c/Cloud-QA-1223-%E6%96%87%E4%BB%B6.txt"
+    },
+    {
+      "case": "ui.r2.cleanup",
+      "ok": true,
+      "trace_id": "2440cf3d-726e-4be7-bcde-c09780f5c271"
+    },
+    {
+      "case": "ui.r2.restored",
+      "ok": true,
+      "trace_id": "fa428a30-debd-4678-bd0b-588a2c6d4f71"
+    },
+    {
+      "at": "2026-12-23T21:07:50.33148733Z",
+      "case": "r2.driver",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:07:50.989337851Z",
+      "case": "r2.ping",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:07:51.319055045Z",
+      "case": "r2.prefix.clean",
+      "ok": true
+    },
+    {
+      "case": "r2.unregister",
+      "ok": true,
+      "trace_id": "56cf7e33-628b-427c-b560-29f933a91f16",
+      "error": null
+    },
+    {
+      "case": "cleanup",
+      "ok": true,
+      "trace_id": "75ff1989-a1b2-49aa-a062-108082d74872"
+    },
+    {
+      "at": "2026-12-23T21:04:40.159004586Z",
+      "case": "r2.mount",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:40.161730883Z",
+      "case": "r2.save",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:40.161876734Z",
+      "case": "r2.resolve",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:40.838993803Z",
+      "case": "r2.prefix.clean",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:41.154931965Z",
+      "case": "r2.explicit.switch",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:41.154956316Z",
+      "case": "r2.explicit.lease.acquired",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:41.156254546Z",
+      "case": "r2.explicit.lease.blocked",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:41.156258082Z",
+      "case": "r2.explicit.lease.released",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:42.057152208Z",
+      "case": "r2.explicit.tool",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:42.057168847Z",
+      "case": "r2.explicit.uri",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:42.057170751Z",
+      "case": "r2.explicit.receipt",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:42.580340772Z",
+      "case": "r2.explicit.cloud",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:42.580676185Z",
+      "case": "r2.explicit.bytes",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:43.317994875Z",
+      "case": "r2.explicit.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:43.320220356Z",
+      "case": "r2.explicit.link",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:44.048072377Z",
+      "case": "r2.explicit.card",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:44.048616952Z",
+      "case": "r2.explicit.foreign",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:44.747178194Z",
+      "case": "r2.explicit.http",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:44.747206081Z",
+      "case": "r2.explicit.download",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:45.379942768Z",
+      "case": "r2.explicit.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:45.690140425Z",
+      "case": "r2.explicit.cloud.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:45.69072703Z",
+      "case": "r2.explicit.card.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:45.691572843Z",
+      "case": "r2.explicit.http.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:46.017301799Z",
+      "case": "r2.text.switch",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:46.638306115Z",
+      "case": "r2.text.tool",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:46.638328898Z",
+      "case": "r2.text.uri",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:46.638333122Z",
+      "case": "r2.text.receipt",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:47.122163196Z",
+      "case": "r2.text.cloud",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:47.122334919Z",
+      "case": "r2.text.bytes",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:47.768876787Z",
+      "case": "r2.text.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:47.771915922Z",
+      "case": "r2.text.link",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:48.452814671Z",
+      "case": "r2.text.card",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:48.453393837Z",
+      "case": "r2.text.foreign",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:49.143014534Z",
+      "case": "r2.text.http",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:49.143046645Z",
+      "case": "r2.text.download",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:49.802671452Z",
+      "case": "r2.text.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:50.098820622Z",
+      "case": "r2.text.cloud.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:50.099724993Z",
+      "case": "r2.text.card.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:50.100373597Z",
+      "case": "r2.text.http.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:50.405650135Z",
+      "case": "r2.docx.switch",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:51.105482136Z",
+      "case": "r2.docx.tool",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:51.1055074Z",
+      "case": "r2.docx.uri",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:51.105512391Z",
+      "case": "r2.docx.receipt",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:51.56446177Z",
+      "case": "r2.docx.cloud",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:51.575467966Z",
+      "case": "r2.docx.bytes",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:51.575596394Z",
+      "case": "r2.docx.format",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:56.622388976Z",
+      "case": "r2.docx.preview",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:56.624724359Z",
+      "case": "r2.docx.link",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:57.271110997Z",
+      "case": "r2.docx.card",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:57.271993193Z",
+      "case": "r2.docx.foreign",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:57.925317871Z",
+      "case": "r2.docx.http",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:57.925343551Z",
+      "case": "r2.docx.download",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:58.573514973Z",
+      "case": "r2.docx.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:58.861779414Z",
+      "case": "r2.docx.cloud.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:58.862699545Z",
+      "case": "r2.docx.card.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:58.863154555Z",
+      "case": "r2.docx.http.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:59.174265698Z",
+      "case": "r2.xlsx.switch",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:59.764028017Z",
+      "case": "r2.xlsx.tool",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:59.764042785Z",
+      "case": "r2.xlsx.uri",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:59.764045792Z",
+      "case": "r2.xlsx.receipt",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:00.287390006Z",
+      "case": "r2.xlsx.cloud",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:00.289822202Z",
+      "case": "r2.xlsx.bytes",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:00.289907544Z",
+      "case": "r2.xlsx.format",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:05.203548585Z",
+      "case": "r2.xlsx.preview",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:05.206201815Z",
+      "case": "r2.xlsx.link",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:05.87576804Z",
+      "case": "r2.xlsx.card",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:05.876276728Z",
+      "case": "r2.xlsx.foreign",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:06.519771031Z",
+      "case": "r2.xlsx.http",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:06.519828869Z",
+      "case": "r2.xlsx.download",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:07.217460217Z",
+      "case": "r2.xlsx.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:07.549004698Z",
+      "case": "r2.xlsx.cloud.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:07.549895502Z",
+      "case": "r2.xlsx.card.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:07.550316993Z",
+      "case": "r2.xlsx.http.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:07.854129563Z",
+      "case": "r2.pptx.switch",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:08.782186489Z",
+      "case": "r2.pptx.tool",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:08.78220916Z",
+      "case": "r2.pptx.uri",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:08.78221444Z",
+      "case": "r2.pptx.receipt",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:09.522101901Z",
+      "case": "r2.pptx.cloud",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:09.527305373Z",
+      "case": "r2.pptx.bytes",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:09.527412394Z",
+      "case": "r2.pptx.format",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:17.786287143Z",
+      "case": "r2.pptx.preview",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:17.788616192Z",
+      "case": "r2.pptx.link",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:18.434060344Z",
+      "case": "r2.pptx.card",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:18.434603464Z",
+      "case": "r2.pptx.foreign",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:19.095819262Z",
+      "case": "r2.pptx.http",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:19.095864396Z",
+      "case": "r2.pptx.download",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:19.808546607Z",
+      "case": "r2.pptx.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:20.119259335Z",
+      "case": "r2.pptx.cloud.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:20.120162731Z",
+      "case": "r2.pptx.card.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:20.120873398Z",
+      "case": "r2.pptx.http.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:20.418658814Z",
+      "case": "r2.pdf.switch",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.08573788Z",
+      "case": "r2.pdf.tool",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.08575972Z",
+      "case": "r2.pdf.uri",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.085764216Z",
+      "case": "r2.pdf.receipt",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.51276301Z",
+      "case": "r2.pdf.cloud",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.512793665Z",
+      "case": "r2.pdf.bytes",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.512795505Z",
+      "case": "r2.pdf.format",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:21.5153381Z",
+      "case": "r2.pdf.link",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:22.19276183Z",
+      "case": "r2.pdf.card",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:22.193675226Z",
+      "case": "r2.pdf.foreign",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:22.812867426Z",
+      "case": "r2.pdf.http",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:22.812904385Z",
+      "case": "r2.pdf.download",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:23.476589049Z",
+      "case": "r2.pdf.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:24.030060844Z",
+      "case": "r2.pdf.cloud.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:24.030908802Z",
+      "case": "r2.pdf.card.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:24.03144165Z",
+      "case": "r2.pdf.http.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:05:24.403879952Z",
+      "case": "r2.cleanup.empty",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:16.724167253Z",
+      "case": "r2.driver",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:17.421533797Z",
+      "case": "r2.ping",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:17.77225152Z",
+      "case": "r2.prefix.clean",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:18.066835042Z",
+      "case": "r2.guard.absent",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:18.696631019Z",
+      "case": "r2.guard.create",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:19.008996268Z",
+      "case": "r2.guard.repeat",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:19.462294378Z",
+      "case": "r2.guard.intact",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:20.064122896Z",
+      "case": "r2.vfs.close",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:20.386977316Z",
+      "case": "r2.vfs.stat",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:20.894425182Z",
+      "case": "r2.vfs.content",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:21.253982323Z",
+      "case": "r2.vfs.range",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:21.837233938Z",
+      "case": "r2.vfs.unicode.write",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:22.271897758Z",
+      "case": "r2.vfs.unicode.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:22.581126688Z",
+      "case": "r2.vfs.empty.write",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:22.879497096Z",
+      "case": "r2.vfs.empty.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:25.3622365Z",
+      "case": "r2.vfs.spool.write",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:26.980077337Z",
+      "case": "r2.vfs.spool.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:27.325651743Z",
+      "case": "r2.tool.list",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:27.644832533Z",
+      "case": "r2.tool.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:28.640542388Z",
+      "case": "r2.tool.write",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:29.104613798Z",
+      "case": "r2.tool.overwrite",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:29.104639541Z",
+      "case": "r2.tool.put-guard",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:29.104669508Z",
+      "case": "r2.tool.presign.GET",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:29.779079716Z",
+      "case": "r2.url.GET.200",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:29.779125459Z",
+      "case": "r2.tool.presign.PUT",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:30.346337591Z",
+      "case": "r2.url.PUT.200",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:30.860977619Z",
+      "case": "r2.url.PUT.content",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:31.194999259Z",
+      "case": "r2.vfs.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:31.549709336Z",
+      "case": "r2.vfs.gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:31.549889122Z",
+      "case": "r2.asset.seed",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:32.51903205Z",
+      "case": "r2.asset.migration",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:32.97721106Z",
+      "case": "r2.asset.migration.content",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:33.687159008Z",
+      "case": "r2.asset.write",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:34.22795315Z",
+      "case": "r2.asset.read",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:34.59683509Z",
+      "case": "r2.asset.remove",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:34.905502371Z",
+      "case": "r2.asset.cloud-gone",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:35.605180584Z",
+      "case": "r2.cleanup.delete",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:35.928742757Z",
+      "case": "r2.cleanup.delete",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:36.229174808Z",
+      "case": "r2.cleanup.delete",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:36.537110781Z",
+      "case": "r2.cleanup.delete",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:36.849869638Z",
+      "case": "r2.cleanup.delete",
+      "ok": true
+    },
+    {
+      "at": "2026-12-23T21:04:37.158224787Z",
+      "case": "r2.cleanup.empty",
+      "ok": true
+    },
+    {
+      "case": "founder.manage",
+      "ok": true,
+      "trace_id": "f043eedb-b701-4c0b-8d53-007207d3f696"
+    },
+    {
+      "case": "r2.register",
+      "ok": true,
+      "trace_id": "e8ab64e3-a618-4be5-a84b-f4117763e3b3",
+      "error": null
+    },
+    {
+      "case": "r2.probe",
+      "ok": true,
+      "trace_id": "b2c6ed96-a334-4bbc-991e-5c993b9f31fe",
+      "latency_ms": 639,
+      "error": null
+    },
+    {
+      "case": "r2.sealed",
+      "ok": true,
+      "trace_id": "d4ee9333-9baa-490e-a53a-6031e12bc50b",
+      "error": null
+    },
+    {
+      "case": "r2.backup-list",
+      "ok": true,
+      "trace_id": "3abf121f-30b7-4220-80ef-3ebd52a92152",
+      "error": null
+    },
+    {
+      "case": "runner.browser",
+      "ok": false,
+      "error": "CalledProcessError"
+    },
+    {
+      "case": "r2.switch",
+      "ok": true,
+      "trace_id": "1894be6e-36b4-4806-ad94-c1f7f71e01d6",
+      "error": null
+    },
+    {
+      "case": "r2.oss.target",
+      "ok": true,
+      "trace_id": "5c9b327c-e0e3-4306-810e-51a48430e9bf",
+      "error": null,
+      "authority": "oss"
+    },
+    {
+      "case": "r2.oss.files",
+      "ok": true,
+      "trace_id": "cd94b515-7e34-4372-8862-098be85d7920",
+      "error": null
+    },
+    {
+      "case": "r2.oss.asset-index",
+      "ok": true,
+      "trace_id": "73bf2ca3-c461-41c6-80b9-2008fa21628d",
+      "error": null
+    },
+    {
+      "case": "r2.oss.lineage",
+      "ok": true,
+      "trace_id": "31fb97a9-325a-4f0d-b947-cb071351058c",
+      "error": null
+    },
+    {
+      "case": "r2.oss.actual.read",
+      "ok": true,
+      "trace_id": "0b4a51d0-a8c7-4047-891e-503b714c1915",
+      "error": null
+    },
+    {
+      "case": "r2.oss.actual.raw",
+      "ok": true,
+      "trace_id": "f4316231-d21d-4a3d-8cbf-9fb9a12928e4",
+      "http": 200
+    },
+    {
+      "case": "r2.oss.actual.range",
+      "ok": true,
+      "trace_id": "831e5c5e-b79a-4394-8d5e-bb30ce65eb80",
+      "http": 206
+    },
+    {
+      "case": "r2.oss.remove",
+      "ok": true,
+      "trace_id": "4a4a9715-f270-4e2a-8b1a-66b264e2d97f",
+      "error": null
+    },
+    {
+      "case": "r2.oss.gone",
+      "ok": true,
+      "trace_id": "956f737d-bab5-4873-acec-c81a4e15f170",
+      "http": 404
+    },
+    {
+      "case": "r2.asset.target",
+      "ok": true,
+      "trace_id": "c1dcf377-ea3b-47bc-a332-ac8a955bdf28",
+      "error": null,
+      "authority": "asset"
+    },
+    {
+      "case": "r2.asset.files",
+      "ok": true,
+      "trace_id": "e6d81876-0b37-4880-8833-fd82a7b0801f",
+      "error": null
+    },
+    {
+      "case": "r2.asset.asset-index",
+      "ok": true,
+      "trace_id": "fe691235-688f-419c-86da-d1148e59b9ae",
+      "error": null
+    },
+    {
+      "case": "r2.asset.lineage",
+      "ok": true,
+      "trace_id": "ef25e95d-41c4-4520-936b-e6da751fa8fb",
+      "error": null
+    },
+    {
+      "case": "r2.asset.actual.read",
+      "ok": true,
+      "trace_id": "0004686f-e9d7-4413-859d-c3a00993dcf9",
+      "error": null
+    },
+    {
+      "case": "r2.asset.actual.raw",
+      "ok": true,
+      "trace_id": "5587b855-7344-421f-b45c-b5eb6b6d9543",
+      "http": 200
+    },
+    {
+      "case": "r2.asset.actual.range",
+      "ok": true,
+      "trace_id": "6c79d765-356c-4644-8473-5fbdbf64f8bd",
+      "http": 206
+    },
+    {
+      "case": "r2.asset.remove",
+      "ok": true,
+      "trace_id": "8cc4fa5f-0b81-4cea-aa68-17abcc6e37fa",
+      "error": null
+    },
+    {
+      "case": "r2.asset.gone",
+      "ok": true,
+      "trace_id": "44232610-c01a-4c07-a106-897578e30edc",
+      "http": 404
+    },
+    {
+      "case": "r2.local",
+      "ok": true,
+      "trace_id": "ebc07e7b-b22c-4cc1-b2ec-428c6854e8eb",
+      "error": null
+    }
+  ]
+}

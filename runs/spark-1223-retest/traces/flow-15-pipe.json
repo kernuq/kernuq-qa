@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-23T13:36:32.349Z",
+  "status": "PASS",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_c6cadd55c17b",
+  "run_status": "completed",
+  "tokens": 17225,
+  "asset": "ast_frun_c6cadd55c17b",
+  "final": "AUD-my06d6ba REVIEWED",
+  "stages": [
+    {
+      "node_id": "audit",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my06d6ba-audit",
+      "session_uri": "org://task/formation/frun_c6cadd55c17b/session/stage_1_audit",
+      "output": "权\n\n**VFS Syscalls**:Stat / OpenRead / OpenWrite / Invoke / Watch / Control(6 项齐备)\n\n## 3. 复核结论\n架构 introspection 结果完整、自洽:循环层级、六大域、URI 范式、Ring-0 红线与 VFS 原语均按设计声明且无缺失项,节点存活、版本一致,未发现异常。\n\n**结论:微内核架构检查通过,可提交复核员签收。AUD-my06d6ba**"
+    },
+    {
+      "node_id": "review",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my06d6ba-review",
+      "session_uri": "org://task/formation/frun_c6cadd55c17b/session/stage_2_review",
+      "output": "AUD-my06d6ba REVIEWED"
+    }
+  ]
+}

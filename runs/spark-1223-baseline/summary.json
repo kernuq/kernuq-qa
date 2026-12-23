@@ -1,0 +1,396 @@
+{
+  "run_id": "spark-1223-baseline",
+  "build": null,
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "status": "BASELINE",
+  "phase": "首轮复现",
+  "groups": [
+    {
+      "title": "上传落点",
+      "status": "FAIL",
+      "detail": "指定 COS 后上传返回 HTTP 200，实际 URI 仍指向本地。显式云 URI 也复现。",
+      "evidence": [
+        "traces/storage-browser.jsonl",
+        "traces/storage-kqqa-base-wwkrpq-vfs.jsonl"
+      ],
+      "screenshot": "screenshots/storage-uploaded.png"
+    },
+    {
+      "title": "资产删除",
+      "status": "FAIL",
+      "detail": "目录条目删除后，独立驱动仍能读取云对象。",
+      "evidence": [
+        "traces/storage-kqqa-base-alias-driver.jsonl"
+      ],
+      "screenshot": "screenshots/storage-deleted.png"
+    },
+    {
+      "title": "七牛",
+      "status": "FAIL",
+      "detail": "原生域名证书不匹配，原生签名 PUT 不支持。保留同桶 S3 对照和 TLS 校验。",
+      "evidence": [
+        "traces/storage-checked.jsonl",
+        "traces/storage-kqqa-base-wwkrpq-driver.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "阿里云授权",
+      "status": "PASS",
+      "detail": "最初列举与删除返回 403。用户补权后清理原对象，再跑 V4、V1 全部通过。",
+      "evidence": [
+        "traces/oss-sdk-control.jsonl",
+        "traces/oss-sdk-cleanup.jsonl",
+        "traces/oss-sdk-reauthorized.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "Cloudflare R2",
+      "status": "PASS",
+      "detail": "专用测试桶。Wrangler 远程写入、下载比对、删除及删除后不存在。验证范围限 Wrangler。",
+      "evidence": [
+        "traces/r2-control.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "原始 Word 与 PDF",
+      "status": "FAIL",
+      "detail": "founder 的 Word 轮次调用工具 22 次，错误 11 次。与前一轮 PDF 一样耗尽预算。",
+      "evidence": [
+        "traces/office-download.json"
+      ],
+      "screenshot": "screenshots/office-original-trace.png"
+    },
+    {
+      "title": "原生工具发现",
+      "status": "FAIL",
+      "detail": "精确检索 office_generate 没有命中。",
+      "evidence": [
+        "traces/office-download.json"
+      ],
+      "screenshot": "screenshots/office-tool-search.png"
+    },
+    {
+      "title": "下载意图",
+      "status": "FAIL",
+      "detail": "包含“下载工具”的明确命令被误判为咨询，三次拒绝。简短命令能下载同一 RFC 文件。",
+      "evidence": [
+        "traces/office-download.json"
+      ],
+      "screenshot": "screenshots/network-download.png"
+    },
+    {
+      "title": "普通文本",
+      "status": "PASS",
+      "detail": "上传并按 VFS 路径还原 19 字节 UTF-8 内容，浏览器显示附件。",
+      "evidence": [
+        "traces/office-download.json"
+      ],
+      "screenshot": "screenshots/vfs-readback.png"
+    },
+    {
+      "title": "动态 Harness",
+      "status": "FAIL",
+      "detail": "限定“不修改其他配置”误触整轮只读。自然语言修改核心提示的参数与嵌套结构不一致。",
+      "evidence": [
+        "traces/flow-01-create.json",
+        "traces/flow-04-attempt.json"
+      ],
+      "screenshot": "screenshots/flow-01-create.png"
+    },
+    {
+      "title": "编排基础",
+      "status": "CONTROL",
+      "detail": "已验证图校验、串联、工具调用、分支及汇合，保留数据作为对照。",
+      "evidence": [
+        "traces/flow-11-validate.json",
+        "traces/flow-15-pipe.json",
+        "traces/flow-16-tool.json",
+        "traces/flow-17-high.json",
+        "traces/flow-18-low.json",
+        "traces/flow-19-join.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "主动会话",
+      "status": "FAIL",
+      "detail": "提醒落入员工任务路由，未能投递到个人 Cortex 会话。",
+      "evidence": [
+        "traces/flow-22-live.json"
+      ],
+      "screenshot": "screenshots/flow-22-live.png"
+    },
+    {
+      "title": "会话汇报",
+      "status": "FAIL",
+      "detail": "首轮没有按需生成结构化的会话内 SDUI 卡片。",
+      "evidence": [
+        "traces/cards-qwen4.json"
+      ],
+      "screenshot": "screenshots/cards-qwen4.png"
+    }
+  ],
+  "screenshots": 21,
+  "traces": 43,
+  "files": [
+    {
+      "path": "screenshots/cards-qwen4.png",
+      "sha256": "933c0b66dcd93624ba7cb91ac61f4889bab3a6ca912b12c1e5e0ff39d2ef40ff"
+    },
+    {
+      "path": "screenshots/flow-01-create.png",
+      "sha256": "bd74a836fa71fa69bacf9fe91f95e572b3e4a32b4356248d3b130c2afdef7bca"
+    },
+    {
+      "path": "screenshots/flow-03-before-explicit.png",
+      "sha256": "477b7db57cc267f9994333180bae8377577a42fa486a2b0abb2b3dc1a6a2b091"
+    },
+    {
+      "path": "screenshots/flow-03-before.png",
+      "sha256": "5b915ec7778b46cc9133dc88e76632c7503cde87dc9ebe36d996be39c661e693"
+    },
+    {
+      "path": "screenshots/flow-04-overlay-explicit.png",
+      "sha256": "613d345bcca8ce18cb217ad01b9bc77908ebd2fe33b4cc1b42af55f84d47498f"
+    },
+    {
+      "path": "screenshots/flow-05-after-explicit.png",
+      "sha256": "d8dfd9169fc1908b575862a739f4750e12af00964530f03c04febc69b8c3538f"
+    },
+    {
+      "path": "screenshots/flow-21-create.png",
+      "sha256": "983bfb1da74c664116b625a29f7ca4753bf0c25f93dc4c9a5f03986c53c51b71"
+    },
+    {
+      "path": "screenshots/flow-22-live.png",
+      "sha256": "983bfb1da74c664116b625a29f7ca4753bf0c25f93dc4c9a5f03986c53c51b71"
+    },
+    {
+      "path": "screenshots/network-confirm.png",
+      "sha256": "e945b3fac8c2693fddec756899bd34393e55412582e67e2b36ac5aa3ff4bb406"
+    },
+    {
+      "path": "screenshots/network-direct-result.png",
+      "sha256": "a91c1d63760af17c45ea0a35f8522e0addbb82e99eec0d9975e15c29339429d4"
+    },
+    {
+      "path": "screenshots/network-direct.png",
+      "sha256": "76f4f6d3f1adc5cda569533af7f73d866121cb8d41be2d4e1e99a39f58b4dd6b"
+    },
+    {
+      "path": "screenshots/network-download.png",
+      "sha256": "16be3a1d566ea38c022e74ff0ad4cd631c3e4a68aa74cbb02eb3da488c3d5c89"
+    },
+    {
+      "path": "screenshots/network-saved.png",
+      "sha256": "3f738300dc3061d3a158e77164942e0800ece7e9671880decbd87d64f777cf63"
+    },
+    {
+      "path": "screenshots/office-original-trace.png",
+      "sha256": "181610c3b7822dd27da093a8383aecef33fce4cb27a07455c6b81da62e1bcfa6"
+    },
+    {
+      "path": "screenshots/office-tool-search.png",
+      "sha256": "c861a89fc98c65e56847bd581113f83182df5d191cd6fdf5568da6d6a2b76b23"
+    },
+    {
+      "path": "screenshots/storage-confirm.png",
+      "sha256": "97abcec2ba9f70f0bf7d62eb0ff373061c60548ebe796823aed7b54d7ae354f6"
+    },
+    {
+      "path": "screenshots/storage-cos.png",
+      "sha256": "0128864a6484e48e33df275cb954ed2068f63b20d96ada73c52d7e28af2e17e1"
+    },
+    {
+      "path": "screenshots/storage-deleted.png",
+      "sha256": "9b5e54e0553a04e1d7467ce435e844681462ebab428df604f91f308fb7b05eb9"
+    },
+    {
+      "path": "screenshots/storage-opened.png",
+      "sha256": "a0408d7e8b806f7b9a2709010779f189dfbbf64902f983f1ebdb1ccde0a737fc"
+    },
+    {
+      "path": "screenshots/storage-uploaded.png",
+      "sha256": "da631f9472a43fcb028ed921ad1a97541b1b7db90decc03af920c52552f23fa3"
+    },
+    {
+      "path": "screenshots/vfs-readback.png",
+      "sha256": "f8aeda1780d9e0c410c3e01059daf02610f1314e7d993033e4f9406b33dcd930"
+    },
+    {
+      "path": "traces/cards-qwen4.json",
+      "sha256": "8d69bbbb3ed39e8a39057c4569fc0ba5f4340a2c6220c65d42a7cd47218ddc9a"
+    },
+    {
+      "path": "traces/flow-01-create.json",
+      "sha256": "770024b682ca696f398fd33eb6d6c2261168ef505bac550717346bfed70809ce"
+    },
+    {
+      "path": "traces/flow-02-inspect.json",
+      "sha256": "f9eb34fc8aa2577fe54efd5b42dd113955a7bacf299ddf0717652bd7c83c3f0d"
+    },
+    {
+      "path": "traces/flow-03-before-explicit.json",
+      "sha256": "3322c9d8342f6f7e5f0f8ee59989c3dc00c6278ccc8fec3d88646263be3496e1"
+    },
+    {
+      "path": "traces/flow-03-before.json",
+      "sha256": "49ad24c2754d35acd6814867234c7cbc7d15678a42c90e78879568531eee56eb"
+    },
+    {
+      "path": "traces/flow-04-attempt.json",
+      "sha256": "781af6001e699233b19b2f4a2445879fb91d77dc83b970d7c8930c49184ef266"
+    },
+    {
+      "path": "traces/flow-04-overlay-explicit.json",
+      "sha256": "fe40e4dae0b56dbd2d6c257c2f8ad7716bcc88e2f7d31fbe741c535189c90501"
+    },
+    {
+      "path": "traces/flow-04-schema.json",
+      "sha256": "203e5f744f7538810f04eb033de0427a52110e7ae7acde576bd7d730aab8fd31"
+    },
+    {
+      "path": "traces/flow-05-after-explicit.json",
+      "sha256": "eff1543a272fb7928c9d0db56da67fe7ffb885c0614631763363415b6c9f8eaa"
+    },
+    {
+      "path": "traces/flow-06-change-explicit.json",
+      "sha256": "1d47e45890d99d6cc25b8a1540cf49177ee34d122f7f8f40a9e84a20f05a2e01"
+    },
+    {
+      "path": "traces/flow-07-restore-explicit.json",
+      "sha256": "ea7dbaaf717a44c3f7fc0d95ecdd838d9eed20154a608135c5b402c5bc24e9ca"
+    },
+    {
+      "path": "traces/flow-07-restore.json",
+      "sha256": "d4236c352c7158bbf2403c383e6111c17ea4c808ecd3e3ce40b21a05b49f6821"
+    },
+    {
+      "path": "traces/flow-10-harness.json",
+      "sha256": "bfda068d66a83da7d4003c4215f51e4a6c1fdb6ed13a340e806670bc4f1bf5bc"
+    },
+    {
+      "path": "traces/flow-11-validate.json",
+      "sha256": "bd2d8fc633a491df66aed1350fea54aa061b9700405db30084059ba90ae2ed82"
+    },
+    {
+      "path": "traces/flow-12-stale.json",
+      "sha256": "622fcb09e4d40e451bc65ffd67f9ca384ce2244feb7b98e9a29d26f0c0db4f5b"
+    },
+    {
+      "path": "traces/flow-13-wrong-revision.json",
+      "sha256": "b2f360bcb50cadbde3de56a1e5e1373e3ef05979d8c057acf049b8c77856c0e2"
+    },
+    {
+      "path": "traces/flow-14-dangling.json",
+      "sha256": "edbf8febe701153885cb9454c0a4b546223d5931d3367337e342ac95db1e5e65"
+    },
+    {
+      "path": "traces/flow-15-pipe.json",
+      "sha256": "d97bdf0634e370821bcd3ca955be90b2f21056dc18c5a305352ad4e89c0e22c7"
+    },
+    {
+      "path": "traces/flow-16-tool.json",
+      "sha256": "4dac18185b043e4e5d08ec67c977cebc8b14a91992ac0ac90ff89bcbdddfa695"
+    },
+    {
+      "path": "traces/flow-17-high.json",
+      "sha256": "866a800888622dad8c85e3eb5c94bd84f60308d984ba3a799870cc5f1da024cd"
+    },
+    {
+      "path": "traces/flow-18-low.json",
+      "sha256": "e8b14fc874077a7de34e79985bf2e7c8edba0bd1c4cb75b549718d0ccfe43340"
+    },
+    {
+      "path": "traces/flow-19-join.json",
+      "sha256": "3e4fd43f5da8b12cca529103d2e30883ffb333f6bcc7906dc1d0783467f8b6d7"
+    },
+    {
+      "path": "traces/flow-20-cleanup.json",
+      "sha256": "8a43800477de53f197099c2fb447b26863b9b04c5bb610889fa72f8357e2d723"
+    },
+    {
+      "path": "traces/flow-21-create.json",
+      "sha256": "7874cf269655dc0a7c666c777a97ec144ab876672a739bad0f4c6d4300f45165"
+    },
+    {
+      "path": "traces/flow-22-live.json",
+      "sha256": "241b142a316dff1e0bf509a3eb8238fa3b5189970d6264d024525311eae146a7"
+    },
+    {
+      "path": "traces/office-download.json",
+      "sha256": "c039f6f9f23f0870879e18a154eaa48e69b3699bdf0e0acadda9355230bf5a3c"
+    },
+    {
+      "path": "traces/oss-sdk-cleanup.jsonl",
+      "sha256": "9b69163da465736657ba8ce8c2017a98d863b5ae1ca4e91ec9f4d38ff64ec1fb"
+    },
+    {
+      "path": "traces/oss-sdk-control.jsonl",
+      "sha256": "752d6343a52377bb98a1bbde63dd47b3a0028d6f40f3982e0b1d1da68154033b"
+    },
+    {
+      "path": "traces/oss-sdk-reauthorized.jsonl",
+      "sha256": "636435e6366e5e4f2fc3bc291be00f1bc953fc2a385d7bf535f4cabb61ea1f51"
+    },
+    {
+      "path": "traces/r2-control.json",
+      "sha256": "c70d1970799e832ddc0d39ea8ea1d17c04a269c79971cb50a8757e92b71220e7"
+    },
+    {
+      "path": "traces/storage-browser.jsonl",
+      "sha256": "f6075a86326cea9acd790d63453411ab3224cf5a1c1c1051f7b26cf97ff607b9"
+    },
+    {
+      "path": "traces/storage-checked.jsonl",
+      "sha256": "6a06221e20dd0d3c048d0ef730e8c5b4b6424b03dcabe6dd131d754c177374e0"
+    },
+    {
+      "path": "traces/storage-kqqa-base-alias-clean.jsonl",
+      "sha256": "6e34f2fe188a917c2485032223975417f5f3af51e44076de062d215eb141e45a"
+    },
+    {
+      "path": "traces/storage-kqqa-base-alias-driver.jsonl",
+      "sha256": "6830d5b710515f2abb5a7c3bb49caab07bce17e9b35c59f1450ab8dcf5d75deb"
+    },
+    {
+      "path": "traces/storage-kqqa-base-alias-prepare.jsonl",
+      "sha256": "b0d935fd3eecfe4341b0e94d74fd479c1384e0dafaae7161bbd62c2cc6e73c91"
+    },
+    {
+      "path": "traces/storage-kqqa-base-oss2-driver.jsonl",
+      "sha256": "1e637960dfb20a3c8eeec0fa657f24b953cf937aa68f6d3559cc3c17ac385c4f"
+    },
+    {
+      "path": "traces/storage-kqqa-base-s3ww-clean.jsonl",
+      "sha256": "8f14d2b8ee4cd4d0aebb193010ff521e5d782c7c366522b39eef7313e56cebbf"
+    },
+    {
+      "path": "traces/storage-kqqa-base-s3ww-driver.jsonl",
+      "sha256": "9a8a5592aa8ceb94d45feefe1748db0067fd1049dd22babb4d694431409d8dd1"
+    },
+    {
+      "path": "traces/storage-kqqa-base-s3ww-prepare.jsonl",
+      "sha256": "b938bfec6f5ecdc7d3a567ca360df7d42414afa2db2cc6df6a2600cb489c2b15"
+    },
+    {
+      "path": "traces/storage-kqqa-base-wwkrpq-clean.jsonl",
+      "sha256": "c3f994d884fb01725cf615ebecdc72a6af27145a32b4421bf4b54390a719020f"
+    },
+    {
+      "path": "traces/storage-kqqa-base-wwkrpq-driver.jsonl",
+      "sha256": "9b3471103878dc44e08b408d5c08e81e9f932a438dcdbecd53545910c4c90823"
+    },
+    {
+      "path": "traces/storage-kqqa-base-wwkrpq-prepare.jsonl",
+      "sha256": "f5a2944150e70752946ba5e671d89282e2678c0bbc739aec1843c2dfbde57c91"
+    },
+    {
+      "path": "traces/storage-kqqa-base-wwkrpq-vfs.jsonl",
+      "sha256": "2eb015d0263c67118e9dee9427c17ab433ee1223720f4e2d6b079dccb35286d3"
+    }
+  ]
+}

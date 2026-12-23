@@ -1,0 +1,12 @@
+--- FAIL: TestS3ObjectRepresentation (0.01s)
+    --- FAIL: TestS3ObjectRepresentation/text (0.00s)
+        s3_representation_test.go:78: size=0 read=3500 want=3500 err=<nil>
+    --- FAIL: TestS3ObjectRepresentation/stored (0.00s)
+        s3_representation_test.go:78: size=0 read=3500 want=63 err=<nil>
+    --- FAIL: TestS3ObjectRepresentation/chunked (0.00s)
+        s3_representation_test.go:78: size=0 read=3500 want=3500 err=<nil>
+    s3_representation_test.go:83: expected HEAD only for chunked GET, got 0
+    s3_representation_test.go:88: accepted replacement object's metadata
+FAIL
+FAIL	github.com/kernuq/kernuq/internal/objstore	1.035s
+FAIL

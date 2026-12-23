@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-23T15:56:57.170Z",
+  "status": "PASS",
+  "method": "formation.run",
+  "code": "ERR_CONFLICT",
+  "reason": "formation.run [ERR_CONFLICT] org://formation/kqf-my0bfgsc-pipe 的指定版本不可用或已变更，请刷新后重试。"
+}

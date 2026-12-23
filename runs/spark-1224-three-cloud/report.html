@@ -1,0 +1,532 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernuq · 三家云存储 · 双界面与专项复测</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f7;color:#192735;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+main{margin:auto;max-width:1100px;padding:36px 5vw}
+h1{font-size:clamp(26px,4vw,42px);margin:8px 0;letter-spacing:-.03em}
+h2{font-size:19px;margin:0}small{letter-spacing:.09em}p{margin:8px 0 14px}
+a{color:#145a9a}article{background:white;border:1px solid #dfe5e9;padding:20px;border-radius:12px;margin:14px 0}
+img{display:block;width:100%;max-height:225px;object-fit:contain;object-position:center}
+summary{cursor:pointer;color:#385770}
+b{font-size:12px;border-radius:5px;padding:3px 7px;margin-right:6px;background:#edf2f7;color:#3a536a}
+.PASS{background:#d7f4e5;color:#066548}.FAIL,.BLOCKED,.PENDING,.INCOMPLETE{background:#fee5d9;color:#992e08}
+nav{margin:24px 0;padding:16px 18px;border:1px solid #dfe5e9;border-radius:12px;background:white}
+nav strong{display:block;margin-bottom:4px}nav a{display:inline-block;margin-top:6px}
+details a{display:block}footer{margin:26px 0;color:#496173}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;margin:16px 0}
+.photos a{display:grid;align-content:end;gap:6px;text-align:center;font-size:14px;min-width:0}
+@media(max-width:640px){main{padding:20px 4vw}article{padding:16px}}
+</style></head><body><main>
+<small>KERNUQ QA　/　DGX SPARK　/　2026-12-24</small><h1>云存储与 Cortex</h1>
+<strong>三家云存储 · 双界面与专项复测</strong>
+<p>基线 dev-film @ 6a0d1d2dbc　·　105 张截图　·　144 份记录　·　<a href="summary.json">summary.json</a></p>
+<p>部署版本 <code>6a0d1d2d+ed11a97145</code><br>源码树 <code>ed11a97145d429ec6d03c6c95c98c5f828223d6b</code></p>
+<nav><strong><b class="PASS">PASS</b>本轮三云检查通过</strong>
+七牛云 S3 · WebOS 深色　195 / 195 项　通过　<code>kqqa-qns3-2cb0b161e5334c</code><br>
+七牛云 S3 · Classic 浅色　195 / 195 项　通过　<code>kqqa-qns3-57daa6af2ba146</code><br>
+阿里云 OSS · WebOS 深色　195 / 195 项　通过　<code>kqqa-oss-d1897976d21d44</code><br>
+阿里云 OSS · Classic 浅色　195 / 195 项　通过　<code>kqqa-oss-740d94ec3f1e4c</code><br>
+腾讯云 COS · WebOS 深色　195 / 195 项　通过　<code>kqqa-cos-1627b569c7d041</code><br>
+腾讯云 COS · Classic 浅色　195 / 195 项　通过　<code>kqqa-cos-e020e899cdf94f</code><br>
+每轮覆盖 8 个阶段，检查点可涉及同一业务场景。专项证据单列，不计入六轮检查点。<br>
+<a href="../../cases/spark-storage/lifecycle.md">生命周期用例</a>　
+<a href="../spark-1224-r2/report.html">Cloudflare R2 复测</a>　
+<a href="../spark-1223-retest/report.html">前轮全套复测</a>　
+<a href="traces/index.json">本轮清单</a></nav>
+<article><h2><b class="PASS">PASS</b>两份 MP4 · 三家云 · 两种界面</h2><p>12 组上传、播放、下载和删除全部通过。浏览器记录 228 项，独立 SDK 记录 72 项，保留 36 张视频截图。两份文件均为 H.264，分辨率 1920 × 1150。上传均返回 HTTP 200，浏览器调试接口未保留响应体，用唯一匹配的 founder 资产记录补取回执。文件摘要以实际下载及 SDK 读回为准。</p>
+<details><summary>查看证据</summary><a href="traces/video-checks.jsonl">video-checks.jsonl</a><a href="traces/sample-demo.mp4.jsonl">sample-demo.mp4.jsonl</a><a href="traces/sample-series.mp4.jsonl">sample-series.mp4.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS · 长片</h2><p>99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-seek.png"><img alt="七牛云 S3 · WebOS · 长片" src="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-seek.png"><span>七牛云 S3 · WebOS · 长片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-video.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic · 长片</h2><p>99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-seek.png"><img alt="七牛云 S3 · Classic · 长片" src="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-seek.png"><span>七牛云 S3 · Classic · 长片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-video.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS · 短片</h2><p>5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.67 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-seek.png"><img alt="七牛云 S3 · WebOS · 短片" src="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-seek.png"><span>七牛云 S3 · WebOS · 短片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-video.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic · 短片</h2><p>5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.73 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-seek.png"><img alt="七牛云 S3 · Classic · 短片" src="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-seek.png"><span>七牛云 S3 · Classic · 短片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-video.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · 文本预览与清理</h2><p>6 个长度共 19 项边界检查全部通过。0、19、59、4,096 和 524,288 字节可完整预览。524,289 字节只截断预览，原始下载完整。视频和文本共用的独立登记已注销，后端已恢复本地。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-prepare.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-prepare.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-preview.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-preview.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-clean.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-clean.jsonl</a><a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-check.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS · 长片</h2><p>99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-webos-seek.png"><img alt="阿里云 OSS · WebOS · 长片" src="screenshots/storage-kqqa-oss-608fcd093d15c7-series-webos-seek.png"><span>阿里云 OSS · WebOS · 长片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-608fcd093d15c7-series-webos-video.jsonl">storage-kqqa-oss-608fcd093d15c7-series-webos-video.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-series-webos-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-series-webos-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic · 长片</h2><p>99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-classic-seek.png"><img alt="阿里云 OSS · Classic · 长片" src="screenshots/storage-kqqa-oss-608fcd093d15c7-series-classic-seek.png"><span>阿里云 OSS · Classic · 长片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-608fcd093d15c7-series-classic-video.jsonl">storage-kqqa-oss-608fcd093d15c7-series-classic-video.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-series-classic-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-series-classic-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS · 短片</h2><p>5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.67 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-webos-seek.png"><img alt="阿里云 OSS · WebOS · 短片" src="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-webos-seek.png"><span>阿里云 OSS · WebOS · 短片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-webos-video.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-webos-video.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-webos-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-webos-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic · 短片</h2><p>5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.73 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-classic-seek.png"><img alt="阿里云 OSS · Classic · 短片" src="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-classic-seek.png"><span>阿里云 OSS · Classic · 短片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-classic-video.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-classic-video.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-classic-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-classic-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · 文本预览与清理</h2><p>6 个长度共 19 项边界检查全部通过。0、19、59、4,096 和 524,288 字节可完整预览。524,289 字节只截断预览，原始下载完整。视频和文本共用的独立登记已注销，后端已恢复本地。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-608fcd093d15c7-prepare.jsonl">storage-kqqa-oss-608fcd093d15c7-prepare.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-preview.jsonl">storage-kqqa-oss-608fcd093d15c7-preview.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-clean.jsonl">storage-kqqa-oss-608fcd093d15c7-clean.jsonl</a><a href="traces/storage-kqqa-oss-608fcd093d15c7-check.jsonl">storage-kqqa-oss-608fcd093d15c7-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS · 长片</h2><p>99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-webos-seek.png"><img alt="腾讯云 COS · WebOS · 长片" src="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-webos-seek.png"><span>腾讯云 COS · WebOS · 长片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-webos-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-webos-video.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-webos-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-webos-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic · 长片</h2><p>99,124,834 字节，时长 1408.0 秒。首帧解码成功，跳至 1070.06 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-classic-seek.png"><img alt="腾讯云 COS · Classic · 长片" src="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-classic-seek.png"><span>腾讯云 COS · Classic · 长片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-classic-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-classic-video.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-classic-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-classic-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS · 短片</h2><p>5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.67 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-seek.png"><img alt="腾讯云 COS · WebOS · 短片" src="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-seek.png"><span>腾讯云 COS · WebOS · 短片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-video.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic · 短片</h2><p>5,942,134 字节，时长 86.5 秒。首帧解码成功，跳至 65.73 秒。播放器收到 206，末尾 64 KiB 与原件相同。云端首、中、尾三段 32 KiB 和全文校验通过。浏览器下载与源文件 SHA-256 一致。删除后浏览器与云端均返回 404，测试前缀为空。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-seek.png"><img alt="腾讯云 COS · Classic · 短片" src="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-seek.png"><span>腾讯云 COS · Classic · 短片</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-video.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · 文本预览与清理</h2><p>6 个长度共 19 项边界检查全部通过。0、19、59、4,096 和 524,288 字节可完整预览。524,289 字节只截断预览，原始下载完整。视频和文本共用的独立登记已注销，后端已恢复本地。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-prepare.jsonl">storage-kqqa-cos-22a57f0da0a3c7-prepare.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-preview.jsonl">storage-kqqa-cos-22a57f0da0a3c7-preview.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-clean.jsonl">storage-kqqa-cos-22a57f0da0a3c7-clean.jsonl</a><a href="traces/storage-kqqa-cos-22a57f0da0a3c7-check.jsonl">storage-kqqa-cos-22a57f0da0a3c7-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Qwen4 实际交付</h2><p>在空白工作区以 founder 身份提交五条自然语言请求。逐项比对真实工具轨迹、会话与资产 ID、云端对象、VFS 下载和附件正文。重新登录后，文本、DOCX、XLSX、PDF、PPTX 各保留一张卡片。另打开 Word、幻灯片和工作簿检查内容。</p>
+<div class="photos">
+<a href="screenshots/llm-qns3-view-cards.png"><img alt="七牛云 S3 · Qwen4 实际交付" src="screenshots/llm-qns3-view-cards.png"><span>七牛云 S3 · Qwen4 实际交付</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/llm-qns3-start.jsonl">llm-qns3-start.jsonl</a><a href="traces/llm-qns3-main-text.json">llm-qns3-main-text.json</a><a href="traces/llm-qns3-main-word.json">llm-qns3-main-word.json</a><a href="traces/llm-qns3-main-excel.json">llm-qns3-main-excel.json</a><a href="traces/llm-qns3-main-pdf.json">llm-qns3-main-pdf.json</a><a href="traces/llm-qns3-main-slides.json">llm-qns3-main-slides.json</a><a href="traces/llm-qns3-compare.jsonl">llm-qns3-compare.jsonl</a><a href="traces/llm-qns3-files.jsonl">llm-qns3-files.jsonl</a><a href="traces/llm-qns3-view-cloud-preview.jsonl">llm-qns3-view-cloud-preview.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · 暂存、交付与切回本地</h2><p>先写入不交付的文本，再读回并交付同一资产。仅新增一个对象和一张卡片。切回本地后，原有五个文件仍可按会话链接下载。逐个删除后链接均返回 404，云端前缀为空，资源登记已注销。</p>
+<div class="photos">
+<a href="screenshots/llm-qns3-promote-promote.png"><img alt="七牛云 S3 · 暂存、交付与切回本地" src="screenshots/llm-qns3-promote-promote.png"><span>七牛云 S3 · 暂存、交付与切回本地</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/llm-qns3-promote-promote.json">llm-qns3-promote-promote.json</a><a href="traces/llm-qns3-promote.jsonl">llm-qns3-promote.jsonl</a><a href="traces/llm-qns3-remove-promotion.jsonl">llm-qns3-remove-promotion.jsonl</a><a href="traces/llm-qns3-fallback.jsonl">llm-qns3-fallback.jsonl</a><a href="traces/llm-qns3-fallback-files.jsonl">llm-qns3-fallback-files.jsonl</a><a href="traces/llm-qns3-delete.jsonl">llm-qns3-delete.jsonl</a><a href="traces/llm-qns3-cleanup.jsonl">llm-qns3-cleanup.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Qwen4 实际交付</h2><p>在空白工作区以 founder 身份提交五条自然语言请求。逐项比对真实工具轨迹、会话与资产 ID、云端对象、VFS 下载和附件正文。重新登录后，文本、DOCX、XLSX、PDF、PPTX 各保留一张卡片。另打开 Word、幻灯片和工作簿检查内容。</p>
+<div class="photos">
+<a href="screenshots/llm-oss-view-cards.png"><img alt="阿里云 OSS · Qwen4 实际交付" src="screenshots/llm-oss-view-cards.png"><span>阿里云 OSS · Qwen4 实际交付</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/llm-oss-start.jsonl">llm-oss-start.jsonl</a><a href="traces/llm-oss-main-text.json">llm-oss-main-text.json</a><a href="traces/llm-oss-main-word.json">llm-oss-main-word.json</a><a href="traces/llm-oss-main-excel.json">llm-oss-main-excel.json</a><a href="traces/llm-oss-main-pdf.json">llm-oss-main-pdf.json</a><a href="traces/llm-oss-main-slides.json">llm-oss-main-slides.json</a><a href="traces/llm-oss-compare.jsonl">llm-oss-compare.jsonl</a><a href="traces/llm-oss-files.jsonl">llm-oss-files.jsonl</a><a href="traces/llm-oss-view-cloud-preview.jsonl">llm-oss-view-cloud-preview.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · 暂存、交付与切回本地</h2><p>先写入不交付的文本，再读回并交付同一资产。仅新增一个对象和一张卡片。切回本地后，原有五个文件仍可按会话链接下载。逐个删除后链接均返回 404，云端前缀为空，资源登记已注销。</p>
+<div class="photos">
+<a href="screenshots/llm-oss-promote-promote.png"><img alt="阿里云 OSS · 暂存、交付与切回本地" src="screenshots/llm-oss-promote-promote.png"><span>阿里云 OSS · 暂存、交付与切回本地</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/llm-oss-promote-promote.json">llm-oss-promote-promote.json</a><a href="traces/llm-oss-promote.jsonl">llm-oss-promote.jsonl</a><a href="traces/llm-oss-remove-promotion.jsonl">llm-oss-remove-promotion.jsonl</a><a href="traces/llm-oss-fallback.jsonl">llm-oss-fallback.jsonl</a><a href="traces/llm-oss-fallback-files.jsonl">llm-oss-fallback-files.jsonl</a><a href="traces/llm-oss-delete.jsonl">llm-oss-delete.jsonl</a><a href="traces/llm-oss-cleanup.jsonl">llm-oss-cleanup.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Qwen4 实际交付</h2><p>在空白工作区以 founder 身份提交五条自然语言请求。逐项比对真实工具轨迹、会话与资产 ID、云端对象、VFS 下载和附件正文。重新登录后，文本、DOCX、XLSX、PDF、PPTX 各保留一张卡片。另打开 Word、幻灯片和工作簿检查内容。</p>
+<div class="photos">
+<a href="screenshots/llm-cos-view-cards.png"><img alt="腾讯云 COS · Qwen4 实际交付" src="screenshots/llm-cos-view-cards.png"><span>腾讯云 COS · Qwen4 实际交付</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/llm-cos-start.jsonl">llm-cos-start.jsonl</a><a href="traces/llm-cos-main-text.json">llm-cos-main-text.json</a><a href="traces/llm-cos-main-word.json">llm-cos-main-word.json</a><a href="traces/llm-cos-main-excel.json">llm-cos-main-excel.json</a><a href="traces/llm-cos-main-pdf.json">llm-cos-main-pdf.json</a><a href="traces/llm-cos-main-slides.json">llm-cos-main-slides.json</a><a href="traces/llm-cos-compare.jsonl">llm-cos-compare.jsonl</a><a href="traces/llm-cos-files.jsonl">llm-cos-files.jsonl</a><a href="traces/llm-cos-view-cloud-preview.jsonl">llm-cos-view-cloud-preview.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · 暂存、交付与切回本地</h2><p>先写入不交付的文本，再读回并交付同一资产。仅新增一个对象和一张卡片。切回本地后，原有五个文件仍可按会话链接下载。逐个删除后链接均返回 404，云端前缀为空，资源登记已注销。</p>
+<div class="photos">
+<a href="screenshots/llm-cos-promote-promote.png"><img alt="腾讯云 COS · 暂存、交付与切回本地" src="screenshots/llm-cos-promote-promote.png"><span>腾讯云 COS · 暂存、交付与切回本地</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/llm-cos-promote-promote.json">llm-cos-promote-promote.json</a><a href="traces/llm-cos-promote.jsonl">llm-cos-promote.jsonl</a><a href="traces/llm-cos-remove-promotion.jsonl">llm-cos-remove-promotion.jsonl</a><a href="traces/llm-cos-fallback.jsonl">llm-cos-fallback.jsonl</a><a href="traces/llm-cos-fallback-files.jsonl">llm-cos-fallback-files.jsonl</a><a href="traces/llm-cos-delete.jsonl">llm-cos-delete.jsonl</a><a href="traces/llm-cos-cleanup.jsonl">llm-cos-cleanup.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛 · 原生接口与 S3 同桶核对</h2><p>原生上传的一次性随机内容通过区域 S3 接口逐字节读回。原生删除返回 200，S3 列举确认消失。另有 9 项原生接口检查，含首次写入、防覆盖和拒绝不支持的签名 PUT。完整生命周期走厂商 S3 域名。先前自定义域名的 TLS 证书不在本次修复范围内。</p>
+<details><summary>查看证据</summary><a href="traces/qiniu-binding.jsonl">qiniu-binding.jsonl</a><a href="traces/qiniu-native.jsonl">qiniu-native.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>构建和测试范围</h2><p>实际测试位于 Spark A 的九个独立数据库与工作目录。对照部署版本、运行进程摘要和编译源码树。集群前后巡检均为六项健康，Spark B 的共享服务是另一份 dev 构建，未用于本批验收或覆盖。前端重建包字节一致，487 项通过，14 项按环境条件跳过。Vite 有 20 条 WebSocket 端口争用警告。媒体与文档预览单独运行 11 项全过。</p>
+<details><summary>查看证据</summary><a href="traces/quality.jsonl">quality.jsonl</a><a href="traces/build-verification.jsonl">build-verification.jsonl</a><a href="traces/arm64-tools.jsonl">arm64-tools.jsonl</a><a href="traces/health-before.jsonl">health-before.jsonl</a><a href="traces/health-after.jsonl">health-after.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>隔离实例与资源清理</h2><p>9 个实例均已核对实际运行文件的 SHA-256。注销资源并切回本地，确认没有运行中的任务后，逐一停止进程，移除本次临时目录并关闭对应转发。未改动共享实例的存储配置。</p>
+<details><summary>查看证据</summary><a href="traces/isolated.jsonl">isolated.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-driver.jsonl">storage-kqqa-qns3-2cb0b161e5334c-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-cortex.jsonl">storage-kqqa-qns3-2cb0b161e5334c-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、七牛云 S3 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-prepare.jsonl">storage-kqqa-qns3-2cb0b161e5334c-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 七牛云 S3，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-qns3.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-qns3-2cb0b161e5334c-qns3.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-qns3-2cb0b161e5334c-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-qns3-2cb0b161e5334c-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-qns3-2cb0b161e5334c-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-qns3-2cb0b161e5334c-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-browser.jsonl">storage-kqqa-qns3-2cb0b161e5334c-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-vfs.jsonl">storage-kqqa-qns3-2cb0b161e5334c-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-archive.jsonl">storage-kqqa-qns3-2cb0b161e5334c-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-clean.jsonl">storage-kqqa-qns3-2cb0b161e5334c-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · WebOS 深色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-2cb0b161e5334c-check.jsonl">storage-kqqa-qns3-2cb0b161e5334c-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-driver.jsonl">storage-kqqa-qns3-57daa6af2ba146-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-cortex.jsonl">storage-kqqa-qns3-57daa6af2ba146-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、七牛云 S3 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-prepare.jsonl">storage-kqqa-qns3-57daa6af2ba146-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 七牛云 S3，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-qns3.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-qns3-57daa6af2ba146-qns3.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-qns3-57daa6af2ba146-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-qns3-57daa6af2ba146-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-qns3-57daa6af2ba146-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-qns3-57daa6af2ba146-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-browser.jsonl">storage-kqqa-qns3-57daa6af2ba146-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-vfs.jsonl">storage-kqqa-qns3-57daa6af2ba146-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-archive.jsonl">storage-kqqa-qns3-57daa6af2ba146-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-clean.jsonl">storage-kqqa-qns3-57daa6af2ba146-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>七牛云 S3 · Classic 浅色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-qns3-57daa6af2ba146-check.jsonl">storage-kqqa-qns3-57daa6af2ba146-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-driver.jsonl">storage-kqqa-oss-d1897976d21d44-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-cortex.jsonl">storage-kqqa-oss-d1897976d21d44-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、阿里云 OSS 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-prepare.jsonl">storage-kqqa-oss-d1897976d21d44-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 阿里云 OSS，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-oss.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-oss-d1897976d21d44-oss.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-oss-d1897976d21d44-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-oss-d1897976d21d44-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-oss-d1897976d21d44-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-oss-d1897976d21d44-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-browser.jsonl">storage-kqqa-oss-d1897976d21d44-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-vfs.jsonl">storage-kqqa-oss-d1897976d21d44-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-archive.jsonl">storage-kqqa-oss-d1897976d21d44-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-clean.jsonl">storage-kqqa-oss-d1897976d21d44-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · WebOS 深色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-d1897976d21d44-check.jsonl">storage-kqqa-oss-d1897976d21d44-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-driver.jsonl">storage-kqqa-oss-740d94ec3f1e4c-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-cortex.jsonl">storage-kqqa-oss-740d94ec3f1e4c-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、阿里云 OSS 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-prepare.jsonl">storage-kqqa-oss-740d94ec3f1e4c-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 阿里云 OSS，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-oss.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-oss-740d94ec3f1e4c-oss.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-oss-740d94ec3f1e4c-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-oss-740d94ec3f1e4c-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-oss-740d94ec3f1e4c-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-oss-740d94ec3f1e4c-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-browser.jsonl">storage-kqqa-oss-740d94ec3f1e4c-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-vfs.jsonl">storage-kqqa-oss-740d94ec3f1e4c-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-archive.jsonl">storage-kqqa-oss-740d94ec3f1e4c-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-clean.jsonl">storage-kqqa-oss-740d94ec3f1e4c-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>阿里云 OSS · Classic 浅色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-oss-740d94ec3f1e4c-check.jsonl">storage-kqqa-oss-740d94ec3f1e4c-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-driver.jsonl">storage-kqqa-cos-1627b569c7d041-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-cortex.jsonl">storage-kqqa-cos-1627b569c7d041-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、腾讯云 COS 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-prepare.jsonl">storage-kqqa-cos-1627b569c7d041-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 腾讯云 COS，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-cos.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-cos-1627b569c7d041-cos.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-cos-1627b569c7d041-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-cos-1627b569c7d041-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-cos-1627b569c7d041-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-cos-1627b569c7d041-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-browser.jsonl">storage-kqqa-cos-1627b569c7d041-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-vfs.jsonl">storage-kqqa-cos-1627b569c7d041-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-archive.jsonl">storage-kqqa-cos-1627b569c7d041-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-clean.jsonl">storage-kqqa-cos-1627b569c7d041-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · WebOS 深色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-1627b569c7d041-check.jsonl">storage-kqqa-cos-1627b569c7d041-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-driver.jsonl">storage-kqqa-cos-e020e899cdf94f-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-cortex.jsonl">storage-kqqa-cos-e020e899cdf94f-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、腾讯云 COS 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-prepare.jsonl">storage-kqqa-cos-e020e899cdf94f-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 腾讯云 COS，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-cos.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-cos-e020e899cdf94f-cos.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-cos-e020e899cdf94f-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-cos-e020e899cdf94f-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-cos-e020e899cdf94f-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-cos-e020e899cdf94f-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-browser.jsonl">storage-kqqa-cos-e020e899cdf94f-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-vfs.jsonl">storage-kqqa-cos-e020e899cdf94f-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-archive.jsonl">storage-kqqa-cos-e020e899cdf94f-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-clean.jsonl">storage-kqqa-cos-e020e899cdf94f-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>腾讯云 COS · Classic 浅色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-cos-e020e899cdf94f-check.jsonl">storage-kqqa-cos-e020e899cdf94f-check.jsonl</a></details></article>
+<details><summary>所有截图</summary>
+<a href="screenshots/llm-cos-main-excel.png">llm-cos-main-excel.png</a>
+<a href="screenshots/llm-cos-main-pdf.png">llm-cos-main-pdf.png</a>
+<a href="screenshots/llm-cos-main-reload.png">llm-cos-main-reload.png</a>
+<a href="screenshots/llm-cos-main-slides.png">llm-cos-main-slides.png</a>
+<a href="screenshots/llm-cos-main-text.png">llm-cos-main-text.png</a>
+<a href="screenshots/llm-cos-main-word.png">llm-cos-main-word.png</a>
+<a href="screenshots/llm-cos-promote-promote.png">llm-cos-promote-promote.png</a>
+<a href="screenshots/llm-cos-promote-reload.png">llm-cos-promote-reload.png</a>
+<a href="screenshots/llm-cos-view-cards.png">llm-cos-view-cards.png</a>
+<a href="screenshots/llm-cos-view-preview-excel.png">llm-cos-view-preview-excel.png</a>
+<a href="screenshots/llm-cos-view-preview-slides.png">llm-cos-view-preview-slides.png</a>
+<a href="screenshots/llm-cos-view-preview-word.png">llm-cos-view-preview-word.png</a>
+<a href="screenshots/llm-cos-view-reload.png">llm-cos-view-reload.png</a>
+<a href="screenshots/llm-oss-main-excel.png">llm-oss-main-excel.png</a>
+<a href="screenshots/llm-oss-main-pdf.png">llm-oss-main-pdf.png</a>
+<a href="screenshots/llm-oss-main-reload.png">llm-oss-main-reload.png</a>
+<a href="screenshots/llm-oss-main-slides.png">llm-oss-main-slides.png</a>
+<a href="screenshots/llm-oss-main-text.png">llm-oss-main-text.png</a>
+<a href="screenshots/llm-oss-main-word.png">llm-oss-main-word.png</a>
+<a href="screenshots/llm-oss-promote-promote.png">llm-oss-promote-promote.png</a>
+<a href="screenshots/llm-oss-promote-reload.png">llm-oss-promote-reload.png</a>
+<a href="screenshots/llm-oss-view-cards.png">llm-oss-view-cards.png</a>
+<a href="screenshots/llm-oss-view-preview-excel.png">llm-oss-view-preview-excel.png</a>
+<a href="screenshots/llm-oss-view-preview-slides.png">llm-oss-view-preview-slides.png</a>
+<a href="screenshots/llm-oss-view-preview-word.png">llm-oss-view-preview-word.png</a>
+<a href="screenshots/llm-oss-view-reload.png">llm-oss-view-reload.png</a>
+<a href="screenshots/llm-qns3-main-excel.png">llm-qns3-main-excel.png</a>
+<a href="screenshots/llm-qns3-main-pdf.png">llm-qns3-main-pdf.png</a>
+<a href="screenshots/llm-qns3-main-reload.png">llm-qns3-main-reload.png</a>
+<a href="screenshots/llm-qns3-main-slides.png">llm-qns3-main-slides.png</a>
+<a href="screenshots/llm-qns3-main-text.png">llm-qns3-main-text.png</a>
+<a href="screenshots/llm-qns3-main-word.png">llm-qns3-main-word.png</a>
+<a href="screenshots/llm-qns3-promote-promote.png">llm-qns3-promote-promote.png</a>
+<a href="screenshots/llm-qns3-promote-reload.png">llm-qns3-promote-reload.png</a>
+<a href="screenshots/llm-qns3-view-cards.png">llm-qns3-view-cards.png</a>
+<a href="screenshots/llm-qns3-view-preview-excel.png">llm-qns3-view-preview-excel.png</a>
+<a href="screenshots/llm-qns3-view-preview-slides.png">llm-qns3-view-preview-slides.png</a>
+<a href="screenshots/llm-qns3-view-preview-word.png">llm-qns3-view-preview-word.png</a>
+<a href="screenshots/llm-qns3-view-reload.png">llm-qns3-view-reload.png</a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-confirm.png">storage-kqqa-cos-1627b569c7d041-confirm.png</a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-cos.png">storage-kqqa-cos-1627b569c7d041-cos.png</a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-deleted.png">storage-kqqa-cos-1627b569c7d041-deleted.png</a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-opened.png">storage-kqqa-cos-1627b569c7d041-opened.png</a>
+<a href="screenshots/storage-kqqa-cos-1627b569c7d041-uploaded.png">storage-kqqa-cos-1627b569c7d041-uploaded.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-confirm.png">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-confirm.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-seek.png">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-seek.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-uploaded.png">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-uploaded.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-confirm.png">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-confirm.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-seek.png">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-seek.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-uploaded.png">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-uploaded.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-classic-confirm.png">storage-kqqa-cos-22a57f0da0a3c7-series-classic-confirm.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-classic-seek.png">storage-kqqa-cos-22a57f0da0a3c7-series-classic-seek.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-classic-uploaded.png">storage-kqqa-cos-22a57f0da0a3c7-series-classic-uploaded.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-webos-confirm.png">storage-kqqa-cos-22a57f0da0a3c7-series-webos-confirm.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-webos-seek.png">storage-kqqa-cos-22a57f0da0a3c7-series-webos-seek.png</a>
+<a href="screenshots/storage-kqqa-cos-22a57f0da0a3c7-series-webos-uploaded.png">storage-kqqa-cos-22a57f0da0a3c7-series-webos-uploaded.png</a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-confirm.png">storage-kqqa-cos-e020e899cdf94f-confirm.png</a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-cos.png">storage-kqqa-cos-e020e899cdf94f-cos.png</a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-deleted.png">storage-kqqa-cos-e020e899cdf94f-deleted.png</a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-opened.png">storage-kqqa-cos-e020e899cdf94f-opened.png</a>
+<a href="screenshots/storage-kqqa-cos-e020e899cdf94f-uploaded.png">storage-kqqa-cos-e020e899cdf94f-uploaded.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-classic-confirm.png">storage-kqqa-oss-608fcd093d15c7-demo-classic-confirm.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-classic-seek.png">storage-kqqa-oss-608fcd093d15c7-demo-classic-seek.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-classic-uploaded.png">storage-kqqa-oss-608fcd093d15c7-demo-classic-uploaded.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-webos-confirm.png">storage-kqqa-oss-608fcd093d15c7-demo-webos-confirm.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-webos-seek.png">storage-kqqa-oss-608fcd093d15c7-demo-webos-seek.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-demo-webos-uploaded.png">storage-kqqa-oss-608fcd093d15c7-demo-webos-uploaded.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-classic-confirm.png">storage-kqqa-oss-608fcd093d15c7-series-classic-confirm.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-classic-seek.png">storage-kqqa-oss-608fcd093d15c7-series-classic-seek.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-classic-uploaded.png">storage-kqqa-oss-608fcd093d15c7-series-classic-uploaded.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-webos-confirm.png">storage-kqqa-oss-608fcd093d15c7-series-webos-confirm.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-webos-seek.png">storage-kqqa-oss-608fcd093d15c7-series-webos-seek.png</a>
+<a href="screenshots/storage-kqqa-oss-608fcd093d15c7-series-webos-uploaded.png">storage-kqqa-oss-608fcd093d15c7-series-webos-uploaded.png</a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-confirm.png">storage-kqqa-oss-740d94ec3f1e4c-confirm.png</a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-deleted.png">storage-kqqa-oss-740d94ec3f1e4c-deleted.png</a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-opened.png">storage-kqqa-oss-740d94ec3f1e4c-opened.png</a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-oss.png">storage-kqqa-oss-740d94ec3f1e4c-oss.png</a>
+<a href="screenshots/storage-kqqa-oss-740d94ec3f1e4c-uploaded.png">storage-kqqa-oss-740d94ec3f1e4c-uploaded.png</a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-confirm.png">storage-kqqa-oss-d1897976d21d44-confirm.png</a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-deleted.png">storage-kqqa-oss-d1897976d21d44-deleted.png</a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-opened.png">storage-kqqa-oss-d1897976d21d44-opened.png</a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-oss.png">storage-kqqa-oss-d1897976d21d44-oss.png</a>
+<a href="screenshots/storage-kqqa-oss-d1897976d21d44-uploaded.png">storage-kqqa-oss-d1897976d21d44-uploaded.png</a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-confirm.png">storage-kqqa-qns3-2cb0b161e5334c-confirm.png</a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-deleted.png">storage-kqqa-qns3-2cb0b161e5334c-deleted.png</a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-opened.png">storage-kqqa-qns3-2cb0b161e5334c-opened.png</a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-qns3.png">storage-kqqa-qns3-2cb0b161e5334c-qns3.png</a>
+<a href="screenshots/storage-kqqa-qns3-2cb0b161e5334c-uploaded.png">storage-kqqa-qns3-2cb0b161e5334c-uploaded.png</a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-confirm.png">storage-kqqa-qns3-57daa6af2ba146-confirm.png</a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-deleted.png">storage-kqqa-qns3-57daa6af2ba146-deleted.png</a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-opened.png">storage-kqqa-qns3-57daa6af2ba146-opened.png</a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-qns3.png">storage-kqqa-qns3-57daa6af2ba146-qns3.png</a>
+<a href="screenshots/storage-kqqa-qns3-57daa6af2ba146-uploaded.png">storage-kqqa-qns3-57daa6af2ba146-uploaded.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-confirm.png">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-confirm.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-seek.png">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-seek.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-uploaded.png">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-uploaded.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-confirm.png">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-confirm.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-seek.png">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-seek.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-uploaded.png">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-uploaded.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-confirm.png">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-confirm.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-seek.png">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-seek.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-uploaded.png">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-uploaded.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-confirm.png">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-confirm.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-seek.png">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-seek.png</a>
+<a href="screenshots/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-uploaded.png">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-uploaded.png</a>
+</details>
+<details><summary>所有执行记录</summary>
+<a href="traces/arm64-tools.jsonl">arm64-tools.jsonl</a>
+<a href="traces/build-verification.jsonl">build-verification.jsonl</a>
+<a href="traces/health-after.jsonl">health-after.jsonl</a>
+<a href="traces/health-before.jsonl">health-before.jsonl</a>
+<a href="traces/index.json">index.json</a>
+<a href="traces/isolated.jsonl">isolated.jsonl</a>
+<a href="traces/llm-cos-cleanup.jsonl">llm-cos-cleanup.jsonl</a>
+<a href="traces/llm-cos-compare.jsonl">llm-cos-compare.jsonl</a>
+<a href="traces/llm-cos-delete.jsonl">llm-cos-delete.jsonl</a>
+<a href="traces/llm-cos-fallback-files.jsonl">llm-cos-fallback-files.jsonl</a>
+<a href="traces/llm-cos-fallback.jsonl">llm-cos-fallback.jsonl</a>
+<a href="traces/llm-cos-files.jsonl">llm-cos-files.jsonl</a>
+<a href="traces/llm-cos-main-excel.json">llm-cos-main-excel.json</a>
+<a href="traces/llm-cos-main-pdf.json">llm-cos-main-pdf.json</a>
+<a href="traces/llm-cos-main-slides.json">llm-cos-main-slides.json</a>
+<a href="traces/llm-cos-main-text.json">llm-cos-main-text.json</a>
+<a href="traces/llm-cos-main-word.json">llm-cos-main-word.json</a>
+<a href="traces/llm-cos-promote-promote.json">llm-cos-promote-promote.json</a>
+<a href="traces/llm-cos-promote.jsonl">llm-cos-promote.jsonl</a>
+<a href="traces/llm-cos-remove-promotion.jsonl">llm-cos-remove-promotion.jsonl</a>
+<a href="traces/llm-cos-start.jsonl">llm-cos-start.jsonl</a>
+<a href="traces/llm-cos-view-cloud-preview.jsonl">llm-cos-view-cloud-preview.jsonl</a>
+<a href="traces/llm-oss-cleanup.jsonl">llm-oss-cleanup.jsonl</a>
+<a href="traces/llm-oss-compare.jsonl">llm-oss-compare.jsonl</a>
+<a href="traces/llm-oss-delete.jsonl">llm-oss-delete.jsonl</a>
+<a href="traces/llm-oss-fallback-files.jsonl">llm-oss-fallback-files.jsonl</a>
+<a href="traces/llm-oss-fallback.jsonl">llm-oss-fallback.jsonl</a>
+<a href="traces/llm-oss-files.jsonl">llm-oss-files.jsonl</a>
+<a href="traces/llm-oss-main-excel.json">llm-oss-main-excel.json</a>
+<a href="traces/llm-oss-main-pdf.json">llm-oss-main-pdf.json</a>
+<a href="traces/llm-oss-main-slides.json">llm-oss-main-slides.json</a>
+<a href="traces/llm-oss-main-text.json">llm-oss-main-text.json</a>
+<a href="traces/llm-oss-main-word.json">llm-oss-main-word.json</a>
+<a href="traces/llm-oss-promote-promote.json">llm-oss-promote-promote.json</a>
+<a href="traces/llm-oss-promote.jsonl">llm-oss-promote.jsonl</a>
+<a href="traces/llm-oss-remove-promotion.jsonl">llm-oss-remove-promotion.jsonl</a>
+<a href="traces/llm-oss-start.jsonl">llm-oss-start.jsonl</a>
+<a href="traces/llm-oss-view-cloud-preview.jsonl">llm-oss-view-cloud-preview.jsonl</a>
+<a href="traces/llm-qns3-cleanup.jsonl">llm-qns3-cleanup.jsonl</a>
+<a href="traces/llm-qns3-compare.jsonl">llm-qns3-compare.jsonl</a>
+<a href="traces/llm-qns3-delete.jsonl">llm-qns3-delete.jsonl</a>
+<a href="traces/llm-qns3-fallback-files.jsonl">llm-qns3-fallback-files.jsonl</a>
+<a href="traces/llm-qns3-fallback.jsonl">llm-qns3-fallback.jsonl</a>
+<a href="traces/llm-qns3-files.jsonl">llm-qns3-files.jsonl</a>
+<a href="traces/llm-qns3-main-excel.json">llm-qns3-main-excel.json</a>
+<a href="traces/llm-qns3-main-pdf.json">llm-qns3-main-pdf.json</a>
+<a href="traces/llm-qns3-main-slides.json">llm-qns3-main-slides.json</a>
+<a href="traces/llm-qns3-main-text.json">llm-qns3-main-text.json</a>
+<a href="traces/llm-qns3-main-word.json">llm-qns3-main-word.json</a>
+<a href="traces/llm-qns3-promote-promote.json">llm-qns3-promote-promote.json</a>
+<a href="traces/llm-qns3-promote.jsonl">llm-qns3-promote.jsonl</a>
+<a href="traces/llm-qns3-remove-promotion.jsonl">llm-qns3-remove-promotion.jsonl</a>
+<a href="traces/llm-qns3-start.jsonl">llm-qns3-start.jsonl</a>
+<a href="traces/llm-qns3-view-cloud-preview.jsonl">llm-qns3-view-cloud-preview.jsonl</a>
+<a href="traces/qiniu-binding.jsonl">qiniu-binding.jsonl</a>
+<a href="traces/qiniu-native.jsonl">qiniu-native.jsonl</a>
+<a href="traces/quality.jsonl">quality.jsonl</a>
+<a href="traces/sample-demo.mp4.jsonl">sample-demo.mp4.jsonl</a>
+<a href="traces/sample-series.mp4.jsonl">sample-series.mp4.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-archive.jsonl">storage-kqqa-cos-1627b569c7d041-archive.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-browser.jsonl">storage-kqqa-cos-1627b569c7d041-browser.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-check.jsonl">storage-kqqa-cos-1627b569c7d041-check.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-clean.jsonl">storage-kqqa-cos-1627b569c7d041-clean.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-cortex.jsonl">storage-kqqa-cos-1627b569c7d041-cortex.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-driver.jsonl">storage-kqqa-cos-1627b569c7d041-driver.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-prepare.jsonl">storage-kqqa-cos-1627b569c7d041-prepare.jsonl</a>
+<a href="traces/storage-kqqa-cos-1627b569c7d041-vfs.jsonl">storage-kqqa-cos-1627b569c7d041-vfs.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-check.jsonl">storage-kqqa-cos-22a57f0da0a3c7-check.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-clean.jsonl">storage-kqqa-cos-22a57f0da0a3c7-clean.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-sdk.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-classic-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-classic-video.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-sdk.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-demo-webos-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-demo-webos-video.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-prepare.jsonl">storage-kqqa-cos-22a57f0da0a3c7-prepare.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-preview.jsonl">storage-kqqa-cos-22a57f0da0a3c7-preview.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-classic-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-classic-sdk.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-classic-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-classic-video.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-webos-sdk.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-webos-sdk.jsonl</a>
+<a href="traces/storage-kqqa-cos-22a57f0da0a3c7-series-webos-video.jsonl">storage-kqqa-cos-22a57f0da0a3c7-series-webos-video.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-archive.jsonl">storage-kqqa-cos-e020e899cdf94f-archive.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-browser.jsonl">storage-kqqa-cos-e020e899cdf94f-browser.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-check.jsonl">storage-kqqa-cos-e020e899cdf94f-check.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-clean.jsonl">storage-kqqa-cos-e020e899cdf94f-clean.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-cortex.jsonl">storage-kqqa-cos-e020e899cdf94f-cortex.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-driver.jsonl">storage-kqqa-cos-e020e899cdf94f-driver.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-prepare.jsonl">storage-kqqa-cos-e020e899cdf94f-prepare.jsonl</a>
+<a href="traces/storage-kqqa-cos-e020e899cdf94f-vfs.jsonl">storage-kqqa-cos-e020e899cdf94f-vfs.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-check.jsonl">storage-kqqa-oss-608fcd093d15c7-check.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-clean.jsonl">storage-kqqa-oss-608fcd093d15c7-clean.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-classic-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-classic-sdk.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-classic-video.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-classic-video.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-webos-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-webos-sdk.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-demo-webos-video.jsonl">storage-kqqa-oss-608fcd093d15c7-demo-webos-video.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-prepare.jsonl">storage-kqqa-oss-608fcd093d15c7-prepare.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-preview.jsonl">storage-kqqa-oss-608fcd093d15c7-preview.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-series-classic-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-series-classic-sdk.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-series-classic-video.jsonl">storage-kqqa-oss-608fcd093d15c7-series-classic-video.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-series-webos-sdk.jsonl">storage-kqqa-oss-608fcd093d15c7-series-webos-sdk.jsonl</a>
+<a href="traces/storage-kqqa-oss-608fcd093d15c7-series-webos-video.jsonl">storage-kqqa-oss-608fcd093d15c7-series-webos-video.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-archive.jsonl">storage-kqqa-oss-740d94ec3f1e4c-archive.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-browser.jsonl">storage-kqqa-oss-740d94ec3f1e4c-browser.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-check.jsonl">storage-kqqa-oss-740d94ec3f1e4c-check.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-clean.jsonl">storage-kqqa-oss-740d94ec3f1e4c-clean.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-cortex.jsonl">storage-kqqa-oss-740d94ec3f1e4c-cortex.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-driver.jsonl">storage-kqqa-oss-740d94ec3f1e4c-driver.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-prepare.jsonl">storage-kqqa-oss-740d94ec3f1e4c-prepare.jsonl</a>
+<a href="traces/storage-kqqa-oss-740d94ec3f1e4c-vfs.jsonl">storage-kqqa-oss-740d94ec3f1e4c-vfs.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-archive.jsonl">storage-kqqa-oss-d1897976d21d44-archive.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-browser.jsonl">storage-kqqa-oss-d1897976d21d44-browser.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-check.jsonl">storage-kqqa-oss-d1897976d21d44-check.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-clean.jsonl">storage-kqqa-oss-d1897976d21d44-clean.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-cortex.jsonl">storage-kqqa-oss-d1897976d21d44-cortex.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-driver.jsonl">storage-kqqa-oss-d1897976d21d44-driver.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-prepare.jsonl">storage-kqqa-oss-d1897976d21d44-prepare.jsonl</a>
+<a href="traces/storage-kqqa-oss-d1897976d21d44-vfs.jsonl">storage-kqqa-oss-d1897976d21d44-vfs.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-archive.jsonl">storage-kqqa-qns3-2cb0b161e5334c-archive.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-browser.jsonl">storage-kqqa-qns3-2cb0b161e5334c-browser.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-check.jsonl">storage-kqqa-qns3-2cb0b161e5334c-check.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-clean.jsonl">storage-kqqa-qns3-2cb0b161e5334c-clean.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-cortex.jsonl">storage-kqqa-qns3-2cb0b161e5334c-cortex.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-driver.jsonl">storage-kqqa-qns3-2cb0b161e5334c-driver.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-prepare.jsonl">storage-kqqa-qns3-2cb0b161e5334c-prepare.jsonl</a>
+<a href="traces/storage-kqqa-qns3-2cb0b161e5334c-vfs.jsonl">storage-kqqa-qns3-2cb0b161e5334c-vfs.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-archive.jsonl">storage-kqqa-qns3-57daa6af2ba146-archive.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-browser.jsonl">storage-kqqa-qns3-57daa6af2ba146-browser.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-check.jsonl">storage-kqqa-qns3-57daa6af2ba146-check.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-clean.jsonl">storage-kqqa-qns3-57daa6af2ba146-clean.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-cortex.jsonl">storage-kqqa-qns3-57daa6af2ba146-cortex.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-driver.jsonl">storage-kqqa-qns3-57daa6af2ba146-driver.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-prepare.jsonl">storage-kqqa-qns3-57daa6af2ba146-prepare.jsonl</a>
+<a href="traces/storage-kqqa-qns3-57daa6af2ba146-vfs.jsonl">storage-kqqa-qns3-57daa6af2ba146-vfs.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-check.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-check.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-clean.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-clean.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-sdk.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-classic-video.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-sdk.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-demo-webos-video.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-prepare.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-prepare.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-preview.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-preview.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-sdk.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-classic-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-classic-video.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-sdk.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-sdk.jsonl</a>
+<a href="traces/storage-kqqa-qns3-b6aa83d4f09a31-series-webos-video.jsonl">storage-kqqa-qns3-b6aa83d4f09a31-series-webos-video.jsonl</a>
+<a href="traces/video-checks.jsonl">video-checks.jsonl</a>
+</details>
+<footer>点击缩略图查看原图。summary.json 列出每份执行记录及截图的 SHA-256，供离线核对。</footer></main></body></html>

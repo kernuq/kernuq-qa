@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-23T13:12:30.281Z",
+  "status": "PASS",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_94290540825b",
+  "run_status": "completed",
+  "tokens": 16936,
+  "asset": "ast_frun_94290540825b",
+  "final": "AUD-my05iyzg REVIEWED",
+  "stages": [
+    {
+      "node_id": "audit",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my05iyzg-audit",
+      "session_uri": "org://task/formation/frun_94290540825b/session/stage_1_audit",
+      "output": "orm vfs//ui//res//\n- **Ring-0 红线核验**：ROM 与 mutation_logs 物理不可变 ✅；vault:// AES-256-GCM 静态加密 + 盲注入、无明文读 API ✅；沙箱 widget 默认空连接白名单 ✅；破坏性变更需 HITL/group_owner 授权 ✅\n- **审计结论**：架构完整、安全边界符合设计约束，未发现异常，建议 review 阶段通过。\n\nAUD-my05iyzg"
+    },
+    {
+      "node_id": "review",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my05iyzg-review",
+      "session_uri": "org://task/formation/frun_94290540825b/session/stage_2_review",
+      "output": "AUD-my05iyzg REVIEWED"
+    }
+  ]
+}

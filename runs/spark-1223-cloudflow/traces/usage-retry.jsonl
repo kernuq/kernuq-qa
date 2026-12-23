@@ -1,0 +1,1 @@
+{"ok": true, "package": "internal/storage", "platform": "darwin/arm64", "race": true, "count": 10, "tests": ["TestUsageWriterFailureRepair", "TestUsageImportRequiresCommit", "TestUsageReferenceSnapshotsRemainSeparate", "TestUsageInvocationReplay"], "output": "ok  \tgithub.com/kernuq/kernuq/internal/storage\t8.487s"}

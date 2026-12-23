@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-23T14:08:56.743Z",
+  "slug": "kqf-my07f1sk",
+  "status": "FAIL",
+  "source": "run_4ca40396-4c9a-4e9f-be16-5f8fbd1c8489",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "trace": "trc_1a2a338286a_c0ffa10873aa",
+  "run_status": "canceled",
+  "contains_signature": false,
+  "contains_review": false,
+  "contains_task": false,
+  "reply": ""
+}

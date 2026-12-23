@@ -1,0 +1,6 @@
+{"case": "V1.delete", "ok": true, "http": 404}
+{"case": "O2.delete", "ok": true, "http": 404}
+{"case": "O3.delete", "ok": true, "http": 404}
+{"case": "O5.delete", "ok": true, "http": 404}
+{"case": "O4.delete", "ok": true, "http": 404}
+{"case": "r2.empty.after-delete", "ok": true}

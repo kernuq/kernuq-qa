@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-23T13:40:33.493Z",
+  "status": "PASS",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_a239f8a969b6",
+  "run_status": "completed",
+  "tokens": 1071,
+  "asset": "ast_frun_a239f8a969b6",
+  "final": "RED-my06irm7",
+  "stages": [
+    {
+      "node_id": "triage",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my06irm7-triage",
+      "session_uri": "org://task/formation/frun_a239f8a969b6/session/stage_1_triage",
+      "output": "{\"severity\":\"high\"}"
+    },
+    {
+      "node_id": "high",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my06irm7-high",
+      "session_uri": "org://task/formation/frun_a239f8a969b6/session/stage_2_high",
+      "output": "RED-my06irm7"
+    },
+    {
+      "node_id": "low",
+      "status": "skipped",
+      "harness_uri": "harness://biz/kqf-my06irm7-low"
+    }
+  ]
+}

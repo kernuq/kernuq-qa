@@ -1,0 +1,8 @@
+{"stage": "baseline", "case": "TestCodeFleetRPCRestrictedTerminal", "ok": false, "source": "run-0", "line": 84, "reason": "ERR_CONFLICT"}
+{"stage": "baseline", "case": "TestCodeFleetRPC/interrupt", "ok": false, "source": "run-2", "line": 74, "reason": "ERR_CONFLICT"}
+{"stage": "baseline", "case": "TestCodeFleetReviewedScript", "ok": false, "source": "run-2", "line": 133, "reason": "terminal_unavailable"}
+{"stage": "host", "case": "system-copy-match", "ok": true, "sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71", "modes": ["0o755", "0o750"], "owner_uid": [0, 0]}
+{"stage": "initial", "case": "TestCodeFleetRPCRestrictedTerminal", "ok": false, "outcome": "FAIL", "duration_s": 1.93, "at": "2026-12-23T13:56:16.211652+00:00"}
+{"stage": "initial", "case": "TestCodeFleetRPC/interrupt", "ok": true, "outcome": "PASS", "duration_s": 3.6, "at": "2026-12-23T13:56:16.211652+00:00"}
+{"stage": "initial", "case": "TestCodeFleetReviewedScript", "ok": true, "outcome": "PASS", "duration_s": 2.09, "at": "2026-12-23T13:56:16.211652+00:00"}
+{"stage": "initial", "case": "TestAgentTerminalIsolation", "ok": false, "reason": "fixture exit 14", "at": "2026-12-23T13:56:06.899840+00:00"}

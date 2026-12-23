@@ -1,0 +1,5 @@
+{"case": "founder.manage", "ok": true, "trace_id": "1292eff1-2a77-4e55-9b57-82e8cc93d9a3"}
+{"case": "cos.register", "ok": true, "trace_id": "2432540c-9457-44f9-aeb1-21cfe6b28319", "error": null}
+{"case": "cos.probe", "ok": true, "trace_id": "f4d207b3-aa25-420f-9727-fb6129fcc382", "latency_ms": 185, "error": null}
+{"case": "cos.sealed", "ok": true, "trace_id": "494a1fda-3145-4f28-bcde-7b1eaa19f13a", "error": null}
+{"case": "cos.backup-list", "ok": true, "trace_id": "41293f6a-cfe2-4cb6-b4e4-e4fb88f4ac9b", "error": null}

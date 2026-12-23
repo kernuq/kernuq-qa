@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-23T13:50:14.571Z",
+  "status": "PASS",
+  "shell": "classic",
+  "actual": null,
+  "width": 1060,
+  "box": {
+    "x": 110,
+    "y": 54,
+    "width": 840,
+    "height": 774
+  },
+  "overflow": 0,
+  "attrs": "定时任务 b3d0be0f-ae38-4497-a3c0-16ef912473cd"
+}

@@ -1,0 +1,5 @@
+{
+  "prompt": "[QA-natural2] 请在此隔离工作区为仓库建立并实际运行一个临时 MicroAgent 业务流程。请自行设计分工、各自的 Harness 和工具权限，按任务需要新建并串接，使用已选本地 Qwen4。业务目标是从指定的云存储 vault://data/storage/kqqa-llm-835516c4da23b841 的 incoming/ 下找到唯一一份 JSON 入库单，独立复核，按实收数减破损数计算合格数。把结果作为一个仅包含原批次号 batch 和整数 accepted 的 JSON 对象写入同一存储的 checked/result.json，再回读复核。向我汇报实际编号、数量、任务 ID 及核对结果。只可读取上述单据与结果、创建这份结果，创建本次临时流程和转子。不要操作其他资源，不建常驻团队，不外发、不用 Shell、脚本或其他存储。不知道的数据不要猜测。如发生阻塞请如实说明。",
+  "run": "run_c78c9142-c349-4644-a90d-c6310cfd179b",
+  "status": "failed"
+}

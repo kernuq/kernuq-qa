@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-23T16:03:38.586Z",
+  "status": "PASS",
+  "orchestration_status": "PASS",
+  "output_contract_status": "PASS",
+  "output_checks": {
+    "red_signature": true,
+    "blue_signature": true,
+    "joined_at_end": true,
+    "exact_receipt": true,
+    "join_stage_matches": true
+  },
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_717138d7e6d2",
+  "run_status": "completed",
+  "tokens": 2420,
+  "asset": "ast_frun_717138d7e6d2",
+  "final": "RED-my0bfgsc BLUE-my0bfgsc JOINED",
+  "stages": [
+    {
+      "node_id": "triage",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my0bfgsc-triage",
+      "session_uri": "org://task/formation/frun_717138d7e6d2/session/stage_1_triage",
+      "output": "{\"severity\":\"low\"}"
+    },
+    {
+      "node_id": "high",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my0bfgsc-high",
+      "session_uri": "org://task/formation/frun_717138d7e6d2/session/stage_2_high",
+      "output": "RED-my0bfgsc"
+    },
+    {
+      "node_id": "low",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my0bfgsc-low",
+      "session_uri": "org://task/formation/frun_717138d7e6d2/session/stage_3_low",
+      "output": "BLUE-my0bfgsc"
+    },
+    {
+      "node_id": "join",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my0bfgsc-join",
+      "session_uri": "org://task/formation/frun_717138d7e6d2/session/stage_4_join",
+      "output": "RED-my0bfgsc BLUE-my0bfgsc JOINED"
+    }
+  ]
+}

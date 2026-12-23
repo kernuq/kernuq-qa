@@ -1,0 +1,14 @@
+{"stage": "prepare", "case": "founder.manage", "ok": true, "trace_id": "d911a3fb-8f1e-416e-a383-84d705b69c29"}
+{"stage": "prepare", "case": "cos.register", "ok": true, "trace_id": "397bc9e5-c54c-4554-b912-bd0b4e8951ac", "error": null}
+{"stage": "prepare", "case": "cos.probe", "ok": true, "trace_id": "93eaf0fb-83e9-41d7-b4e7-15b05e7e5c14", "latency_ms": 209, "error": null}
+{"stage": "prepare", "case": "cos.sealed", "ok": true, "trace_id": "5314aeea-4551-4f18-9a41-f6458212f318", "error": null}
+{"stage": "prepare", "case": "cos.backup-list", "ok": true, "trace_id": "6773d241-4705-456b-b656-318c1384ee55", "error": null}
+{"stage": "browser", "case": "ui.cos.backend", "ok": true, "trace_id": "4c030056-20cf-4679-b018-282b57e44f17", "mode": "cloud", "storage_uri": "vault://data/storage/kqqa-browser-next-cos"}
+{"stage": "browser", "case": "ui.cos.upload-cloud", "ok": true, "trace_id": "23efe125-8e2b-4677-be33-fa0e02690856", "http": 200, "actual": "vfs://asset/uploads/e0a5d8db-ee50-4c4c-9d3f-2f8b16489a18/Cloud-QA-1223-%E6%96%87%E4%BB%B6.txt"}
+{"stage": "browser", "case": "ui.cos.preview", "ok": true, "evidence": "cloud-final-opened.png"}
+{"stage": "browser", "case": "ui.cos.download", "ok": true, "trace_id": "4c3646b0-4fdb-4075-8a83-5d905f96d13b", "http": 200, "browser_download_exact_text": true}
+{"stage": "browser", "case": "ui.cos.delete", "ok": true, "trace_id": "7a7e9316-e8b0-4071-a0b3-219de0389b57"}
+{"stage": "browser", "case": "ui.cos.removed", "ok": true, "trace_id": "3c3da97c-d67a-4df6-a410-ae9c84296da7", "http": 404}
+{"stage": "browser", "case": "ui.cos.restored", "ok": true, "trace_id": "3b9bbc8a-7598-4a91-a792-c7c976419a2a"}
+{"stage": "clean", "case": "cos.unregister", "ok": true, "trace_id": "c2a5ffe3-25b6-4b6d-a814-f1e6805a7639", "error": null}
+{"stage": "clean", "case": "cleanup", "ok": true, "trace_id": "a64eac2f-b70a-4271-8ddf-008281cad4e5"}

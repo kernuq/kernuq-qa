@@ -1,0 +1,9 @@
+{"case": "auto", "complete": true, "decompressed": true, "read": 59, "sha256": "e962392cd204bf41c2635b1a8369c3afdf352b25f94f7e7e7ad5edc00a2f1555", "size": -1, "status": 200, "expected": 59, "matching": true}
+{"case": "identity", "complete": true, "decompressed": false, "read": 59, "sha256": "e962392cd204bf41c2635b1a8369c3afdf352b25f94f7e7e7ad5edc00a2f1555", "size": 59, "status": 200, "expected": 59, "matching": true}
+{"case": "range", "complete": true, "decompressed": false, "read": 6, "sha256": "80d094505faa8a6613ba285228a15684d761aab31f6f3e36d5dd9629f3b514a4", "size": 6, "status": 206, "expected": 59, "matching": false}
+{"case": "auto", "complete": true, "decompressed": true, "read": 4096, "sha256": "95281cef9433b057e12bc1b65ddc34065af9666749c199c8620d1a1c5ecec73f", "size": -1, "status": 200, "expected": 4096, "matching": true}
+{"case": "identity", "complete": true, "decompressed": false, "read": 4096, "sha256": "95281cef9433b057e12bc1b65ddc34065af9666749c199c8620d1a1c5ecec73f", "size": 4096, "status": 200, "expected": 4096, "matching": true}
+{"case": "range", "complete": true, "decompressed": false, "read": 6, "sha256": "80d094505faa8a6613ba285228a15684d761aab31f6f3e36d5dd9629f3b514a4", "size": 6, "status": 206, "expected": 4096, "matching": false}
+{"case": "auto", "complete": true, "decompressed": false, "read": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size": 0, "status": 200, "expected": 0, "matching": true}
+{"case": "identity", "complete": true, "decompressed": false, "read": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size": 0, "status": 200, "expected": 0, "matching": true}
+{"case": "range", "complete": true, "decompressed": false, "read": 135, "sha256": "d85c4e522a1772743361468ed1c4c4e555abb5f7f120a2107e6787f142274e33", "size": 135, "status": 416, "expected": 0, "matching": false}

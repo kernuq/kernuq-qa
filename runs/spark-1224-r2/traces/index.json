@@ -1,0 +1,175 @@
+{
+  "runs": [
+    {
+      "id": "kqqa-r2-9058d52d276445",
+      "shell": "webos"
+    },
+    {
+      "id": "kqqa-r2-adfc8a96c68a4b",
+      "shell": "classic"
+    }
+  ],
+  "extra": [
+    {
+      "title": "复现 · 正文消失",
+      "detail": "修复前 WebOS 两次、Classic 一次均上传成功，抽屉正文为空。复现时预览 RPC 约 1.9 秒返回 HTTP 200，浏览器等待 45 秒后停止并回收资产。",
+      "status": "CONTROL",
+      "evidence": [
+        "before-desktop.json",
+        "before-classic.json",
+        "before-repeat.json"
+      ],
+      "photo": "storage-kqqa-r2-7d815f4a02514c-failed-preview.png"
+    },
+    {
+      "title": "诊断 · 自动解压丢失长度",
+      "detail": "同一对象在默认压缩下实际读出 59 或 4096 字节，响应长度却为 -1。使用 identity 后两者长度与 SHA-256 一致。空对象的区间请求返回 416 符合预期。",
+      "status": "CONTROL",
+      "evidence": [
+        "representation.jsonl",
+        "regression-before.txt",
+        "regression-after.txt"
+      ],
+      "photo": null
+    },
+    {
+      "title": "S3 独立对照",
+      "detail": "通过外部 SDK 的 SigV4 路径式寻址，对带中文、空格及加号的键检查列举、写入、元数据、整读、区间读取、删除、404 与零残留。",
+      "status": "PASS",
+      "evidence": [
+        "sdk-control.jsonl"
+      ],
+      "photo": null
+    },
+    {
+      "title": "真实文本边界和截断",
+      "detail": "6 个文件从 0 至 524289 字节。分别比较预览和原文。超过 512 KiB 时仅截断预览，下载仍完整。",
+      "status": "PASS",
+      "evidence": [
+        "text-preview.jsonl",
+        "text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl",
+        "text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl"
+      ],
+      "photo": null
+    },
+    {
+      "title": "视频首轮 · 补查上传回执",
+      "detail": "首次浏览器自动化未取得 5.7 MiB 文件的上传响应体。资产清单及独立 SDK 确认原始字节已写入，验证后移除。本次记录不作为播放器通过依据。",
+      "status": "CONTROL",
+      "evidence": [
+        "storage-demo-video.jsonl",
+        "storage-recovery-video.jsonl",
+        "recovery-sdk.jsonl"
+      ],
+      "photo": null
+    },
+    {
+      "title": "修复后 · 86.5 秒的 H.264 视频 · Classic",
+      "detail": "5,942,134 字节。静音解码首帧后跳至 65.73 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "status": "PASS",
+      "evidence": [
+        "sample-demo.mp4.jsonl",
+        "storage-finaldemo-video.jsonl",
+        "finaldemo-sdk.jsonl",
+        "storage-kqqa-r2-64e114a6a03449-clean.jsonl",
+        "storage-kqqa-r2-64e114a6a03449-prepare.jsonl"
+      ],
+      "photo": "storage-finaldemo-seek.png"
+    },
+    {
+      "title": "修复后 · 1408.0 秒的 H.264 视频 · WebOS",
+      "detail": "99,124,834 字节。静音解码首帧后跳至 1070.06 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "status": "PASS",
+      "evidence": [
+        "sample-series.mp4.jsonl",
+        "storage-finalseries-video.jsonl",
+        "finalseries-sdk.jsonl",
+        "storage-kqqa-r2-64e114a6a03449-clean.jsonl",
+        "storage-kqqa-r2-64e114a6a03449-prepare.jsonl"
+      ],
+      "photo": "storage-finalseries-seek.png"
+    },
+    {
+      "title": "修复前 · 86.5 秒的 H.264 视频 · WebOS",
+      "detail": "5,942,134 字节。静音解码首帧后跳至 65.67 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "status": "PASS",
+      "evidence": [
+        "sample-demo.mp4.jsonl",
+        "storage-demo2-video.jsonl",
+        "demo2-sdk.jsonl",
+        "storage-kqqa-r2-c7ae507ed1204d-clean.jsonl",
+        "storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl"
+      ],
+      "photo": "storage-demo2-seek.png"
+    },
+    {
+      "title": "修复前 · 1408.0 秒的 H.264 视频 · Classic",
+      "detail": "99,124,834 字节。静音解码首帧后跳至 1070.13 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "status": "PASS",
+      "evidence": [
+        "sample-series.mp4.jsonl",
+        "storage-series-video.jsonl",
+        "series-sdk.jsonl",
+        "storage-kqqa-r2-c7ae507ed1204d-clean.jsonl",
+        "storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl"
+      ],
+      "photo": "storage-series-seek.png"
+    },
+    {
+      "title": "本地 Qwen4 · 五类附件",
+      "detail": "修复前的独立工作区。浏览器提交 5 项自然语言请求，真实模型选择工具。逐个核对会话、文件卡、目录、资产、VFS 和 R2 原始字节。重新登录后每个附件仅有一张卡。",
+      "status": "PASS",
+      "evidence": [
+        "qwen-start.jsonl",
+        "qwen-compare.jsonl",
+        "qwen-files.jsonl",
+        "view-cloud-preview.jsonl",
+        "qwen-text.json",
+        "qwen-word.json",
+        "qwen-excel.json",
+        "qwen-pdf.json",
+        "qwen-slides.json"
+      ],
+      "photo": "view-cards.png"
+    },
+    {
+      "title": "Office 内容与重复交付",
+      "detail": "检查 Word 大纲、Excel 公式、两页幻灯片和 PDF 正文。另测暂存、读回、再次交付，核对复用同一资产。恢复本地后重复下载验证，再逐项清理。",
+      "status": "PASS",
+      "evidence": [
+        "qwen-promote.jsonl",
+        "qwen-remove-promotion.jsonl",
+        "qwen-fallback.jsonl",
+        "qwen-fallback-files.jsonl",
+        "qwen-delete.jsonl",
+        "qwen-cleanup.jsonl",
+        "staged-promote.json"
+      ],
+      "photo": "view-preview-excel.png"
+    },
+    {
+      "title": "清理复核",
+      "detail": "逐轮注销临时云资源，切回本地。独立 SDK 最后一次检查整个 kernuq-qa/ 前缀，剩余 0 个对象。",
+      "status": "PASS",
+      "evidence": [
+        "clean-prefixes.jsonl"
+      ],
+      "photo": null
+    },
+    {
+      "title": "编译、验证和部署",
+      "detail": "源码树仅较前版增加 S3 驱动修复、对应自动化测试与架构笔记。两种架构使用已验证的同一源码。前端产物沿用上一轮。集群逐台保留数据库与二进制快照。",
+      "status": "PASS",
+      "evidence": [
+        "gates-r2fix1.jsonl",
+        "deployment.json",
+        "cluster-health.jsonl",
+        "qa-tests.txt"
+      ],
+      "photo": null
+    }
+  ],
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "tree": "ed11a97145d429ec6d03c6c95c98c5f828223d6b",
+  "build": "6a0d1d2d+ed11a97145"
+}

@@ -1,0 +1,3 @@
+{"case": "scoped-list", "ok": true, "count": 1}
+{"case": "cleanup-control", "ok": true, "key": "kernuq-qa/oss-control-07d83ef17652a6e622f3/check.txt"}
+{"case": "absence", "ok": true}

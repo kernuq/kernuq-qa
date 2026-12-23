@@ -1,0 +1,11 @@
+{"stage": "verify-notes", "ok": true}
+{"stage": "verify-oss-boundary", "ok": true}
+{"stage": "verify-bilingual-docs", "ok": true}
+{"stage": "i18n:check", "ok": true}
+{"stage": "console.pnpm.test", "ok": true, "websocket_warnings": 25, "pass": 487, "skipped": 14, "tests": 501, "fail": 0, "cancelled": 0}
+{"stage": "console.pnpm.build", "ok": true}
+{"stage": "linux.amd64.transport.race", "ok": true, "shards": 5, "passed": 571, "skipped": 18, "failed": 0}
+{"stage": "linux.amd64.packages.race", "ok": true, "packages": ["internal/drivers/builtin", "internal/office", "internal/i18n", "internal/objstore", "internal/vfs", "internal/harness", "internal/admin", "internal/storage", "internal/protocols", "internal/prompts", "internal/embedpack", "internal/coord", "internal/codehelper"], "without_tests": ["internal/manual", "web"]}
+{"stage": "darwin.transport.race.intermediate", "ok": true, "shards": 4, "listed": 583}
+{"stage": "canary.arm64", "ok": true, "go": "go version go1.26.9 linux/arm64", "sha256": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40", "build": "6a0d1d2d+9a2f727dd3", "tree": "9a2f727dd31ab628f3314fa56c02ccaccc879d33", "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6"}
+{"stage": "canary.amd64", "ok": true, "go": "go version go1.26.9 linux/amd64", "sha256": "278dca389e262ead32e2304b5e6ef8961aedd3ab6353bb2f3d58c9abeea9e523", "build": "6a0d1d2d+9a2f727dd3", "tree": "9a2f727dd31ab628f3314fa56c02ccaccc879d33", "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6"}

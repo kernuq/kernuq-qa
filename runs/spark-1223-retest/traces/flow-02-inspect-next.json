@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-23T14:08:56.742Z",
+  "slug": "kqf-my07f1sk",
+  "status": "FAIL",
+  "audit": {
+    "uri": "harness://biz/kqf-my07f1sk-audit",
+    "rev": 2,
+    "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+    "prompt": [
+      "你是运行检查员。收到任务后必须调用 kernel_introspect 查询 architecture，然后用一句话描述查询结果，并在句末附上签名 OK-KQF-MY07F1SK。不要执行其他操作。"
+    ]
+  },
+  "summary": {
+    "uri": "harness://biz/kqf-my07f1sk-summary",
+    "rev": 2,
+    "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+    "prompt": [
+      "你是复核员。对上游检查员的输出进行复核，必须原样保留上游的签名（OK-KQF-MY07F1SK），并在你回复的最后附上签名 REVIEWED。不要执行其他操作。"
+    ]
+  },
+  "formation": "org://formation/kqf-my07f1sk",
+  "events": [],
+  "graph_error": "ERR_NOT_FOUND",
+  "run_error": "ERR_NOT_FOUND",
+  "final": ""
+}

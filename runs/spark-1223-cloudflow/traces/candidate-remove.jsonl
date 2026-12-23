@@ -1,0 +1,6 @@
+{"case": "candidate.single", "ok": false, "objects": 2, "cards": 1, "decision": "rejected"}
+{"case": "candidate.verify", "ok": true, "asset": "21189af0-3165-4b75-b2f6-843d9f245f33", "attached": true, "http": 200}
+{"case": "candidate.verify", "ok": true, "asset": "6f63c5c5-9a41-42a8-9320-9925aa4d1eec", "attached": false, "http": 404}
+{"case": "candidate.remove", "ok": true, "asset": "21189af0-3165-4b75-b2f6-843d9f245f33"}
+{"case": "candidate.remove", "ok": true, "asset": "6f63c5c5-9a41-42a8-9320-9925aa4d1eec"}
+{"case": "candidate.empty", "ok": true}

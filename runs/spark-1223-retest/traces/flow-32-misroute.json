@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-23T14:02:29.686Z",
+  "status": "FAIL",
+  "trace": "trc_1a2a33431fd_8fef31287c95",
+  "attempts": [
+    {
+      "status": "failed",
+      "keys": [
+        "enabled",
+        "kind",
+        "prompt",
+        "schedule",
+        "target",
+        "title"
+      ],
+      "reason": "ERROR: [ERR_INVALID_ARGUMENT] schedule requires a title and valid task input"
+    },
+    {
+      "status": "failed",
+      "keys": [
+        "enabled",
+        "kind",
+        "message",
+        "schedule",
+        "target",
+        "title"
+      ],
+      "reason": "ERROR: [ERR_INVALID_ARGUMENT] schedule requires a title and valid task input"
+    },
+    {
+      "status": "failed",
+      "keys": [
+        "kind",
+        "message",
+        "schedule",
+        "target",
+        "title"
+      ],
+      "reason": "ERROR: [ERR_INVALID_ARGUMENT] schedule requires a title and valid task input"
+    },
+    {
+      "status": "completed",
+      "keys": [
+        "input",
+        "once_at_ms",
+        "timezone",
+        "title"
+      ]
+    }
+  ],
+  "id": "5316298b-a8a4-4f97-ba4a-b2be05462691",
+  "input": "请核查归档 kqf-my079kw9",
+  "canceled": true,
+  "executions": 0
+}

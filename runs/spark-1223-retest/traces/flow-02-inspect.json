@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-23T13:56:18.462Z",
+  "slug": "kqf-my06wrdg",
+  "status": "FAIL",
+  "source": "run_d0e0f5df-83cb-4a4f-8d9a-e3af94be473c",
+  "trace": "trc_1a2a32b4099_995fadf227ec",
+  "approval": {
+    "action": "grant_resource",
+    "level": "use",
+    "subject_id": "harness://biz/kqf-my06wrdg-audit",
+    "subject_kind": "member",
+    "target_uri": "tool://builtin/kernel_introspect"
+  },
+  "tool": "manage_access_control",
+  "effective": "full_access",
+  "capabilities": [],
+  "reason": "Harness URI treated as IAM member; grant not approved."
+}

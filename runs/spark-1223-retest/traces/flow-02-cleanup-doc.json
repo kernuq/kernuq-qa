@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-23T14:12:27.573Z",
+  "status": "PASS",
+  "slug": "kqf-1223doc1",
+  "deleted": [
+    "org://formation/kqf-1223doc1",
+    "harness://biz/kqf-1223doc1-audit",
+    "harness://biz/kqf-1223doc1-summary"
+  ]
+}

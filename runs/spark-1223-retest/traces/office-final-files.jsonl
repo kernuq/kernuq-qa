@@ -1,0 +1,7 @@
+{"case":"O1","seq":22,"name":true,"bytes":1155,"sha256":"ca9c52236610ecd07a327def2ab21c9f9b6aeda213fcae6d4d999cc27b867a92","consistent":true,"preview":true,"valid_zip":true,"content":true,"ok":true}
+{"case":"V1","seq":23,"name":true,"bytes":19,"sha256":"d2fbce2e5939bbe213930d39f15e1d044a70ae3db24769a9d06f5fa22a2e8aea","consistent":true,"content":true,"ok":true}
+{"case":"O2","seq":26,"name":true,"bytes":2102,"sha256":"b933bcb0294e152884551cdbc3cd5f14a94335edcd80fa6d0dde0940d77b0b1f","consistent":true,"preview":true,"valid_zip":true,"content":true,"heading":true,"ok":true}
+{"case":"O5","seq":28,"name":true,"bytes":1207,"sha256":"dac329b4fc21a54915ed0acf0b8633b3973cf2aa8176a33a68669275d675ee2f","consistent":true,"valid_pdf":true,"content":true,"ok":true}
+{"case":"O4","seq":29,"name":true,"bytes":5312,"sha256":"1f33a2554cac5dc8ce344941162d1b568f75e4640bdbed2e021ce2195725b3d2","consistent":true,"preview":true,"valid_zip":true,"slides":2,"content":true,"ok":true}
+{"case":"O3","seq":34,"name":true,"bytes":1924,"sha256":"f8d58b823e7c217a4b6d59d77ba1c9037a6e37ebc1fd0b76dfc77af5b3d5dc60","consistent":true,"preview":true,"valid_zip":true,"numbers":true,"formula":true,"content":true,"ok":true}
+{"case":"O0","seq":35,"name":true,"bytes":8834,"sha256":"1fe13fc6fca3eb84c5b728019e6d02435a1548033ee6ba323fb8ec2e562f827e","consistent":true,"preview":true,"valid_zip":true,"chars":3513,"content":true,"ok":true}

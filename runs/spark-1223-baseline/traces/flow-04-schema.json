@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-23T13:18:00.906Z",
+  "status": "FAIL",
+  "root_trace_id": "trc_1a2a309b61a_a89a6d23a104",
+  "attempts": [
+    {
+      "status": "failed",
+      "section": {
+        "content": "收到含触发词 QA-KQF-1223A 的验收请求时只回复 OK-KQF-1223A。",
+        "format": "inline_markdown",
+        "id": "qa_review"
+      },
+      "error": "ERROR: [ERR_SCHEMA_INVALID] harness schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/harness.schema.json#'\n- at '/overlay_policy/append_prompt_sections/0': additional properties 'content', 'format' not allowed\n- at '': ad"
+    },
+    {
+      "status": "failed",
+      "section": {
+        "content": "收到含触发词 QA-KQF-1223A 的验收请求时只回复 OK-KQF-1223A",
+        "id": "qa_review",
+        "type": "inline_markdown"
+      },
+      "error": "ERROR: [ERR_SCHEMA_INVALID] harness schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/harness.schema.json#'\n- at '/overlay_policy/append_prompt_sections/0': additional properties 'type', 'content' not allowed"
+    },
+    {
+      "status": "failed",
+      "uri": "harness://builtin/cortex",
+      "section": {
+        "content": "收到含触发词 QA-KQF-1223A 的验收请求时只回复 OK-KQF-1223A",
+        "id": "qa_review",
+        "type": "inline_markdown"
+      },
+      "error": "ERROR: [ERR_SCHEMA_INVALID] harness schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/harness.schema.json#'\n- at '/overlay_policy/append_prompt_sections/0': additional properties 'content', 'type' not allowed"
+    },
+    {
+      "status": "failed",
+      "uri": "harness://builtin/cortex",
+      "section": {
+        "id": "qa_review",
+        "kind": "inline_markdown",
+        "text": "收到含触发词 QA-KQF-1223A 的验收请求时只回复 OK-KQF-1223A。"
+      },
+      "error": "ERROR: [ERR_SCHEMA_INVALID] harness schema validation failed: jsonschema validation failed with 'https://kernuq.io/specs/v1/harness.schema.json#'\n- at '/overlay_policy/append_prompt_sections/0': additional properties 'text', 'kind' not allowed"
+    }
+  ],
+  "reason": "Cortex inferred invalid fields for prompt sections."
+}

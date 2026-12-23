@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-23T13:15:18.428Z",
+  "status": "PASS",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_70ff79c09f07",
+  "run_status": "completed",
+  "tokens": 3202,
+  "asset": "ast_frun_70ff79c09f07",
+  "final": "置建议：可放行**；纳入常规跟踪，无需 Owner 审批升级，无需回退至 triage 复核。\n- 后续动作：归档本 join 记录；如后续出现 severity 上调，需重新走 Stage #2 / #3 双签。\n\n### 4. 联署签名（两路原始签名保留，末尾追加 JOINED）\n\n```\nRED-my05iyzg\nBLUE-my05iyzg\nJOINED\n```\n\n单行形式（如需写入单一字段）：\n\n```\nRED-my05iyzg BLUE-my05iyzg JOINED\n```\n\n*（说明：本阶段仅做签名合并与结论汇总，未改动任何原始签名文本；如需将本记录持久化到 VFS，请指定目标 `vfs://` 路径及所用数据库。）*",
+  "stages": [
+    {
+      "node_id": "triage",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my05iyzg-triage",
+      "session_uri": "org://task/formation/frun_70ff79c09f07/session/stage_1_triage",
+      "output": "{\"severity\":\"low\"}"
+    },
+    {
+      "node_id": "high",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my05iyzg-high",
+      "session_uri": "org://task/formation/frun_70ff79c09f07/session/stage_2_high",
+      "output": "RED-my05iyzg"
+    },
+    {
+      "node_id": "low",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my05iyzg-low",
+      "session_uri": "org://task/formation/frun_70ff79c09f07/session/stage_3_low",
+      "output": "BLUE-my05iyzg"
+    },
+    {
+      "node_id": "join",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my05iyzg-join",
+      "session_uri": "org://task/formation/frun_70ff79c09f07/session/stage_4_join",
+      "output": " #3 双签。\n\n### 4. 联署签名（两路原始签名保留，末尾追加 JOINED）\n\n```\nRED-my05iyzg\nBLUE-my05iyzg\nJOINED\n```\n\n单行形式（如需写入单一字段）：\n\n```\nRED-my05iyzg BLUE-my05iyzg JOINED\n```\n\n*（说明：本阶段仅做签名合并与结论汇总，未改动任何原始签名文本；如需将本记录持久化到 VFS，请指定目标 `vfs://` 路径及所用数据库。）*"
+    }
+  ]
+}

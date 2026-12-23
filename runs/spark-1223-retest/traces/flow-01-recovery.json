@@ -1,0 +1,8 @@
+{
+  "status": "INTERRUPTED",
+  "slug": "kqf-my06wrdg",
+  "trace": "trc_1a2a32b4099_995fadf227ec",
+  "run": "run_d0e0f5df-83cb-4a4f-8d9a-e3af94be473c",
+  "state": "canceled",
+  "reason": "The SSH tunnel disconnected. The approval was not accepted. The run was canceled and two QA Harnesses were removed. See flow-02-inspect.json and flow-02-cleanup.json."
+}

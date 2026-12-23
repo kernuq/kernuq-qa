@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-23T13:18:18.924Z",
+  "status": "FAIL",
+  "slug": "kqf-remind-my05pd76",
+  "id": "6c97fe0c-256b-4716-ad57-1568ef1af616",
+  "runs": [
+    {
+      "id": "a60ea183-6556-4286-a770-5751feddce00",
+      "state": "failed",
+      "output": "Agent task failed: [ERR_FAIL_CLOSED] 请管理员在成员与权限中配置 UserHarness 文本供给源",
+      "started_at_ms": 1798031888636,
+      "ended_at_ms": 1798031888899
+    }
+  ],
+  "matches": [],
+  "displayed": 0
+}

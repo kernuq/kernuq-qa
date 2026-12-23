@@ -1,0 +1,7 @@
+{"case":"ui.oss.backend","ok":true,"trace_id":"b78cad94-c141-4c01-b0fb-77907a8fa00a","mode":"cloud","storage_uri":"vault://data/storage/kqqa-oss-740d94ec3f1e4c-oss"}
+{"case":"ui.oss.upload-cloud","ok":true,"trace_id":"1e64e89b-c23e-4a86-a952-99bd1402ecb1","http":200,"actual":"vfs://asset/uploads/08e60193-211f-4deb-b5d6-eb7edd442e76/Cloud-QA-1223-%E6%96%87%E4%BB%B6.txt"}
+{"case":"ui.oss.preview","ok":true,"evidence":"storage-kqqa-oss-740d94ec3f1e4c-opened.png"}
+{"case":"ui.oss.download","ok":true,"trace_id":"b7cef5ea-066f-4214-8850-e1a6a91329c8","http":200,"browser_download_exact_text":true}
+{"case":"ui.oss.delete","ok":true,"trace_id":"25bf5be1-6c24-4e6f-972e-fdb91f34b207"}
+{"case":"ui.oss.removed","ok":true,"trace_id":"82c3f577-4b47-41b4-aa18-39ae8d399e81","http":404}
+{"case":"ui.oss.restored","ok":true,"trace_id":"cf986d53-5ce6-4e5f-bb9a-8fe0892aa082"}

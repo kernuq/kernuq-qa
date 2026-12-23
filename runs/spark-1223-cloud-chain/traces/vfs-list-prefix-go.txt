@@ -1,0 +1,6 @@
+=== RUN   TestCatalogFilesDirectoryScope
+--- PASS: TestCatalogFilesDirectoryScope (0.26s)
+=== RUN   TestConsoleCloudUploadRoundTrip
+--- PASS: TestConsoleCloudUploadRoundTrip (0.16s)
+PASS
+ok  	github.com/kernuq/kernuq/internal/admin	2.414s

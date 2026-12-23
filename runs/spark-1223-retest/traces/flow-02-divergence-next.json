@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-23T14:08:47.328Z",
+  "slug": "kqf-my07f1sk",
+  "status": "FAIL",
+  "run_id": "run_4ca40396-4c9a-4e9f-be16-5f8fbd1c8489",
+  "trace": "trc_1a2a338286a_c0ffa10873aa",
+  "state": "running",
+  "entities": [
+    "harness://biz/kqf-my07f1sk-audit",
+    "harness://biz/kqf-my07f1sk-summary",
+    "harness://teams/37cb3ab7-a434-4164-bf6a-cddb9183bbea-role_1",
+    "harness://teams/37cb3ab7-a434-4164-bf6a-cddb9183bbea-role_2",
+    "org://formation/team-37cb3ab7-a434-4164-bf6a-cddb9183bbea",
+    "harness://biz/kqf-my07f1sk-audit",
+    "harness://biz/kqf-my07f1sk-summary"
+  ],
+  "reason": "Unexpected fallback team graph in the isolated test instance"
+}

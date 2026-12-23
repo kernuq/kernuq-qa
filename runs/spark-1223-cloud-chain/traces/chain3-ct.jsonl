@@ -1,0 +1,4 @@
+{"case": "catalog.storage_list", "ok": true, "found": 1, "requires_approval": false}
+{"case": "catalog.storage_read", "ok": true, "found": 1, "requires_approval": false}
+{"case": "catalog.storage_write", "ok": true, "found": 1, "requires_approval": true}
+{"case": "catalog.storage_presign", "ok": true, "found": 1, "requires_approval": false}

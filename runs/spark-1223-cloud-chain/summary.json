@@ -1,0 +1,696 @@
+{
+  "run_id": "spark-1223-cloud-chain",
+  "build": "6a0d1d2d+4ed338dd24",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "status": "PASS",
+  "phase": "OSS 入库单与多角色审批",
+  "groups": [
+    {
+      "title": "失败现场 · 系统显示完成，未读取原单",
+      "status": "CONTROL",
+      "detail": "修复前只给模型目录，不给文件名、批次和数量。两段任务都显示完成，却无存储工具回执。独立检查确认云端没有目标文件。首轮对话也未完成。",
+      "evidence": [
+        "traces/natural-chat.json",
+        "traces/natural-trace.jsonl",
+        "traces/before-ct.jsonl",
+        "traces/read01.jsonl",
+        "traces/baseline-oss.jsonl"
+      ],
+      "screenshot": "screenshots/natural-failed.png"
+    },
+    {
+      "title": "原件与云端绑定",
+      "status": "PASS",
+      "detail": "13 / 13　在 Spark A 的隔离实例注册临时 OSS 前缀。实收 19 件，破损 4 件。测试开始时盘点并核对系统自动保存的附件。",
+      "evidence": [
+        "traces/start.jsonl",
+        "traces/seed.jsonl",
+        "traces/before-swap-source.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "两名角色独立读单",
+      "status": "PASS",
+      "detail": "14 / 14　两名角色分别列出 incoming 目录并读取同一对象。原件批次 PO-BF35C239，独立复核合格数 15。检查四个工具的目录定义和写入审批标记。",
+      "evidence": [
+        "traces/after-ct.jsonl",
+        "traces/read02.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "区分目录资产与桶内原始对象",
+      "status": "PASS",
+      "detail": "45 / 45　两个入口按目录边界过滤已登记资产。未登记的入库单只通过获授权的对象工具访问。目录参数为空时保留原有列表，非法引用被拒。",
+      "evidence": [
+        "traces/vfs-list-final.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "浏览器驳回",
+      "status": "PASS",
+      "detail": "25 / 25　核对事件、任务、审批人、参数和调用顺序。确认驳回后任务终止，云端原单不变，目标不存在。",
+      "evidence": [
+        "traces/reject01-start.jsonl",
+        "traces/reject01-ui.jsonl",
+        "traces/reject01-inspect.jsonl",
+        "traces/reject01-oss.jsonl"
+      ],
+      "screenshot": "screenshots/reject01-rejected.png"
+    },
+    {
+      "title": "算对数量，输出字段超出约定",
+      "status": "OBSERVED",
+      "detail": "复核模型多传了 received、damaged。审批脚本禁止批准此类输入，测试员驳回。保留原始失败记录。独立检查确认结果不存在。",
+      "evidence": [
+        "traces/write01-start.jsonl",
+        "traces/write01-ui.jsonl",
+        "traces/write01-inspect.jsonl",
+        "traces/write01-oss.jsonl"
+      ],
+      "screenshot": "screenshots/write01-pending.png"
+    },
+    {
+      "title": "浏览器批准",
+      "status": "PASS",
+      "detail": "17 / 17　第二次在复核角色提示中列出允许和排除的字段。云端检查确认审批前没有写入，审批时对照任务、收件人及参数摘要。",
+      "evidence": [
+        "traces/write02-start.jsonl",
+        "traces/write02-pending-oss.jsonl",
+        "traces/write02-ui.jsonl"
+      ],
+      "screenshot": "screenshots/write02-pending.png"
+    },
+    {
+      "title": "恢复、写入与读回",
+      "status": "PASS",
+      "detail": "30 / 30　原会话恢复后有一次成功写入回执和一次读回回执。OSS SDK 核对 37 字节，结果只有 batch 和 accepted。核验摘要后移除结果以便自主复跑。",
+      "evidence": [
+        "traces/write02-inspect.jsonl",
+        "traces/write02-oss.jsonl",
+        "traces/write02-reset.jsonl"
+      ],
+      "screenshot": "screenshots/write02-approved.png"
+    },
+    {
+      "title": "自主编排 · 重复检索",
+      "status": "CONTROL",
+      "detail": "中间版本已能执行绑定的角色。直接提交业务要求时，模型仍多次搜索原始工具，指定了不支持工具的 L0，然后耗尽预算。加上保存前校验和按任务提供的工具说明。",
+      "evidence": [
+        "traces/natural2-chat.json",
+        "traces/natural2-trace.jsonl",
+        "traces/natural2-oss.jsonl"
+      ],
+      "screenshot": "screenshots/natural2-failed.png"
+    },
+    {
+      "title": "工具发现与执行权限",
+      "status": "PASS",
+      "detail": "4 / 4　工具内省能发现四项，角色按单个存储资源授权。写入需所有者审批，已验证的操作仅限新建。预签名不授予编排角色。",
+      "evidence": [
+        "traces/chain3-ct.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "自主建岗与派发 · 会话提前失败",
+      "status": "CONTROL",
+      "detail": "本地模型自行生成岗位、提示词和工具授权。四次部署校验报错后，它成功派发了一次。内层在等审批，外层已误报失败。原始核验工具只认识预置流程名，首次拒绝校验。现已按真实发起人、部署回执和两段绑定核实。",
+      "evidence": [
+        "traces/natural3-start.jsonl",
+        "traces/natural3-chat.json",
+        "traces/natural3-oss.jsonl"
+      ],
+      "screenshot": "screenshots/natural3-failed.png"
+    },
+    {
+      "title": "自主建岗后的实际业务结果",
+      "status": "PASS",
+      "detail": "80 / 80　批准前独立查看 OSS，结果不存在。浏览器确认后，原任务写入和读回各一次。SDK 比对结果的 40 字节及 22 份系统文件，再移除结果用于复测。",
+      "evidence": [
+        "traces/natural3-pending-oss.jsonl",
+        "traces/natural3-ui.jsonl",
+        "traces/natural3-delivery.jsonl",
+        "traces/natural3-confirm.jsonl",
+        "traces/natural3-reset.jsonl"
+      ],
+      "screenshot": "screenshots/natural3-approved.png"
+    },
+    {
+      "title": "原会话等待审批",
+      "status": "PASS",
+      "detail": "46 / 46　在 9772ec44f2 上复用上一轮自行生成的流程。外层进入等待，原任务只有一次写申请。独立检查确认结果仍不存在。",
+      "evidence": [
+        "traces/chain4-ct.jsonl",
+        "traces/natural4-start.jsonl",
+        "traces/natural4-waiting.jsonl",
+        "traces/natural4-pending-oss.jsonl"
+      ],
+      "screenshot": "screenshots/natural4-waiting.png"
+    },
+    {
+      "title": "浏览器实际批准",
+      "status": "PASS",
+      "detail": "2 / 2　卡片、事件、目标、审批人和写入参数一致。用户在收件箱同意，原任务各有一次写入与读回。",
+      "evidence": [
+        "traces/natural4-ui.jsonl",
+        "traces/natural4-delivery.jsonl"
+      ],
+      "screenshot": "screenshots/natural4-pending.png"
+    },
+    {
+      "title": "结束前的中间检查",
+      "status": "CONTROL",
+      "detail": "独立核对执行时，内层已结束、外层仍在生成，续轮工具轨迹尚未落库。检查程序按缺少记录处理，待原会话结束再检查。",
+      "evidence": [
+        "traces/natural4-oss.jsonl",
+        "traces/natural4-chat.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "任务成功与自动生成的汇报卡",
+      "status": "PASS",
+      "detail": "33 / 33　审批后只查询原任务状态，未重新派发。汇报包含原任务 ID、批次、合格 15 件和一写一读，实际文件的摘要与审批内容一致。",
+      "evidence": [
+        "traces/natural4-audit.jsonl",
+        "traces/natural4-confirm.jsonl"
+      ],
+      "screenshot": "screenshots/natural4-succeeded.png"
+    },
+    {
+      "title": "最终构建 · 重启和历史回放",
+      "status": "PASS",
+      "detail": "34 / 34　两版源码只差模拟浏览器测试。重启后新浏览器登录，历史卡片恢复 3 个指标和 3 个说明区，无横向溢出。OSS 中的原单、结果和 25 份附件均已核实。",
+      "evidence": [
+        "traces/chain5-ct.jsonl",
+        "traces/natural4-history-chain5.jsonl",
+        "traces/final-oss.jsonl"
+      ],
+      "screenshot": "screenshots/natural4-history-chain5.png"
+    },
+    {
+      "title": "模拟浏览器的截图响应",
+      "status": "CONTROL",
+      "detail": "4090 并发执行时出现 fs_list 超时，单独重复 30 次复现 1 次。补上截图响应后，同一节点原有五秒时限下连续通过 100 次。",
+      "evidence": [
+        "traces/client-failure.txt",
+        "traces/client-rerun.txt"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "分支与汇总 · strict3",
+      "status": "PASS",
+      "detail": "复核修订冲突、角色、分支、双签名和最后一个单词。全部符合。",
+      "evidence": [
+        "traces/flow-09-scope-strict3.json",
+        "traces/flow-10-harness-strict3.json",
+        "traces/flow-11-validate-strict3.json",
+        "traces/flow-12-stale-strict3.json",
+        "traces/flow-13-wrong-revision-strict3.json",
+        "traces/flow-14-dangling-strict3.json",
+        "traces/flow-15-pipe-strict3.json",
+        "traces/flow-15-pipe-ui-strict3.json",
+        "traces/flow-16-tool-strict3.json",
+        "traces/flow-17-high-strict3.json",
+        "traces/flow-17-high-ui-strict3.json",
+        "traces/flow-18-low-strict3.json",
+        "traces/flow-18-low-ui-strict3.json",
+        "traces/flow-19-assets-strict3.json",
+        "traces/flow-19-join-strict3.json",
+        "traces/flow-19-join-ui-strict3.json",
+        "traces/flow-20-cleanup-strict3.json"
+      ],
+      "screenshot": "screenshots/flow-19-join-ui-strict3.png"
+    },
+    {
+      "title": "工作区与云端清理",
+      "status": "PASS",
+      "detail": "61 / 61　逐一匹配数据库中的流程产物、超长工具回执和 OSS 对象，复核字节数、摘要及零残留。切回本地后注销临时资源。",
+      "evidence": [
+        "traces/remove.jsonl",
+        "traces/cleanup.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "仓库与构建验证",
+      "status": "PASS",
+      "detail": "10 / 10　独立源码树编译两种架构。前端沿用同一批静态产物，门禁记录包含按条件跳过数。",
+      "evidence": [
+        "traces/gates-chain5.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "部署与快照",
+      "status": "CONTROL",
+      "detail": "记录源码树、完整归档校验、两种架构产物与各服务切换前的快照位置。",
+      "evidence": [
+        "traces/deployment-chain3.json",
+        "traces/deployment.json"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "集群验收",
+      "status": "PASS",
+      "detail": "6 / 6　校验四台 Spark、调度和渲染实例的运行中二进制、版本、HTTP 和数据库状态。",
+      "evidence": [
+        "traces/cluster-health.jsonl"
+      ],
+      "screenshot": null
+    }
+  ],
+  "screenshots": 24,
+  "traces": 82,
+  "files": [
+    {
+      "path": "screenshots/flow-15-pipe-ui-strict3.png",
+      "sha256": "5805d793bc856f5b4abc3be8a7f4000d1c6e7d0db565aab9f39a406030246884"
+    },
+    {
+      "path": "screenshots/flow-17-high-ui-strict3.png",
+      "sha256": "3331bc23b21b25fd2833a0bdab4d72c28907eb88f4f8ede84261b599ea8e9dd5"
+    },
+    {
+      "path": "screenshots/flow-18-low-ui-strict3.png",
+      "sha256": "b00b61eb135d5e254e1059d4d8123b175ca0ab2b16bba2f4c0fe26d5fa139004"
+    },
+    {
+      "path": "screenshots/flow-19-join-ui-strict3.png",
+      "sha256": "65300c527019c9ab40312d92dffb26396cbef939087627da78fe46738bebe748"
+    },
+    {
+      "path": "screenshots/natural-failed.png",
+      "sha256": "5903e8845c3fccabc3253ff2b2b129da867d0a0d3b88afc6afd6add2123f7ae8"
+    },
+    {
+      "path": "screenshots/natural-request.png",
+      "sha256": "75527f7906e68b800d9652b9aee96c761bb8b2da6f2c7956b1a1a10d1d674083"
+    },
+    {
+      "path": "screenshots/natural2-failed.png",
+      "sha256": "cc96ba409d799d9dd7b052915258c96b73b1da9317b583f44fb80f2db3a0d6b9"
+    },
+    {
+      "path": "screenshots/natural2-request.png",
+      "sha256": "b146feb91a8afc746b075aa4c9113e259fea093c4e36d09906f13fdd77de2ef3"
+    },
+    {
+      "path": "screenshots/natural3-approved.png",
+      "sha256": "f1c1e1939d3008409cb19ba2b97b83848da1a6e538a5d62f5db62dd46859a4fd"
+    },
+    {
+      "path": "screenshots/natural3-failed.png",
+      "sha256": "c03afe4f6ce4246a79532f537700a97dc4c214492743dbaec899a34d5381b181"
+    },
+    {
+      "path": "screenshots/natural3-pending.png",
+      "sha256": "b609b25e6730d07e6bf606b6cd076c08a2622116c544928308a9b7414e12d595"
+    },
+    {
+      "path": "screenshots/natural3-request.png",
+      "sha256": "3464f93b32ff79d7bfd4ac251262f4bbaf1d378af5bc04da783678c474601a89"
+    },
+    {
+      "path": "screenshots/natural4-approved.png",
+      "sha256": "7e9836dc51e13e16d862fc5bd3b20090403f80c9a1fadceb76c5b73fa250402e"
+    },
+    {
+      "path": "screenshots/natural4-history-chain5.png",
+      "sha256": "4a5f671a5da80c75091ffb3dc939c44b2666c7bf30add6520d91991007184d4b"
+    },
+    {
+      "path": "screenshots/natural4-pending.png",
+      "sha256": "b13076f14ed8b116d6fef1ecc361e5c3efb2647a045e06cdf6cbb49cc8fcac50"
+    },
+    {
+      "path": "screenshots/natural4-request.png",
+      "sha256": "28d7658753a08f2dbcb5698fb97568b13759273a122d14d05fda16006b843bb9"
+    },
+    {
+      "path": "screenshots/natural4-succeeded.png",
+      "sha256": "f01e22830446f02770285660b870614d5b0c982b3d66ed48b5758494d91e05c4"
+    },
+    {
+      "path": "screenshots/natural4-waiting.png",
+      "sha256": "7cb6e2b95e2100d871e8682e93ec2643e0e404402f098321a15fdabd87839820"
+    },
+    {
+      "path": "screenshots/reject01-pending.png",
+      "sha256": "fcf7258ee875a3ddba7f870dd9af2d0ebb22ad9ef22850a1fcd6e1e779a1392c"
+    },
+    {
+      "path": "screenshots/reject01-rejected.png",
+      "sha256": "b4ffd03b86b083b99a5fa371948ddb290cbe7d24390a34b384b6b57ba6fca6fb"
+    },
+    {
+      "path": "screenshots/write01-pending.png",
+      "sha256": "5f1c4167f2f4eaeb9f67c561e7cd603e7cac98b88bacbe4a05f9b96cf2aec7c5"
+    },
+    {
+      "path": "screenshots/write01-rejected.png",
+      "sha256": "75dbcdbf1d3bf349641c40257f4cddf1b73f86bfa30717c25000753ba30a3b84"
+    },
+    {
+      "path": "screenshots/write02-approved.png",
+      "sha256": "030e918394d7ad425d9efdcce4b822373ddfaca9c76d99ba440c8d357ce5e05d"
+    },
+    {
+      "path": "screenshots/write02-pending.png",
+      "sha256": "8ce929bc57a86fb1f8fe4a26263839bb6162a9bac209b4d3496fe3187a3e8f39"
+    },
+    {
+      "path": "traces/after-ct.jsonl",
+      "sha256": "7deb9ce8e3a3b87ac0013010a28476e6ec97ec68ebe3aff6d312aa48c25ebf90"
+    },
+    {
+      "path": "traces/baseline-oss.jsonl",
+      "sha256": "5db12cee91409c4085343e0c6f30642bea692c4055ec7328e74b19fe79ed7a87"
+    },
+    {
+      "path": "traces/before-ct.jsonl",
+      "sha256": "7618eeb3a75dc35c4966162ebc0b6989200f3687f8bd676d29e5b7f4610cd082"
+    },
+    {
+      "path": "traces/before-swap-source.jsonl",
+      "sha256": "92af84222be2a5b3c89166f4a6350e8c34316340e1a1816f6a2787c353ab3846"
+    },
+    {
+      "path": "traces/chain3-ct.jsonl",
+      "sha256": "7deb9ce8e3a3b87ac0013010a28476e6ec97ec68ebe3aff6d312aa48c25ebf90"
+    },
+    {
+      "path": "traces/chain4-ct.jsonl",
+      "sha256": "7deb9ce8e3a3b87ac0013010a28476e6ec97ec68ebe3aff6d312aa48c25ebf90"
+    },
+    {
+      "path": "traces/chain5-ct.jsonl",
+      "sha256": "7deb9ce8e3a3b87ac0013010a28476e6ec97ec68ebe3aff6d312aa48c25ebf90"
+    },
+    {
+      "path": "traces/cleanup.jsonl",
+      "sha256": "632adeba44982492d337b7447fafab82978d2b7b3a0d38aee9be9b40054fa043"
+    },
+    {
+      "path": "traces/client-failure.txt",
+      "sha256": "df6a1badb3d70fe557c4afe2017ed9cfacba613101a2a125e207d1d3613d454a"
+    },
+    {
+      "path": "traces/client-rerun.txt",
+      "sha256": "74580cec40ac3e56dc7e0e1d8701b25dcb656b235dab317cdb97ee5c5b8facff"
+    },
+    {
+      "path": "traces/cluster-health-chain3.jsonl",
+      "sha256": "5d87a3f747215d398eecb4921a2224894f63b19ad93b9d16f87a3551cb4f4d1a"
+    },
+    {
+      "path": "traces/cluster-health.jsonl",
+      "sha256": "09d8666dfcefe9a67b8d3f34ea18530b979c7da6220c366e9efd5857da42a14d"
+    },
+    {
+      "path": "traces/deployment-chain3.json",
+      "sha256": "37b97be12237a9045f341981ba1e56c6994ea1e9e7c55febf97bfb84ce6c1d19"
+    },
+    {
+      "path": "traces/deployment.json",
+      "sha256": "536bb319ca2cc805c9add8bd9b37b9ffe6e48f0ddf4e4371a8a88c9f86a717c9"
+    },
+    {
+      "path": "traces/final-ct.jsonl",
+      "sha256": "7deb9ce8e3a3b87ac0013010a28476e6ec97ec68ebe3aff6d312aa48c25ebf90"
+    },
+    {
+      "path": "traces/final-oss.jsonl",
+      "sha256": "587c31cd531d4b74c5d0d028bfd20393fd5b26c0842b230c10244f1546b6c9b6"
+    },
+    {
+      "path": "traces/flow-09-scope-strict3.json",
+      "sha256": "00b2266b93fae74e0b0a17c57f75bd782c0088eda5eea13abfc3da2137a270dc"
+    },
+    {
+      "path": "traces/flow-10-harness-strict3.json",
+      "sha256": "13ace2c372573998d6372ce4a7494d51dbba4efab087688f631c5addd67034d4"
+    },
+    {
+      "path": "traces/flow-11-validate-strict3.json",
+      "sha256": "beebd57dcd0e8f48f4f9db90ef8f29dc706a89073dc855b1b36b2e9335fe2be8"
+    },
+    {
+      "path": "traces/flow-12-stale-strict3.json",
+      "sha256": "c70b24cdaa580ed319dc2b96a5c3125a320fd2f078c12affa9e93e73fc042e0b"
+    },
+    {
+      "path": "traces/flow-13-wrong-revision-strict3.json",
+      "sha256": "7029b4a587d21390867dbdbed77de9de2944891d6e2157f96b4e831b00ca4ad9"
+    },
+    {
+      "path": "traces/flow-14-dangling-strict3.json",
+      "sha256": "3df8772e738c0cae29d5425d42fbfe07aa157e82fd832aa2d82b6d3fd311a884"
+    },
+    {
+      "path": "traces/flow-15-pipe-strict3.json",
+      "sha256": "4b5316386a0b0d469d726005e32cb8587da8dce1a748e4ff12094a93175eb34e"
+    },
+    {
+      "path": "traces/flow-15-pipe-ui-strict3.json",
+      "sha256": "74d4f0b7a727e7f3968993733c75896cff32c61c9cc1d07f109f04f582d265e8"
+    },
+    {
+      "path": "traces/flow-16-tool-strict3.json",
+      "sha256": "12fb6c05addfe70e756ed6b8f53268f2cd7c3246dec5d2e9a992f2323699d6c9"
+    },
+    {
+      "path": "traces/flow-17-high-strict3.json",
+      "sha256": "c6a5bc05b8456655f84703ff9f15344ab227a195fdb703817dd4dca64a1e6d31"
+    },
+    {
+      "path": "traces/flow-17-high-ui-strict3.json",
+      "sha256": "f913a4ecacc6dab6af2dffbcfe0ff17228bfdfd46876d55a39698be45551b469"
+    },
+    {
+      "path": "traces/flow-18-low-strict3.json",
+      "sha256": "b6c30ac6d047cf531b2563ec0c990a96c0a3684b0482617ddba840c9b04228e5"
+    },
+    {
+      "path": "traces/flow-18-low-ui-strict3.json",
+      "sha256": "99e8c453bcffd7b3c4b5397f37baac1bf5b04a425f2ae68d7cd3b5838b384ea0"
+    },
+    {
+      "path": "traces/flow-19-assets-strict3.json",
+      "sha256": "68b8704e69cda45d45fe0890aa36c8dafa408e18914f0658dea303ded6f7970b"
+    },
+    {
+      "path": "traces/flow-19-join-strict3.json",
+      "sha256": "cf66ae47904ef0186af6ce69758b4aa57f78f0580906aa8b627cb68d256fd736"
+    },
+    {
+      "path": "traces/flow-19-join-ui-strict3.json",
+      "sha256": "54b8057b40e0adcee280c6389852caf9dea5ff444c7091771127c3a8fd929f47"
+    },
+    {
+      "path": "traces/flow-20-cleanup-strict3.json",
+      "sha256": "79275ba1620feaab5795f54211511734dec5fc7448441ba3b1ff74913cc7198b"
+    },
+    {
+      "path": "traces/gates-chain2.jsonl",
+      "sha256": "af0ab186baeb27cce7cbc17125bcd4f2add5baa343022ab5b09fc3d04d34232b"
+    },
+    {
+      "path": "traces/gates-chain3.jsonl",
+      "sha256": "36f331db44e999e43b0c21bf9bf37f2abcd707b20be6a5a141aecf6f8ac5114c"
+    },
+    {
+      "path": "traces/gates-chain5.jsonl",
+      "sha256": "68326d816b2f5787432cbd168cce918a88593b1b62620c88a590a17766dadc7d"
+    },
+    {
+      "path": "traces/natural-chat.json",
+      "sha256": "b85cbc9bbe83ec1b77a20647aebe35eb7b0a5779ccab91901a7ef13d3d09b54d"
+    },
+    {
+      "path": "traces/natural-trace.jsonl",
+      "sha256": "8bb2a7a1ecd89a8d5b44fc6b133122494859193026c745001d44d372a1dded9c"
+    },
+    {
+      "path": "traces/natural2-chat.json",
+      "sha256": "d8896cde78ed0af0d1824d5b4fdf840bc7ac39f2956f144f87640aa81365529d"
+    },
+    {
+      "path": "traces/natural2-oss.jsonl",
+      "sha256": "ceb39659b100871caafa849702066808801e9bffd5d940092a8abe44b03f2ca9"
+    },
+    {
+      "path": "traces/natural2-trace.jsonl",
+      "sha256": "e1a706a0d362e4b69c023ec395cf697280f5a4a41ef4d8d0fbbf73d2c137b502"
+    },
+    {
+      "path": "traces/natural3-chat.json",
+      "sha256": "98c13cf109f11ca97223db67669360cbb1bf9de3b243b42da4774926904505c1"
+    },
+    {
+      "path": "traces/natural3-confirm.jsonl",
+      "sha256": "4644d10d4cb4503648d0b7038a3dba9fb7e6445d77498bcf9d882624d7bb060c"
+    },
+    {
+      "path": "traces/natural3-delivery.jsonl",
+      "sha256": "010902b1e8d3b5ad94cc2bf7a2cb7faa597074f229bf89357a2ccef21c60de65"
+    },
+    {
+      "path": "traces/natural3-oss.jsonl",
+      "sha256": "c9359615141807944a3d273641cd04d0f35999929e19b37b665ca6d06b05db6d"
+    },
+    {
+      "path": "traces/natural3-pending-oss.jsonl",
+      "sha256": "a074fdc75fa27f88f8cce737d386c782cb04b4d62b3718a05e6b2675f1317ccb"
+    },
+    {
+      "path": "traces/natural3-reset.jsonl",
+      "sha256": "bfa4c8cfe3696b074aa106d5d3ef8166398a42076ea96f619de2f97d9e714b59"
+    },
+    {
+      "path": "traces/natural3-start.jsonl",
+      "sha256": "268123fca9b608ef065b1fee0e71267b78f195dac0eea7fbe13ef12bd9868681"
+    },
+    {
+      "path": "traces/natural3-ui.jsonl",
+      "sha256": "5e5944413014be00b28c390017f6a520b199f9537e9c57e0a2419f419c9217b6"
+    },
+    {
+      "path": "traces/natural4-audit.jsonl",
+      "sha256": "3aa8a1532e1f175d76fbb1460a5aa52205d13550818fee82dde6de19216927eb"
+    },
+    {
+      "path": "traces/natural4-chat.json",
+      "sha256": "c5e68698aedcb26af4eb94fa27fd46c1ec124b5f8db046d934b2ab38770ea53a"
+    },
+    {
+      "path": "traces/natural4-confirm.jsonl",
+      "sha256": "587c31cd531d4b74c5d0d028bfd20393fd5b26c0842b230c10244f1546b6c9b6"
+    },
+    {
+      "path": "traces/natural4-delivery.jsonl",
+      "sha256": "e60637402df6ab9aa24b04063beb6d3e034beeea614c5bf9db1e92b55ae912fa"
+    },
+    {
+      "path": "traces/natural4-history-chain5.jsonl",
+      "sha256": "ff1ae3f1897885cd76e52328f547dfcde0a80043c621bc95c73fc3e1f21b5024"
+    },
+    {
+      "path": "traces/natural4-oss.jsonl",
+      "sha256": "c43710bae3e18c0955457807ed594e95c4e7a734d4694b63146f40e0a2d02141"
+    },
+    {
+      "path": "traces/natural4-pending-oss.jsonl",
+      "sha256": "9b9725d76442bfd4e08b6f0baa245bfc71bb6de0eed14f5fafc584447fcfb17e"
+    },
+    {
+      "path": "traces/natural4-start.jsonl",
+      "sha256": "6602b66782436bb0cc2e40f4792de0ec04bed48289dbc72049db2c849d0c21e2"
+    },
+    {
+      "path": "traces/natural4-ui.jsonl",
+      "sha256": "9e8da215de66a421436a12fedb29be3dc4b2aace1dd6a3f3d16f2be8c1b81e62"
+    },
+    {
+      "path": "traces/natural4-waiting.jsonl",
+      "sha256": "eadfcaedca3c5063d2f31b90828404e462feae753e54871f8279d0bfe4d071bd"
+    },
+    {
+      "path": "traces/read01.jsonl",
+      "sha256": "2652c9e9b9c165dd9d59dd9432e90ab5260e8c6f2ce61466c832284cabc4e0da"
+    },
+    {
+      "path": "traces/read02.jsonl",
+      "sha256": "ce5591a411fce4f05874c687c4d922e71d2175c9ec1c0870b26369be23862f00"
+    },
+    {
+      "path": "traces/reject01-inspect.jsonl",
+      "sha256": "2d683225971626e33ecd13d33129acdc06ab8b806939b145e4d4b280e82e14c7"
+    },
+    {
+      "path": "traces/reject01-oss.jsonl",
+      "sha256": "ec917b164d84501ae0f2b27e2c4ae8e2bd6c9da96d29fa430649b5ef66365e1f"
+    },
+    {
+      "path": "traces/reject01-start.jsonl",
+      "sha256": "8dbbff08ef4756b82efc5b306257f5251ffad2b9f852256822f22d50e13e8b11"
+    },
+    {
+      "path": "traces/reject01-ui.jsonl",
+      "sha256": "7d78eb59afe6da1821c975af997546b8ee69b82c0025dedd34dd5905da3af7cc"
+    },
+    {
+      "path": "traces/remove.jsonl",
+      "sha256": "2842fd0c3154a345e4e732b26fc6252c4c3335aca6d441c39c65d44afedd854d"
+    },
+    {
+      "path": "traces/seed.jsonl",
+      "sha256": "fe437867f346b606d14e6859a10316cf0aee606340be64fc40feeb26a1357849"
+    },
+    {
+      "path": "traces/start.jsonl",
+      "sha256": "26feecbcaf57aef5f7d5305770179e0915e5269a442ec80f1f35f00b5cf36bec"
+    },
+    {
+      "path": "traces/vfs-list-d8a6fe95dd.jsonl",
+      "sha256": "d977d1617042aef1cacf43a4af994711ef267402fd573b7aad41802ca4279aa5"
+    },
+    {
+      "path": "traces/vfs-list-final.jsonl",
+      "sha256": "d3bd92d040753eac2340f6f6c397da2b7fb85a148163572f40b4b34f259090ff"
+    },
+    {
+      "path": "traces/vfs-list-linked.jsonl",
+      "sha256": "d3bd92d040753eac2340f6f6c397da2b7fb85a148163572f40b4b34f259090ff"
+    },
+    {
+      "path": "traces/vfs-list-prefix-go.txt",
+      "sha256": "ce32c979233c03e923175d0105cf9e6fbd887fdc709ab5bec56fb91cda95da76"
+    },
+    {
+      "path": "traces/write01-inspect.jsonl",
+      "sha256": "b801ed9c05dc2f143441ff92f9471271aba89168706b355df21222fb78e26db0"
+    },
+    {
+      "path": "traces/write01-oss.jsonl",
+      "sha256": "ec917b164d84501ae0f2b27e2c4ae8e2bd6c9da96d29fa430649b5ef66365e1f"
+    },
+    {
+      "path": "traces/write01-start.jsonl",
+      "sha256": "470ec783069c44a1f9669dff5df5dac873b217cf0748f76a7daf5ed3e6ac5daf"
+    },
+    {
+      "path": "traces/write01-ui.jsonl",
+      "sha256": "5a05f58b734aa13cf61fc6e018819fbe4a56b6b7607a768e3b65507bb2628fee"
+    },
+    {
+      "path": "traces/write02-inspect.jsonl",
+      "sha256": "91b8625510675992880707af7467fd5a04d4f21f6888836fd71d379f162f84ef"
+    },
+    {
+      "path": "traces/write02-oss.jsonl",
+      "sha256": "b8a000c305edf2b90acd64aa03cbedf7fdface37115c5b275e93732c6cb87d57"
+    },
+    {
+      "path": "traces/write02-pending-oss.jsonl",
+      "sha256": "ec917b164d84501ae0f2b27e2c4ae8e2bd6c9da96d29fa430649b5ef66365e1f"
+    },
+    {
+      "path": "traces/write02-reset.jsonl",
+      "sha256": "36f80dfc19f898f46011882b71042f9cdccc62c161fa35f8e59a0a857a564734"
+    },
+    {
+      "path": "traces/write02-start.jsonl",
+      "sha256": "a4d387599b6567232dd4ea9d04dfa698b13178dfb325a890aa67a116a8c1ef14"
+    },
+    {
+      "path": "traces/write02-ui.jsonl",
+      "sha256": "4eb4a7064c6fee4133d26446f1514f93530f86668b7b75478c5715d1038d8650"
+    }
+  ]
+}

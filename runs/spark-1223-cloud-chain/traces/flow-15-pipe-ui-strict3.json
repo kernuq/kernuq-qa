@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-23T15:58:38.617Z",
+  "status": "PASS",
+  "formation": "org://formation/kqf-my0bfgsc-pipe",
+  "ui_text": "AUD-my0bfgsc REVIEWED",
+  "stages": [
+    "原始用量 16,503 Tokens",
+    "1 · audit 已完成",
+    "2 · review 已完成"
+  ]
+}

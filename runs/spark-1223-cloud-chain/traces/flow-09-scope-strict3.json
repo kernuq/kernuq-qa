@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-23T15:57:44.283Z",
+  "status": "PASS",
+  "chain": "chain3",
+  "sha256": "df0fda11cc72d91af27805ce9fc671e1f862270466e5e304693ebac3bdc76474",
+  "node": "kq-flow-test",
+  "arch": "arm64",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "asset_backend": "local",
+  "cloud_stores": 0,
+  "canary": "PASSED",
+  "loopback": true
+}

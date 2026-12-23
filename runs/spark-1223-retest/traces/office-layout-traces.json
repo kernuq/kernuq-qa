@@ -1,0 +1,1 @@
+[{"trace":"trc_1a2a34d8af2_9ff1ed5094c1","model":"qwen4-35b-a3b-ud-q4_k_xl","status":"completed","seq":35,"tool_calls":1,"error_count":0,"request":"[KQ1223-O0] 请把本会话先前写好的《K","duration_ms":12729,"step":4,"tool":"office_generate","tool_status":"completed","action":null,"lookup":null,"source":null,"error":null}]

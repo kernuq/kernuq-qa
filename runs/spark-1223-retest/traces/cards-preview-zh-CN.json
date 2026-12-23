@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-23T13:29:09.806Z",
+  "mode": "live",
+  "locale": "zh-CN",
+  "checks": [
+    {
+      "name": "CARD-01",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a317d750_54a856aca071",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "wide",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-preview-zh-CN-wide.png"
+    },
+    {
+      "name": "CARD-02",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a3180e74_687d1590c4e1",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "table",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "DataTable",
+        "AlertBanner"
+      ],
+      "theme": "dark",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1440,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-preview-zh-CN-table.png"
+    },
+    {
+      "name": "CARD-04",
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "trace": "trc_1a2a3183eb5_211e987ad1ed",
+      "status": "succeeded",
+      "tools": []
+    },
+    {
+      "name": "history",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "comfortable",
+      "motion": "normal",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 726,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-preview-zh-CN-history.png"
+    },
+    {
+      "name": "narrow",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "zh-CN",
+      "shell": "webos",
+      "width": 1024,
+      "cardWidth": 366,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-preview-zh-CN-narrow.png"
+    },
+    {
+      "name": "phone",
+      "widgets": [
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "StatCard",
+        "ProgressBar",
+        "AlertBanner",
+        "AlertBanner"
+      ],
+      "theme": "light",
+      "density": "compact",
+      "motion": "reduce",
+      "lang": "zh-CN",
+      "shell": "classic",
+      "width": 390,
+      "cardWidth": 260,
+      "overflow": 0,
+      "threadOverflow": 0,
+      "screenshot": "cards-preview-zh-CN-phone.png"
+    }
+  ],
+  "consoleErrors": 0,
+  "serverErrors": 0,
+  "rpcErrors": 0,
+  "status": "PASS",
+  "source": "Spark A, kq-card-test, 6a0d1d2d with 1.10.0 Cortex prompt override and candidate UI via Vite"
+}

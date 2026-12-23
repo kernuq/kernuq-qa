@@ -1,0 +1,940 @@
+{
+  "run_id": "spark-1224-r2",
+  "phase": "Cloudflare R2 · 双界面与专项复测",
+  "status": "PASS",
+  "build": "6a0d1d2d+ed11a97145",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "tree": "ed11a97145d429ec6d03c6c95c98c5f828223d6b",
+  "runs": [
+    {
+      "id": "kqqa-r2-9058d52d276445",
+      "shell": "webos"
+    },
+    {
+      "id": "kqqa-r2-adfc8a96c68a4b",
+      "shell": "classic"
+    }
+  ],
+  "groups": [
+    {
+      "title": "WebOS 深色 · R2 驱动与对象工具",
+      "status": "PASS",
+      "detail": "42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-driver.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "driver",
+      "expected": 42,
+      "recorded": 42,
+      "passed": 42,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · Cortex 工具与附件",
+      "status": "PASS",
+      "detail": "107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-cortex.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "cortex",
+      "expected": 107,
+      "recorded": 107,
+      "passed": 107,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · 资源注册与探测",
+      "status": "PASS",
+      "detail": "5 / 5　核对 founder 管理能力、R2 注册与连通性、资源树凭据封存标记和备份列表。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-prepare.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "prepare",
+      "expected": 5,
+      "recorded": 5,
+      "passed": 5,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · 浏览器上传、预览与删除",
+      "status": "PASS",
+      "detail": "7 / 7　切换到 R2，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-browser.jsonl"
+      ],
+      "screenshot": "screenshots/storage-kqqa-r2-9058d52d276445-r2.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-kqqa-r2-9058d52d276445-r2.png",
+          "caption": "应用云端资产后端"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-9058d52d276445-uploaded.png",
+          "caption": "上传后列出文件"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-9058d52d276445-opened.png",
+          "caption": "打开预览并核对摘要"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-9058d52d276445-confirm.png",
+          "caption": "确认删除前的提示"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-9058d52d276445-deleted.png",
+          "caption": "删除后文件卡片消失"
+        }
+      ],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "browser",
+      "expected": 7,
+      "recorded": 7,
+      "passed": 7,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · 两类 VFS 路径",
+      "status": "PASS",
+      "detail": "20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-vfs.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "vfs",
+      "expected": 20,
+      "recorded": 20,
+      "passed": 20,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · 切回本地后访问云端归档",
+      "status": "PASS",
+      "detail": "9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-archive.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "archive",
+      "expected": 9,
+      "recorded": 9,
+      "passed": 9,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · 注销临时资源",
+      "status": "PASS",
+      "detail": "2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-clean.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "clean",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 2,
+      "problems": []
+    },
+    {
+      "title": "WebOS 深色 · 复查测试前缀",
+      "status": "PASS",
+      "detail": "3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。",
+      "evidence": [
+        "traces/storage-kqqa-r2-9058d52d276445-check.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-9058d52d276445",
+      "stage": "check",
+      "expected": 3,
+      "recorded": 3,
+      "passed": 3,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · R2 驱动与对象工具",
+      "status": "PASS",
+      "detail": "42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-driver.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "driver",
+      "expected": 42,
+      "recorded": 42,
+      "passed": 42,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · Cortex 工具与附件",
+      "status": "PASS",
+      "detail": "107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-cortex.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "cortex",
+      "expected": 107,
+      "recorded": 107,
+      "passed": 107,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · 资源注册与探测",
+      "status": "PASS",
+      "detail": "5 / 5　核对 founder 管理能力、R2 注册与连通性、资源树凭据封存标记和备份列表。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-prepare.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "prepare",
+      "expected": 5,
+      "recorded": 5,
+      "passed": 5,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · 浏览器上传、预览与删除",
+      "status": "PASS",
+      "detail": "7 / 7　切换到 R2，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-browser.jsonl"
+      ],
+      "screenshot": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-r2.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-r2.png",
+          "caption": "应用云端资产后端"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-uploaded.png",
+          "caption": "上传后列出文件"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-opened.png",
+          "caption": "打开预览并核对摘要"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-confirm.png",
+          "caption": "确认删除前的提示"
+        },
+        {
+          "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-deleted.png",
+          "caption": "删除后文件卡片消失"
+        }
+      ],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "browser",
+      "expected": 7,
+      "recorded": 7,
+      "passed": 7,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · 两类 VFS 路径",
+      "status": "PASS",
+      "detail": "20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-vfs.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "vfs",
+      "expected": 20,
+      "recorded": 20,
+      "passed": 20,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · 切回本地后访问云端归档",
+      "status": "PASS",
+      "detail": "9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-archive.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "archive",
+      "expected": 9,
+      "recorded": 9,
+      "passed": 9,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · 注销临时资源",
+      "status": "PASS",
+      "detail": "2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-clean.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "clean",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 2,
+      "problems": []
+    },
+    {
+      "title": "Classic 浅色 · 复查测试前缀",
+      "status": "PASS",
+      "detail": "3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。",
+      "evidence": [
+        "traces/storage-kqqa-r2-adfc8a96c68a4b-check.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": [],
+      "run": "kqqa-r2-adfc8a96c68a4b",
+      "stage": "check",
+      "expected": 3,
+      "recorded": 3,
+      "passed": 3,
+      "problems": []
+    },
+    {
+      "title": "复现 · 正文消失",
+      "status": "CONTROL",
+      "detail": "修复前 WebOS 两次、Classic 一次均上传成功，抽屉正文为空。复现时预览 RPC 约 1.9 秒返回 HTTP 200，浏览器等待 45 秒后停止并回收资产。",
+      "evidence": [
+        "traces/before-desktop.json",
+        "traces/before-classic.json",
+        "traces/before-repeat.json"
+      ],
+      "screenshot": "screenshots/storage-kqqa-r2-7d815f4a02514c-failed-preview.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-kqqa-r2-7d815f4a02514c-failed-preview.png",
+          "caption": "复现 · 正文消失"
+        }
+      ]
+    },
+    {
+      "title": "诊断 · 自动解压丢失长度",
+      "status": "CONTROL",
+      "detail": "同一对象在默认压缩下实际读出 59 或 4096 字节，响应长度却为 -1。使用 identity 后两者长度与 SHA-256 一致。空对象的区间请求返回 416 符合预期。",
+      "evidence": [
+        "traces/representation.jsonl",
+        "traces/regression-before.txt",
+        "traces/regression-after.txt"
+      ],
+      "screenshot": null,
+      "gallery": []
+    },
+    {
+      "title": "S3 独立对照",
+      "status": "PASS",
+      "detail": "通过外部 SDK 的 SigV4 路径式寻址，对带中文、空格及加号的键检查列举、写入、元数据、整读、区间读取、删除、404 与零残留。",
+      "evidence": [
+        "traces/sdk-control.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": []
+    },
+    {
+      "title": "真实文本边界和截断",
+      "status": "PASS",
+      "detail": "6 个文件从 0 至 524289 字节。分别比较预览和原文。超过 512 KiB 时仅截断预览，下载仍完整。",
+      "evidence": [
+        "traces/text-preview.jsonl",
+        "traces/text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl",
+        "traces/text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": []
+    },
+    {
+      "title": "视频首轮 · 补查上传回执",
+      "status": "CONTROL",
+      "detail": "首次浏览器自动化未取得 5.7 MiB 文件的上传响应体。资产清单及独立 SDK 确认原始字节已写入，验证后移除。本次记录不作为播放器通过依据。",
+      "evidence": [
+        "traces/storage-demo-video.jsonl",
+        "traces/storage-recovery-video.jsonl",
+        "traces/recovery-sdk.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": []
+    },
+    {
+      "title": "修复后 · 86.5 秒的 H.264 视频 · Classic",
+      "status": "PASS",
+      "detail": "5,942,134 字节。静音解码首帧后跳至 65.73 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "evidence": [
+        "traces/sample-demo.mp4.jsonl",
+        "traces/storage-finaldemo-video.jsonl",
+        "traces/finaldemo-sdk.jsonl",
+        "traces/storage-kqqa-r2-64e114a6a03449-clean.jsonl",
+        "traces/storage-kqqa-r2-64e114a6a03449-prepare.jsonl"
+      ],
+      "screenshot": "screenshots/storage-finaldemo-seek.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-finaldemo-seek.png",
+          "caption": "修复后 · 86.5 秒的 H.264 视频 · Classic"
+        }
+      ]
+    },
+    {
+      "title": "修复后 · 1408.0 秒的 H.264 视频 · WebOS",
+      "status": "PASS",
+      "detail": "99,124,834 字节。静音解码首帧后跳至 1070.06 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "evidence": [
+        "traces/sample-series.mp4.jsonl",
+        "traces/storage-finalseries-video.jsonl",
+        "traces/finalseries-sdk.jsonl",
+        "traces/storage-kqqa-r2-64e114a6a03449-clean.jsonl",
+        "traces/storage-kqqa-r2-64e114a6a03449-prepare.jsonl"
+      ],
+      "screenshot": "screenshots/storage-finalseries-seek.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-finalseries-seek.png",
+          "caption": "修复后 · 1408.0 秒的 H.264 视频 · WebOS"
+        }
+      ]
+    },
+    {
+      "title": "修复前 · 86.5 秒的 H.264 视频 · WebOS",
+      "status": "PASS",
+      "detail": "5,942,134 字节。静音解码首帧后跳至 65.67 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "evidence": [
+        "traces/sample-demo.mp4.jsonl",
+        "traces/storage-demo2-video.jsonl",
+        "traces/demo2-sdk.jsonl",
+        "traces/storage-kqqa-r2-c7ae507ed1204d-clean.jsonl",
+        "traces/storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl"
+      ],
+      "screenshot": "screenshots/storage-demo2-seek.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-demo2-seek.png",
+          "caption": "修复前 · 86.5 秒的 H.264 视频 · WebOS"
+        }
+      ]
+    },
+    {
+      "title": "修复前 · 1408.0 秒的 H.264 视频 · Classic",
+      "status": "PASS",
+      "detail": "99,124,834 字节。静音解码首帧后跳至 1070.13 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。",
+      "evidence": [
+        "traces/sample-series.mp4.jsonl",
+        "traces/storage-series-video.jsonl",
+        "traces/series-sdk.jsonl",
+        "traces/storage-kqqa-r2-c7ae507ed1204d-clean.jsonl",
+        "traces/storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl"
+      ],
+      "screenshot": "screenshots/storage-series-seek.png",
+      "gallery": [
+        {
+          "path": "screenshots/storage-series-seek.png",
+          "caption": "修复前 · 1408.0 秒的 H.264 视频 · Classic"
+        }
+      ]
+    },
+    {
+      "title": "本地 Qwen4 · 五类附件",
+      "status": "PASS",
+      "detail": "修复前的独立工作区。浏览器提交 5 项自然语言请求，真实模型选择工具。逐个核对会话、文件卡、目录、资产、VFS 和 R2 原始字节。重新登录后每个附件仅有一张卡。",
+      "evidence": [
+        "traces/qwen-start.jsonl",
+        "traces/qwen-compare.jsonl",
+        "traces/qwen-files.jsonl",
+        "traces/view-cloud-preview.jsonl",
+        "traces/qwen-text.json",
+        "traces/qwen-word.json",
+        "traces/qwen-excel.json",
+        "traces/qwen-pdf.json",
+        "traces/qwen-slides.json"
+      ],
+      "screenshot": "screenshots/view-cards.png",
+      "gallery": [
+        {
+          "path": "screenshots/view-cards.png",
+          "caption": "本地 Qwen4 · 五类附件"
+        }
+      ]
+    },
+    {
+      "title": "Office 内容与重复交付",
+      "status": "PASS",
+      "detail": "检查 Word 大纲、Excel 公式、两页幻灯片和 PDF 正文。另测暂存、读回、再次交付，核对复用同一资产。恢复本地后重复下载验证，再逐项清理。",
+      "evidence": [
+        "traces/qwen-promote.jsonl",
+        "traces/qwen-remove-promotion.jsonl",
+        "traces/qwen-fallback.jsonl",
+        "traces/qwen-fallback-files.jsonl",
+        "traces/qwen-delete.jsonl",
+        "traces/qwen-cleanup.jsonl",
+        "traces/staged-promote.json"
+      ],
+      "screenshot": "screenshots/view-preview-excel.png",
+      "gallery": [
+        {
+          "path": "screenshots/view-preview-excel.png",
+          "caption": "Office 内容与重复交付"
+        }
+      ]
+    },
+    {
+      "title": "清理复核",
+      "status": "PASS",
+      "detail": "逐轮注销临时云资源，切回本地。独立 SDK 最后一次检查整个 kernuq-qa/ 前缀，剩余 0 个对象。",
+      "evidence": [
+        "traces/clean-prefixes.jsonl"
+      ],
+      "screenshot": null,
+      "gallery": []
+    },
+    {
+      "title": "编译、验证和部署",
+      "status": "PASS",
+      "detail": "源码树仅较前版增加 S3 驱动修复、对应自动化测试与架构笔记。两种架构使用已验证的同一源码。前端产物沿用上一轮。集群逐台保留数据库与二进制快照。",
+      "evidence": [
+        "traces/gates-r2fix1.jsonl",
+        "traces/deployment.json",
+        "traces/cluster-health.jsonl",
+        "traces/qa-tests.txt"
+      ],
+      "screenshot": null,
+      "gallery": []
+    }
+  ],
+  "screenshots": 38,
+  "traces": 65,
+  "files": [
+    {
+      "path": "screenshots/qwen-excel.png",
+      "sha256": "d78bb919463023049b7b8741739f9dc002f7c3b4cb3b1d4e4ae6a29fa744e2e5"
+    },
+    {
+      "path": "screenshots/qwen-pdf.png",
+      "sha256": "e5a2792466ef32897f988e447da51aff426ec547a1605d0d41d70bc1df512e3f"
+    },
+    {
+      "path": "screenshots/qwen-reload.png",
+      "sha256": "6f0d1d4eb6c3c644b64093bce695f735ba06f2df4b962a2b70fefc7c1f1680f3"
+    },
+    {
+      "path": "screenshots/qwen-slides.png",
+      "sha256": "9fbd9905eedba95e5f3ca1a95c5f0dcb1fdab2c877a337ed3cbf0e6057007d67"
+    },
+    {
+      "path": "screenshots/qwen-text.png",
+      "sha256": "17d078e40b963d32d47aa87af247e11effb661272199ec6ee2609440692bab01"
+    },
+    {
+      "path": "screenshots/qwen-word.png",
+      "sha256": "b63cd3d1bd8cb2ab2353f41bdcb68c6203c2bd4041a5ce8c2939a49ce9f36bcd"
+    },
+    {
+      "path": "screenshots/staged-promote.png",
+      "sha256": "e24a8c2aac1189441eb6b7844a4174599c26c5ff6c1e9932808697993c29da74"
+    },
+    {
+      "path": "screenshots/staged-reload.png",
+      "sha256": "af5dcc003b03e9eb2987f1daf380e3fcb0a09d847a620592c69bdf1de5768dd0"
+    },
+    {
+      "path": "screenshots/storage-demo2-confirm.png",
+      "sha256": "6f50de56911f400569772ee01455528718654c988ba8d10340a3f224bd222a21"
+    },
+    {
+      "path": "screenshots/storage-demo2-seek.png",
+      "sha256": "32b8e1a355137bd19b7c710a008b07bf1c1d249baba6c67c3e951a859321a6fa"
+    },
+    {
+      "path": "screenshots/storage-demo2-uploaded.png",
+      "sha256": "e604f80d5ce30b7fa79f8bed3448d53f1fd45e74aa739f0712b440361f5b4fbe"
+    },
+    {
+      "path": "screenshots/storage-finaldemo-confirm.png",
+      "sha256": "6875486934be8649754888a7dd498f97b9d5f1c3ce48f908cc93a43b56aca284"
+    },
+    {
+      "path": "screenshots/storage-finaldemo-seek.png",
+      "sha256": "4fdc201b922dbf03e956976d8312c5ff07376bc7ccecae3463ea746af97d1cce"
+    },
+    {
+      "path": "screenshots/storage-finaldemo-uploaded.png",
+      "sha256": "79eaa1f0cabc87f780331e4ad9d77d5f9f65806ee2959d7ade71f1e1d92a662d"
+    },
+    {
+      "path": "screenshots/storage-finalseries-confirm.png",
+      "sha256": "47c8e76a32559c71e3c9ff2f2b7d704344a654f3b2acd080a8b4a60c7b23c363"
+    },
+    {
+      "path": "screenshots/storage-finalseries-seek.png",
+      "sha256": "ca599a716707b3894e04f7c7508359799680e93e99c819148607f321a65c7416"
+    },
+    {
+      "path": "screenshots/storage-finalseries-uploaded.png",
+      "sha256": "96452c9d4d30200b727131095f2aadeb4d482c2722ef331183613208abb884bc"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-7d815f4a02514c-failed-preview.png",
+      "sha256": "93a25d1e288fa045ab05cc8f5840afe8b7e8b3d8bcaecfc560583bd96a99f9de"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-7d815f4a02514c-r2.png",
+      "sha256": "437a106b25da84b83630f4460fdaa04fb4ac0bafcbc4308be60b69eb8e6ae077"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-7d815f4a02514c-uploaded.png",
+      "sha256": "feb6099272e94e4c416c51b403491a2ed316768da8b842a1dd5f7026d8418117"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-9058d52d276445-confirm.png",
+      "sha256": "7d9c1bdacc1442770c74d7cc30d7e4fa07ff5f6bfc57bd92c39964b2ba52e2d5"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-9058d52d276445-deleted.png",
+      "sha256": "11ce72e40ac043ecb9914c7b95c41e119c7d63e87f2f4bb1ae09f84a40182440"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-9058d52d276445-opened.png",
+      "sha256": "9d74db718528b12315fbf3ae1327a38d050496eb271adfa34343ededb9faf1f9"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-9058d52d276445-r2.png",
+      "sha256": "5863db1c64a088c97b8489a251e4bc8809b69144673bbebe601d375821b99f29"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-9058d52d276445-uploaded.png",
+      "sha256": "899145e83ef2c2d6b1b70165c23c7bb94198905e44ff19dac041e601df77e640"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-confirm.png",
+      "sha256": "b184ff099ce17b8c5330f942c3ac647c8128c589a969bae4149b0c6fce865775"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-deleted.png",
+      "sha256": "2adab83eedc7a9d5e39055a7cdb6428fe169d1c79f121eebea7cd908276e3cfd"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-opened.png",
+      "sha256": "17d2b55cda15aa62357106dc2936d5422eaabb6f215ea4657f15078250771621"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-r2.png",
+      "sha256": "6680af4b30600c38dddc121213513cca2f44e80df00b5ba04241805d2b862ec8"
+    },
+    {
+      "path": "screenshots/storage-kqqa-r2-adfc8a96c68a4b-uploaded.png",
+      "sha256": "d296b6572e5f4a23c6a1f63d3008f4e8238d98df23b44f19f2979733f3d0e8b3"
+    },
+    {
+      "path": "screenshots/storage-series-confirm.png",
+      "sha256": "6e63177181b511555caaf6aea3b9d1434fe497d919335f4a2368164376b63e5f"
+    },
+    {
+      "path": "screenshots/storage-series-seek.png",
+      "sha256": "035bf32f4df831f092b1ef926b7d68037e1ffa7656a14f5e63d655965edaec03"
+    },
+    {
+      "path": "screenshots/storage-series-uploaded.png",
+      "sha256": "094a21859cc91f8205c668e2e2f51d3ff57703bb7f73ee34a76b4d6dab4f7da9"
+    },
+    {
+      "path": "screenshots/view-cards.png",
+      "sha256": "87ce07ad408224d1e7a967498b746a933a6c61c21259eb48ca838df7c5e74681"
+    },
+    {
+      "path": "screenshots/view-preview-excel.png",
+      "sha256": "48f681123da17b4cdc6a2d939245740a8da624775d54093c73de4dead3a83b38"
+    },
+    {
+      "path": "screenshots/view-preview-slides.png",
+      "sha256": "51bf2698afc1e0ed869f6133e8b24f0191b7ce579804e1914736980637cdcab9"
+    },
+    {
+      "path": "screenshots/view-preview-word.png",
+      "sha256": "103f33dbd115920cedbad288be29c8481ee05f2a9f2577e84623004449c675df"
+    },
+    {
+      "path": "screenshots/view-reload.png",
+      "sha256": "4e19f80797cb8c4f27a4a83ef99e0f7cdfd9c03fb65e6e5be137f6b37c223cf4"
+    },
+    {
+      "path": "traces/before-classic.json",
+      "sha256": "c0a128d31b9cd3034ec017e6d4d49928ce19881b01ccb757ba6c59c2ad472f26"
+    },
+    {
+      "path": "traces/before-desktop.json",
+      "sha256": "e0102a8c38feb5201c4946a2cbd2d7e6ff434afdbf3f82dcabdef99453e8e5c6"
+    },
+    {
+      "path": "traces/before-repeat.json",
+      "sha256": "7a4d329287686621edfce6acfad52e411de7c8ffc8ee91f37f5b8fa234446e2a"
+    },
+    {
+      "path": "traces/clean-prefixes.jsonl",
+      "sha256": "9ad647c0b6e8f87fdd004c60e5b99ee513a587b677f2df089d6edb20bcc7c567"
+    },
+    {
+      "path": "traces/cluster-health.jsonl",
+      "sha256": "d33cd11e266bb29a4404c7fd42a3af3c1a821620f814d22eab15f08d6fb8ae20"
+    },
+    {
+      "path": "traces/demo2-sdk.jsonl",
+      "sha256": "044f0f4bf9ad008232449e126d13c750e103f498343452c01c7deb639b0daf5e"
+    },
+    {
+      "path": "traces/deployment.json",
+      "sha256": "469ca0d2e6f21417ef83421225660498e232074aefa2305ce9882e5e67a7a594"
+    },
+    {
+      "path": "traces/finaldemo-sdk.jsonl",
+      "sha256": "044f0f4bf9ad008232449e126d13c750e103f498343452c01c7deb639b0daf5e"
+    },
+    {
+      "path": "traces/finalseries-sdk.jsonl",
+      "sha256": "03a97ecc71ef6866447dc8fb74cc54bba723e0d82fcd52da2a0017b0ca368f20"
+    },
+    {
+      "path": "traces/gates-r2fix1.jsonl",
+      "sha256": "a758b1b9ce6e500395878a2edcf04387005c6d2913f4510db6ca7cf9054c8f29"
+    },
+    {
+      "path": "traces/index.json",
+      "sha256": "809ba28dff199bdaaacde5367198356972b12d678cf6253e38465593b98a61a5"
+    },
+    {
+      "path": "traces/qa-tests.txt",
+      "sha256": "f123309dd7f31edc99ec8f7755e77d76c10f4c2ec0d50e2da9ee182f7f46b5be"
+    },
+    {
+      "path": "traces/qwen-cleanup.jsonl",
+      "sha256": "60fd8d51945e51d6db1a874b5043d06f52add9d1e690cf05b92aba27823e3a16"
+    },
+    {
+      "path": "traces/qwen-compare.jsonl",
+      "sha256": "87d610e6eae5d0bb54deddc6fc0df625cf795c71a0f4bc8ff6b6ef8d836bdcc5"
+    },
+    {
+      "path": "traces/qwen-delete.jsonl",
+      "sha256": "aedd585943d2f62154c4711ed868f3ddc3197b18e2eaaa280186d10c2a3b785d"
+    },
+    {
+      "path": "traces/qwen-excel.json",
+      "sha256": "e18185416e4007714eaa168abf0601125d2f3d63f05f27a033aa26e756f54da0"
+    },
+    {
+      "path": "traces/qwen-fallback-files.jsonl",
+      "sha256": "0528569327ef460a4cc395a55655f3e9460305cba243c69caf1b6acad4dd7d99"
+    },
+    {
+      "path": "traces/qwen-fallback.jsonl",
+      "sha256": "26bb319453445c4de46d95416a79c6f49547a4a17621e43fea353dbfc52370c3"
+    },
+    {
+      "path": "traces/qwen-files.jsonl",
+      "sha256": "0528569327ef460a4cc395a55655f3e9460305cba243c69caf1b6acad4dd7d99"
+    },
+    {
+      "path": "traces/qwen-pdf.json",
+      "sha256": "a18d95e5b3e130f96c2db68b5e3fce50be9e30053804d522fa3aa05393e82864"
+    },
+    {
+      "path": "traces/qwen-promote.jsonl",
+      "sha256": "92e901d028dc1251f398024229fbfccd565f389d946e659cfe10c951121450b0"
+    },
+    {
+      "path": "traces/qwen-remove-promotion.jsonl",
+      "sha256": "6eb3e46ae7e588d0cfca759cd877b686c0831d81de69e4705c7d6c67a7cabfd9"
+    },
+    {
+      "path": "traces/qwen-slides.json",
+      "sha256": "824fdc83a9d3b5a8f38598e3713943cadd4ab675a9fcc49bff27e1fbded6d9da"
+    },
+    {
+      "path": "traces/qwen-start.jsonl",
+      "sha256": "699ddb40f447e54cdb89dada9c6ebd1a3560086f8e79a99d1bf5493f0cc6b79b"
+    },
+    {
+      "path": "traces/qwen-text.json",
+      "sha256": "4849cf5b18c214f2944e0e0b01ce2f52cc2b61424d9d813fa586a9d929451c5e"
+    },
+    {
+      "path": "traces/qwen-word.json",
+      "sha256": "a00170493f22f5b976437c0739487529fa24726d219a719786c9e3a7b3693a59"
+    },
+    {
+      "path": "traces/recovery-sdk.jsonl",
+      "sha256": "044f0f4bf9ad008232449e126d13c750e103f498343452c01c7deb639b0daf5e"
+    },
+    {
+      "path": "traces/regression-after.txt",
+      "sha256": "99488d8b5066b7fd662c890b4f7d665c221fa03482a0e64b6a810fa5601a4cf4"
+    },
+    {
+      "path": "traces/regression-before.txt",
+      "sha256": "d4dda0ce7fce89d3afa82853e938c84b1d86c9ffa24c488d4838eaaed4944da8"
+    },
+    {
+      "path": "traces/representation.jsonl",
+      "sha256": "21b9fb7fa1a40e7c7fcfa1867f11f37e7c7832f44cb496aee79bffdfcf6eb174"
+    },
+    {
+      "path": "traces/sample-demo.mp4.jsonl",
+      "sha256": "6c8d8e489a74cfe40be27378bc599468b1b9d4f8cef002e903250aaeb190d42f"
+    },
+    {
+      "path": "traces/sample-series.mp4.jsonl",
+      "sha256": "5402324cab0f2c3a69d9bf0bae7f77b1d24a90434fb9bc0e4362b4df94cb09ef"
+    },
+    {
+      "path": "traces/sdk-control.jsonl",
+      "sha256": "e0fd834d43757be6f5fc8dc316f00079767d4548a2f63c6d45bd8c7923e42494"
+    },
+    {
+      "path": "traces/series-sdk.jsonl",
+      "sha256": "03a97ecc71ef6866447dc8fb74cc54bba723e0d82fcd52da2a0017b0ca368f20"
+    },
+    {
+      "path": "traces/staged-promote.json",
+      "sha256": "460e913bb330f09cf4262bb599a5c494e977faa662e9b6df6c1faacac8d41982"
+    },
+    {
+      "path": "traces/storage-demo-video.jsonl",
+      "sha256": "4955212d919b9a4305bae1d88e7912c445a1c28fa26d22972ddcdfa07b2b4440"
+    },
+    {
+      "path": "traces/storage-demo2-video.jsonl",
+      "sha256": "7d85a8e272ee4ff8d7bd58c609e6779156ae2e881f55817eb7268a18c5511ae8"
+    },
+    {
+      "path": "traces/storage-finaldemo-video.jsonl",
+      "sha256": "7e96d5f8ac2cc85a037cb425ab42716ad3fa877203a97178e5f9bdf9e127019f"
+    },
+    {
+      "path": "traces/storage-finalseries-video.jsonl",
+      "sha256": "11da1a230ae7e7373cda9d57d1e36691e214d0544383b406b121879b1dc4b64a"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-64e114a6a03449-clean.jsonl",
+      "sha256": "2d7c81b4c69edf16db0c181c8326ca3e68125e3ffda273208a75c01c3e623b1e"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-64e114a6a03449-prepare.jsonl",
+      "sha256": "cd4efecde650fe046c1d46d60468fbd7787664fb484b0e720b46b8ad56cc46ad"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-archive.jsonl",
+      "sha256": "c90688453575522dbe28c69d132742b6b14475aa5ea91b338932c248b4c26ea2"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-browser.jsonl",
+      "sha256": "7aef408e0cab28bb51afd71064399c331cb02b12eaa35b56afbd6aeffe1bf81f"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-check.jsonl",
+      "sha256": "a9ea70f0cee0c727a557b07cd36bd6780892f31c6138b94e3507da5c16cdaa5e"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-clean.jsonl",
+      "sha256": "f811ecc7f5ae7affc6f9ebb9c2235a8e0b445c2d0821cf668019b98c0cf0492b"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-cortex.jsonl",
+      "sha256": "20ecfb5213bc570da6888e97745e4e95adcc4650f4007775abf9d7b9afd3c569"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-driver.jsonl",
+      "sha256": "0d8a2f1bb4f56c300e12b0b1887a8175dbe9df0b32c8d7ba8e592636f9b31cfb"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-prepare.jsonl",
+      "sha256": "41cf1f381656d7fa97aafba73b61a6729c4852e115ac4a64e67dbebb8bd7846c"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-9058d52d276445-vfs.jsonl",
+      "sha256": "e24e3d9870f2bf7db92d5394fa23e7af20db0018c4ae1894518f92b2ecc9931a"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-archive.jsonl",
+      "sha256": "ba010527c8cb849b5f5e74461222f75c804f999e970396d05789579b88ec9838"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-browser.jsonl",
+      "sha256": "af10a989181b3546a829cb48ea539b63e32694fcd3fc98e9b27dc1f7c20429eb"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-check.jsonl",
+      "sha256": "4c08a9d49aea28e64991bef0881ca69705445f0a00d41015f9ac429c37294109"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-clean.jsonl",
+      "sha256": "2c6f9b4bd6a62bdde3e987af3a7bba1a4a805c3ba9d06a31d55547ab41a438e1"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-cortex.jsonl",
+      "sha256": "b7c2f46c131fb4763d37d30b7e9497fc9d2a2ce39ff40233f70cf66dc39ee88b"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-driver.jsonl",
+      "sha256": "69762cb116bbeb417a2e037e3ae1840cf404dc272769c06ad3ad7d7745411806"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-prepare.jsonl",
+      "sha256": "7240931056633c260358a513ffe05b53bc0886b6803da68607d3988285ed47ac"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-adfc8a96c68a4b-vfs.jsonl",
+      "sha256": "97c11333907c926319c758c39b9d08695993f0cc6330810e7855e656e1b509e4"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-c7ae507ed1204d-clean.jsonl",
+      "sha256": "53b78c3ef687342916af4fd231f2968164612866495e479607dabe434a6939d1"
+    },
+    {
+      "path": "traces/storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl",
+      "sha256": "291cecd51441b2f0206d4a57459d0f08cce01f3662a06713a2a7a64da4d638d5"
+    },
+    {
+      "path": "traces/storage-recovery-video.jsonl",
+      "sha256": "8573152d1b563782fd46c7bdd5562d458794439a2576b5c2c229f6a5b347c0c3"
+    },
+    {
+      "path": "traces/storage-series-video.jsonl",
+      "sha256": "2207bf043fe845399f5685eb4e4dec5da8585c28f278d30fc3e1cb5cb68ac507"
+    },
+    {
+      "path": "traces/text-preview.jsonl",
+      "sha256": "d07c14d79e0a4e7a3e44dfa6788f65b06d21b551b6dbd5d06433fab3ff294808"
+    },
+    {
+      "path": "traces/text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl",
+      "sha256": "95dca57d7a55596ffd9746e5e5bb5eef23a7b8d4d0cc737be6f72c3a2e079299"
+    },
+    {
+      "path": "traces/text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl",
+      "sha256": "8a033f6a0aa867d8fda888a06cf9af6c3232a215cbff3e891f2737b4b8ef5f6f"
+    },
+    {
+      "path": "traces/view-cloud-preview.jsonl",
+      "sha256": "5b30dd9305f48884ee4a40f9827267b8d7f67b7becab3bed37f6761117cb9e5b"
+    }
+  ]
+}

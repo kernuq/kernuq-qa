@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernuq · Cloudflare R2 · 双界面与专项复测</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f7;color:#192735;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+main{margin:auto;max-width:1100px;padding:36px 5vw}
+h1{font-size:clamp(26px,4vw,42px);margin:8px 0;letter-spacing:-.03em}
+h2{font-size:19px;margin:0}small{letter-spacing:.09em}p{margin:8px 0 14px}
+a{color:#145a9a}article{background:white;border:1px solid #dfe5e9;padding:20px;border-radius:12px;margin:14px 0}
+img{display:block;width:100%;max-height:225px;object-fit:contain;object-position:center}
+summary{cursor:pointer;color:#385770}
+b{font-size:12px;border-radius:5px;padding:3px 7px;margin-right:6px;background:#edf2f7;color:#3a536a}
+.PASS{background:#d7f4e5;color:#066548}.FAIL,.BLOCKED,.PENDING,.INCOMPLETE{background:#fee5d9;color:#992e08}
+nav{margin:24px 0;padding:16px 18px;border:1px solid #dfe5e9;border-radius:12px;background:white}
+nav strong{display:block;margin-bottom:4px}nav a{display:inline-block;margin-top:6px}
+details a{display:block}footer{margin:26px 0;color:#496173}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;margin:16px 0}
+.photos a{display:grid;align-content:end;gap:6px;text-align:center;font-size:14px;min-width:0}
+@media(max-width:640px){main{padding:20px 4vw}article{padding:16px}}
+</style></head><body><main>
+<small>KERNUQ QA　/　DGX SPARK　/　2026-12-24</small><h1>云存储与 Cortex</h1>
+<strong>Cloudflare R2 · 双界面与专项复测</strong>
+<p>基线 dev-film @ 6a0d1d2dbc　·　38 张截图　·　65 份记录　·　<a href="summary.json">summary.json</a></p>
+<p>部署版本 <code>6a0d1d2d+ed11a97145</code><br>源码树 <code>ed11a97145d429ec6d03c6c95c98c5f828223d6b</code></p>
+<nav><strong><b class="PASS">PASS</b>本轮 R2 检查通过</strong>
+WebOS 深色　195 / 195 项　通过　<code>kqqa-r2-9058d52d276445</code><br>
+Classic 浅色　195 / 195 项　通过　<code>kqqa-r2-adfc8a96c68a4b</code><br>
+每轮覆盖 8 个阶段。数字表示分层检查点，同一业务场景可能涉及多项检查。专项证据单独列出。<br>
+<a href="../../cases/spark-storage/lifecycle.md">生命周期用例</a>　
+<a href="../spark-1223-retest/report.html">前轮全套复测</a>　
+<a href="traces/index.json">本轮清单</a></nav>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · R2 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-driver.jsonl">storage-kqqa-r2-9058d52d276445-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-cortex.jsonl">storage-kqqa-r2-9058d52d276445-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、R2 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-prepare.jsonl">storage-kqqa-r2-9058d52d276445-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 R2，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-r2.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-r2-9058d52d276445-r2.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-r2-9058d52d276445-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-r2-9058d52d276445-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-r2-9058d52d276445-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-r2-9058d52d276445-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-browser.jsonl">storage-kqqa-r2-9058d52d276445-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-vfs.jsonl">storage-kqqa-r2-9058d52d276445-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-archive.jsonl">storage-kqqa-r2-9058d52d276445-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-clean.jsonl">storage-kqqa-r2-9058d52d276445-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>WebOS 深色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-9058d52d276445-check.jsonl">storage-kqqa-r2-9058d52d276445-check.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · R2 驱动与对象工具</h2><p>42 / 42　检查防覆盖写入、中文文件名、空文件、分段读取、预签名 GET 与 PUT、资产迁移和删除。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-driver.jsonl">storage-kqqa-r2-adfc8a96c68a4b-driver.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · Cortex 工具与附件</h2><p>107 / 107　用工具直接生成文本、DOCX、XLSX、PPTX 和 PDF，检查显式路径、写租约、附件去重、跨账号隔离、下载及删除后失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-cortex.jsonl">storage-kqqa-r2-adfc8a96c68a4b-cortex.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · 资源注册与探测</h2><p>5 / 5　核对 founder 管理能力、R2 注册与连通性、资源树凭据封存标记和备份列表。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-prepare.jsonl">storage-kqqa-r2-adfc8a96c68a4b-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · 浏览器上传、预览与删除</h2><p>7 / 7　切换到 R2，上传带中文文件名的文本。核对预览中的创建者和 SHA-256、下载内容、删除后原地址的 404 响应及本地后端恢复。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-r2.png"><img alt="应用云端资产后端" src="screenshots/storage-kqqa-r2-adfc8a96c68a4b-r2.png"><span>应用云端资产后端</span></a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-uploaded.png"><img alt="上传后列出文件" src="screenshots/storage-kqqa-r2-adfc8a96c68a4b-uploaded.png"><span>上传后列出文件</span></a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-opened.png"><img alt="打开预览并核对摘要" src="screenshots/storage-kqqa-r2-adfc8a96c68a4b-opened.png"><span>打开预览并核对摘要</span></a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-confirm.png"><img alt="确认删除前的提示" src="screenshots/storage-kqqa-r2-adfc8a96c68a4b-confirm.png"><span>确认删除前的提示</span></a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-deleted.png"><img alt="删除后文件卡片消失" src="screenshots/storage-kqqa-r2-adfc8a96c68a4b-deleted.png"><span>删除后文件卡片消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-browser.jsonl">storage-kqqa-r2-adfc8a96c68a4b-browser.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · 两类 VFS 路径</h2><p>20 / 20　分别通过 vfs://oss/ 和 vfs://asset/ 上传，检查目标地址、目录、资产摘要、引用关系、文本和分段读取，再删除并核对失效。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-vfs.jsonl">storage-kqqa-r2-adfc8a96c68a4b-vfs.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · 切回本地后访问云端归档</h2><p>9 / 9　上传空文件和二进制文件，切回本地后检查末尾 100 字节、越界范围和 ZIP 内两份文件的完整内容，移除测试文件。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-archive.jsonl">storage-kqqa-r2-adfc8a96c68a4b-archive.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · 注销临时资源</h2><p>2 / 2　移除本批的云存储注册，检查资源清单和资产后端不再引用该绑定。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-clean.jsonl">storage-kqqa-r2-adfc8a96c68a4b-clean.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>Classic 浅色 · 复查测试前缀</h2><p>3 / 3　重新初始化驱动并探测连接，核对本次运行使用的对象前缀为空。</p>
+<details><summary>查看证据</summary><a href="traces/storage-kqqa-r2-adfc8a96c68a4b-check.jsonl">storage-kqqa-r2-adfc8a96c68a4b-check.jsonl</a></details></article>
+<article><h2><b class="CONTROL">CONTROL</b>复现 · 正文消失</h2><p>修复前 WebOS 两次、Classic 一次均上传成功，抽屉正文为空。复现时预览 RPC 约 1.9 秒返回 HTTP 200，浏览器等待 45 秒后停止并回收资产。</p>
+<div class="photos">
+<a href="screenshots/storage-kqqa-r2-7d815f4a02514c-failed-preview.png"><img alt="复现 · 正文消失" src="screenshots/storage-kqqa-r2-7d815f4a02514c-failed-preview.png"><span>复现 · 正文消失</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/before-desktop.json">before-desktop.json</a><a href="traces/before-classic.json">before-classic.json</a><a href="traces/before-repeat.json">before-repeat.json</a></details></article>
+<article><h2><b class="CONTROL">CONTROL</b>诊断 · 自动解压丢失长度</h2><p>同一对象在默认压缩下实际读出 59 或 4096 字节，响应长度却为 -1。使用 identity 后两者长度与 SHA-256 一致。空对象的区间请求返回 416 符合预期。</p>
+<details><summary>查看证据</summary><a href="traces/representation.jsonl">representation.jsonl</a><a href="traces/regression-before.txt">regression-before.txt</a><a href="traces/regression-after.txt">regression-after.txt</a></details></article>
+<article><h2><b class="PASS">PASS</b>S3 独立对照</h2><p>通过外部 SDK 的 SigV4 路径式寻址，对带中文、空格及加号的键检查列举、写入、元数据、整读、区间读取、删除、404 与零残留。</p>
+<details><summary>查看证据</summary><a href="traces/sdk-control.jsonl">sdk-control.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>真实文本边界和截断</h2><p>6 个文件从 0 至 524289 字节。分别比较预览和原文。超过 512 KiB 时仅截断预览，下载仍完整。</p>
+<details><summary>查看证据</summary><a href="traces/text-preview.jsonl">text-preview.jsonl</a><a href="traces/text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl">text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl</a><a href="traces/text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl">text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl</a></details></article>
+<article><h2><b class="CONTROL">CONTROL</b>视频首轮 · 补查上传回执</h2><p>首次浏览器自动化未取得 5.7 MiB 文件的上传响应体。资产清单及独立 SDK 确认原始字节已写入，验证后移除。本次记录不作为播放器通过依据。</p>
+<details><summary>查看证据</summary><a href="traces/storage-demo-video.jsonl">storage-demo-video.jsonl</a><a href="traces/storage-recovery-video.jsonl">storage-recovery-video.jsonl</a><a href="traces/recovery-sdk.jsonl">recovery-sdk.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>修复后 · 86.5 秒的 H.264 视频 · Classic</h2><p>5,942,134 字节。静音解码首帧后跳至 65.73 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。</p>
+<div class="photos">
+<a href="screenshots/storage-finaldemo-seek.png"><img alt="修复后 · 86.5 秒的 H.264 视频 · Classic" src="screenshots/storage-finaldemo-seek.png"><span>修复后 · 86.5 秒的 H.264 视频 · Classic</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/sample-demo.mp4.jsonl">sample-demo.mp4.jsonl</a><a href="traces/storage-finaldemo-video.jsonl">storage-finaldemo-video.jsonl</a><a href="traces/finaldemo-sdk.jsonl">finaldemo-sdk.jsonl</a><a href="traces/storage-kqqa-r2-64e114a6a03449-clean.jsonl">storage-kqqa-r2-64e114a6a03449-clean.jsonl</a><a href="traces/storage-kqqa-r2-64e114a6a03449-prepare.jsonl">storage-kqqa-r2-64e114a6a03449-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>修复后 · 1408.0 秒的 H.264 视频 · WebOS</h2><p>99,124,834 字节。静音解码首帧后跳至 1070.06 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。</p>
+<div class="photos">
+<a href="screenshots/storage-finalseries-seek.png"><img alt="修复后 · 1408.0 秒的 H.264 视频 · WebOS" src="screenshots/storage-finalseries-seek.png"><span>修复后 · 1408.0 秒的 H.264 视频 · WebOS</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/sample-series.mp4.jsonl">sample-series.mp4.jsonl</a><a href="traces/storage-finalseries-video.jsonl">storage-finalseries-video.jsonl</a><a href="traces/finalseries-sdk.jsonl">finalseries-sdk.jsonl</a><a href="traces/storage-kqqa-r2-64e114a6a03449-clean.jsonl">storage-kqqa-r2-64e114a6a03449-clean.jsonl</a><a href="traces/storage-kqqa-r2-64e114a6a03449-prepare.jsonl">storage-kqqa-r2-64e114a6a03449-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>修复前 · 86.5 秒的 H.264 视频 · WebOS</h2><p>5,942,134 字节。静音解码首帧后跳至 65.67 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。</p>
+<div class="photos">
+<a href="screenshots/storage-demo2-seek.png"><img alt="修复前 · 86.5 秒的 H.264 视频 · WebOS" src="screenshots/storage-demo2-seek.png"><span>修复前 · 86.5 秒的 H.264 视频 · WebOS</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/sample-demo.mp4.jsonl">sample-demo.mp4.jsonl</a><a href="traces/storage-demo2-video.jsonl">storage-demo2-video.jsonl</a><a href="traces/demo2-sdk.jsonl">demo2-sdk.jsonl</a><a href="traces/storage-kqqa-r2-c7ae507ed1204d-clean.jsonl">storage-kqqa-r2-c7ae507ed1204d-clean.jsonl</a><a href="traces/storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl">storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>修复前 · 1408.0 秒的 H.264 视频 · Classic</h2><p>99,124,834 字节。静音解码首帧后跳至 1070.13 秒，检查原生 206 和文件尾。SDK 比对首、中、尾各 32 KiB 及全文件，浏览器下载摘要一致。删除后 HTTP 与 S3 均为 404。截图已遮挡画面和上传者。</p>
+<div class="photos">
+<a href="screenshots/storage-series-seek.png"><img alt="修复前 · 1408.0 秒的 H.264 视频 · Classic" src="screenshots/storage-series-seek.png"><span>修复前 · 1408.0 秒的 H.264 视频 · Classic</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/sample-series.mp4.jsonl">sample-series.mp4.jsonl</a><a href="traces/storage-series-video.jsonl">storage-series-video.jsonl</a><a href="traces/series-sdk.jsonl">series-sdk.jsonl</a><a href="traces/storage-kqqa-r2-c7ae507ed1204d-clean.jsonl">storage-kqqa-r2-c7ae507ed1204d-clean.jsonl</a><a href="traces/storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl">storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>本地 Qwen4 · 五类附件</h2><p>修复前的独立工作区。浏览器提交 5 项自然语言请求，真实模型选择工具。逐个核对会话、文件卡、目录、资产、VFS 和 R2 原始字节。重新登录后每个附件仅有一张卡。</p>
+<div class="photos">
+<a href="screenshots/view-cards.png"><img alt="本地 Qwen4 · 五类附件" src="screenshots/view-cards.png"><span>本地 Qwen4 · 五类附件</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/qwen-start.jsonl">qwen-start.jsonl</a><a href="traces/qwen-compare.jsonl">qwen-compare.jsonl</a><a href="traces/qwen-files.jsonl">qwen-files.jsonl</a><a href="traces/view-cloud-preview.jsonl">view-cloud-preview.jsonl</a><a href="traces/qwen-text.json">qwen-text.json</a><a href="traces/qwen-word.json">qwen-word.json</a><a href="traces/qwen-excel.json">qwen-excel.json</a><a href="traces/qwen-pdf.json">qwen-pdf.json</a><a href="traces/qwen-slides.json">qwen-slides.json</a></details></article>
+<article><h2><b class="PASS">PASS</b>Office 内容与重复交付</h2><p>检查 Word 大纲、Excel 公式、两页幻灯片和 PDF 正文。另测暂存、读回、再次交付，核对复用同一资产。恢复本地后重复下载验证，再逐项清理。</p>
+<div class="photos">
+<a href="screenshots/view-preview-excel.png"><img alt="Office 内容与重复交付" src="screenshots/view-preview-excel.png"><span>Office 内容与重复交付</span></a>
+</div>
+<details><summary>查看证据</summary><a href="traces/qwen-promote.jsonl">qwen-promote.jsonl</a><a href="traces/qwen-remove-promotion.jsonl">qwen-remove-promotion.jsonl</a><a href="traces/qwen-fallback.jsonl">qwen-fallback.jsonl</a><a href="traces/qwen-fallback-files.jsonl">qwen-fallback-files.jsonl</a><a href="traces/qwen-delete.jsonl">qwen-delete.jsonl</a><a href="traces/qwen-cleanup.jsonl">qwen-cleanup.jsonl</a><a href="traces/staged-promote.json">staged-promote.json</a></details></article>
+<article><h2><b class="PASS">PASS</b>清理复核</h2><p>逐轮注销临时云资源，切回本地。独立 SDK 最后一次检查整个 kernuq-qa/ 前缀，剩余 0 个对象。</p>
+<details><summary>查看证据</summary><a href="traces/clean-prefixes.jsonl">clean-prefixes.jsonl</a></details></article>
+<article><h2><b class="PASS">PASS</b>编译、验证和部署</h2><p>源码树仅较前版增加 S3 驱动修复、对应自动化测试与架构笔记。两种架构使用已验证的同一源码。前端产物沿用上一轮。集群逐台保留数据库与二进制快照。</p>
+<details><summary>查看证据</summary><a href="traces/gates-r2fix1.jsonl">gates-r2fix1.jsonl</a><a href="traces/deployment.json">deployment.json</a><a href="traces/cluster-health.jsonl">cluster-health.jsonl</a><a href="traces/qa-tests.txt">qa-tests.txt</a></details></article>
+<details><summary>所有截图</summary>
+<a href="screenshots/qwen-excel.png">qwen-excel.png</a>
+<a href="screenshots/qwen-pdf.png">qwen-pdf.png</a>
+<a href="screenshots/qwen-reload.png">qwen-reload.png</a>
+<a href="screenshots/qwen-slides.png">qwen-slides.png</a>
+<a href="screenshots/qwen-text.png">qwen-text.png</a>
+<a href="screenshots/qwen-word.png">qwen-word.png</a>
+<a href="screenshots/staged-promote.png">staged-promote.png</a>
+<a href="screenshots/staged-reload.png">staged-reload.png</a>
+<a href="screenshots/storage-demo2-confirm.png">storage-demo2-confirm.png</a>
+<a href="screenshots/storage-demo2-seek.png">storage-demo2-seek.png</a>
+<a href="screenshots/storage-demo2-uploaded.png">storage-demo2-uploaded.png</a>
+<a href="screenshots/storage-finaldemo-confirm.png">storage-finaldemo-confirm.png</a>
+<a href="screenshots/storage-finaldemo-seek.png">storage-finaldemo-seek.png</a>
+<a href="screenshots/storage-finaldemo-uploaded.png">storage-finaldemo-uploaded.png</a>
+<a href="screenshots/storage-finalseries-confirm.png">storage-finalseries-confirm.png</a>
+<a href="screenshots/storage-finalseries-seek.png">storage-finalseries-seek.png</a>
+<a href="screenshots/storage-finalseries-uploaded.png">storage-finalseries-uploaded.png</a>
+<a href="screenshots/storage-kqqa-r2-7d815f4a02514c-failed-preview.png">storage-kqqa-r2-7d815f4a02514c-failed-preview.png</a>
+<a href="screenshots/storage-kqqa-r2-7d815f4a02514c-r2.png">storage-kqqa-r2-7d815f4a02514c-r2.png</a>
+<a href="screenshots/storage-kqqa-r2-7d815f4a02514c-uploaded.png">storage-kqqa-r2-7d815f4a02514c-uploaded.png</a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-confirm.png">storage-kqqa-r2-9058d52d276445-confirm.png</a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-deleted.png">storage-kqqa-r2-9058d52d276445-deleted.png</a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-opened.png">storage-kqqa-r2-9058d52d276445-opened.png</a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-r2.png">storage-kqqa-r2-9058d52d276445-r2.png</a>
+<a href="screenshots/storage-kqqa-r2-9058d52d276445-uploaded.png">storage-kqqa-r2-9058d52d276445-uploaded.png</a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-confirm.png">storage-kqqa-r2-adfc8a96c68a4b-confirm.png</a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-deleted.png">storage-kqqa-r2-adfc8a96c68a4b-deleted.png</a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-opened.png">storage-kqqa-r2-adfc8a96c68a4b-opened.png</a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-r2.png">storage-kqqa-r2-adfc8a96c68a4b-r2.png</a>
+<a href="screenshots/storage-kqqa-r2-adfc8a96c68a4b-uploaded.png">storage-kqqa-r2-adfc8a96c68a4b-uploaded.png</a>
+<a href="screenshots/storage-series-confirm.png">storage-series-confirm.png</a>
+<a href="screenshots/storage-series-seek.png">storage-series-seek.png</a>
+<a href="screenshots/storage-series-uploaded.png">storage-series-uploaded.png</a>
+<a href="screenshots/view-cards.png">view-cards.png</a>
+<a href="screenshots/view-preview-excel.png">view-preview-excel.png</a>
+<a href="screenshots/view-preview-slides.png">view-preview-slides.png</a>
+<a href="screenshots/view-preview-word.png">view-preview-word.png</a>
+<a href="screenshots/view-reload.png">view-reload.png</a>
+</details>
+<details><summary>所有执行记录</summary>
+<a href="traces/before-classic.json">before-classic.json</a>
+<a href="traces/before-desktop.json">before-desktop.json</a>
+<a href="traces/before-repeat.json">before-repeat.json</a>
+<a href="traces/clean-prefixes.jsonl">clean-prefixes.jsonl</a>
+<a href="traces/cluster-health.jsonl">cluster-health.jsonl</a>
+<a href="traces/demo2-sdk.jsonl">demo2-sdk.jsonl</a>
+<a href="traces/deployment.json">deployment.json</a>
+<a href="traces/finaldemo-sdk.jsonl">finaldemo-sdk.jsonl</a>
+<a href="traces/finalseries-sdk.jsonl">finalseries-sdk.jsonl</a>
+<a href="traces/gates-r2fix1.jsonl">gates-r2fix1.jsonl</a>
+<a href="traces/index.json">index.json</a>
+<a href="traces/qa-tests.txt">qa-tests.txt</a>
+<a href="traces/qwen-cleanup.jsonl">qwen-cleanup.jsonl</a>
+<a href="traces/qwen-compare.jsonl">qwen-compare.jsonl</a>
+<a href="traces/qwen-delete.jsonl">qwen-delete.jsonl</a>
+<a href="traces/qwen-excel.json">qwen-excel.json</a>
+<a href="traces/qwen-fallback-files.jsonl">qwen-fallback-files.jsonl</a>
+<a href="traces/qwen-fallback.jsonl">qwen-fallback.jsonl</a>
+<a href="traces/qwen-files.jsonl">qwen-files.jsonl</a>
+<a href="traces/qwen-pdf.json">qwen-pdf.json</a>
+<a href="traces/qwen-promote.jsonl">qwen-promote.jsonl</a>
+<a href="traces/qwen-remove-promotion.jsonl">qwen-remove-promotion.jsonl</a>
+<a href="traces/qwen-slides.json">qwen-slides.json</a>
+<a href="traces/qwen-start.jsonl">qwen-start.jsonl</a>
+<a href="traces/qwen-text.json">qwen-text.json</a>
+<a href="traces/qwen-word.json">qwen-word.json</a>
+<a href="traces/recovery-sdk.jsonl">recovery-sdk.jsonl</a>
+<a href="traces/regression-after.txt">regression-after.txt</a>
+<a href="traces/regression-before.txt">regression-before.txt</a>
+<a href="traces/representation.jsonl">representation.jsonl</a>
+<a href="traces/sample-demo.mp4.jsonl">sample-demo.mp4.jsonl</a>
+<a href="traces/sample-series.mp4.jsonl">sample-series.mp4.jsonl</a>
+<a href="traces/sdk-control.jsonl">sdk-control.jsonl</a>
+<a href="traces/series-sdk.jsonl">series-sdk.jsonl</a>
+<a href="traces/staged-promote.json">staged-promote.json</a>
+<a href="traces/storage-demo-video.jsonl">storage-demo-video.jsonl</a>
+<a href="traces/storage-demo2-video.jsonl">storage-demo2-video.jsonl</a>
+<a href="traces/storage-finaldemo-video.jsonl">storage-finaldemo-video.jsonl</a>
+<a href="traces/storage-finalseries-video.jsonl">storage-finalseries-video.jsonl</a>
+<a href="traces/storage-kqqa-r2-64e114a6a03449-clean.jsonl">storage-kqqa-r2-64e114a6a03449-clean.jsonl</a>
+<a href="traces/storage-kqqa-r2-64e114a6a03449-prepare.jsonl">storage-kqqa-r2-64e114a6a03449-prepare.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-archive.jsonl">storage-kqqa-r2-9058d52d276445-archive.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-browser.jsonl">storage-kqqa-r2-9058d52d276445-browser.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-check.jsonl">storage-kqqa-r2-9058d52d276445-check.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-clean.jsonl">storage-kqqa-r2-9058d52d276445-clean.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-cortex.jsonl">storage-kqqa-r2-9058d52d276445-cortex.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-driver.jsonl">storage-kqqa-r2-9058d52d276445-driver.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-prepare.jsonl">storage-kqqa-r2-9058d52d276445-prepare.jsonl</a>
+<a href="traces/storage-kqqa-r2-9058d52d276445-vfs.jsonl">storage-kqqa-r2-9058d52d276445-vfs.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-archive.jsonl">storage-kqqa-r2-adfc8a96c68a4b-archive.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-browser.jsonl">storage-kqqa-r2-adfc8a96c68a4b-browser.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-check.jsonl">storage-kqqa-r2-adfc8a96c68a4b-check.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-clean.jsonl">storage-kqqa-r2-adfc8a96c68a4b-clean.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-cortex.jsonl">storage-kqqa-r2-adfc8a96c68a4b-cortex.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-driver.jsonl">storage-kqqa-r2-adfc8a96c68a4b-driver.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-prepare.jsonl">storage-kqqa-r2-adfc8a96c68a4b-prepare.jsonl</a>
+<a href="traces/storage-kqqa-r2-adfc8a96c68a4b-vfs.jsonl">storage-kqqa-r2-adfc8a96c68a4b-vfs.jsonl</a>
+<a href="traces/storage-kqqa-r2-c7ae507ed1204d-clean.jsonl">storage-kqqa-r2-c7ae507ed1204d-clean.jsonl</a>
+<a href="traces/storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl">storage-kqqa-r2-c7ae507ed1204d-prepare.jsonl</a>
+<a href="traces/storage-recovery-video.jsonl">storage-recovery-video.jsonl</a>
+<a href="traces/storage-series-video.jsonl">storage-series-video.jsonl</a>
+<a href="traces/text-preview.jsonl">text-preview.jsonl</a>
+<a href="traces/text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl">text-storage-kqqa-r2-bea90a8df75a4b-clean.jsonl</a>
+<a href="traces/text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl">text-storage-kqqa-r2-bea90a8df75a4b-prepare.jsonl</a>
+<a href="traces/view-cloud-preview.jsonl">view-cloud-preview.jsonl</a>
+</details>
+<footer>点击缩略图查看原图。summary.json 列出每份执行记录及截图的 SHA-256，供离线核对。</footer></main></body></html>

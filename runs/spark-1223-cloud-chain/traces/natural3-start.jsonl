@@ -1,0 +1,46 @@
+{"case": "retry.no_dispatch", "ok": true, "trace": "trc_1a2a3a630bc_158c0d33dc46", "state": "failed"}
+{"case": "cortex.turn", "ok": true, "trace": "trc_1a2a39ebe63_6ed7a4e0c2b4", "model": "qwen4-35b-a3b-ud-q4_k_xl", "state": "failed"}
+{"case": "cortex.tool", "ok": true, "seq": 4, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 5, "tool": "tool://cortex/manage_catalog_resources", "action": "get", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 7, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://biz/qa-intake-scanner"}
+{"case": "cortex.tool", "ok": true, "seq": 8, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://biz/qa-intake-verifier"}
+{"case": "cortex.tool", "ok": true, "seq": 9, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://biz/qa-intake-writer"}
+{"case": "cortex.tool", "ok": false, "seq": 11, "tool": "tool://cortex/manage_formations", "action": "deploy", "status": "failed"}
+{"case": "cortex.tool", "ok": true, "seq": 13, "tool": "tool://cortex/manage_formations", "action": "deploy", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 15, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 19, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 20, "tool": "tool://cortex/manage_catalog_resources", "action": "probe", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 21, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://local/qa-inbound-reader"}
+{"case": "cortex.tool", "ok": true, "seq": 22, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://local/qa-inbound-reviewer"}
+{"case": "cortex.tool", "ok": true, "seq": 23, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://local/qa-inbound-writer"}
+{"case": "cortex.tool", "ok": true, "seq": 25, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 26, "tool": "tool://cortex/manage_catalog_resources", "action": "list", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 29, "tool": "tool://cortex/manage_catalog_resources", "action": "get", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 30, "tool": "tool://cortex/manage_llm_providers", "action": "get", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 32, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://biz/qa-inspector-835516c4"}
+{"case": "cortex.tool", "ok": true, "seq": 33, "tool": "tool://cortex/manage_harnesses", "action": "save", "status": "completed", "harness": "harness://biz/qa-recorder-835516c4"}
+{"case": "cortex.tool", "ok": true, "seq": 35, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": false, "seq": 36, "tool": "tool://cortex/manage_formations", "action": "deploy", "status": "failed"}
+{"case": "cortex.tool", "ok": false, "seq": 38, "tool": "tool://cortex/manage_formations", "action": "deploy", "status": "failed"}
+{"case": "cortex.tool", "ok": false, "seq": 40, "tool": "tool://cortex/manage_formations", "action": "deploy", "status": "failed"}
+{"case": "cortex.tool", "ok": true, "seq": 43, "tool": "tool://cortex/manage_formations", "action": "deploy", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 45, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 46, "tool": "tool://cortex/manage_formations", "action": "run", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 51, "tool": "tool://cortex/manage_formations", "action": "run_status", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 54, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 57, "tool": "tool://cortex/manage_formations", "action": "run_status", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 60, "tool": "tool://cortex/todo_write", "action": "unknown", "status": "completed"}
+{"case": "cortex.tool", "ok": true, "seq": 63, "tool": "tool://cortex/manage_formations", "action": "run_status", "status": "completed"}
+{"case": "formation", "ok": true, "task": "org://task/formation/frun_c4f7281e6d5e", "formation": "org://formation/qa-flow-835516c4", "deployed": true, "state": "awaiting_hitl", "stages": 2, "revision": 1}
+{"case": "stage", "ok": true, "node": "n_inspect", "harness": "harness://biz/qa-inspector-835516c4", "session": "org://task/formation/frun_c4f7281e6d5e/session/stage_1_n_inspect", "saved_by_turn": true, "state": "completed", "revision": 1, "pinned_tools": ["tool://builtin/storage_list", "tool://builtin/storage_read"], "scoped": true}
+{"case": "session.binding", "ok": true, "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl", "harness": "harness://biz/qa-inspector-835516c4"}
+{"case": "session.tool_call", "ok": true, "seq": 131, "tool": "tool://builtin/storage_list", "status": "tool_call", "call_id_sha256": "a40ebe144ffca21101c69821d175ca6e1927137fc2b0f979c1a6b5feba02ac69"}
+{"case": "session.tool_result", "ok": true, "seq": 132, "tool": "tool://builtin/storage_list", "status": "tool_result", "call_id_sha256": "a40ebe144ffca21101c69821d175ca6e1927137fc2b0f979c1a6b5feba02ac69"}
+{"case": "session.tool_call", "ok": true, "seq": 135, "tool": "tool://builtin/storage_read", "status": "tool_call", "call_id_sha256": "ce29451f9f6a7462e34ea5e9e95a7962463fe27373a84cab5aa6a2c0ab6d6348"}
+{"case": "session.tool_result", "ok": true, "seq": 136, "tool": "tool://builtin/storage_read", "status": "tool_result", "call_id_sha256": "ce29451f9f6a7462e34ea5e9e95a7962463fe27373a84cab5aa6a2c0ab6d6348"}
+{"case": "stage", "ok": true, "node": "n_record", "harness": "harness://biz/qa-recorder-835516c4", "session": "org://task/formation/frun_c4f7281e6d5e/session/stage_2_n_record", "saved_by_turn": true, "state": "awaiting_hitl", "revision": 1, "pinned_tools": ["tool://builtin/storage_read", "tool://builtin/storage_write"], "scoped": true}
+{"case": "session.binding", "ok": true, "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl", "harness": "harness://biz/qa-recorder-835516c4"}
+{"case": "session.tool_call", "ok": true, "seq": 145, "tool": "tool://builtin/storage_write", "status": "tool_call", "call_id_sha256": "34627ee730cd416b8bb70ab2f488c09c45539d84ce8a4fc298683c995366b8c0"}
+{"case": "session.hitl_pause", "ok": true, "seq": 146, "tool": "tool://builtin/storage_write", "status": "hitl_pause", "call_id_sha256": null}
+{"case": "chain", "ok": true, "listed": true, "source_match": true, "requests": 1, "pauses": 1, "linked": true}
+{"case": "awaiting_browser", "ok": true, "event_id": "evt_01a2a3a57d5c7731", "task": "org://task/formation/frun_c4f7281e6d5e", "state": "awaiting_hitl", "decision": "pending", "card_match": true, "stage_event_match": true, "payload_match": true, "shadow": {"key": "checked/result.json", "storage_match": true, "content": {"batch": "PO-BF35C239", "accepted": 15}, "args_sha256": "21bdb4b4cdecba285e810c3a7f6c77c52e023653e43c7797798a4576241a30ec"}}

@@ -1,0 +1,13 @@
+{"case": "founder.manage", "ok": true, "trace_id": "fed580f1-b0ad-427c-a13e-5391432adc51"}
+{"case": "qiniu.register", "ok": true, "trace_id": "8a017b7c-4a36-4943-b34c-c2065ef4433e", "error": null}
+{"case": "qiniu.probe", "ok": true, "trace_id": "3473cd7d-b5a3-47e2-b3ae-049083efb4a4", "latency_ms": 222, "error": null}
+{"case": "qiniu.sealed", "ok": false, "trace_id": "8fadd970-cf8d-4c47-93be-4f156575a3ac", "error": "ERR_NOT_FOUND"}
+{"case": "qiniu.backup-list", "ok": true, "trace_id": "522b8c9c-f56e-4147-8a50-1ebf85bbaadb", "error": null}
+{"case": "oss.register", "ok": true, "trace_id": "705bd508-f376-4d54-b1d9-fd649961c96e", "error": null}
+{"case": "oss.probe", "ok": false, "trace_id": "2d2bcefc-652a-46bf-a4b8-6add7eacf5d9", "latency_ms": 154, "error": null}
+{"case": "oss.sealed", "ok": false, "trace_id": "b32d0d15-03df-46f4-b4bf-2e312de790b5", "error": "ERR_NOT_FOUND"}
+{"case": "oss.backup-list", "ok": false, "trace_id": "4c17142e-7d61-46ff-a081-3bfdd7219866", "error": "ERR_PERMISSION_DENIED"}
+{"case": "cos.register", "ok": true, "trace_id": "1348bea9-44b6-42ee-823a-99a158189c44", "error": null}
+{"case": "cos.probe", "ok": true, "trace_id": "2568a42f-7d3e-450e-a50b-843770f8d0fb", "latency_ms": 270, "error": null}
+{"case": "cos.sealed", "ok": false, "trace_id": "6e4d5828-b265-4a8d-ab47-d4ac6eec7746", "error": "ERR_NOT_FOUND"}
+{"case": "cos.backup-list", "ok": true, "trace_id": "6ae5ef6b-def2-432b-beb0-094e48e74e64", "error": null}

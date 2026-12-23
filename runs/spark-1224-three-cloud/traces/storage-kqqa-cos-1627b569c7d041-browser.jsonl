@@ -1,0 +1,7 @@
+{"case":"ui.cos.backend","ok":true,"trace_id":"584352c0-b40e-4691-abe8-ae7bf0f0401a","mode":"cloud","storage_uri":"vault://data/storage/kqqa-cos-1627b569c7d041-cos"}
+{"case":"ui.cos.upload-cloud","ok":true,"trace_id":"72766a9c-9cbe-49a9-b2d0-761d7e1a5d55","http":200,"actual":"vfs://asset/uploads/73bc33f1-7e17-486d-a068-5a7e78f75b27/Cloud-QA-1223-%E6%96%87%E4%BB%B6.txt"}
+{"case":"ui.cos.preview","ok":true,"evidence":"storage-kqqa-cos-1627b569c7d041-opened.png"}
+{"case":"ui.cos.download","ok":true,"trace_id":"7e18ab38-8202-4eb1-8778-a942c2ff5a4b","http":200,"browser_download_exact_text":true}
+{"case":"ui.cos.delete","ok":true,"trace_id":"daf33626-4375-4dfb-8ebc-6e135dfeae5f"}
+{"case":"ui.cos.removed","ok":true,"trace_id":"ba04b55a-bc82-4219-8f5a-918b46cfabdd","http":404}
+{"case":"ui.cos.restored","ok":true,"trace_id":"d47ad400-5762-4d63-895a-c166505e3334"}

@@ -1,0 +1,19 @@
+{"case": "cos.preview.text", "ok": true, "size": 0, "returned": 0, "truncated": false, "trace_id": "385ce373-a754-4d60-b86c-247013f7616e", "upload_trace": "eadb3cb5-a3d2-469a-aad4-f0d347af6d2d"}
+{"case": "cos.preview.raw", "ok": true, "size": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "trace_id": "f9900349-992c-4660-9d09-1f33369c7594"}
+{"case": "cos.preview.delete", "ok": true, "size": 0, "trace_id": "21676ad2-f00e-43a2-ab39-dc895523f0fa"}
+{"case": "cos.preview.text", "ok": true, "size": 19, "returned": 19, "truncated": false, "trace_id": "9c64706e-dd66-44e0-9b33-c56d93330291", "upload_trace": "9a974d8c-af1e-4baa-bd05-cf16c712c18d"}
+{"case": "cos.preview.raw", "ok": true, "size": 19, "sha256": "61fcddefa553eeeae9df270e99799b6213f47c8ac4b1ecf3c990955e46657ee9", "trace_id": "53182089-e050-46ff-9569-1f9398c7754b"}
+{"case": "cos.preview.delete", "ok": true, "size": 19, "trace_id": "2a0c16c6-c0c7-4f4c-bd4d-f78bfd2bd013"}
+{"case": "cos.preview.text", "ok": true, "size": 59, "returned": 59, "truncated": false, "trace_id": "f29384a9-47b8-4257-af81-8528a9a9ebc7", "upload_trace": "2b2601f0-5da5-43bc-88d7-a6a04ac61d88"}
+{"case": "cos.preview.raw", "ok": true, "size": 59, "sha256": "2cfc5fce365a525fe3d22cf4d1996fd1ece0601f3aec506ab7012a1ef7868ff3", "trace_id": "23a781c7-fedc-46db-a4ab-5ca014220c65"}
+{"case": "cos.preview.delete", "ok": true, "size": 59, "trace_id": "49c12b26-e1b4-49cf-98d5-dfa09e2db0eb"}
+{"case": "cos.preview.text", "ok": true, "size": 4096, "returned": 4096, "truncated": false, "trace_id": "499abacf-7a0e-4e23-8f1e-7bb1ec0e1765", "upload_trace": "d8155359-2034-420f-b423-e61ec85f6d70"}
+{"case": "cos.preview.raw", "ok": true, "size": 4096, "sha256": "5a4f9256ee28bd6b9d589ce4c77f6a70c9630d1457b43339e7ed655456a2941d", "trace_id": "898c8103-9ca7-4d70-9060-5da14110d014"}
+{"case": "cos.preview.delete", "ok": true, "size": 4096, "trace_id": "7edd9a0c-639b-4901-9fbf-09c10a7dee35"}
+{"case": "cos.preview.text", "ok": true, "size": 524288, "returned": 524288, "truncated": false, "trace_id": "64f9e2bc-207b-4b01-88eb-bc1c3c4231a2", "upload_trace": "7ee6c00b-4de4-4d90-b6eb-4c8e05c5e719"}
+{"case": "cos.preview.raw", "ok": true, "size": 524288, "sha256": "bb6f773bfcb0d1b67f090749754ccb84e8509d5591d76b68c6a50d30882101af", "trace_id": "dc89e293-f01f-4cda-80c5-a3ebb7fbf0c6"}
+{"case": "cos.preview.delete", "ok": true, "size": 524288, "trace_id": "b416fe16-85d0-4126-ae1e-3aacdb98228d"}
+{"case": "cos.preview.text", "ok": true, "size": 524289, "returned": 524288, "truncated": true, "trace_id": "f5b0290f-888f-4226-82fa-842c71d15e44", "upload_trace": "cb4b626d-b562-4257-9663-0db6f52ada13"}
+{"case": "cos.preview.raw", "ok": true, "size": 524289, "sha256": "547fbc5baf260b5792841ce662e94d8faaf331f8f08ca4e4a63317231b514138", "trace_id": "f3df1d7b-feb9-447b-83ca-85b98d3b69ee"}
+{"case": "cos.preview.delete", "ok": true, "size": 524289, "trace_id": "8c51d190-8552-4b7a-b7d6-02c7e281cda4"}
+{"case": "cos.preview.restored", "ok": true}

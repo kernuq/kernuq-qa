@@ -1,0 +1,59 @@
+{
+  "build": "6a0d1d2d+ed11a97145",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "tree": "ed11a97145d429ec6d03c6c95c98c5f828223d6b",
+  "source_tar_sha256": "7a30bbbe749e64c7f88f33cfe95249334d8ac14763d9c77ffad92e6151398d50",
+  "verified": true,
+  "server_gzip_sha256": "0d55d19e47a968316aa30df02891742dda0a8dfe7f365876a65f8a834eb29a83",
+  "fleet_backup": "kq-rollback-1223-fleet.PwmLwt",
+  "nodes": [
+    {
+      "node": "A",
+      "previous": "b2cfb5b38072beacc31c64ac44706f04e64e3bf1c15ef258781cf8dfc4c35236",
+      "snapshot": "kq-rollback-1223-A.az96w5",
+      "db_backup": true,
+      "current": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c",
+      "deployed": "2026-12-24T05:22:01+08:00"
+    },
+    {
+      "node": "B",
+      "previous": "b2cfb5b38072beacc31c64ac44706f04e64e3bf1c15ef258781cf8dfc4c35236",
+      "snapshot": "kq-rollback-1223-B.hkpyP2",
+      "db_backup": true,
+      "current": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c",
+      "deployed": "2026-12-24T05:22:16+08:00"
+    },
+    {
+      "node": "C",
+      "previous": "b2cfb5b38072beacc31c64ac44706f04e64e3bf1c15ef258781cf8dfc4c35236",
+      "snapshot": "kq-rollback-1223-C.XdYMYQ",
+      "db_backup": true,
+      "current": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c",
+      "deployed": "2026-12-24T05:22:21+08:00"
+    },
+    {
+      "node": "D",
+      "previous": "b2cfb5b38072beacc31c64ac44706f04e64e3bf1c15ef258781cf8dfc4c35236",
+      "snapshot": "kq-rollback-1223-D.ORlSbB",
+      "db_backup": true,
+      "current": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c",
+      "deployed": "2026-12-24T05:22:26+08:00"
+    },
+    {
+      "node": "dispatch",
+      "previous": "b2cfb5b38072beacc31c64ac44706f04e64e3bf1c15ef258781cf8dfc4c35236",
+      "snapshot": "kq-rollback-1223-dispatch.GsjiJX",
+      "db_backup": true,
+      "current": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c",
+      "deployed": "2026-12-24T05:22:36+08:00"
+    },
+    {
+      "node": "render",
+      "previous": "4afec676545dab7d176aa4e807910b1bc8f98f210288ccdf6688490db46436a4",
+      "snapshot": "kq-rollback-1223-render.27Jrf2",
+      "db_backup": true,
+      "current": "77af9821b34100e7c0a7579d996653306b47bb42d44d1e54a650af24519937d8",
+      "deployed": "2026-12-24T05:22:31+08:00"
+    }
+  ]
+}

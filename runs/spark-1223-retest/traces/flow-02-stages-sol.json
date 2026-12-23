@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-23T13:53:49.254Z",
+  "status": "PASS",
+  "trace": "trc_1a2a3290f18_5a86363e66a6",
+  "task": "org://task/formation/frun_e8b5e11eb27a",
+  "statuses": [
+    {
+      "node": "audit",
+      "status": "completed",
+      "uri": "org://task/formation/frun_e8b5e11eb27a/session/stage_1_audit",
+      "events": [
+        "user_msg",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final",
+        "tool_call",
+        "tool_result",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final"
+      ],
+      "agent_tool": [
+        "kernel_introspect"
+      ],
+      "marker": true
+    },
+    {
+      "node": "summary",
+      "status": "completed",
+      "uri": "org://task/formation/frun_e8b5e11eb27a/session/stage_2_summary",
+      "events": [
+        "user_msg",
+        "llm_req",
+        "llm_reasoning",
+        "llm_chunk_final"
+      ],
+      "agent_tool": [],
+      "marker": true
+    }
+  ],
+  "final": "容、未修改任何配置、未注入或回显任何 `vault://` 秘密**。\n\n### 四、交付\n\n保留的上游签名（原样）：\n\n**OK-KQF-MY06TNC1**\n\nREVIEWED"
+}

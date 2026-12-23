@@ -1,0 +1,2 @@
+{"case": "arm64.qastore", "ok": true, "sha256": "5aa1a45d7b50bfd267b6a402bfa687c0fb65f57fdb90a9858eb9fdfe9d896bcd", "tree": "ed11a97145d429ec6d03c6c95c98c5f828223d6b", "go": "go1.26.9"}
+{"case": "arm64.qacortex", "ok": true, "sha256": "99f22d74f445db4572b0170e86514634a843073bc564bca0655621ebeb2d6f8b", "tree": "ed11a97145d429ec6d03c6c95c98c5f828223d6b", "go": "go1.26.9"}

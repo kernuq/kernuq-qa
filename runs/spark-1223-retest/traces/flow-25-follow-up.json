@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-23T13:43:20.295Z",
+  "slug": "kqf-status-my06kgh2",
+  "status": "PASS",
+  "trigger_state": "succeeded",
+  "active_at_registration": false,
+  "source": "run_ded027ce-ccc5-4c85-933c-2eb11d894871",
+  "trace": "trc_1a2a3228d05_e5daf0e2dd98",
+  "state": "succeeded",
+  "received": "核查 kqf-status-my06kgh2 · 任务 run_ded027ce-ccc5-4c85-933c-2eb11d894871 已完成，可以查看结果。",
+  "origin": {
+    "job_id": "33bc7256-f320-4c29-bb40-80d7f14dc11f",
+    "source_run_id": "run_ded027ce-ccc5-4c85-933c-2eb11d894871"
+  },
+  "seen": 1,
+  "early": true,
+  "history": [
+    {
+      "id": "3110fff8-3a4c-44d5-9aba-f0a860ece970",
+      "state": "completed",
+      "output": "cortex:12",
+      "started_at_ms": 1798033377729,
+      "ended_at_ms": 1798033377735
+    }
+  ]
+}

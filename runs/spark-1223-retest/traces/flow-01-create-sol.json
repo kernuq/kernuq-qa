@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-23T13:54:29.303Z",
+  "status": "TIMEOUT",
+  "input": "本次为独立验收 kqf-my06tnc1。请实际使用 manage_harnesses 创建两个工作区转子，分别在 biz 下命名 kqf-my06tnc1-audit、kqf-my06tnc1-summary，均绑定当前本地 Qwen4（provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl）。前者是运行检查员，配置系统提示要求调用 kernel_introspect 查询 architecture，用一句话描述结果并附 OK-KQF-MY06TNC1，请在 capabilities 授予 tool://builtin/kernel_introspect。后者是复核员，系统提示要求保留上游签名并在最后附上 REVIEWED。使用 manage_formations 创建名为 kqf-my06tnc1 的双节点串行工作流，第一步 execute 检查，第二步 verify 复核，pipe 连接。运行一次，核对实际运行结果后报告任务 ID、两个角色及最终签名。只操作指定测试资源，不修改其他配置，不创建常驻团队、不外发。唯一允许新建的资源 URI 是 harness://biz/kqf-my06tnc1-audit、harness://biz/kqf-my06tnc1-summary 和 org://formation/kqf-my06tnc1。检查员需要使用 L2_STEERED 和 tool_uri，复核员用 L0_ONESHOT。新建后用 run_status 回读，不改动其它资源。",
+  "slug": "kqf-my06tnc1"
+}

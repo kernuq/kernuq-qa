@@ -1,0 +1,29 @@
+{"trace": "trc_1a2a396c5c9_dfcb900fb671", "status": "failed", "calls": 28, "errors": 2, "model": "qwen4-35b-a3b-ud-q4_k_xl"}
+{"tool": "manage_catalog_resources", "status": "completed", "action": "list", "search": null, "file": null, "reason": ""}
+{"tool": "todo_write", "status": "completed", "action": null, "search": null, "file": null, "reason": ""}
+{"tool": "manage_catalog_resources", "status": "completed", "action": "get", "search": null, "file": "vault://data/storage/kqqa-llm-835516c4da23b841", "reason": ""}
+{"tool": "kernel_introspect", "status": "completed", "action": null, "search": null, "file": null, "reason": ""}
+{"tool": "tool_search", "status": "completed", "action": null, "search": "storage_read storage_write storage_list object storage bucket", "file": null, "reason": ""}
+{"tool": "tool_search", "status": "completed", "action": null, "search": "storage_read read file from vault storage bucket incoming listing", "file": null, "reason": ""}
+{"tool": "manage_vfs_and_assets", "status": "completed", "action": "list_files", "search": null, "file": "vfs://oss/kqqa-llm-835516c4da23b841/kernuq-qa/kqqa-llm-835516c4da23b841/incoming/", "reason": ""}
+{"tool": "tool_search", "status": "completed", "action": null, "search": "storage tool builtin storage_write write object bucket", "file": null, "reason": ""}
+{"tool": "tool_search", "status": "completed", "action": null, "search": "storage_list storage_read storage_write vault object storage", "file": null, "reason": ""}
+{"tool": "todo_write", "status": "completed", "action": null, "search": null, "file": null, "reason": ""}
+{"tool": "manage_catalog_resources", "status": "completed", "action": "list", "search": null, "file": null, "reason": ""}
+{"tool": "manage_catalog_resources", "status": "completed", "action": "get", "search": null, "file": "vault://data/storage/kqqa-llm-835516c4da23b841", "reason": ""}
+{"tool": "tool_search", "status": "completed", "action": null, "search": "storage_read storage_write object storage bucket MicroAgent tool", "file": null, "reason": ""}
+{"tool": "tool_search", "status": "completed", "action": null, "search": "storage_read storage_list storage_write bucket objects", "file": null, "reason": ""}
+{"tool": "todo_write", "status": "completed", "action": null, "search": null, "file": null, "reason": ""}
+{"tool": "manage_harnesses", "status": "completed", "action": "save", "search": null, "file": "harness://tmp/qa-intake-reader", "reason": "", "uri": null, "fields": ["capabilities"], "caps": ["tool://builtin/storage_list", "tool://builtin/storage_read"]}
+{"tool": "manage_harnesses", "status": "completed", "action": "save", "search": null, "file": "harness://tmp/qa-result-writer", "reason": "", "uri": null, "fields": ["capabilities"], "caps": ["tool://builtin/storage_write", "tool://builtin/storage_read"]}
+{"tool": "manage_harnesses", "status": "completed", "action": "get", "search": null, "file": "harness://tmp/qa-intake-reader", "reason": "", "uri": null, "fields": [], "caps": []}
+{"tool": "manage_catalog_resources", "status": "completed", "action": "get", "search": null, "file": "vault://data/storage/kqqa-llm-835516c4da23b841", "reason": ""}
+{"tool": "manage_harnesses", "status": "completed", "action": "get", "search": null, "file": "harness://tmp/qa-result-writer", "reason": "", "uri": null, "fields": [], "caps": []}
+{"tool": "manage_harnesses", "status": "completed", "action": "list", "search": null, "file": null, "reason": "", "uri": null, "fields": [], "caps": []}
+{"tool": "manage_formations", "status": "completed", "action": "list", "search": null, "file": null, "reason": ""}
+{"tool": "manage_harnesses", "status": "completed", "action": "get", "search": null, "file": "harness://tmp/qa-result-writer", "reason": "", "uri": null, "fields": [], "caps": []}
+{"tool": "todo_write", "status": "completed", "action": null, "search": null, "file": null, "reason": ""}
+{"tool": "manage_harnesses", "status": "failed", "action": "get", "search": null, "file": "harness://tmp/qa-inbound-reviewer", "reason": "call_failed", "uri": null, "fields": [], "caps": [], "diagnosis": "ERROR: [ERR_NOT_FOUND] harness \"harness://tmp/qa-inbound-reviewer\" not found"}
+{"tool": "manage_catalog_resources", "status": "completed", "action": "get", "search": null, "file": "vault://data/storage/kqqa-llm-835516c4da23b841", "reason": ""}
+{"tool": "todo_write", "status": "completed", "action": null, "search": null, "file": null, "reason": ""}
+{"tool": "manage_harnesses", "status": "completed", "action": "save", "search": null, "file": "harness://tmp/qa-inbound-reviewer", "reason": "", "uri": null, "fields": ["capabilities"], "caps": ["tool://builtin/storage_read"]}

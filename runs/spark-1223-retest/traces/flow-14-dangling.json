@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-23T13:35:26.541Z",
+  "status": "PASS",
+  "method": "formation.deploy",
+  "code": "ERR_INVALID_ARGUMENT",
+  "reason": "formation.deploy [ERR_INVALID_ARGUMENT] 业务线引用了未知节点（audit → ghost）。"
+}

@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-23T14:18:58.832Z",
+  "status": "PASS",
+  "trace": "trc_1a2a340246a_14a1961eebee",
+  "result": "completed",
+  "model": "gpt-6.2-sol",
+  "error_count": 0,
+  "created": [
+    "harness://biz/kqf-sol-1223d-audit",
+    "harness://biz/kqf-sol-1223d-summary",
+    "org://formation/kqf-sol-1223d"
+  ],
+  "actions": [
+    {
+      "status": "completed",
+      "action": "save"
+    },
+    {
+      "status": "completed",
+      "action": "save"
+    },
+    {
+      "status": "completed",
+      "action": "get"
+    },
+    {
+      "status": "completed",
+      "action": "get"
+    },
+    {
+      "status": "completed",
+      "action": "deploy"
+    },
+    {
+      "status": "completed",
+      "action": "run"
+    },
+    {
+      "status": "completed",
+      "action": "run_status"
+    }
+  ],
+  "wall_ms": 271029,
+  "observation": "Read from the same run after the original SSH tunnel disconnected. No new interaction was sent."
+}

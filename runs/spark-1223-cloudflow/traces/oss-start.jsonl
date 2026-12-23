@@ -1,0 +1,5 @@
+{"case": "qwen4", "ok": true}
+{"case": "oss.empty.start", "ok": true}
+{"case": "oss.register", "ok": true}
+{"case": "oss.probe", "ok": true}
+{"case": "switch.cloud", "ok": true}

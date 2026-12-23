@@ -1,0 +1,499 @@
+{
+  "run_id": "spark-1223-cloudflow",
+  "build": "6a0d1d2d+733ecf5c67",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "status": "PASS",
+  "phase": "Qwen4 与 OSS 附件复测",
+  "groups": [
+    {
+      "title": "重复写入与审批",
+      "status": "CONTROL",
+      "detail": "修复前五项需求落成六个对象。文本读回后再次要求附加，触发了首份文件的删除审批。测试员拒绝删除，两份文本均进入会话。",
+      "evidence": [
+        "traces/oss-start.jsonl",
+        "traces/oss-duplicate.json",
+        "traces/before-decision.json",
+        "traces/before-compare.jsonl",
+        "traces/before-fallback.jsonl"
+      ],
+      "screenshot": "screenshots/oss-text-confirm.png"
+    },
+    {
+      "title": "修复前的内容与清理",
+      "status": "PASS",
+      "detail": "16 / 16　逐文件打开均正常，核对数量后才发现多交付了一份。六份均按资产地址移除，桶前缀已空。",
+      "evidence": [
+        "traces/before-files.jsonl",
+        "traces/before-delete.jsonl",
+        "traces/before-cleanup.jsonl"
+      ],
+      "screenshot": "screenshots/before-reload.png"
+    },
+    {
+      "title": "第一次复测仍生成副本",
+      "status": "CONTROL",
+      "detail": "模型先写中间文件，读回后显式要求交付。卡片只有一张，SDK 仍看到两个对象。仅获准交付的附件可从会话下载。两份已核实并清空。",
+      "evidence": [
+        "traces/candidate-start.jsonl",
+        "traces/candidate-vfs.jsonl",
+        "traces/candidate-remove.jsonl",
+        "traces/candidate-cleanup.jsonl"
+      ],
+      "screenshot": "screenshots/retry-text-confirm.png"
+    },
+    {
+      "title": "维护任务的并发冲突",
+      "status": "CONTROL",
+      "detail": "首个候选在 Linux 竞态测试中暴露取消时的进度竞争，事务失败测试复现了三处错误返回。",
+      "evidence": [
+        "traces/usage-race.txt",
+        "traces/usage-uncommitted.txt"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "用量导入故障恢复",
+      "status": "PASS",
+      "detail": "1 / 1　四组定向回归各运行十次，包含事务失败后再次导入与维护取消。",
+      "evidence": [
+        "traces/usage-retry.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "本地 Qwen4 与云端回读",
+      "status": "PASS",
+      "detail": "相同请求只写一次，按返回地址读回，无删除审批。五个请求对应五份文件，核对每份资产、OSS 原始内容、VFS 与会话下载。 除单列的 PDF 首次调用外，其余 24 个检查点按原始记录统计。",
+      "evidence": [
+        "traces/after-start.jsonl",
+        "traces/after-compare.jsonl"
+      ],
+      "screenshot": "screenshots/final-text.png"
+    },
+    {
+      "title": "PDF 首次调用缺少正文",
+      "status": "OBSERVED",
+      "detail": "零错误断言 O5.model 未通过。工具拒绝空正文后，Qwen4 在同轮补齐，生成一份有效 PDF。切换存储后的检查引用同一条轨迹。",
+      "evidence": [
+        "traces/pdf-recovery.jsonl",
+        "traces/after-compare.jsonl",
+        "traces/after-fallback.jsonl"
+      ],
+      "screenshot": "screenshots/final-pdf.png"
+    },
+    {
+      "title": "暂存后正式交付",
+      "status": "PASS",
+      "detail": "7 / 7　强制先暂存、读回再正式交付。两次写入返回同一个资产编号，第二次直接使用原对象。单独删除 R1 后主样本不变。",
+      "evidence": [
+        "traces/after-promote.jsonl",
+        "traces/after-remove-promotion.jsonl"
+      ],
+      "screenshot": "screenshots/review-promote.png"
+    },
+    {
+      "title": "内容与文件结构",
+      "status": "PASS",
+      "detail": "5 / 5　核对 19 字节文本、Word 标题及正文、Excel 公式和数值、两页幻灯片与单页 PDF。",
+      "evidence": [
+        "traces/after-files.jsonl"
+      ],
+      "screenshot": "screenshots/final-word.png"
+    },
+    {
+      "title": "重新登录后的会话",
+      "status": "PASS",
+      "detail": "8 / 8　每个指定文件都只显示一张卡片。打开 Word、PPTX 和 XLSX 核对可见文字。",
+      "evidence": [
+        "traces/review-cloud-preview.jsonl"
+      ],
+      "screenshot": "screenshots/review-preview-word.png"
+    },
+    {
+      "title": "切回本地",
+      "status": "PASS",
+      "detail": "系统改回本地存储后，重新读取最初的云端附件，逐字节核对，重新解析文件内容。 除单列的 PDF 首次调用外，其余 25 个检查点按原始记录统计。",
+      "evidence": [
+        "traces/after-fallback.jsonl",
+        "traces/fallback-files.jsonl"
+      ],
+      "screenshot": "screenshots/review-preview-excel.png"
+    },
+    {
+      "title": "清理与注销",
+      "status": "PASS",
+      "detail": "9 / 9　删除后会话地址应返回 404、云对象应不存在。再次列举测试前缀并检查应用恢复到本地。",
+      "evidence": [
+        "traces/after-delete.jsonl",
+        "traces/after-cleanup.jsonl"
+      ],
+      "screenshot": "screenshots/review-preview-slides.png"
+    },
+    {
+      "title": "更换顺序独立复跑",
+      "status": "PASS",
+      "detail": "60 / 60　重新启动空实例，先执行 PDF，再执行文本、Word、Excel 和演示文稿。逐条核对工具零错误、内容与清理。",
+      "evidence": [
+        "traces/repeat-start.jsonl",
+        "traces/repeat-compare.jsonl",
+        "traces/repeat-files.jsonl",
+        "traces/repeat-fallback.jsonl",
+        "traces/repeat-delete.jsonl",
+        "traces/repeat-cleanup.jsonl"
+      ],
+      "screenshot": "screenshots/repeat-pdf.png"
+    },
+    {
+      "title": "构建标识与回退快照",
+      "status": "CONTROL",
+      "detail": "每次切换前备份旧二进制和数据库。对照 Git 源码树、构建归档摘要及各主机的进程摘要。",
+      "evidence": [
+        "traces/deployment.json",
+        "traces/final-vfs.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "仓库与构建验证",
+      "status": "PASS",
+      "detail": "10 / 10　两种架构分别编译和启动。Go 和前端的跳过项、警告数及源码树见证据。",
+      "evidence": [
+        "traces/gates.jsonl"
+      ],
+      "screenshot": null
+    },
+    {
+      "title": "部署检查",
+      "status": "PASS",
+      "detail": "6 / 6　对照已启动进程的摘要、构建标识、HTTP 和 SQLite。按服务保留升级前快照。",
+      "evidence": [
+        "traces/cluster-health.jsonl"
+      ],
+      "screenshot": null
+    }
+  ],
+  "screenshots": 29,
+  "traces": 51,
+  "files": [
+    {
+      "path": "screenshots/before-excel.png",
+      "sha256": "8937c31727073797c38b9d1804299743694521202989e4bbb189d61e45b550ef"
+    },
+    {
+      "path": "screenshots/before-pdf.png",
+      "sha256": "1d27f4b4484b7a3bb218f5bd68bdb6301c0cdf10eebd293a9b2498217993ad0b"
+    },
+    {
+      "path": "screenshots/before-reload.png",
+      "sha256": "606daa09632387fb2c525e784bb9d7aaa26eef36dc558c9a7ed67f5bd378e4b5"
+    },
+    {
+      "path": "screenshots/before-slides.png",
+      "sha256": "da804b70ce28d8d41e336716c60a8ac356ef1a281d74db337d653946c3dd441e"
+    },
+    {
+      "path": "screenshots/candidate-vfs-deny.png",
+      "sha256": "7a0b5df3ff9bccbbe31c19b0c0e5d2bd4a2168c78f134c3133d9e348b9d9c5c8"
+    },
+    {
+      "path": "screenshots/cloud-word-confirm.png",
+      "sha256": "2fd20cc9508e668513a8c994b168183dcc8c8fbdbcc6cc896390020789525038"
+    },
+    {
+      "path": "screenshots/final-excel.png",
+      "sha256": "069bf42636faa9ef6b8f02aa9c9ad86e6c0d745856ee12236eba55f18c62b0ab"
+    },
+    {
+      "path": "screenshots/final-pdf.png",
+      "sha256": "ac7a7fc49f6d556067c85c3e81a1e2e690661df4a935f928ba1e93fd43bbee63"
+    },
+    {
+      "path": "screenshots/final-reload.png",
+      "sha256": "306c16c688d99cb6fbd574dcdda22d1b77823bd9818c5ec022042300000615a8"
+    },
+    {
+      "path": "screenshots/final-slides.png",
+      "sha256": "c2549a3694bf58dfca3eec1f64bd8969f5dcc4f3812327da598e1a5e9223e414"
+    },
+    {
+      "path": "screenshots/final-text.png",
+      "sha256": "bdd0105724c5c848984c4f6db64ec7546b16dc5f139a125b760ea2faf18606c8"
+    },
+    {
+      "path": "screenshots/final-word.png",
+      "sha256": "f5cce9e1135b3595f281ac73c247fe9246bbc1d17978cc9027de2a68abea6ac1"
+    },
+    {
+      "path": "screenshots/oss-text-confirm.png",
+      "sha256": "07bc8b0c4cff192759a7632335b80ad1cf77eaa60b0c99a051111b378bf42af5"
+    },
+    {
+      "path": "screenshots/oss-vfs-check.png",
+      "sha256": "21d4b1932bf86be256c4589c94a5a396bb15d040e37508dbf9f560dc8f7fe98a"
+    },
+    {
+      "path": "screenshots/oss-vfs-deny.png",
+      "sha256": "a0a23cfa79df3bc91e39cc70fe7cf792f517f3fd2a5967f92d110fc065bfd560"
+    },
+    {
+      "path": "screenshots/oss-vfs-stop.png",
+      "sha256": "332974eae356d40acb6fff11084d8baa220097895c74d96950408dcd655d9551"
+    },
+    {
+      "path": "screenshots/repeat-excel.png",
+      "sha256": "343a75275e5fb0b97c7b20eff70fe82ee5492644650ee5d6ea75e161c1d52a75"
+    },
+    {
+      "path": "screenshots/repeat-pdf.png",
+      "sha256": "2ec62299acee9e182da93725f10ee52d6c85012b1417b170d1989c231b51a4dd"
+    },
+    {
+      "path": "screenshots/repeat-reload.png",
+      "sha256": "c31220ec2dba8c559981313d4de7909cfbdec9920fcbe88b8a3b47b54c0d514b"
+    },
+    {
+      "path": "screenshots/repeat-slides.png",
+      "sha256": "a991d1b35a06048a89ff23ccdb5d0c45a8b7993a68eb02f730fc1c32b5754f26"
+    },
+    {
+      "path": "screenshots/repeat-text.png",
+      "sha256": "fc0cb41528a22c07cd5e0eb4ac0807543df667f63239fa4b3915a13e94e0128f"
+    },
+    {
+      "path": "screenshots/repeat-word.png",
+      "sha256": "1e6db9fe2a4e426b2cb6cf90cf095b42a01e8e9e54a8a7b5f1a5ac14ef94db0c"
+    },
+    {
+      "path": "screenshots/retry-text-confirm.png",
+      "sha256": "c16b350a8f3329aa976b13d7f0ae0c35fc681bed83862576f2164620f0150d1c"
+    },
+    {
+      "path": "screenshots/review-cards.png",
+      "sha256": "200e78204ae359505ae121da2df3abf4b25e25ace8cd883d7915b4b8e3ebb24d"
+    },
+    {
+      "path": "screenshots/review-preview-excel.png",
+      "sha256": "193a0f50a9591b80df20e5e18ad58bb0003170205c8eab20b676ede6e8968890"
+    },
+    {
+      "path": "screenshots/review-preview-slides.png",
+      "sha256": "45d490eb6b3d40b306ce15d74b23e10faf976ab10466510f8eabd2e4ac7ff833"
+    },
+    {
+      "path": "screenshots/review-preview-word.png",
+      "sha256": "5ce0baeec284f736a14250ea336ead52a2293510a6f0080815dbf4e1897d2f77"
+    },
+    {
+      "path": "screenshots/review-promote.png",
+      "sha256": "9f36f7e6d992f24f4727d952cd4a3e73f5654cf32dd67382bc25c42f6300bf9f"
+    },
+    {
+      "path": "screenshots/review-reload.png",
+      "sha256": "306cc49ea36cecb174ecd500969f6bb4944c4acfaaccb86c73990f889e8250c5"
+    },
+    {
+      "path": "traces/after-cleanup.jsonl",
+      "sha256": "1131207604011e88cac2d9bae3d819163533be2709b9283c639560a5e85f42fa"
+    },
+    {
+      "path": "traces/after-compare.jsonl",
+      "sha256": "ec907387ad07491c68af9d0890928f9aeeb554719e8940f0d41a4489ef74fa91"
+    },
+    {
+      "path": "traces/after-delete.jsonl",
+      "sha256": "6fb49842874c4afee33da89fade45f1387f93d8208e6d5cb442ddc71212b3406"
+    },
+    {
+      "path": "traces/after-fallback.jsonl",
+      "sha256": "965f4af3bdafb29155cec1a788f20d6e6821fe6c82e66127f9d8c33094a5075a"
+    },
+    {
+      "path": "traces/after-files.jsonl",
+      "sha256": "c76dd5f7f9d1459d3f45ccc09ba198b0ad009b22d744d5bf450be2df686db419"
+    },
+    {
+      "path": "traces/after-promote.jsonl",
+      "sha256": "14917512166fdaec8959e55407a6c1af606e9da838b52ab98db8cc1f7dbef99b"
+    },
+    {
+      "path": "traces/after-remove-promotion.jsonl",
+      "sha256": "fbd1340443bf65a328a554b9b084c8a85111b3da0fa62771ed4760292b04214d"
+    },
+    {
+      "path": "traces/after-start.jsonl",
+      "sha256": "26feecbcaf57aef5f7d5305770179e0915e5269a442ec80f1f35f00b5cf36bec"
+    },
+    {
+      "path": "traces/before-cleanup.jsonl",
+      "sha256": "1131207604011e88cac2d9bae3d819163533be2709b9283c639560a5e85f42fa"
+    },
+    {
+      "path": "traces/before-compare.jsonl",
+      "sha256": "648cfcd9cfb8419b0a8acd7b1435beedaf12e5edab057a71976cfc5a38e3186e"
+    },
+    {
+      "path": "traces/before-decision.json",
+      "sha256": "121a47111db10b4c5bd902dd4c8215a1fec3c76b04ae4e157cf9d3d7e08b7373"
+    },
+    {
+      "path": "traces/before-delete.jsonl",
+      "sha256": "a21d315cbf6521ca90f326c53f6014624c9e2b2af61facaa37b1c774f44d6558"
+    },
+    {
+      "path": "traces/before-excel.json",
+      "sha256": "f10dd6a5d49c0a5802964610bdb87a83adf20b91e20fdc7376eea2fa5851e80f"
+    },
+    {
+      "path": "traces/before-fallback.jsonl",
+      "sha256": "6052504b667af40c689ac75ab4cb9570e1b3f89b127c416b2a2795cefcf5e74b"
+    },
+    {
+      "path": "traces/before-files.jsonl",
+      "sha256": "39795ab41f31ede656fb1bbf35fb83cd38d81b4657feca9bbf46ea39867e385b"
+    },
+    {
+      "path": "traces/before-pdf.json",
+      "sha256": "1029310fa551b8c02aa59a1cfba9ffe0075a47545c7bebd2f184e5623f7b9772"
+    },
+    {
+      "path": "traces/before-slides.json",
+      "sha256": "101ec7ba29f9d65da767bf743752cc057a3e4f95f706f8a85375bf6daa85210d"
+    },
+    {
+      "path": "traces/candidate-cleanup.jsonl",
+      "sha256": "632adeba44982492d337b7447fafab82978d2b7b3a0d38aee9be9b40054fa043"
+    },
+    {
+      "path": "traces/candidate-remove.jsonl",
+      "sha256": "7b50aeecd480489c794a14a4b5f0ebaf18802dd8f72c3bf7d2e79972b633cd73"
+    },
+    {
+      "path": "traces/candidate-start.jsonl",
+      "sha256": "26feecbcaf57aef5f7d5305770179e0915e5269a442ec80f1f35f00b5cf36bec"
+    },
+    {
+      "path": "traces/candidate-vfs.jsonl",
+      "sha256": "ffde77521e1c580eea1fbf9ba09ca8828b4371c023f4f287af6fc46d1f3f3352"
+    },
+    {
+      "path": "traces/cluster-health.jsonl",
+      "sha256": "aeba40b60ae4f0d4a9bb81e1e9b30966576d71f1ed0d527ef05a4b6610da247b"
+    },
+    {
+      "path": "traces/deployment.json",
+      "sha256": "e8c40e2491e95d2c57b8e6afdda1bd7cdd36ecf44282a393e0d0106003c105d2"
+    },
+    {
+      "path": "traces/fallback-files.jsonl",
+      "sha256": "c76dd5f7f9d1459d3f45ccc09ba198b0ad009b22d744d5bf450be2df686db419"
+    },
+    {
+      "path": "traces/final-excel.json",
+      "sha256": "0cc9c00b79dbf81846dd5e1294b0ac4d3c9aff199db110289bad9b147a9f1475"
+    },
+    {
+      "path": "traces/final-pdf.json",
+      "sha256": "bb2a4f665b11f0484402619e208612925d5ced82d7b9b33ff161ae08ec9091aa"
+    },
+    {
+      "path": "traces/final-slides.json",
+      "sha256": "471b309607cabdcf2b59b0040b94c2944aaf738b51175940dc542c5c777a3998"
+    },
+    {
+      "path": "traces/final-text.json",
+      "sha256": "76d733370a8924a68d0470994c97523f1585e551628108ed826b2db87703fab3"
+    },
+    {
+      "path": "traces/final-vfs.jsonl",
+      "sha256": "97b1749b3aae40325c7115076f1e3db2fcb418aabd71d878b8cfb57392bfa338"
+    },
+    {
+      "path": "traces/final-word.json",
+      "sha256": "4df415ba7cd6041c649d3e7bc8795c18acc7f7b24ecb655d0f0e87e373636c43"
+    },
+    {
+      "path": "traces/first-compare.jsonl",
+      "sha256": "da8529b5115f82a3f17a477e3849f6eb9bbfb1589ab3315ca7a70a64876f68e3"
+    },
+    {
+      "path": "traces/gates.jsonl",
+      "sha256": "eb99368939d05650f4b5345a305308ca26175382d1f76a973bdfafaf01375c1a"
+    },
+    {
+      "path": "traces/oss-duplicate.json",
+      "sha256": "8a156389a7bf5793d5af14f5a67ec37ce233da4e96ec366247ff4794c4dc4ced"
+    },
+    {
+      "path": "traces/oss-start.jsonl",
+      "sha256": "26feecbcaf57aef5f7d5305770179e0915e5269a442ec80f1f35f00b5cf36bec"
+    },
+    {
+      "path": "traces/pdf-recovery.jsonl",
+      "sha256": "fa643e0c7733f1eb6aa409f900cb71cb0940d0816570d84c113e7a6685b8620d"
+    },
+    {
+      "path": "traces/repeat-cleanup.jsonl",
+      "sha256": "1131207604011e88cac2d9bae3d819163533be2709b9283c639560a5e85f42fa"
+    },
+    {
+      "path": "traces/repeat-compare.jsonl",
+      "sha256": "82c9d82a544aeeec7425fe3cfaf6087d9c4a65c9760ad5ab66bda206d164c827"
+    },
+    {
+      "path": "traces/repeat-delete.jsonl",
+      "sha256": "934fba22b6ea1999c4db1c0b1d13cc9337a7b04e7bc21dfd028b7c1b892509f7"
+    },
+    {
+      "path": "traces/repeat-excel.json",
+      "sha256": "6e2056dc2da6688ab82aadc9c12462b9304dd069bd7627146e955d96f8f2f8b8"
+    },
+    {
+      "path": "traces/repeat-fallback.jsonl",
+      "sha256": "ecdcfa6562cdd05a6a9454bce84e14de1d07147db497598d76c7c52453af377d"
+    },
+    {
+      "path": "traces/repeat-files.jsonl",
+      "sha256": "9c246749216e82bf3a6acd748f87711a0d41d2c42abb4c1eeb624bacc815a9fd"
+    },
+    {
+      "path": "traces/repeat-pdf.json",
+      "sha256": "ce697f5a7ecd7020e5fd7b1b9c5b5d8c5d308b07ff8552c1de500b03479b51b9"
+    },
+    {
+      "path": "traces/repeat-slides.json",
+      "sha256": "5419a7f450b488b48f3914774e337d8c6a60270c22cde8380359f54f11bd2d75"
+    },
+    {
+      "path": "traces/repeat-start.jsonl",
+      "sha256": "26feecbcaf57aef5f7d5305770179e0915e5269a442ec80f1f35f00b5cf36bec"
+    },
+    {
+      "path": "traces/repeat-text.json",
+      "sha256": "3a66d7f438a80dea51a8596cae160c3495c7cfe21ce2caea3a65e05c62169fb1"
+    },
+    {
+      "path": "traces/repeat-word.json",
+      "sha256": "9b6de909b2985efe207cdcf1fb5ed39a934555a62d3adcc0606b48249b298881"
+    },
+    {
+      "path": "traces/review-cloud-preview.jsonl",
+      "sha256": "5b30dd9305f48884ee4a40f9827267b8d7f67b7becab3bed37f6761117cb9e5b"
+    },
+    {
+      "path": "traces/review-promote.json",
+      "sha256": "233f54822b268ac1b34e276a14e24eebdbc4056f9d81329d2b34ae06dfe8980e"
+    },
+    {
+      "path": "traces/usage-race.txt",
+      "sha256": "f9af7c8b14b3d36fb3d95acf0f15560a57edf8fe93a20b7d5c4c79b6ec832cc2"
+    },
+    {
+      "path": "traces/usage-retry.jsonl",
+      "sha256": "2af9894882f5080b32a0b9dc0549402ca1f51e65d50b7dff1b8b06672cfaedbb"
+    },
+    {
+      "path": "traces/usage-uncommitted.txt",
+      "sha256": "c117e37e5169e779426df7016e3f34e7d30b3c0bab71dd1cb2af38c64fd82395"
+    }
+  ]
+}

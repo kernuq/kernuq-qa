@@ -1,0 +1,5 @@
+{"case": "V1", "seq": 1, "name": true, "bytes": 19, "sha256": "d2fbce2e5939bbe213930d39f15e1d044a70ae3db24769a9d06f5fa22a2e8aea", "consistent": true, "content": true, "ok": true}
+{"case": "O2", "seq": 2, "name": true, "bytes": 2253, "sha256": "0aef144064f574a5e1c577b3d3616e89ae2a28c94b266e98b0a3970d3bafe30b", "consistent": true, "preview": true, "valid_zip": true, "content": true, "heading": true, "ok": true}
+{"case": "O3", "seq": 3, "name": true, "bytes": 1924, "sha256": "f8d58b823e7c217a4b6d59d77ba1c9037a6e37ebc1fd0b76dfc77af5b3d5dc60", "consistent": true, "preview": true, "valid_zip": true, "numbers": true, "formula": true, "content": true, "ok": true}
+{"case": "O5", "seq": 4, "name": true, "bytes": 1239, "sha256": "06967070dffab66e80938dbd8133c27321cf300b537cff2bfc7bdb6204b3d575", "consistent": true, "valid_pdf": true, "content": true, "ok": true}
+{"case": "O4", "seq": 5, "name": true, "bytes": 5312, "sha256": "26441124d73cdb4c73c32c33f6dd1e6a372d4682dffea97f1376e0dba5a758be", "consistent": true, "preview": true, "valid_zip": true, "slides": 2, "content": true, "ok": true}

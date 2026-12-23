@@ -1,0 +1,8 @@
+{"case": "sdk.list", "ok": true, "count": 0}
+{"case": "sdk.put", "ok": true}
+{"case": "sdk.head", "ok": true}
+{"case": "sdk.read", "ok": true, "size": 89}
+{"case": "sdk.range", "ok": true}
+{"case": "sdk.remove", "ok": true}
+{"case": "sdk.deleted", "ok": true}
+{"case": "sdk.empty", "ok": true}

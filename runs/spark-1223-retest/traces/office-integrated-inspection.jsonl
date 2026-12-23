@@ -1,0 +1,6 @@
+{"case": "O4", "seq": 20, "name": true, "bytes": 5312, "sha256": "422f83731a8c31e7211fc59dd0fc98df31c3afc109c4a1de5d84281c319304c5", "consistent": true, "preview": true, "valid_zip": true, "slides": 2, "content": true, "ok": true}
+{"case": "O5", "seq": 21, "name": false, "bytes": 1207, "sha256": "dac329b4fc21a54915ed0acf0b8633b3973cf2aa8176a33a68669275d675ee2f", "consistent": true, "valid_pdf": true, "content": true, "ok": false}
+{"case": "O1", "seq": 22, "name": true, "bytes": 1155, "sha256": "ca9c52236610ecd07a327def2ab21c9f9b6aeda213fcae6d4d999cc27b867a92", "consistent": true, "preview": true, "valid_zip": true, "content": true, "ok": true}
+{"case": "V1", "seq": 23, "name": true, "bytes": 19, "sha256": "d2fbce2e5939bbe213930d39f15e1d044a70ae3db24769a9d06f5fa22a2e8aea", "consistent": true, "content": true, "ok": true}
+{"case": "N1", "seq": 24, "content_matches": true, "receipt": true, "first_nonblank_line": true, "ok": true}
+{"case": "N2", "seq": 25, "content_matches": true, "receipt": true, "ok": true}

@@ -1,0 +1,20 @@
+{"case": "attachment.count", "ok": false, "files": 6, "objects": 6}
+{"case": "O2.model", "ok": true, "seq": 1, "trace": "trc_1a2a35ff1f3_8fccb1882ca5", "model": "qwen4-35b-a3b-ud-q4_k_xl", "calls": [["office_generate", "completed", null]], "errors": 0}
+{"case": "O2.catalog", "ok": true}
+{"case": "O2.oss", "ok": true, "size": 2255, "sha256": "a51adc59c8e9bb14b76ac19c894bdcfe461780fa7a5b49b4534f9f31d482ae4e", "http": 200, "raw": 200}
+{"case": "V1.model", "ok": true, "seq": 2, "trace": "trc_1a2a3637aca_43f6cbc1fa94", "model": "qwen4-35b-a3b-ud-q4_k_xl", "calls": [["manage_vfs_and_assets", "completed", "read_text"]], "errors": 0}
+{"case": "V1.catalog", "ok": true}
+{"case": "V1.oss", "ok": true, "size": 19, "sha256": "d2fbce2e5939bbe213930d39f15e1d044a70ae3db24769a9d06f5fa22a2e8aea", "http": 200, "raw": 200}
+{"case": "V1.model", "ok": true, "seq": 2, "trace": "trc_1a2a3637aca_43f6cbc1fa94", "model": "qwen4-35b-a3b-ud-q4_k_xl", "calls": [["manage_vfs_and_assets", "completed", "read_text"]], "errors": 0}
+{"case": "V1.catalog", "ok": true}
+{"case": "V1.oss", "ok": true, "size": 19, "sha256": "d2fbce2e5939bbe213930d39f15e1d044a70ae3db24769a9d06f5fa22a2e8aea", "http": 200, "raw": 200}
+{"case": "O3.model", "ok": true, "seq": 3, "trace": "trc_1a2a3645806_113845132450", "model": "qwen4-35b-a3b-ud-q4_k_xl", "calls": [["office_generate", "completed", null]], "errors": 0}
+{"case": "O3.catalog", "ok": true}
+{"case": "O3.oss", "ok": true, "size": 1924, "sha256": "f8d58b823e7c217a4b6d59d77ba1c9037a6e37ebc1fd0b76dfc77af5b3d5dc60", "http": 200, "raw": 200}
+{"case": "O5.model", "ok": true, "seq": 4, "trace": "trc_1a2a364a33d_3bade404b003", "model": "qwen4-35b-a3b-ud-q4_k_xl", "calls": [["office_generate", "completed", null]], "errors": 0}
+{"case": "O5.catalog", "ok": true}
+{"case": "O5.oss", "ok": true, "size": 1239, "sha256": "06967070dffab66e80938dbd8133c27321cf300b537cff2bfc7bdb6204b3d575", "http": 200, "raw": 200}
+{"case": "O4.model", "ok": true, "seq": 5, "trace": "trc_1a2a364dbed_43362ddc9658", "model": "qwen4-35b-a3b-ud-q4_k_xl", "calls": [["office_generate", "completed", null]], "errors": 0}
+{"case": "O4.catalog", "ok": true}
+{"case": "O4.oss", "ok": true, "size": 5312, "sha256": "52f207692db35f7e95cf04461c98fba92c1fec609d697aea77872f9210e2f9e4", "http": 200, "raw": 200}
+{"case": "oss.no-extras", "ok": false}

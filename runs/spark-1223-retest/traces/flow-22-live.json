@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-23T13:40:20.290Z",
+  "status": "PASS",
+  "slug": "kqf-remind-my06hs41",
+  "id": "2a15c3b8-b6a8-41e0-b13a-296aa3108bc4",
+  "runs": [
+    {
+      "id": "6a3ded22-2f76-4419-bbce-5387cada2e3e",
+      "state": "completed",
+      "output": "cortex:10",
+      "started_at_ms": 1798033209728,
+      "ended_at_ms": 1798033209735
+    }
+  ],
+  "matches": [
+    {
+      "seq": 10,
+      "model": "",
+      "reply": "在 Cortex 中提醒我复查本次测试文件 kqf-remind-my06hs41。"
+    }
+  ],
+  "displayed": 1
+}

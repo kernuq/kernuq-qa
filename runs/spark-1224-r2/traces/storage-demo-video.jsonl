@@ -1,0 +1,5 @@
+{"case":"ui.r2.video.input","ok":true,"at":"2026-12-23T21:12:06.529Z","shell":"webos","alias":"KQ-R2-361f6cb6c5c02e.mp4","bytes":5942134,"sha256":"c28ee7dd194144e5787cff8363fc7de3ef87e42de984e21245ce98c4e7e14384"}
+{"case":"ui.r2.video.precheck","ok":true,"at":"2026-12-23T21:12:10.350Z","shell":"webos"}
+{"case":"ui.r2.video.backend","ok":true,"at":"2026-12-23T21:12:27.010Z","shell":"webos","trace_id":"13124b35-2b42-4720-8615-d862940afe5e","storage_uri":"vault://data/storage/kqqa-r2-c7ae507ed1204d-r2"}
+{"case":"ui.r2.video.failed","ok":false,"at":"2026-12-23T21:12:40.004Z","shell":"webos","phase":"upload","timeout":false,"ranges":[]}
+{"case":"ui.r2.video.restored","ok":true,"at":"2026-12-23T21:12:42.490Z","shell":"webos","trace_id":"828f9c19-fd18-4911-ad03-fa752d66358f"}

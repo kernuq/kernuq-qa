@@ -1,0 +1,50 @@
+WARNING: DATA RACE
+Read at 0x00c00186b14f by goroutine 13604:
+  github.com/kernuq/kernuq/internal/storage.(*Store).importReferenceBatch()
+      internal/storage/usage_invocations.go:209 +0x20e
+  github.com/kernuq/kernuq/internal/storage.(*Store).RunUsageMaintenance.func1()
+      internal/storage/usage_recovery.go:144 +0x54
+  github.com/kernuq/kernuq/internal/storage.(*Store).RunUsageMaintenance()
+      internal/storage/usage_recovery.go:168 +0x541
+  github.com/kernuq/kernuq/internal/storage_test.TestUsageWriterFailureRepair.func1()
+      internal/storage/usage_history_test.go:191 +0x9c
+
+Previous write at 0x00c00186b14f by goroutine 13590:
+  database/sql.convertAssignRows()
+      go/src/database/sql/convert.go:385 +0x18b7
+  database/sql.(*Rows).scanLocked()
+      go/src/database/sql/sql.go:3399 +0x574
+  database/sql.(*Rows).Scan()
+      go/src/database/sql/sql.go:3374 +0x158
+  database/sql.(*Row).Scan()
+      go/src/database/sql/sql.go:3515 +0x2ed
+  github.com/kernuq/kernuq/internal/storage.(*Store).importReferenceBatch.func1()
+      internal/storage/usage_invocations.go:182 +0x42c
+  github.com/kernuq/kernuq/internal/storage.(*Store).commitGroup()
+      internal/storage/store.go:469 +0x1b0
+  github.com/kernuq/kernuq/internal/storage.(*Store).runAuthoritativeBatchWriter()
+      internal/storage/store.go:456 +0x104
+  github.com/kernuq/kernuq/internal/storage.Open.gowrap1()
+      internal/storage/store.go:314 +0x2e
+
+Goroutine 13604 (running) created at:
+  github.com/kernuq/kernuq/internal/storage_test.TestUsageWriterFailureRepair()
+      internal/storage/usage_history_test.go:191 +0x6de
+  testing.tRunner()
+      go/src/testing/testing.go:2036 +0x21c
+  testing.(*T).Run.gowrap1()
+      go/src/testing/testing.go:2101 +0x38
+
+Goroutine 13590 (running) created at:
+  github.com/kernuq/kernuq/internal/storage.Open()
+      internal/storage/store.go:314 +0x1e30
+  github.com/kernuq/kernuq/internal/storage_test.usageDB()
+      internal/storage/usage_history_test.go:16 +0x9e
+  github.com/kernuq/kernuq/internal/storage_test.TestUsageWriterFailureRepair()
+      internal/storage/usage_history_test.go:173 +0xe7
+  testing.tRunner()
+      go/src/testing/testing.go:2036 +0x21c
+  testing.(*T).Run.gowrap1()
+      go/src/testing/testing.go:2101 +0x38
+==================
+--- FAIL: TestUsageWriterFailureRepair (1.27s)

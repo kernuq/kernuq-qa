@@ -1,0 +1,13 @@
+{"case": "founder.manage", "ok": true, "trace_id": "f5e2bb43-1c6a-4ee0-9429-b78c739defbc"}
+{"case": "oss.register", "ok": true, "trace_id": "c768c08a-9110-4a70-b892-898f03ae8d55", "error": null}
+{"case": "oss.probe", "ok": true, "trace_id": "ea704537-fbbb-4c22-ac0b-093a33adf45b", "latency_ms": 79, "error": null}
+{"case": "oss.sealed", "ok": true, "trace_id": "1b00cc2d-f955-46ed-bed8-b9972e4bbbba", "error": null}
+{"case": "oss.backup-list", "ok": true, "trace_id": "7fa8f7cf-83a0-4c5c-945e-e9f9fddaeea1", "error": null}
+{"case": "cos.register", "ok": true, "trace_id": "343c9651-37eb-43dc-8f99-bfa1223d7554", "error": null}
+{"case": "cos.probe", "ok": true, "trace_id": "600fa626-7613-4861-99fb-4cc2e8184dfd", "latency_ms": 158, "error": null}
+{"case": "cos.sealed", "ok": true, "trace_id": "e6736a1b-9948-4151-9b97-cc9422db1c86", "error": null}
+{"case": "cos.backup-list", "ok": true, "trace_id": "fa5e38cf-732c-445d-bbc5-d6287e440169", "error": null}
+{"case": "qns3.register", "ok": true, "trace_id": "8fc9bac3-e846-466f-a51c-ed5e408e3531", "error": null}
+{"case": "qns3.probe", "ok": true, "trace_id": "e3084193-7da3-475b-bca3-955000344a97", "latency_ms": 61, "error": null}
+{"case": "qns3.sealed", "ok": true, "trace_id": "cdada890-730b-4e64-b3a5-fdec769d2747", "error": null}
+{"case": "qns3.backup-list", "ok": true, "trace_id": "297e2b91-acb6-4216-b2c4-2c8f72386c0a", "error": null}

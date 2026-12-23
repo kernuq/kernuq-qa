@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-23T16:03:43.003Z",
+  "status": "PASS",
+  "formation": "org://formation/kqf-my0bfgsc-join",
+  "ui_text": "RED-my0bfgsc BLUE-my0bfgsc JOINED",
+  "stages": [
+    "原始用量 2,420 Tokens",
+    "1 · triage 已完成",
+    "2 · high 已完成",
+    "3 · low 已完成",
+    "4 · join 已完成"
+  ]
+}

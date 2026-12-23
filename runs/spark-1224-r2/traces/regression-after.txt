@@ -1,0 +1,3 @@
+ok  	github.com/kernuq/kernuq/internal/objstore	2.377s
+ok  	github.com/kernuq/kernuq/internal/vfs	2.637s
+ok  	github.com/kernuq/kernuq/internal/admin	9.348s

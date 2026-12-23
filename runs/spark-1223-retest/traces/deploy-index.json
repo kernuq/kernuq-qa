@@ -1,0 +1,135 @@
+{
+  "branch": "codex/spark-storage-cortex-1223",
+  "base": "6a0d1d2dbc87d79d04b6065f9c2b9d2cf4e3c9a6",
+  "tree": "9a2f727dd31ab628f3314fa56c02ccaccc879d33",
+  "version": "6a0d1d2d+9a2f727dd3",
+  "initial_backups": {
+    "A": {
+      "folder": "~/kq-rollback-1223-A.1KQ8ir",
+      "previous": "c4177ab555901ae35c042818b4990f721915f9b312ab4d2eb5baf59c94611f6f"
+    },
+    "B": {
+      "folder": "~/kq-rollback-1223-B.PGAaYw",
+      "previous": "c4177ab555901ae35c042818b4990f721915f9b312ab4d2eb5baf59c94611f6f"
+    },
+    "C": {
+      "folder": "~/kq-rollback-1223-C.OnbFGM",
+      "previous": "c4177ab555901ae35c042818b4990f721915f9b312ab4d2eb5baf59c94611f6f"
+    },
+    "D": {
+      "folder": "~/kq-rollback-1223-D.gAv66P",
+      "previous": "c4177ab555901ae35c042818b4990f721915f9b312ab4d2eb5baf59c94611f6f"
+    },
+    "render": {
+      "folder": "~/kq-rollback-1223-render.YVk9ow",
+      "previous": "65cd59bd46dd5fbc8b8bcb951a60f34fa1a77c19ba3ec14aeac092cb11acb68a"
+    },
+    "dispatch": {
+      "folder": "~/kq-rollback-1223-dispatch.q4Ri2W",
+      "previous": "c4177ab555901ae35c042818b4990f721915f9b312ab4d2eb5baf59c94611f6f"
+    },
+    "fleet": {
+      "folder": "~/kq-rollback-1223-fleet.NWXJwg",
+      "previous": null
+    }
+  },
+  "immediately_previous_backups": {
+    "A": {
+      "folder": "~/kq-rollback-1223-A.oMeh3g",
+      "previous": "4ec5b267b9401174333bfa23621508815936f1c4ce3674fed4003c8c25320e4c"
+    },
+    "B": {
+      "folder": "~/kq-rollback-1223-B.VyCQw1",
+      "previous": "4ec5b267b9401174333bfa23621508815936f1c4ce3674fed4003c8c25320e4c"
+    },
+    "C": {
+      "folder": "~/kq-rollback-1223-C.Tk9MRs",
+      "previous": "4ec5b267b9401174333bfa23621508815936f1c4ce3674fed4003c8c25320e4c"
+    },
+    "D": {
+      "folder": "~/kq-rollback-1223-D.EOftH2",
+      "previous": "4ec5b267b9401174333bfa23621508815936f1c4ce3674fed4003c8c25320e4c"
+    },
+    "render": {
+      "folder": "~/kq-rollback-1223-render.hMiVwE",
+      "previous": "f995dacaabe8c26dd96abf4d0239564284930b4aec5d0ed50d9259889a6edad8"
+    },
+    "dispatch": {
+      "folder": "~/kq-rollback-1223-dispatch.YM3A3m",
+      "previous": "4ec5b267b9401174333bfa23621508815936f1c4ce3674fed4003c8c25320e4c"
+    },
+    "fleet": {
+      "folder": "~/kq-rollback-1223-fleet.Tv6RvQ",
+      "previous": null
+    }
+  },
+  "health": [
+    {
+      "node": "A",
+      "service": "kernuq-film",
+      "state": "active",
+      "sha256": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "build": "6a0d1d2d+9a2f727dd3",
+      "http": 200,
+      "db": "ok",
+      "outreach_table": true,
+      "ok": true
+    },
+    {
+      "node": "B",
+      "service": "kernuq-film",
+      "state": "active",
+      "sha256": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "build": "6a0d1d2d+9a2f727dd3",
+      "http": 200,
+      "db": "ok",
+      "outreach_table": true,
+      "ok": true
+    },
+    {
+      "node": "C",
+      "service": "kernuq-film",
+      "state": "active",
+      "sha256": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "build": "6a0d1d2d+9a2f727dd3",
+      "http": 200,
+      "db": "ok",
+      "outreach_table": true,
+      "ok": true
+    },
+    {
+      "node": "D",
+      "service": "kernuq-film",
+      "state": "active",
+      "sha256": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "build": "6a0d1d2d+9a2f727dd3",
+      "http": 200,
+      "db": "ok",
+      "outreach_table": true,
+      "ok": true
+    },
+    {
+      "node": "dispatch",
+      "service": "kernuq-film-dispatch-w30",
+      "state": "active",
+      "sha256": "354913f294c42c40b32ca2435158240a5372100a4b18b3d6281cfcbc5d03fe40",
+      "build": "6a0d1d2d+9a2f727dd3",
+      "http": 200,
+      "db": "ok",
+      "outreach_table": true,
+      "ok": true
+    },
+    {
+      "node": "render",
+      "service": "kernuq-film-render-w30",
+      "state": "active",
+      "sha256": "278dca389e262ead32e2304b5e6ef8961aedd3ab6353bb2f3d58c9abeea9e523",
+      "build": "6a0d1d2d+9a2f727dd3",
+      "http": 200,
+      "db": "ok",
+      "outreach_table": true,
+      "ok": true
+    }
+  ],
+  "commit_created": false
+}

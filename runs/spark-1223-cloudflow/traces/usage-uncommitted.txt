@@ -1,0 +1,10 @@
+--- FAIL: TestUsageImportRequiresCommit (0.13s)
+    --- FAIL: TestUsageImportRequiresCommit/cortex (0.00s)
+        usage_import_result_test.go:38: uncommitted batch: finished=true err=progress failure
+    --- FAIL: TestUsageImportRequiresCommit/employee (0.00s)
+        usage_import_result_test.go:38: uncommitted batch: finished=true err=progress failure
+    --- FAIL: TestUsageImportRequiresCommit/app (0.00s)
+        usage_import_result_test.go:38: uncommitted batch: finished=true err=progress failure
+FAIL
+FAIL	github.com/kernuq/kernuq/internal/storage	3.122s
+FAIL

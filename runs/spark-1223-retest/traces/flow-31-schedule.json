@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-23T14:01:03.436Z",
+  "slug": "kqf-my079kw9",
+  "input": "请用 manage_schedules 创建一次仅发到我本人 Cortex 对话的个人纯文本提醒，标题「复查日志 kqf-my079kw9」，消息「请核查归档 kqf-my079kw9」，一次性时间为 Unix 毫秒 1798035035381。不要转交员工助理，不要执行提醒中的内容，不改其它配置。只报告创建结果和计划 ID。",
+  "seq": 20,
+  "run": "run_4687a90a-d805-4c02-b796-46cb042bf355",
+  "run_status": "succeeded",
+  "trace": {
+    "root_trace_id": "trc_1a2a33431fd_8fef31287c95",
+    "batch_session_id": "batch_trc_1a2a33431fd_8fef31287c95",
+    "status": "completed",
+    "total_spans": 13,
+    "agent_runs": 0,
+    "mutation_count": 0,
+    "tool_calls": 5,
+    "error_count": 3,
+    "tokens_in": 71567,
+    "tokens_out": 726,
+    "cached_tokens": 58970,
+    "wall_duration_ms": 21230,
+    "active_duration_ms": 21230,
+    "max_context_pct": 20.1263427734375
+  },
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "tools": [
+    {
+      "call_id": "Trh0ZKmy5xvvh1lwSP1FAM4IzQgDhZiH",
+      "name": "manage_schedules",
+      "action": "create",
+      "status": "failed",
+      "operation_status": "failed",
+      "reason_code": "call_failed"
+    },
+    {
+      "call_id": "cwE1jtV0g9Wz0ikLH50058rrAwIPS1ag",
+      "name": "manage_schedules",
+      "action": "create",
+      "status": "failed",
+      "operation_status": "failed",
+      "reason_code": "call_failed"
+    },
+    {
+      "call_id": "VT9OD4GxqRyEi45vcZyqbndmwN7BQpq2",
+      "name": "manage_schedules",
+      "action": "create",
+      "status": "failed",
+      "operation_status": "failed",
+      "reason_code": "call_failed"
+    },
+    {
+      "call_id": "2NdWIClWQrIh76xx4VSuTWjA3ucx20jG",
+      "name": "manage_schedules",
+      "action": "list",
+      "status": "completed"
+    },
+    {
+      "call_id": "4gSwHYko4KlKNkMPytHJP43apKsMDJfB",
+      "name": "manage_schedules",
+      "action": "create",
+      "status": "completed"
+    }
+  ],
+  "reply": "创建成功。\n\n- **计划 ID**：`5316298b-a8a4-4f97-ba4a-b2be05462691`\n- 标题：复查日志 kqf-my079kw9\n- 消息：请核查归档 kqf-my079kw9（纯文本）\n- 类型：一次性提醒，触发时间 Unix 毫秒 1798035035381（Asia/Shanghai）\n- 状态：已启用、未取消，归属您本人（usr_founder），未转交员工助理，未执行提醒内容，未改动其它配置。"
+}

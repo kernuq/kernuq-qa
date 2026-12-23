@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-23T13:11:57.048Z",
+  "slug": "kqf-1223a",
+  "status": "FAIL",
+  "audit": {
+    "error": "ERR_NOT_FOUND"
+  },
+  "summary": {
+    "error": "ERR_NOT_FOUND"
+  },
+  "formation": "org://formation/kqf-1223a",
+  "graph_error": "ERR_NOT_FOUND",
+  "run_error": "ERR_NOT_FOUND",
+  "final": ""
+}

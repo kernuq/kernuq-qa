@@ -1,0 +1,38 @@
+{
+  "transport": [
+    "TestCodeMobilePreviewLivePort",
+    "TestPasskeyBrowserRoundTrip",
+    "TestNativeMusicSupply",
+    "TestCodeFleetLive",
+    "TestCodeHostVerificationSandbox",
+    "TestConsoleInboxBrowser",
+    "TestCodeFleetLiveHandoff",
+    "TestCodeHostGoSandboxFeedback",
+    "TestWorkspaceMailProtocols",
+    "TestCodeBotLive",
+    "TestCodeHostGoSandboxFocused",
+    "TestCodeNativeIMLive",
+    "TestPersonalMemoryBGEHoldout",
+    "TestPersonalMemoryLoadedBERT",
+    "TestCodeForgeDraftLive",
+    "TestCodeMobileCILive",
+    "TestLivePublicRelaySmoke",
+    "TestPersonalMemoryBGEFreshHoldout"
+  ],
+  "console": [
+    "an ACP-bound Agent receives a browser @ assignment and publishes the nonce as a traceable asset (0.422125ms)",
+    "Cortex without a configured model: one setup hint and role-aware settings navigation (0.507625ms)",
+    "Cortex and Portal: preferences, recovery, visible question and answer (0.069291ms)",
+    "Cortex: paused steering survives reload and both directions reach the next model turn (0.062083ms)",
+    "Cortex: real image approval and reuse (task) (0.042625ms)",
+    "Cortex: real image approval and reuse (always) (0.054084ms)",
+    "Cortex: do not repeat an uncertain image dispatch after lost response (0.041083ms)",
+    "Cortex: do not repeat an uncertain image dispatch after wrong dimensions (0.039792ms)",
+    "Cortex: a fourth image for the same target requires individual consent (0.044167ms)",
+    "Cortex: older downloads stay actionable after another message and cancellation (0.052708ms)",
+    "Cortex: mobile downloads follow height changes until the reader scrolls up (0.091333ms)",
+    "Cortex: deleting a failed download requires confirmation, survives reload and preserves other transfers (0.050292ms)",
+    "DeepSeek completes a team assignment through the embedded console gateway (2.406667ms)",
+    "short drama UI recovers a lost receipt, follows stage progress and opens the playable asset (0.513125ms)"
+  ]
+}

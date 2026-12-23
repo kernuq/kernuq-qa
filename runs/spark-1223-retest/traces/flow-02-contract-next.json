@@ -1,0 +1,201 @@
+{
+  "at": "2026-12-23T14:09:38.368Z",
+  "status": "FAIL",
+  "actions": [
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "rev",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L0_ONESHOT",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "rev",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L2_STEERED",
+      "nested": "undefined",
+      "target": true
+    },
+    {
+      "keys": [
+        "action",
+        "include_internal",
+        "instruction",
+        "loop_level",
+        "primary_provider_uri",
+        "sync_to_host",
+        "system_prompt",
+        "title",
+        "uri"
+      ],
+      "loop": "L2_STEERED",
+      "nested": "undefined",
+      "target": true
+    }
+  ],
+  "reason": "A workspace tool grant was not set by the model."
+}

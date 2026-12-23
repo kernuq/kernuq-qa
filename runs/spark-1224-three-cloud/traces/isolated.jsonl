@@ -1,0 +1,9 @@
+{"case": "qns3.lifecycle", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "qns3.video", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "qns3.qwen4", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "oss.lifecycle", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "oss.video", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "oss.qwen4", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "cos.lifecycle", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "cos.video", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}
+{"case": "cos.qwen4", "build": "6a0d1d2d+ed11a97145", "sha256": "82d8dde5b68c8ff83a1599500f3a169b22c1ee5489fc7d083d1965b650edbe4c", "ok": true, "isolated": true, "stopped": true, "cleared": true}

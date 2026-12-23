@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-23T15:58:31.213Z",
+  "status": "PASS",
+  "provider": "provider://llm/local/qwen4-35b-a3b-ud-q4-k-xl",
+  "task": "org://task/formation/frun_7838db13cbaa",
+  "run_status": "completed",
+  "tokens": 16503,
+  "asset": "ast_frun_7838db13cbaa",
+  "final": "AUD-my0bfgsc REVIEWED",
+  "stages": [
+    {
+      "node_id": "audit",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my0bfgsc-audit",
+      "session_uri": "org://task/formation/frun_7838db13cbaa/session/stage_1_audit",
+      "output": "connect_allowlist 为空；破坏性/特权外部变更强制要求 HITL 审批或 group_owner 授权。\n- 运行态健康：node `kq-flow-test`，kernel_mode=enterprise，KSP 1.0.0，live_instance=true，OSS 版本标识，共 26 种 schema 类型在册。\n- 结论：微内核架构结构完整、安全边界闭合、无异常项，可提交复核员签收。\n\nAUD-my0bfgsc"
+    },
+    {
+      "node_id": "review",
+      "status": "completed",
+      "harness_uri": "harness://biz/kqf-my0bfgsc-review",
+      "session_uri": "org://task/formation/frun_7838db13cbaa/session/stage_2_review",
+      "output": "AUD-my0bfgsc REVIEWED"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "run_id": "spark-1223-borrow",
+  "suite": "DGX Spark B Browser Borrow & Agent Computer Control E2E",
+  "completed_at": "2026-12-24T07:02:00+08:00",
+  "target_cluster_node": {
+    "name": "DGX Spark B",
+    "hostname": "aitopatom-88b2",
+    "lan_ip": "192.168.10.26",
+    "arch": "linux/arm64",
+    "public_guest_origin": "https://142.111.143.115",
+    "service": "kernuq-film.service"
+  },
+  "borrowed_peer_host": {
+    "hostname": "YYZZ01",
+    "os": "Windows 11 (windows/amd64)",
+    "remote_harness": "macOS UURemote -> YYZZ01 Chrome + Windows PowerShell 5.1 (kernuq-helper.exe on 127.0.0.1:17681)"
+  },
+  "source_baseline": {
+    "base_branch": "origin/dev-film",
+    "base_commit": "6a0d1d2d",
+    "worktree_path": ".claude/worktrees/borrow-computer-control-fix/kernuq",
+    "fix_branch": "fix/borrow-computer-control-1224"
+  },
+  "totals": {
+    "cases_total": 10,
+    "cases_passed": 10,
+    "cases_failed": 0,
+    "bugs_discovered_and_fixed": 6
+  },
+  "bugfixes": [
+    "BUG-086-krbp-screen-capture-full-jpeg-and-http1-stream.md",
+    "BUG-087-console-cortex-browser-computer-use-and-tool-vision-budget.md",
+    "BUG-088-self-signed-ip-https-kernuq-helper-bootstrap.md",
+    "BUG-089-peer-terminal-ws-cu-session-auth-and-wasm-shell-mode.md",
+    "BUG-090-peer-proxy-cors-diagnostic-and-helper-fs-bridge.md",
+    "BUG-091-omnibar-borrow-composer-clear-and-pending-revoke.md"
+  ],
+  "cases": [
+    {
+      "id": "BORROW-01",
+      "title": "借用租约签发、斜杠菜单排版与输入框清空",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/borrow-01-fixed-slash-dropdown-nowrap.png",
+        "screenshots/borrow-01-fixed-card-and-empty-composer.png"
+      ]
+    },
+    {
+      "id": "BORROW-02",
+      "title": "对端浏览器认领握手、Gear-2 状态识别与全屏推流",
+      "status": "PASS",
+      "lease_id": "cul_33df796bd31b608ae466",
+      "session_id": "cu_3a9b858ebef72b47",
+      "evidence": [
+        "screenshots/borrow-02-fixed-guest-gear2-curl-cmd.png",
+        "screenshots/step_124_shot_1_gear2_card.png"
+      ]
+    },
+    {
+      "id": "BORROW-03",
+      "title": "自签名裸 IP HTTPS 下 kernuq-helper.exe 一键引导与 Gear-3 配对",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/borrow-03a-ps1-tls-bug-and-screen-roi.png",
+        "screenshots/borrow-03b-fixed-ps1-helper-connected.png"
+      ]
+    },
+    {
+      "id": "BORROW-04",
+      "title": "控制台查看对端屏幕 1080p 实时远程桌面与按需发截图给 Agent",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/step_211_shot_1_borrow06_peer_screen_notepad.png"
+      ]
+    },
+    {
+      "id": "BORROW-05",
+      "title": "Console Cortex 调用 browser_computer_use 多模态视觉看屏",
+      "status": "PASS",
+      "model": "provider://llm/a6api/gpt-6.2-sol",
+      "evidence": [
+        "screenshots/borrow-05-fixed-cortex-vision-screenshot.png",
+        "screenshots/step_136.png"
+      ]
+    },
+    {
+      "id": "BORROW-06",
+      "title": "Agent 操控对端电脑鼠标与键盘执行跨应用交互（打开 Windows 记事本并输入文本）",
+      "status": "PASS",
+      "model": "provider://llm/a6api/gpt-6.2-sol",
+      "evidence": [
+        "screenshots/step_205_shot_1_borrow06_07_08_cortex_control.png",
+        "screenshots/borrow-06-yyzz01-host-notepad-proof.png"
+      ]
+    },
+    {
+      "id": "BORROW-07",
+      "title": "对端宿主机流式终端（/terminal/ws PTY Live）与 Agent shell_exec",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/step_182_shot_1_gear3_live_pty.png"
+      ]
+    },
+    {
+      "id": "BORROW-08",
+      "title": "对端文件系统读写、网络出口借用与 CORS / .env / SSRF 安全围栏",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/step_128_shot_1_gear2_borrow_browser_diag.png",
+        "screenshots/step_191_shot_1_gear3_borrow_browser_ok.png",
+        "screenshots/step_238_shot_1_borrow07_08_security_boundaries.png"
+      ]
+    },
+    {
+      "id": "BORROW-09",
+      "title": "注册持久化工作环境（compute://browser-pc/*）与 @compute 引用执行",
+      "status": "PASS",
+      "compute_uri": "compute://browser-pc/cu_3a9b858ebef72b47",
+      "evidence": [
+        "screenshots/step_215_shot_1_borrow09_saved_card.png",
+        "screenshots/step_300_shot_1_borrow09_at_compute_dropdown.png",
+        "screenshots/step_306_shot_1_borrow09_console_compute_verified.png"
+      ]
+    },
+    {
+      "id": "BORROW-10",
+      "title": "脊髓级急停断路（EmergencyBrake）与待连接/已连接一键撤销",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/step_308_shot_1_borrow10_emergency_stop.png",
+        "screenshots/step_399_shot_1_borrow10_revoked.png",
+        "screenshots/borrow-10-fixed-ui-revoked-final.png"
+      ]
+    }
+  ]
+}

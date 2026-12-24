@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DGX Spark B · 电脑控制与浏览器借用端到端实测报告 (spark-1223-borrow)</title>
+  <style>
+    body { margin: 0; padding: 32px 20px; background: #0b0d12; color: #e5e7eb; font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 8px; color: #f8fafc; }
+    h2 { font-size: 17px; margin: 28px 0 12px; color: #f1f5f9; border-bottom: 1px solid #1e2430; padding-bottom: 6px; }
+    .meta { color: #94a3b8; margin-bottom: 20px; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #064e3b; color: #6ee7b7; font-weight: 600; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; background: #12161f; border: 1px solid #1f2633; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #1f2633; text-align: left; vertical-align: top; }
+    th { background: #171c28; color: #cbd5e1; font-weight: 600; }
+    code { background: #1a202c; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #93c5fd; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-top: 14px; }
+    figure { margin: 0; background: #12161f; border: 1px solid #1f2633; border-radius: 10px; padding: 10px; }
+    figure img { width: 100%; border-radius: 6px; display: block; }
+    figcaption { margin-top: 8px; color: #94a3b8; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DGX Spark B · 电脑控制与浏览器借用端到端实测报告 <span class="badge">10 / 10 PASS</span></h1>
+    <div class="meta">
+      批次：<code>spark-1223-borrow</code> · 集群节点：<code>DGX Spark B (aitopatom-88b2 / 192.168.10.26)</code> · 受控电脑：<code>YYZZ01 (Windows 11)</code> · 修复分支：<code>fix/borrow-computer-control-1224</code>
+    </div>
+
+    <h2>测试用例回归矩阵（BORROW-01 ～ BORROW-10）</h2>
+    <table>
+      <thead>
+        <tr><th>用例</th><th>能力模块</th><th>关联修复</th><th>结论</th><th>实测摘要</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>BORROW-01</code></td><td>租约签发与输入框清空</td><td><code>BUG-091</code></td><td><span class="badge">PASS</span></td><td><code>/power borrow</code> 单行不折行，<code>/borrow</code> 提交后输入框立即清空并签发 443 可达链接</td></tr>
+        <tr><td><code>BORROW-02</code></td><td>对端认领与 Gear-2 状态识别</td><td><code>BUG-089</code></td><td><span class="badge">PASS</span></td><td><code>YYZZ01</code> 认领租约并开启全屏共享，未启 Helper 时卡片准确显示 <code>windows · WASM · browser_fetch</code></td></tr>
+        <tr><td><code>BORROW-03</code></td><td>自签裸 IP HTTPS 下 Helper 引导与配对</td><td><code>BUG-088</code></td><td><span class="badge">PASS</span></td><td><code>curl.exe -fsSLk</code> 一行命令在 PowerShell 5.1 拉起 <code>kernuq-helper.exe</code> 并自动升级为 <code>Native PTY · helper_tcp</code></td></tr>
+        <tr><td><code>BORROW-04</code></td><td>1080p 实时远程桌面与发截图给 Agent</td><td><code>BUG-086</code></td><td><span class="badge">PASS</span></td><td><code>PeerDesktopWindow</code> 完整清晰呈现 <code>1920×1080</code> 远端桌面（无黑屏、无 HTTP/1.1 连接饥饿），支持按需发图</td></tr>
+        <tr><td><code>BORROW-05</code></td><td>Console Cortex 多模态视觉看屏</td><td><code>BUG-087</code></td><td><span class="badge">PASS</span></td><td><code>gpt-6.2-sol</code> 调用 <code>browser_computer_use(screenshot)</code> 完整准确描述 <code>YYZZ01</code> 桌面窗口与任务栏</td></tr>
+        <tr><td><code>BORROW-06</code></td><td>Agent 实机跨软件键鼠操控记事本</td><td><code>BUG-087</code></td><td><span class="badge">PASS</span></td><td>Agent 在 <code>YYZZ01</code> 打开 Windows 记事本、点击编辑区并输入 <code>Hello from DGX Spark B Kernuq Agent controlling YYZZ01!</code></td></tr>
+        <tr><td><code>BORROW-07</code></td><td>流式 PTY Live 终端与 <code>shell_exec</code></td><td><code>BUG-089</code></td><td><span class="badge">PASS</span></td><td><code>Borrow Terminal</code> 进入 <code>PTY Live</code> 流式 PowerShell，实时回显 <code>yyzz01</code> 与 <code>yyzz01\payhon</code></td></tr>
+        <tr><td><code>BORROW-08</code></td><td>文件读写、网络代理与安全围栏</td><td><code>BUG-090</code></td><td><span class="badge">PASS</span></td><td>Gear-2 展示双语 CORS 引导页；Gear-3 免 CORS 200 渲染 <code>example.com</code>，保留 <code>.env</code> 与回环端口保护</td></tr>
+        <tr><td><code>BORROW-09</code></td><td>注册 <code>compute://browser-pc/*</code> 工作环境</td><td>—</td><td><span class="badge">PASS</span></td><td>保存为工作区计算环境后可通过 <code>@compute</code> 检索引用并在 <code>YYZZ01</code> 完成文件写入与读回</td></tr>
+        <tr><td><code>BORROW-10</code></td><td>脊髓级急停熔断与一键撤销</td><td><code>BUG-091</code></td><td><span class="badge">PASS</span></td><td><code>emergency_stop</code> 后 <code>click</code> 立即返回 <code>ERR_FAIL_CLOSED</code>；<code>close_session</code> 与卡片 <code>× Revoke</code> 即时终止会话</td></tr>
+      </tbody>
+    </table>
+
+    <h2>关键实测截图证据</h2>
+    <div class="grid">
+      <figure>
+        <img src="screenshots/borrow-03b-fixed-ps1-helper-connected.png" alt="YYZZ01 PowerShell before/after helper bootstrap" />
+        <figcaption>BORROW-03 / BUG-088：YYZZ01 PowerShell 5.1 同一窗口内旧版 TLS 报错与新版 curl.exe -fsSLk 成功配对对比</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/borrow-05-fixed-cortex-vision-screenshot.png" alt="Console Cortex multimodal screenshot vision" />
+        <figcaption>BORROW-05 / BUG-087：Console Cortex (gpt-6.2-sol) 调用 browser_computer_use 截屏并准确识别 YYZZ01 桌面</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/borrow-06-yyzz01-host-notepad-proof.png" alt="YYZZ01 Windows Notepad controlled by Spark B Agent" />
+        <figcaption>BORROW-06：YYZZ01 实机画面 — Spark B Agent 打开 Windows 记事本并写入文本</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/step_211_shot_1_borrow06_peer_screen_notepad.png" alt="Console PeerDesktopWindow 1080p P2P live screen" />
+        <figcaption>BORROW-04 / BORROW-06：Spark B 控制台 PeerDesktopWindow 1920×1080 实时回看 YYZZ01 记事本画面</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/step_182_shot_1_gear3_live_pty.png" alt="Borrow Terminal PTY Live on YYZZ01" />
+        <figcaption>BORROW-07 / BUG-089：Borrow Terminal 建立 PTY Live 原生 PowerShell 流式会话</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/borrow-10-fixed-ui-revoked-final.png" alt="Session close and PeerBorrowCard UI Revoke" />
+        <figcaption>BORROW-10 / BUG-091：close_session 会话关闭与卡片 × Revoke 一键切换为 Revoked</figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
